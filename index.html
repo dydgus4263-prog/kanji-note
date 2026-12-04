@@ -160,6 +160,7 @@ main{display:grid;gap:24px;max-width:1240px;margin:0 auto;padding-block:16px 24p
 .guide th{font-size:13px;color:var(--mute)}
 .guide .r{color:var(--ind);font-weight:700}
 .guide b.red{color:var(--red)}
+.vov:not([hidden]){display:grid;place-items:center}.vcard{max-width:380px;width:100%;background:var(--paper);border-radius:20px;padding:28px 22px;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.12)}.vcard h2{margin:0 0 8px;font-size:22px}.vcard p{margin:0 0 20px;color:var(--mute);line-height:1.6;word-break:keep-all}.vpick{display:grid;grid-template-columns:1fr 1fr;gap:12px}.vpick button{font:inherit;font-size:17px;font-weight:700;padding:18px 8px;border-radius:14px;border:2px solid var(--line,#ddd);background:var(--bg);color:inherit;cursor:pointer}.vpick button span{display:block;font-size:40px;margin-bottom:4px}.vpick button:hover,.vpick button.on{border-color:var(--ind,#2d3d9a)}.hun{cursor:pointer}.hun .spk{font-size:14px;margin-left:6px;opacity:.6;vertical-align:middle}.hun.on .spk{opacity:1}
 .gtop{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;background:var(--bg);padding-block:6px;z-index:1}
 .loading{padding:40px 0;color:var(--mute)}
 .srch{position:relative;flex:0 1 170px;min-width:0}
@@ -200,9 +201,10 @@ main{display:grid;gap:24px;max-width:1240px;margin:0 auto;padding-block:16px 24p
 <div class="ov" id="ov" hidden><div class="qwrap" id="quiz"></div></div>
 <div class="ov" id="aov" hidden><div class="awrap"><div class="ahead"><b id="aTitle"></b><button class="close" id="aRe">↻ 다시 보기</button><button class="close" id="aClose">닫기</button></div><svg id="stage" viewBox="0 0 300 300" role="img" aria-label="연상 영상"></svg><p class="acap story" id="acap"></p></div></div>
 <div class="ov" id="pov" hidden><div class="pwrap" id="plist"></div></div>
+<div class="ov vov" id="vov" hidden><div class="vcard"><h2>목소리를 골라 주세요</h2><p>같은 성별의 목소리로 예문과 뜻을 읽어 드려요.<br>나중에 안내 화면에서 바꿀 수 있어요.</p><div class="vpick"><button data-g="f"><span>👩</span>여자예요</button><button data-g="m"><span>👨</span>남자예요</button></div></div></div>
 <div class="ov" id="gov" hidden>
 <div class="guide">
-<div class="gtop"><b>공부를 시작하기 전에</b><button class="close" id="gClose">닫기</button></div>
+<div class="gtop"><b>공부를 시작하기 전에</b><span><button class="close" id="gVox">목소리 바꾸기</button> <button class="close" id="gClose">닫기</button></span></div>
 <h2>음독과 훈독, 이것만 알고 시작해요</h2>
 <p class="lead">한자 하나에 읽는 법이 여러 개인 이유와, 단어가 될 때 소리가 바뀌는 규칙을 한 페이지로 정리했어요.</p>
 
@@ -334,7 +336,21 @@ function ruby(t,k){return t.replace(/([\u4e00-\u9fff々〆ヶ]+)\[([^\]]+)\]/g,(
 let jaVoice=null;
 function pickVoice(){try{const vs=speechSynthesis.getVoices();jaVoice=vs.find(v=>/^ja/i.test(v.lang)&&/google|kyoko|otoya|haruka|nanami/i.test(v.name))||vs.find(v=>/^ja/i.test(v.lang))||null}catch(e){}}
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-function speak(t,el){
+/* recorded voices (Azure neural): vox/{ja|ko}-{f|m}/{codepoint}.mp3, device TTS as fallback */
+const VOXBASE=/(^|\.)github\.io$|^localhost$|^127\./.test(location.hostname)?'vox/':'https://dydgus4263-prog.github.io/kanji-note/vox/';
+const vg=()=>S.vg==='m'?'m':'f', vhex=k=>k.codePointAt(0).toString(16);
+let curAud=null;
+function stopAud(){if(curAud){try{curAud.pause()}catch(e){}curAud=null}}
+function playFile(url,el,fail){stopAud();if('speechSynthesis' in window)speechSynthesis.cancel();
+  let done=false;const au=new Audio(url);curAud=au;el&&el.classList.add('on');
+  const end=()=>{el&&el.classList.remove('on')},bad=()=>{if(done)return;done=true;end();if(curAud===au)curAud=null;fail&&fail()};
+  au.onended=()=>{done=true;end()};au.onerror=bad;au.play().catch(e=>{if(e&&e.name==='NotAllowedError'){done=true;end()}else bad()})}
+function sayHun(c,el){if(S.mute)return;playFile(VOXBASE+'ko-'+vg()+'/'+vhex(c.k)+'.mp3',el,()=>ttsKo(c.hun))}
+function ttsKo(t){if(!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';speechSynthesis.speak(u)}catch(e){}}
+function speak(t,el,c){
+  if(c){playFile(VOXBASE+'ja-'+vg()+'/'+vhex(c.k)+'.mp3',el,()=>speakTTS(t,el));return}
+  speakTTS(t,el)}
+function speakTTS(t,el){
   if(!('speechSynthesis' in window)){alertTip(el,'이 기기에서는 소리 듣기를 지원하지 않아요.');return}
   const kana=t.replace(/[\u4e00-\u9fff々〆ヶ]+\[([^\]]+)\]/g,'$1');
   speechSynthesis.cancel();
@@ -349,15 +365,16 @@ function renderPage(){
   if(!c){$('page').innerHTML='<p class="loading">이 레벨은 아직 준비 중이에요.</p>';return}
   if(!S.seen[c.k]){S.seen[c.k]=1;save()}
   $('page').innerHTML='<div class="top"><div><button class="kbox" id="kbox" aria-label="획순 보기"><span class="no">'+String(c.n).padStart(4,'0')+'</span><span class="big jp">'+c.k+'</span><span class="play">획순 ▶</span></button><p class="kmeta">'+c.st+'획 · '+GRADE(c.grade)+' · '+LVNAME[c.lv]+'</p></div>'+
-  '<div><p class="hun">'+c.hun+(c.sub?'<small>'+c.sub+'</small>':'')+'</p>'+
+  '<div><p class="hun" id="hunp" role="button" tabindex="0" title="눌러서 듣기">'+c.hun+'<span class="spk" aria-hidden="true">🔈</span>'+(c.sub?'<small>'+c.sub+'</small>':'')+'</p>'+
   '<div class="parts">'+c.parts.map(([p,m])=>'<span class="part"><span class="jp">'+p+'</span>'+m+'</span>').join('<span class="plus">+</span>')+'</div></div></div>'+
-  '<p class="story">'+c.story+(ANIM[c.k]?' <button class="vbtn" id="vbtn">▶ 연상 영상</button>':'')+'</p>'+
+  '<p class="story">'+c.story+(hasAnim(c)?' <button class="vbtn" id="vbtn">▶ 연상 영상</button>':'')+'</p>'+
   '<div class="rd"><div><h4>음독</h4>'+(c.on.length?readRows(c.on):'<span class="none">자주 쓰는 음독 없음</span>')+'</div><div><h4>훈독</h4>'+(c.kun.length?readRows(c.kun):'<span class="none">상용 훈독 없음</span>')+'</div></div>'+
   (c.ex?'<div class="exs"><span class="lab">예문</span><div><p class="exj jp" id="exj" role="button" tabindex="0" title="눌러서 듣기">'+ruby(c.ex[0],c.k)+'<span class="spk" aria-hidden="true">🔈</span></p><p class="exk">'+c.ex[1]+'</p></div></div>':'')+
   (c.note?'<div class="note"><b>잠깐!</b> '+c.note+'</div>':'');
   $('kbox').onclick=()=>drawStrokes(c);
-  if(ANIM[c.k])$('vbtn').onclick=()=>openAnim(c);
-  if(c.ex){const ej=$('exj');ej.onclick=()=>speak(c.ex[0],ej);ej.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();speak(c.ex[0],ej)}}}
+  if(hasAnim(c))$('vbtn').onclick=()=>openAnim(c);
+  {const hp=$('hunp');const f=()=>sayHun(c,hp);hp.onclick=f;hp.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}}
+  if(c.ex){const ej=$('exj');ej.onclick=()=>speak(c.ex[0],ej,c);ej.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();speak(c.ex[0],ej,c)}}}
   const last=cur>=L.length-1;
   $('prev').disabled=cur===0&&part===1;
   $('prev').textContent=cur===0?'← 이전 파트':'← 이전 한자';
@@ -537,6 +554,31 @@ const ANIM={
   say(st,150,40,'새가 우니 울 명!',3.4,1,'#f57f17');
   const b=glyph(st,P,[3,4,5,6,7,8,9,10,11,12,13],'#f57f17');
   fadeOut(B,4.3,.6);fadeIn(b,4.4,.6);inkAll(m,5.5);inkAll(b,5.5);return 6.2},
+ 聞(st,c){
+  const P=c.kvg,gr=mk('rect',{x:20,y:250,width:260,height:6,rx:3,fill:'#c9b79c'},st);
+  const D=mk('g',{},st);
+  mk('rect',{x:40,y:50,width:140,height:200,rx:6,fill:'#a0703c',stroke:'#6d4423','stroke-width':4},D);
+  mk('rect',{x:50,y:60,width:58,height:186,rx:3,fill:'#c08a50',stroke:'#6d4423','stroke-width':3},D);
+  mk('rect',{x:112,y:60,width:58,height:186,rx:3,fill:'#c08a50',stroke:'#6d4423','stroke-width':3},D);
+  mk('circle',{cx:100,cy:155,r:5,fill:'#ffd54f'},D);mk('circle',{cx:120,cy:155,r:5,fill:'#ffd54f'},D);
+  fadeIn(D,0,.5);say(st,110,30,'문(門)',.3,1.2,'#6d4423');
+  const whis=[];['소곤','소곤','쉿…'].forEach((w,i)=>{const t=mk('text',{x:80+i*25,y:110+i*28,'font-size':14,'font-weight':700,fill:'#fff',opacity:0},st);t.textContent=w;whis.push(t)});
+  const man=mk('g',{},st),M=mk('g',{},man);
+  mk('circle',{cx:0,cy:-78,r:13,fill:'#fff',stroke:'#2d3d9a','stroke-width':4},M);
+  mk('path',{d:'M0 -65 L0 -25 M0 -55 L-16 -38 M0 -55 L14 -40 M0 -25 L-12 0 M0 -25 L12 0',stroke:'#2d3d9a','stroke-width':5,'stroke-linecap':'round',fill:'none'},M);
+  man.style.transform='translate(330px,250px)';M.style.transformOrigin='0 0';
+  A(man,[{transform:'translate(330px,250px)'},{transform:'translate(222px,250px)'}],1,1.3,{easing:'ease-out'});
+  A(M,[{transform:'translateY(0)'},{transform:'translateY(-5px)'},{transform:'translateY(0)'}],1,.33,{iterations:4,fill:'none'});
+  A(M,[{transform:'rotate(0)'},{transform:'rotate(-24deg)'}],2.3,.5);
+  const ear=mk('text',{'text-anchor':'middle','dominant-baseline':'central','font-size':34,opacity:0,'font-family':'"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'},st);ear.textContent='👂';
+  A(ear,[{opacity:0,transform:'translate(196px,178px) scale(.3)'},{opacity:1,transform:'translate(196px,178px) scale(1.25)',offset:.7},{opacity:1,transform:'translate(196px,178px) scale(1)'}],2.7,.45);
+  say(st,206,92,'귀(耳)를 바짝!',2.8,1.3,'#c2185b');
+  whis.forEach((w,i)=>{A(w,[{opacity:0},{opacity:1},{opacity:1,offset:.8},{opacity:0}],3.0+i*.3,1.1,{fill:'none'})});
+  for(let i=0;i<3;i++){const a=mk('path',{d:'M0 -10 Q8 0 0 10',stroke:'#e91e63','stroke-width':3,fill:'none','stroke-linecap':'round',opacity:0},st);
+    A(a,[{opacity:0,transform:'translate(150px,175px)'},{opacity:1,transform:'translate(165px,176px)',offset:.4},{opacity:0,transform:'translate(185px,177px)'}],3.0+i*.35,.8)}
+  say(st,110,30,'안의 이야기를 들으니…',3.3,1,'#2d3d9a');
+  const a=glyph(st,P,[0,1,2,3,4,5,6,7],'#6d4423'),b=glyph(st,P,[8,9,10,11,12,13],'#c2185b');
+  fadeOut(D,4.5,.6);fadeOut(gr,4.5,.6);fadeOut(man,4.5,.6);fadeOut(ear,4.5,.6);fadeIn(a,4.6,.6);fadeIn(b,4.8,.6);inkAll(a,5.8);inkAll(b,5.8);return 6.5},
  岩(st,c){
   const P=c.kvg,Mt=mk('g',{},st);
   mk('path',{d:'M40 150 L105 40 L150 95 L190 30 L260 150 Z',fill:'#81c784',stroke:'#2e7d32','stroke-width':4,'stroke-linejoin':'round'},Mt);
@@ -555,6 +597,52 @@ const ANIM={
   const a=glyph(st,P,[0,1,2],'#2e7d32'),b=glyph(st,P,[3,4,5,6,7],'#424242');
   fadeOut(Mt,4.3,.6);fadeOut(R,4.3,.6);fadeIn(a,4.4,.6);fadeIn(b,4.5,.6);inkAll(a,5.5);inkAll(b,5.5);return 6.2},
 };
+/* generic story animation for every kanji: each part pops up as a picture (emoji) or as its own strokes,
+   they team up, then fly to their place and draw themselves into the kanji. data: c.parts, c.pg (stroke ids per part), c.pe (emoji per part) */
+const hasAnim=c=>!!(ANIM[c.k]||(c.pg&&c.pg.length));
+const PCOL=['#e67e22','#2e86de','#27ae60','#c2185b'];
+function genAnim(st,c){
+  const P=c.kvg,n=c.parts.length,sp=n<=2?130:n===3?92:70,R=n<=2?44:n===3?36:29,Y=n>=3?140:128;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,snd=f=>(t)=>{if(!reduce)at(t,f)};
+  const tiles=[],labs=[],pluses=[],T0=.25,dt=n>2?.65:.8;
+  c.parts.forEach(([p,m],i)=>{
+    const col=PCOL[i%4],x=150+(i-(n-1)/2)*sp,t=T0+i*dt,e=c.pe&&c.pe[i];
+    const G=mk('g',{},st),I=mk('g',{},G);G.style.transform='translate('+x+'px,'+Y+'px)';I.style.transform='scale(0)';
+    mk('circle',{r:R,fill:'var(--paper)',stroke:col,'stroke-width':4},I);
+    if(e){const tx=mk('text',{'text-anchor':'middle','dominant-baseline':'central',y:2,'font-size':R*1.15,'font-family':'"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'},I);tx.textContent=e}
+    else{const g=mk('g',{},I);c.pg[i].forEach(j=>mk('path',{d:P[j],fill:'none',stroke:col,'stroke-width':6,'stroke-linecap':'round','stroke-linejoin':'round'},g));
+      const b=g.getBBox(),s=Math.min(1.25*R/Math.max(b.width,b.height,20),1.2);g.setAttribute('transform','scale('+s+') translate('+(-(b.x+b.width/2))+' '+(-(b.y+b.height/2))+')')}
+    A(I,[{transform:'scale(0)'},{transform:'scale(1.18)',offset:.7},{transform:'scale(1)'}],t,.45,{easing:'ease-out'});
+    A(I,[{transform:'scale(1) rotate(0)'},{transform:'scale(1) rotate(-7deg)'},{transform:'scale(1) rotate(7deg)'},{transform:'scale(1) rotate(0)'}],t+.5,.5,{composite:'replace',fill:'none'});
+    snd(popSnd)(t);
+    const up=n>=3&&i%2,ly=up?Y-R-26:Y+R+30;
+    labs.push(say(st,x,ly,m+'('+p+')',t+.15,null,col));
+    if(i){const pl=mk('text',{x:x-sp/2,y:Y+8,'text-anchor':'middle','font-size':26,'font-weight':900,fill:'var(--ink)',opacity:0},st);pl.textContent='+';fadeIn(pl,t-.1,.3);pluses.push(pl)}
+    tiles.push({G,I,x,col,i})});
+  let t=T0+(n-1)*dt+.95;
+  /* team-up beat: tiles bounce toward the middle, the key meaning pops */
+  labs.concat(pluses).forEach(l=>fadeOut(l,t,.3));
+  tiles.forEach(o=>{const dx=(150-o.x)*.25;A(o.G,[{transform:'translate('+o.x+'px,'+Y+'px)'},{transform:'translate('+(o.x+dx)+'px,'+(Y-10)+'px)',offset:.5},{transform:'translate('+o.x+'px,'+Y+'px)'}],t,.5,{fill:'none'})});
+  const mk1=(c.story.match(/<mark>(.*?)<\/mark>/)||[])[1],key=mk1?mk1.replace(/<[^>]+>/g,''):c.hun.split(' ')[0];
+  say(st,150,42,key.length>16?key.slice(0,15)+'…':key,t+.15,1.1,'var(--red)');snd(heart)(t+.2);
+  t+=1.35;
+  /* each tile flies to its place in the kanji and draws its own strokes */
+  const gs=[];let sd=t+.35;const per=Math.min(.16,1.5/P.length);
+  tiles.forEach(o=>{
+    const ids=c.pg[o.i];let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+    const g=mk('g',{transform:'translate('+KX+' '+KX+') scale('+KS+')'},st);
+    ids.forEach(j=>{const p=mk('path',{d:P[j],fill:'none',stroke:o.col,'stroke-width':4.5,'stroke-linecap':'round','stroke-linejoin':'round',pathLength:1},g);p.style.strokeDasharray='1';p.style.strokeDashoffset='1';p.style.opacity=0;
+      const b=p.getBBox();x0=Math.min(x0,b.x);y0=Math.min(y0,b.y);x1=Math.max(x1,b.x+b.width);y1=Math.max(y1,b.y+b.height)});
+    const [tx,ty]=kp((x0+x1)/2,(y0+y1)/2);
+    A(o.G,[{transform:'translate('+o.x+'px,'+Y+'px)'},{transform:'translate('+tx+'px,'+ty+'px)'}],t,.55,{easing:'ease-in'});
+    A(o.I,[{transform:'scale(1)',opacity:1},{transform:'scale(.35)',opacity:0}],t+.35,.4);
+    gs.push(g)});
+  snd(()=>sweep(400,1200,.35,'sine',.15))(t);
+  const ord=[];tiles.forEach((o,ti)=>c.pg[o.i].forEach((j,q)=>ord.push([j,gs[ti].children[q]])));ord.sort((x,y)=>x[0]-y[0]);
+  let k=0;ord.forEach(([j,p])=>{A(p,[{strokeDashoffset:1,opacity:1},{strokeDashoffset:0,opacity:1}],sd+k*per,.32,{easing:'ease-out'});k++});
+  t=sd+k*per+.45;
+  gs.forEach(g=>inkAll(g,t));
+  return t+.7}
 let animRun=[],animT=[];
 /* sound cues for story animations: footsteps (noise bursts) and a voice line (device TTS) */
 function at(t,fn){animT.push(setTimeout(fn,t*1000))}
@@ -573,9 +661,10 @@ const chirp=()=>{sweep(2600,4200,.08,'sine',.18);sweep(2800,4600,.08,'sine',.16,
 const heart=()=>{sweep(660,990,.15,'triangle',.18);sweep(880,1320,.2,'triangle',.15,.12)};
 const thud=()=>{sweep(140,40,.45,'sine',.6);noiseSnd(.25,300,.6,'lowpass')};
 const grunt=()=>noiseSnd(.12,500,.5,'lowpass');
-const VOX={}; /* recorded voice files by line, e.g. {'휴우~ 시원하다!':'vox/hyu.mp3'} */
+const VOXL=['휴우~ 시원하다!','나무가 둘이면 수풀!','나무가 셋이면 깊은 숲!','아이 좋아!','영차! 영차!','쿵! 바위다!']; /* -> vox/ko-f|m/a{i}.mp3 */
 let animAud=[];
-function voice(txt,lang,rate,pitch){if(S.mute)return;if(VOX[txt]){try{const au=new Audio(VOX[txt]);animAud.push(au);au.play().catch(()=>{});return}catch(e){}}if(!('speechSynthesis' in window))return;try{const u=new SpeechSynthesisUtterance(txt);u.lang=lang||'ko-KR';u.rate=rate||1;u.pitch=pitch||1;
+function voice(txt,lang,rate,pitch,k){if(S.mute)return;const li=VOXL.indexOf(txt),url=li>=0?VOXBASE+'ko-'+vg()+'/a'+li+'.mp3':k?VOXBASE+'ko-'+vg()+'/'+vhex(k)+'.mp3':null;if(url){const au=new Audio(url);animAud.push(au);au.onerror=()=>voiceTTS(txt,lang,rate,pitch);au.play().catch(e=>{if(!e||e.name!=='NotAllowedError')voiceTTS(txt,lang,rate,pitch)});return}voiceTTS(txt,lang,rate,pitch)}
+function voiceTTS(txt,lang,rate,pitch){if(!('speechSynthesis' in window))return;try{const u=new SpeechSynthesisUtterance(txt);u.lang=lang||'ko-KR';u.rate=rate||1;u.pitch=pitch||1;
   const vs=speechSynthesis.getVoices().filter(x=>x.lang&&x.lang.replace('_','-').toLowerCase().startsWith((lang||'ko-KR').slice(0,2).toLowerCase())),GOOD=/natural|neural|online|premium|enhanced|siri|google|yuna|sunhi|heami|injoon|seoyeon/i,v=vs.find(x=>GOOD.test(x.name)&&!/compact/i.test(x.name))||vs.find(x=>!/compact|espeak/i.test(x.name))||vs[0];if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
 const ANIMSND={
  休:()=>{for(let i=0;i<8;i++)at(1.05+i*.2,stepSnd);at(3.1,()=>voice('휴우~ 시원하다!','ko-KR',1,1))},
@@ -584,6 +673,7 @@ const ANIMSND={
  好:()=>{for(let i=0;i<6;i++)at(1+i*.17,stepSnd);at(3,heart);at(3.1,()=>voice('아이 좋아!'))},
  男:()=>{for(let i=0;i<3;i++){at(1.6+i*.7,grunt)}at(1.4,()=>voice('영차! 영차!'))},
  鳴:()=>{for(let i=0;i<4;i++)at(1.3+i*.45,chirp)},
+ 聞:()=>{for(let i=0;i<6;i++)at(1+i*.2,stepSnd);at(3,()=>noiseSnd(1.2,1800,.12,'bandpass',.5))},
  岩:()=>{at(1.2,()=>noiseSnd(1.3,700,.18,'lowpass'));at(2.6,thud);at(2.7,()=>voice('쿵! 바위다!'))}
 };
 function openAnim(c){
@@ -596,8 +686,8 @@ function playAnim(c){
   mk('rect',{x:0,y:0,width:300,height:300,rx:24,fill:'var(--soft)'},st);
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   animT.forEach(clearTimeout);animT=[];animAud.forEach(a=>{try{a.pause()}catch(e){}});animAud=[];if('speechSynthesis' in window)speechSynthesis.cancel();
-  const end=ANIM[c.k](st,c);
-  if(!reduce){if(ANIMSND[c.k])ANIMSND[c.k]();at(end-.6,()=>voice(c.hun,'ko-KR',.95))}
+  const end=(ANIM[c.k]||genAnim)(st,c);
+  if(!reduce){if(ANIMSND[c.k])ANIMSND[c.k]();at(end-.6,()=>voice(c.hun,'ko-KR',.95,1,c.k))}
   animRun=st.getAnimations?st.getAnimations({subtree:true}):document.getAnimations();
   if(reduce)animRun.forEach(a=>{a.currentTime=end*1000});
 }
@@ -629,6 +719,10 @@ function drawParts(q){
 /* ---------- guide ---------- */
 function openGuide(){$('gov').hidden=false;$('gov').scrollTop=0;document.body.style.overflow='hidden'}
 function closeGuide(){$('gov').hidden=true;document.body.style.overflow='';S.guided=true;save()}
+function openVox(){$('vov').hidden=false;document.body.style.overflow='hidden';$('vov').querySelectorAll('.vpick button').forEach(b=>b.classList.toggle('on',b.dataset.g===S.vg))}
+$('vov').querySelectorAll('.vpick button').forEach(b=>b.onclick=()=>{S.vg=b.dataset.g;save();$('vov').hidden=true;document.body.style.overflow='';
+  playFile(VOXBASE+'ko-'+S.vg+'/'+vhex('休')+'.mp3',null,null);if(!S.guided)openGuide()});
+$('gVox').onclick=()=>{$('gov').hidden=true;openVox()};
 $('guideBtn').onclick=openGuide;$('gClose').onclick=closeGuide;$('gStart').onclick=closeGuide;
 
 /* ---------- part quiz: repeat until every kanji is answered correctly ---------- */
@@ -720,7 +814,16 @@ function answer(b,q,item){
     '<br><span class="jp" style="font-size:22px">'+c.k+'</span> '+c.hun+' · '+c.story+'</div><button class="next" id="qn">다음</button>';
   $('qn').onclick=showQ;$('qn').focus();
 }
-$('quizBtn').onclick=startQuiz;
+function chooseQuiz(){
+  const L=list();
+  $('ov').hidden=false;document.body.style.overflow='hidden';
+  let h='<div class="qhead"><b>시험</b><div class="meter"></div><button id="qx">닫기</button></div><div class="qcard done"><h2>어떤 시험을 볼까요?</h2><p>파트 시험은 10자, 레벨 시험은 문제 수를 고를 수 있어요.</p><div class="pick">';
+  if(L.length)h+='<button class="next" data-t="part">'+lvName(lv)+' Part '+part+' 시험 ('+L.length+'자)</button>';
+  LEVELS.forEach(X=>{const n=(DATA[X.id]||[]).length;if(!n)return;const np=Math.ceil(n/PER);h+='<button class="next alt" data-l="'+X.id+'" data-b="'+np+'">'+X.name+' 전체 시험 ('+n+'자)'+(S.passed[rkey(X.id,1,np)]?' ✓':'')+'</button>'});
+  $('quiz').innerHTML=h+'</div></div>';$('qx').onclick=closeQuiz;
+  $('quiz').querySelectorAll('.pick button').forEach(x=>x.onclick=()=>x.dataset.t==='part'?startQuiz():pickRange(x.dataset.l,1,+x.dataset.b));
+}
+$('quizBtn').onclick=chooseQuiz;
 $('aClose').onclick=closeAnim;
 
 /* ---------- level tips: hover (or long-press) a tab, then tap the ! ---------- */
@@ -797,7 +900,7 @@ Promise.all(LEVELS.map(L=>fetch(L.file).then(r=>r.ok?r.json():[]).catch(()=>[]).
   if(!(DATA[lv]||[]).length)lv='n5n3';
   part=Math.max(1,Math.min(part,parts().length||1));
   render();
-  if(!S.guided)openGuide();
+  if(!S.vg)openVox();else if(!S.guided)openGuide();
 });
 }
 </script>
