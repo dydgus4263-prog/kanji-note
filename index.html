@@ -605,6 +605,137 @@ const ANIM={
   const hs=emo(st,150,130,'🤝',56,1.5,.3);at2(1.5,heart);say(st,150,30,'왼손(ナ)과 오른손(又)을 맞잡고',1.5,1.5,'#27ae60');
   [p1,p2,hs].forEach(e=>fadeOut(e,3.1,.3));const a=drawK(st,P,[0,1],'#2e86de',3.2,.35),b=drawK(st,P,[2,3],'#e67e22',3.9,.35);
   say(st,150,30,'함께 걷는 벗!',4.0,1.1,'var(--red)');inkAll(a,5.2);inkAll(b,5.2);return 5.9},
+ 上(st,c){
+  const P=c.kvg,g=drawK(st,P,[2],'#8b5a2b',.2,.5);say(st,150,30,'땅(一)',.3,.9,'#8b5a2b');
+  const f=piece(st,P,[0,1],'#e74c3c');slide(f,0,120,1.1,.6,'ease-out');at2(1.6,thud0);
+  const fl=emo(st,kp(60,12)[0]+18,kp(0,12)[1],'🚩',34,1.7,.3);say(st,150,30,'깃대(卜)를 꽂아 하늘로',1.3,1.3,'#e74c3c');
+  const ar=emo(st,240,90,'⬆️',40,2.6,.3);say(st,150,30,'위!',2.8,1,'var(--red)');fadeOut(fl,3.6,.3);fadeOut(ar,3.6,.3);inkAll(g,3.8);inkAll(f,3.8);return 4.5},
+ 下(st,c){
+  const P=c.kvg,g=drawK(st,P,[0],'#7f8c8d',.2,.5);say(st,150,30,'천장(一)',.3,.9,'#7f8c8d');
+  const ic=piece(st,P,[1,2],'#5dade2');slide(ic,0,-60,1.1,.8,'ease-in');say(st,150,270,'고드름(卜)이 거꾸로 주렁',1.3,1.3,'#2e86de');
+  const dr=emo(st,kp(53,90)[0],kp(0,90)[1],'💧',24,2.2,.2);A(dr,[{transform:'translate('+kp(53,90)[0]+'px,'+kp(0,90)[1]+'px)'},{transform:'translate('+kp(53,90)[0]+'px,290px)',opacity:0}],2.3,.6,{easing:'ease-in'});
+  const ar=emo(st,250,200,'⬇️',40,2.7,.3);say(st,150,270,'아래!',2.9,1,'var(--red)');fadeOut(ar,3.8,.3);inkAll(g,4.0);inkAll(ic,4.0);return 4.7},
+ 中(st,c){
+  const P=c.kvg,t=drawK(st,P,[0,1,2],'#e74c3c',.2,.4);const tg=emo(st,150,kp(0,50)[1],'🎯',50,.8,.3);say(st,150,24,'네모난 과녁(口)',.4,1.2,'#e74c3c');
+  const ar=piece(st,P,[3],'#8b5a2b');slide(ar,0,-300,1.8,.35,'ease-in');at2(2.15,thud0);
+  const b=emo(st,150,kp(0,50)[1],'💥',40,2.15,.2);fadeOut(b,2.7,.3);say(st,150,24,'화살(丨)이 한복판을 꿰뚫으니',2.0,1.4,'#8b5a2b');
+  fadeOut(tg,3.2,.3);say(st,150,24,'가운데!',3.4,1,'var(--red)');inkAll(t,4.2);inkAll(ar,4.2);return 4.9},
+ 左(st,c){
+  const P=c.kvg,h=emo(st,90,150,'🤚',70,.2,.4);say(st,150,24,'왼손(ナ)에',.3,.9,'#2e86de');
+  const r=emo(st,170,150,'📏',60,1.0,.3);A(r,[{transform:'translate(170px,150px) rotate(0)'},{transform:'translate(170px,150px) rotate(-20deg)'},{transform:'translate(170px,150px) rotate(0)'}],1.4,.6,{fill:'none'});
+  say(st,150,24,'자(工)를 쥐고 거드는 쪽',1.1,1.4,'#e67e22');const ar=emo(st,60,250,'⬅️',40,2.4,.3);
+  fadeOut(h,2.8,.3);fadeOut(r,2.8,.3);fadeOut(ar,3.9,.3);const a=drawK(st,P,[0,1],'#2e86de',2.9,.35),b=drawK(st,P,[2,3,4],'#e67e22',3.6,.3);
+  say(st,150,24,'왼쪽!',3.7,1,'var(--red)');inkAll(a,4.8);inkAll(b,4.8);return 5.5},
+ 右(st,c){
+  const P=c.kvg,sp=emo(st,200,220,'🥄',50,.2,.3);say(st,150,24,'손(ナ)으로 밥을 떠서',.3,1.2,'#2e86de');
+  A(sp,[{transform:'translate(200px,220px)'},{transform:'translate(160px,130px)'}],1.0,.7);const m=emo(st,140,110,'😋',60,1.4,.3);at2(1.7,()=>sweep(500,300,.12,'sine',.2));
+  say(st,150,24,'입(口)에 쏙 넣는 쪽',1.6,1.3,'#e67e22');const ar=emo(st,250,250,'➡️',40,2.5,.3);
+  fadeOut(sp,2.9,.3);fadeOut(m,2.9,.3);fadeOut(ar,4.0,.3);const a=drawK(st,P,[0,1],'#2e86de',3.0,.35),b=drawK(st,P,[2,3,4],'#e67e22',3.7,.3);
+  say(st,150,24,'오른쪽!',3.8,1,'var(--red)');inkAll(a,4.9);inkAll(b,4.9);return 5.6},
+ 前(st,c){
+  const P=c.kvg,wv=mk('rect',{x:0,y:200,width:300,height:100,fill:'#aed6f1',opacity:0},st);fadeIn(wv,.1,.4);
+  const sh=emo(st,-40,190,'⛵',80,.2,.2);A(sh,[{transform:'translate(-40px,190px)'},{transform:'translate(170px,190px)'}],.3,1.6,{easing:'ease-out'});
+  at2(.3,()=>noiseSnd(1.6,1500,.15,'bandpass',.4));say(st,150,24,'배(月)가 물살을 칼(刂)처럼 가르며',.5,1.6,'#2e86de');
+  for(let i=0;i<4;i++){const s=emo(st,230+i*8,215,'💦',20,1.6+i*.12,.2);fadeOut(s,2.6,.3)}
+  say(st,150,24,'뱃머리(丷)를 쭉 내미니',2.2,1.2,'#e67e22');fadeOut(sh,3.4,.3);fadeOut(wv,3.4,.3);
+  const a=drawK(st,P,[0,1,2],'#e67e22',3.5,.25),b=drawK(st,P,[3,4,5,6],'#2e86de',4.2,.2),d=drawK(st,P,[7,8],'#7f8c8d',5.0,.25);
+  say(st,150,24,'앞!',5.0,1,'var(--red)');inkAll(a,6.0);inkAll(b,6.0);inkAll(d,6.0);return 6.7},
+ 後(st,c){
+  const P=c.kvg,m=man(st,40,250,1);fadeIn(m.g,.1,.2);A(m.g,[{transform:'translate(40px,250px)'},{transform:'translate(130px,250px)'}],.2,1.2);
+  A(m.M,[{transform:'translateY(0)'},{transform:'translateY(-5px)'},{transform:'translateY(0)'}],.2,.4,{iterations:3,fill:'none'});say(st,150,24,'걸어가는(彳) 사람 발목에',.3,1.2,'#2d3d9a');
+  const th=emo(st,130,240,'🧶',30,1.5,.3);say(st,150,24,'실(幺)이 엉켜 발걸음(夂)이 느려지니',1.6,1.5,'#8e44ad');
+  A(m.g,[{transform:'translate(130px,250px)'},{transform:'translate(150px,250px)'}],1.7,1.4,{easing:'linear'});
+  const o=man(st,-20,250,.9);o.M.querySelectorAll('*').forEach(e=>e.setAttribute('stroke','#27ae60'));fadeIn(o.g,1.8,.2);A(o.g,[{transform:'translate(-20px,250px) scale(.9)'},{transform:'translate(320px,250px) scale(.9)'}],1.8,1.3,{easing:'linear'});
+  say(st,150,60,'남들보다 뒤처지니 뒤!',3.2,1.2,'var(--red)');fadeOut(m.g,4.0,.3);fadeOut(th,4.0,.3);
+  const a=drawK(st,P,[0,1,2],'#2d3d9a',4.1,.2),b=drawK(st,P,[3,4,5],'#8e44ad',4.7,.2),d=drawK(st,P,[6,7,8],'#e67e22',5.3,.2);inkAll(a,6.2);inkAll(b,6.2);inkAll(d,6.2);return 6.9},
+ 外(st,c){
+  const P=c.kvg,sky=mk('rect',{x:0,y:0,width:300,height:300,rx:24,fill:'#f39c12',opacity:0},st);A(sky,[{opacity:0,fill:'#f39c12'},{opacity:.5,fill:'#2b2f63'}],.1,1.2);
+  const mo=emo(st,90,120,'🌙',70,.3,.4);say(st,150,24,'저녁(夕)에',.4,1,'#7a6400');
+  const cb=emo(st,200,170,'🔮',60,1.4,.3);say(st,150,24,'점(卜)을 친다고?',1.5,1.2,'#8e44ad');
+  const q=emo(st,250,90,'❓',40,2.4,.3);say(st,150,24,'평소 하던 일의 바깥이니',2.6,1.3,'var(--red)');
+  [mo,cb,q].forEach(e=>fadeOut(e,3.9,.3));fadeOut(sky,3.9,.4);
+  const a=drawK(st,P,[0,1,2],'#c9a400',4.0,.3),b=drawK(st,P,[3,4],'#8e44ad',4.9,.3);inkAll(a,5.7);inkAll(b,5.7);return 6.4},
+ 北(st,c){
+  const P=c.kvg,a=man(st,110,250,1),b=man(st,190,250,1);fadeIn(a.g,.2,.3);fadeIn(b.g,.2,.3);
+  a.M.style.transform='scale(-1,1)';say(st,150,24,'두 사람이 등을 맞대고',.4,1.3,'#2d3d9a');
+  const sun=emo(st,40,60,'☀️',44,1.6,.3);say(st,150,24,'해를 등지고 바라보는 쪽',1.7,1.3,'#e67e22');const ar=emo(st,262,60,'🧭',40,2.6,.3);
+  say(st,150,24,'북쪽!',3.0,1,'var(--red)');[a.g,b.g,sun,ar].forEach(e=>fadeOut(e,3.6,.3));
+  const l=drawK(st,P,[0,1,2],'#2d3d9a',3.7,.3),r=drawK(st,P,[3,4],'#e67e22',4.6,.3);inkAll(l,5.4);inkAll(r,5.4);return 6.1},
+ 南(st,c){
+  const P=c.kvg,sun=emo(st,150,40,'☀️',44,.1,.4);const f=drawK(st,P,[2,3],'#8b5a2b',.4,.4);say(st,150,90,'울타리(冂) 안 양지바른 곳',.5,1.4,'#8b5a2b');
+  const sp=[emo(st,125,170,'🌱',34,1.6,.3),emo(st,175,170,'🌱',34,1.75,.3)];say(st,150,90,'새싹(丷)이 쑥쑥',1.7,1.1,'#27ae60');
+  sp.forEach(e=>A(e,[{},{transform:e.style.transform+' scale(1.4)'}],2.4,.5));
+  fadeOut(sun,3.0,.3);sp.forEach(e=>fadeOut(e,3.0,.3));
+  const a=drawK(st,P,[0,1],'#e67e22',3.1,.25),b=drawK(st,P,[4,5],'#27ae60',3.6,.2),d=drawK(st,P,[6,7,8],'#27ae60',4.0,.2);
+  say(st,150,24,'볕이 잘 드는 남쪽!',3.4,1.3,'var(--red)');inkAll(f,5.0);inkAll(a,5.0);inkAll(b,5.0);inkAll(d,5.0);return 5.7},
+ 東(st,c){
+  const P=c.kvg,gy=270,t=treeG(st,150,gy,1.1);grow(t,.1);say(st,150,24,'나무(木) 가지 사이로',.3,1.1,'#2e7d32');
+  const sun=emo(st,150,330,'☀️',60,1.1,.2);A(sun,[{transform:'translate(150px,330px)'},{transform:'translate(150px,140px)'}],1.1,1.3,{easing:'ease-out'});
+  say(st,150,24,'해(日)가 걸려 떠오르니',1.4,1.3,'#e67e22');const ar=emo(st,262,262,'🌅',36,2.6,.3);
+  [t,sun,ar].forEach(e=>fadeOut(e,3.2,.3));const a=drawK(st,P,[0],'#27ae60',3.3,.25),b=drawK(st,P,[1,2,3,4],'#e67e22',3.6,.2),d=drawK(st,P,[5,6,7],'#27ae60',4.4,.2);
+  say(st,150,24,'동쪽!',3.4,1,'var(--red)');inkAll(a,5.2);inkAll(b,5.2);inkAll(d,5.2);return 5.9},
+ 西(st,c){
+  const P=c.kvg,sky=mk('rect',{x:0,y:0,width:300,height:300,rx:24,fill:'#f5b041',opacity:0},st);fadeIn(sky,.1,.5);A(sky,[{opacity:1},{opacity:0}],3.0,.6);
+  const sun=emo(st,230,120,'🌇',50,.2,.3);A(sun,[{transform:'translate(230px,120px)'},{transform:'translate(230px,200px)'}],.3,2.4);
+  const nest=emo(st,130,200,'🪺',70,.4,.3);say(st,150,24,'해 질 녘 둥지로',.5,1.1,'#e67e22');
+  const b=emo(st,-20,60,'🐦',44,1.2,.2);A(b,[{transform:'translate(-20px,60px)'},{transform:'translate(130px,170px)'}],1.2,1.0,{easing:'ease-out'});at2(1.3,chirp);at2(1.7,chirp);
+  say(st,150,24,'새가 날개 접고 앉는 쪽',1.6,1.3,'#8e44ad');[sun,nest,b].forEach(e=>fadeOut(e,3.1,.3));
+  const g=drawK(st,P,[0,1,2,3,4,5],'#8e44ad',3.3,.22);say(st,150,24,'서쪽!',3.4,1,'var(--red)');inkAll(g,5.0);return 5.7},
+ 午(st,c){
+  const P=c.kvg,gr=mk('rect',{x:20,y:262,width:260,height:6,rx:3,fill:'#c9b79c'},st);
+  const sun=emo(st,40,160,'☀️',44,.1,.3);A(sun,[{transform:'translate(40px,160px)'},{transform:'translate(150px,30px)'}],.2,2.0,{easing:'ease-out'});
+  const pole=piece(st,P,[1,2,3],'#8b5a2b');fadeIn(pole,.2,.4);say(st,150,80,'절굿공이(干)를 똑바로 세우면',.3,1.4,'#8b5a2b');
+  const sh=mk('rect',{x:150,y:259,width:110,height:8,rx:4,fill:'#555',opacity:.4},st);sh.style.transformOrigin='150px 263px';A(sh,[{transform:'scaleX(1)'},{transform:'scaleX(.05)'}],.2,2.0,{easing:'ease-out'});
+  say(st,150,80,'그림자(丿)가 가장 짧을 때',1.8,1.3,'#555');fadeOut(sun,3.2,.3);fadeOut(sh,3.2,.3);fadeOut(gr,3.2,.3);
+  const a=drawK(st,P,[0],'#555',3.3,.4);say(st,150,24,'해가 머리 위, 한낮!',3.4,1.2,'var(--red)');inkAll(a,4.7);inkAll(pole,4.7);return 5.4},
+ 半(st,c){
+  const P=c.kvg,ck=emo(st,150,160,'🍰',120,.1,.4);const m=drawK(st,P,[0,1],'#e74c3c',.6,.3);say(st,150,24,'둘로 나누자는 표시(丷)',.6,1.2,'#e74c3c');
+  const cut=piece(st,P,[4],'#7f8c8d');slide(cut,0,-250,1.8,.4,'ease-in');at2(2.2,()=>noiseSnd(.2,3000,.5,'highpass',1));say(st,150,24,'칼(丨)로 세로로 싹둑!',1.9,1.2,'#7f8c8d');
+  A(ck,[{opacity:1},{opacity:0}],3.0,.3);const L=emo(st,110,170,'🍰',70,3.1,.2),R=emo(st,190,170,'🍰',70,3.1,.2);
+  A(L,[{transform:'translate(150px,170px)'},{transform:'translate(90px,170px)'}],3.1,.4);A(R,[{transform:'translate(150px,170px)'},{transform:'translate(210px,170px)'}],3.1,.4);
+  say(st,150,24,'딱 절반!',3.4,1.1,'var(--red)');fadeOut(L,4.2,.3);fadeOut(R,4.2,.3);const b=drawK(st,P,[2,3],'#e67e22',4.3,.3);
+  inkAll(m,5.3);inkAll(b,5.3);inkAll(cut,5.3);return 6.0},
+ 今(st,c){
+  const P=c.kvg,a=drawK(st,P,[0,1],'#2e86de',.2,.4);say(st,150,24,'덮개(人) 아래',.3,1,'#2e86de');
+  const b=drawK(st,P,[2],'#27ae60',1.2,.5);say(st,150,24,'선(一)을 긋고',1.3,.9,'#27ae60');
+  const d=drawK(st,P,[3],'#e74c3c',2.2,.6);const cl=emo(st,240,250,'⏰',44,2.6,.3);at2(2.7,()=>{sweep(1600,1600,.08,'square',.08);sweep(1600,1600,.08,'square',.08,.15)});
+  say(st,150,24,'갈고리(フ)로 콕! "바로 이 순간!"',2.3,1.5,'#e74c3c');say(st,150,24,'이제!',3.9,1,'var(--red)');fadeOut(cl,4.4,.3);
+  inkAll(a,4.6);inkAll(b,4.6);inkAll(d,4.6);return 5.3},
+ 年(st,c){
+  const P=c.kvg,f=mk('rect',{x:0,y:200,width:300,height:100,fill:'#f9e79f',opacity:0},st);fadeIn(f,.1,.4);
+  for(let i=0;i<5;i++)emo(st,40+i*55,215,'🌾',40,.2+i*.1,.3);say(st,150,24,'익은 벼(禾)를',.4,1,'#b7950b');
+  const m=man(st,-20,260,1);fadeIn(m.g,1.1,.2);const bag=emo(st,0,0,'🌾',40,1.1,.2);m.g.appendChild(bag);bag.style.transform='translate(-18px,-80px)';
+  A(m.g,[{transform:'translate(-20px,260px)'},{transform:'translate(170px,260px)'}],1.1,1.6,{easing:'ease-out'});for(let i=0;i<6;i++)at2(1.1+i*.25,stepSnd);
+  say(st,150,24,'사람(人)이 등에 지고 거두니',1.3,1.5,'#2d3d9a');
+  const cal=emo(st,240,90,'📅',50,2.8,.3);say(st,150,24,'또 한 해가 지나니 해!',3.0,1.2,'var(--red)');
+  st.querySelectorAll('text').forEach(e=>{if(/🌾|📅/.test(e.textContent))fadeOut(e,3.9,.3)});fadeOut(m.g,3.9,.3);fadeOut(f,3.9,.3);
+  const a=drawK(st,P,[0,1],'#2d3d9a',4.0,.3),b=drawK(st,P,[2,3,4,5],'#b7950b',4.6,.25);inkAll(a,5.8);inkAll(b,5.8);return 6.5},
+ 時(st,c){
+  const P=c.kvg,sun=emo(st,60,200,'☀️',50,.1,.3);A(sun,[{transform:'translate(60px,200px)'},{transform:'translate(150px,60px)'},{transform:'translate(240px,200px)'}],.2,2.2);
+  say(st,150,24,'해(日)가 움직이는 걸 보고',.4,1.3,'#e67e22');
+  const tp=emo(st,150,210,'🛕',80,1.2,.3);const bell=emo(st,220,150,'🔔',40,1.9,.3);
+  A(bell,[{transform:'translate(220px,150px) rotate(0)'},{transform:'translate(220px,150px) rotate(25deg)'},{transform:'translate(220px,150px) rotate(-25deg)'},{transform:'translate(220px,150px) rotate(0)'}],2.0,.5,{iterations:2,fill:'none'});
+  at2(2.0,()=>sweep(520,500,1.2,'sine',.25));at2(2.5,()=>sweep(520,500,1.2,'sine',.2));say(st,150,24,'절(寺)에서 뎅~ 종을 쳐 알리니',1.8,1.4,'#8b5a2b');
+  say(st,150,24,'때!',3.3,1,'var(--red)');[sun,tp,bell].forEach(e=>fadeOut(e,3.5,.3));
+  const a=drawK(st,P,[0,1,2,3],'#e67e22',3.6,.2),b=drawK(st,P,[4,5,6,7,8,9],'#8b5a2b',4.4,.18);inkAll(a,5.7);inkAll(b,5.7);return 6.4},
+ 間(st,c){
+  const P=c.kvg,d=drawK(st,P,[0,1,2,3,4,5,6,7],'#8b5a2b',.2,.15);say(st,150,24,'문(門) 틈 사이로',.3,1.3,'#8b5a2b');
+  const beam=mk('path',{d:'M150 40 L120 260 L180 260 Z',fill:'#fff3b0',opacity:0},st);A(beam,[{opacity:0},{opacity:.9}],1.6,.6);
+  const s=emo(st,150,kp(0,65)[1],'☀️',44,1.8,.3);say(st,150,24,'햇빛(日)이 새어 들어오니',1.8,1.3,'#e67e22');
+  say(st,150,24,'사이!',3.2,1,'var(--red)');fadeOut(beam,3.4,.3);fadeOut(s,3.4,.3);const h=drawK(st,P,[8,9,10,11],'#e67e22',3.5,.25);
+  inkAll(d,4.8);inkAll(h,4.8);return 5.5},
+ 毎(st,c){
+  const P=c.kvg,m=emo(st,150,170,'👩',110,.1,.4);const pin=emo(st,190,95,'🥢',40,.8,.3);say(st,150,24,'비녀(𠂉)를 꽂은 어머니(母)',.4,1.4,'#c2185b');
+  const days=['월','화','수','목','금'];days.forEach((d,i)=>badge(st,40+i*55,272,d,1.9+i*.25,'#e67e22'));
+  say(st,150,24,'하루도 빠짐없이 아침마다',1.9,1.5,'#e67e22');clearB(3.6);fadeOut(m,3.6,.3);fadeOut(pin,3.6,.3);
+  const a=drawK(st,P,[0,1],'#8e44ad',3.7,.3),b=drawK(st,P,[2,3,4,5],'#c2185b',4.3,.25);say(st,150,24,'매일!',3.8,1.1,'var(--red)');inkAll(a,5.6);inkAll(b,5.6);return 6.3},
+ 先(st,c){
+  const P=c.kvg,cow=emo(st,80,220,'🐂',60,.1,.3);A(cow,[{transform:'translate(80px,220px)'},{transform:'translate(150px,220px)'}],.3,2.2,{easing:'linear'});
+  say(st,150,24,'느릿느릿 소(⺧)보다',.4,1.1,'#8b5a2b');
+  const m=emo(st,40,220,'🏃',56,1.0,.2);A(m,[{transform:'translate(40px,220px) scale(-1,1)'},{transform:'translate(260px,220px) scale(-1,1)'}],1.0,1.4,{easing:'ease-out'});
+  for(let i=0;i<6;i++)at2(1.0+i*.2,stepSnd);say(st,150,24,'발(儿) 빠른 사람이 앞장서니',1.3,1.5,'#2d3d9a');
+  const fl=emo(st,260,150,'🥇',40,2.5,.3);say(st,150,24,'먼저!',3.0,1,'var(--red)');[cow,m,fl].forEach(e=>fadeOut(e,3.5,.3));
+  const a=drawK(st,P,[0,1,2,3],'#8b5a2b',3.6,.25),b=drawK(st,P,[4,5],'#2d3d9a',4.6,.3);inkAll(a,5.5);inkAll(b,5.5);return 6.2},
  一(st,c){
   const P=c.kvg,f=emo(st,150,150,'👉',96,0,.5);say(st,150,50,'손가락 하나를 옆으로 눕히면…',.4,1.4,'#2d3d9a');
   A(f,[{opacity:1},{opacity:0,transform:'translate(150px,150px) scale(.6)'}],1.8,.5);
