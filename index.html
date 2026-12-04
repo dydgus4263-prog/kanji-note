@@ -96,6 +96,10 @@ main{display:grid;gap:24px;max-width:1240px;margin:0 auto;padding-block:16px 24p
 .credit{font-size:12px;color:var(--mute);margin-top:8px}
 .ov{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;padding:max(16px,env(safe-area-inset-top,0px)) max(5vw,16px) 32px}
 .qwrap{max-width:560px;margin:0 auto}
+.awrap{max-width:420px;margin:0 auto}
+.ahead{display:flex;align-items:center;gap:8px;margin-bottom:12px}.ahead b{margin-right:auto;font-size:18px}.ahead b .jp{font-size:26px;margin-right:4px}
+#stage{width:100%;height:auto;display:block;border-radius:24px;font-family:inherit}
+.vbtn{border:0;background:var(--red);color:#fff;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;vertical-align:middle;margin-left:4px;cursor:pointer}
 .qhead{display:flex;align-items:center;gap:12px;margin-bottom:18px}
 .meter{flex:1;height:8px;background:var(--soft);border-radius:9px;overflow:hidden}
 .meter i{display:block;height:100%;background:var(--ok);border-radius:9px}
@@ -183,6 +187,7 @@ main{display:grid;gap:24px;max-width:1240px;margin:0 auto;padding-block:16px 24p
 </main>
 
 <div class="ov" id="ov" hidden><div class="qwrap" id="quiz"></div></div>
+<div class="ov" id="aov" hidden><div class="awrap"><div class="ahead"><b id="aTitle"></b><button class="close" id="aRe">↻ 다시 보기</button><button class="close" id="aClose">닫기</button></div><svg id="stage" viewBox="0 0 300 300" role="img" aria-label="연상 영상"></svg><p class="acap story" id="acap"></p></div></div>
 <div class="ov" id="pov" hidden><div class="pwrap" id="plist"></div></div>
 <div class="ov" id="gov" hidden>
 <div class="guide">
@@ -335,11 +340,12 @@ function renderPage(){
   $('page').innerHTML='<div class="top"><div><button class="kbox" id="kbox" aria-label="획순 보기"><span class="no">'+String(c.n).padStart(4,'0')+'</span><span class="big jp">'+c.k+'</span><span class="play">획순 ▶</span></button><p class="kmeta">'+c.st+'획 · '+GRADE(c.grade)+' · '+LVNAME[c.lv]+'</p></div>'+
   '<div><p class="hun">'+c.hun+(c.sub?'<small>'+c.sub+'</small>':'')+'</p>'+
   '<div class="parts">'+c.parts.map(([p,m])=>'<span class="part"><span class="jp">'+p+'</span>'+m+'</span>').join('<span class="plus">+</span>')+'</div></div></div>'+
-  '<p class="story">'+c.story+'</p>'+
+  '<p class="story">'+c.story+(ANIM[c.k]?' <button class="vbtn" id="vbtn">▶ 연상 영상</button>':'')+'</p>'+
   '<div class="rd"><div><h4>음독</h4>'+(c.on.length?readRows(c.on):'<span class="none">자주 쓰는 음독 없음</span>')+'</div><div><h4>훈독</h4>'+(c.kun.length?readRows(c.kun):'<span class="none">상용 훈독 없음</span>')+'</div></div>'+
   (c.ex?'<div class="exs"><span class="lab">예문</span><div><p class="exj jp" id="exj" role="button" tabindex="0" title="눌러서 듣기">'+ruby(c.ex[0],c.k)+'<span class="spk" aria-hidden="true">🔈</span></p><p class="exk">'+c.ex[1]+'</p></div></div>':'')+
   (c.note?'<div class="note"><b>잠깐!</b> '+c.note+'</div>':'');
   $('kbox').onclick=()=>drawStrokes(c);
+  if(ANIM[c.k])$('vbtn').onclick=()=>openAnim(c);
   if(c.ex){const ej=$('exj');ej.onclick=()=>speak(c.ex[0],ej);ej.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();speak(c.ex[0],ej)}}}
   const last=cur>=L.length-1;
   $('prev').disabled=cur===0&&part===1;
@@ -351,6 +357,112 @@ $('prev').onclick=()=>{if(cur>0){cur--;render();scrollTo(0,0)}else if(part>1)go(
 $('nextK').onclick=()=>{if(cur<list().length-1){cur++;render();scrollTo(0,0)}else startQuiz()};
 $('pPrev').onclick=()=>go(lv,part-1);$('pNext').onclick=()=>go(lv,part+1);
 $('pCur').onclick=openParts;
+
+/* ---------- story animations (a few kanji): parts act out the mnemonic, then turn into the kanji ---------- */
+const SVGNS='http://www.w3.org/2000/svg';
+function mk(tag,at,par){const e=document.createElementNS(SVGNS,tag);for(const k in at)e.setAttribute(k,at[k]);if(par)par.appendChild(e);return e}
+const KX=30,KS=2.2; /* kanji 109-box -> stage 300-box */
+const kp=(x,y)=>[KX+x*KS,KX+y*KS];
+function glyph(par,paths,ids,color){const g=mk('g',{transform:'translate('+KX+' '+KX+') scale('+KS+')',opacity:0},par);
+  ids.forEach(i=>mk('path',{d:paths[i],fill:'none',stroke:color,'stroke-width':4.5,'stroke-linecap':'round','stroke-linejoin':'round'},g));return g}
+function A(el,kf,t,d,o){return el.animate(kf,Object.assign({delay:t*1000,duration:d*1000,fill:'forwards',easing:'ease-in-out'},o||{}))}
+const fadeIn=(el,t,d)=>A(el,[{opacity:0},{opacity:1}],t,d||.5);
+const fadeOut=(el,t,d)=>A(el,[{opacity:1},{opacity:0}],t,d||.5);
+function say(par,x,y,txt,t,d,col){const g=mk('g',{opacity:0},par);const w=txt.length*14+20;
+  mk('rect',{x:x-w/2,y:y-18,width:w,height:30,rx:15,fill:'var(--paper)',stroke:col||'var(--line)','stroke-width':2},g);
+  const tx=mk('text',{x,y:y+3,'text-anchor':'middle','font-size':15,'font-weight':700,fill:col||'var(--ink)','font-family':'"Noto Sans KR","Noto Serif JP","Hiragino Sans",sans-serif'},g);tx.textContent=txt;
+  A(g,[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],t,.3);if(d)fadeOut(g,t+d,.3);return g}
+function inkAll(g,t){[...g.querySelectorAll('path')].forEach(p=>A(p,[{},{stroke:'var(--ink)'}],t,.6))}
+const ANIM={
+ 油(st,c){
+  const P=c.kvg;
+  const bot=mk('g',{},st);const B=mk('g',{},bot);
+  mk('rect',{x:170,y:70,width:20,height:14,rx:3,fill:'#b5651d'},B);
+  mk('circle',{cx:180,cy:110,r:24,fill:'#f2c46d',stroke:'#8a5a12','stroke-width':3},B);
+  mk('rect',{x:172,y:82,width:16,height:12,fill:'#f2c46d',stroke:'#8a5a12','stroke-width':3},B);
+  mk('circle',{cx:180,cy:172,r:42,fill:'#f2c46d',stroke:'#8a5a12','stroke-width':3},B);
+  mk('path',{d:'M150 140 Q180 132 210 140',stroke:'#8a5a12','stroke-width':4,fill:'none'},B);
+  mk('ellipse',{cx:165,cy:160,rx:8,ry:14,fill:'#fff',opacity:.5},B);
+  B.style.transformOrigin='180px 150px';B.style.transformBox='view-box';
+  fadeIn(bot,0,.5);say(st,180,40,'호리병(由)',.4,1.4,'#8a5a12');
+  A(B,[{transform:'rotate(0)'},{transform:'rotate(-48deg)'}],1.2,.8);
+  const dots=[[26,20],[19,41],[23,74]].map(([x,y])=>kp(x,y));
+  const mouth=[180-77*Math.sin(48*Math.PI/180)+6,150-77*Math.cos(48*Math.PI/180)+4];
+  dots.forEach(([x,y],i)=>{const d=mk('path',{d:'M0 -13 C6 -4 10 2 10 6 A10 10 0 0 1 -10 6 C-10 2 -6 -4 0 -13Z',fill:'#e0a21b',stroke:'#8a5a12','stroke-width':2,opacity:0},st);
+    const t=2.1+i*.55;A(d,[{opacity:1,transform:'translate('+mouth[0]+'px,'+mouth[1]+'px) scale(.4)'},{opacity:1,transform:'translate('+((mouth[0]+x)/2)+'px,'+(mouth[1]+6)+'px) scale(.8)',offset:.4},{opacity:1,transform:'translate('+x+'px,'+y+'px) scale(1.1,.9)'}],t,.75,{easing:'ease-in'});
+    fadeOut(d,4.3,.5)});
+  say(st,80,252,'끈적한 물(氵)',3.2,1.3,'#b07a10');
+  const w=glyph(st,P,[0,1,2],'#e0a21b'),y=glyph(st,P,[3,4,5,6,7],'#8a5a12');
+  A(B,[{transform:'rotate(-48deg)'},{transform:'rotate(0)'}],3.9,.5);
+  fadeIn(w,4.3,.6);fadeOut(bot,4.4,.6);fadeIn(y,4.5,.6);
+  inkAll(w,5.6);inkAll(y,5.6);return 6.3},
+ 休(st,c){
+  const P=c.kvg,tree=mk('g',{},st);
+  mk('rect',{x:160,y:120,width:18,height:110,rx:6,fill:'#8b5a2b'},tree);
+  mk('circle',{cx:169,cy:95,r:52,fill:'#5cb85c'},tree);mk('circle',{cx:135,cy:115,r:30,fill:'#4cae4c'},tree);mk('circle',{cx:203,cy:115,r:30,fill:'#4cae4c'},tree);
+  mk('rect',{x:20,y:230,width:260,height:6,rx:3,fill:'#a3c98a'},st);
+  fadeIn(tree,0,.5);say(st,240,40,'나무(木)',.3,1.2,'#2e7d32');
+  const man=mk('g',{},st),M=mk('g',{},man);
+  mk('circle',{cx:0,cy:-78,r:13,fill:'#fff',stroke:'#2d3d9a','stroke-width':4},M);
+  mk('path',{d:'M0 -65 L0 -25 M0 -55 L-16 -38 M0 -55 L14 -40 M0 -25 L-12 0 M0 -25 L12 0',stroke:'#2d3d9a','stroke-width':5,'stroke-linecap':'round',fill:'none'},M);
+  man.style.transform='translate(-30px,230px)';
+  A(man,[{transform:'translate(-30px,230px)'},{transform:'translate(128px,230px)'}],1,1.6,{easing:'ease-out'});
+  A(M,[{transform:'translateY(0)'},{transform:'translateY(-5px)'},{transform:'translateY(0)'}],1,.4,{iterations:4,fill:'none'});
+  say(st,70,130,'사람(亻)',1.2,1.4,'#2d3d9a');
+  M.style.transformOrigin='0 0';A(M,[{transform:'rotate(0)'},{transform:'rotate(14deg)'}],2.7,.5);
+  say(st,90,150,'휴~ 시원하다',3.1,1.1,'#2d3d9a');
+  const p=glyph(st,P,[0,1],'#2d3d9a'),k=glyph(st,P,[2,3,4,5],'#2e7d32');
+  fadeOut(man,4.2,.6);fadeOut(tree,4.3,.6);fadeIn(p,4.3,.6);fadeIn(k,4.4,.6);
+  inkAll(p,5.4);inkAll(k,5.4);return 6.1},
+ 明(st,c){
+  const P=c.kvg,sky=mk('rect',{x:0,y:0,width:300,height:300,rx:24,fill:'#cfe8ff'},st);
+  const [sx,sy]=kp(30,46),[mx,my]=kp(72,52);
+  const sun=mk('g',{},st);const rays=mk('g',{},sun);
+  for(let i=0;i<8;i++){const a=i*Math.PI/4;mk('line',{x1:Math.cos(a)*44,y1:Math.sin(a)*44,x2:Math.cos(a)*58,y2:Math.sin(a)*58,stroke:'#ff9f1a','stroke-width':6,'stroke-linecap':'round'},rays)}
+  mk('circle',{r:34,fill:'#ffc93c',stroke:'#ff9f1a','stroke-width':4},sun);
+  sun.style.transform='translate('+sx+'px,370px)';
+  A(sun,[{transform:'translate('+sx+'px,370px)'},{transform:'translate('+sx+'px,'+sy+'px)'}],.2,1.1,{easing:'ease-out'});
+  A(rays,[{transform:'rotate(0)'},{transform:'rotate(90deg)'}],.2,5,{easing:'linear'});
+  say(st,sx,40,'낮엔 해(日)',.9,1.3,'#c46a00');
+  A(sky,[{fill:'#cfe8ff'},{fill:'#2b2f63'}],2.1,1);
+  const moon=mk('g',{},st);mk('path',{d:'M8 -40 A40 40 0 1 0 8 40 A30 30 0 1 1 8 -40Z',fill:'#fff3b0',stroke:'#e6c84a','stroke-width':3},moon);
+  [[60,-20],[90,10],[40,40]].forEach(([x,y])=>mk('circle',{cx:x-mx+180,cy:y,r:2.5,fill:'#fff'},moon));
+  moon.style.transform='translate('+mx+'px,370px)';
+  A(moon,[{transform:'translate('+mx+'px,370px)'},{transform:'translate('+mx+'px,'+my+'px)'}],2.3,1.1,{easing:'ease-out'});
+  say(st,mx,40,'밤엔 달(月)',3,1.3,'#7a6400');
+  A(sky,[{fill:'#2b2f63'},{fill:'#fff7d6'}],4.2,.8);
+  const g1=glyph(st,P,[0,1,2,3],'#ff9f1a'),g2=glyph(st,P,[4,5,6,7],'#c9a400');
+  fadeOut(sun,4.3,.6);fadeOut(moon,4.3,.6);fadeIn(g1,4.4,.6);fadeIn(g2,4.5,.6);
+  inkAll(g1,5.6);inkAll(g2,5.6);A(sky,[{fill:'#fff7d6'},{fill:'var(--paper)'}],5.6,.6);return 6.3},
+ 困(st,c){
+  const P=c.kvg,fen=glyph(st,P,[0,1,6],'#8b5a2b');fen.style.opacity=1;
+  [...fen.querySelectorAll('path')].forEach((p,i)=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;A(p,[{strokeDashoffset:L},{strokeDashoffset:0}],.2+i*.45,.5)});
+  say(st,150,24,'울타리(囗)',.5,1.4,'#8b5a2b');
+  const [cx,cy]=kp(53,92);const tr=mk('g',{},st),T=mk('g',{},tr);
+  mk('rect',{x:-7,y:-60,width:14,height:60,rx:4,fill:'#8b5a2b'},T);mk('circle',{cx:0,cy:-95,r:44,fill:'#5cb85c'},T);mk('circle',{cx:-30,cy:-75,r:24,fill:'#4cae4c'},T);mk('circle',{cx:30,cy:-75,r:24,fill:'#4cae4c'},T);
+  tr.style.transform='translate('+cx+'px,'+(cy-4)+'px)';T.style.transformOrigin='0 0';T.style.transform='scale(.1)';
+  A(T,[{transform:'scale(.1)'},{transform:'scale(1.12,1.12)',offset:.7},{transform:'scale(1.18,.95)',offset:.85},{transform:'scale(1.12,1.0)'}],1.7,1.6);
+  say(st,150,24,'나무(木)가 쑥쑥…',2.0,1.2,'#2e7d32');
+  A(T,[{transform:'scale(1.12,1)'},{transform:'scale(1.16,.94)'},{transform:'scale(1.12,1)'}],3.3,.3,{iterations:3,fill:'none'});
+  say(st,150,24,'답답해! 곤란해…',3.4,1,'#c0392b');
+  const k=glyph(st,P,[2,3,4,5],'#2e7d32');
+  fadeOut(tr,4.5,.6);fadeIn(k,4.6,.6);inkAll(fen,5.5);inkAll(k,5.5);return 6.2}
+};
+let animRun=[];
+function openAnim(c){
+  $('aov').hidden=false;document.body.style.overflow='hidden';
+  $('acap').innerHTML=c.story;$('aTitle').innerHTML='<span class="jp">'+c.k+'</span> '+c.hun;
+  playAnim(c);$('aRe').onclick=()=>playAnim(c);
+}
+function playAnim(c){
+  const st=$('stage');animRun.forEach(a=>a.cancel());st.innerHTML='';
+  mk('rect',{x:0,y:0,width:300,height:300,rx:24,fill:'var(--soft)'},st);
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const end=ANIM[c.k](st,c);
+  animRun=st.getAnimations?st.getAnimations({subtree:true}):document.getAnimations();
+  if(reduce)animRun.forEach(a=>{a.currentTime=end*1000});
+}
+function closeAnim(){animRun.forEach(a=>a.cancel());animRun=[];$('aov').hidden=true;document.body.style.overflow=''}
 
 /* ---------- part list + search ---------- */
 function openParts(){$('pov').hidden=false;document.body.style.overflow='hidden';drawParts('')}
@@ -470,6 +582,7 @@ function answer(b,q,item){
   $('qn').onclick=showQ;$('qn').focus();
 }
 $('quizBtn').onclick=startQuiz;
+$('aClose').onclick=closeAnim;
 
 /* ---------- level tips: hover (or long-press) a tab, then tap the ! ---------- */
 const LVTIP={
