@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2d3d9a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta charset="utf-8">
+<title>상용한자 노트</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study
+   IDEA a printed kanji textbook page with a highlighter pen, plus a part-by-part test
+   PICTURE the big kanji page itself, mnemonic highlighted in yellow, strokes drawn on demand
+   COLOUR white paper, ink black, highlighter yellow, vermilion for key words, indigo for readings
+   TYPE Noto Serif JP for kanji + Noto Sans KR for text
+   LAYOUT laptop: part switcher + 10-kanji grid left, book page right, one screen; phone: chips row, then page */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15161a);--paper:light-dark(#ffffff,#1d1f25);--ink:light-dark(#17171a,#ecebe6);--mute:light-dark(#62636b,#a3a4ab);--line:light-dark(#dcdde2,#33353d);--hl:light-dark(#ffe45c,#6b5a00);--red:light-dark(#d8361f,#ff7a63);--ind:light-dark(#2d3d9a,#9aa8ff);--soft:light-dark(#f3f4f8,#24262d);--ok:light-dark(#1f8a4c,#5fd394)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;margin:0;overflow-x:clip}
+.jp{font-family:"Noto Serif JP","Hiragino Mincho ProN",serif}
+button{font:inherit;color:inherit;cursor:pointer}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:8px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header h1{font-size:20px;margin:0;font-weight:900;letter-spacing:-.02em;margin-right:auto;white-space:nowrap}
+header h1 span{color:var(--red)}
+.tabs{display:flex;gap:4px;background:var(--soft);border-radius:10px;padding:3px}
+.tabs button{border:0;background:none;border-radius:8px;padding:6px 10px;font-size:14px;font-weight:700;color:var(--mute);white-space:nowrap}
+.tabs button.on{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px #0002}
+.tabs button:disabled{cursor:default;opacity:.5}
+.ghost{border:1px solid var(--line);background:var(--paper);border-radius:10px;min-height:44px;padding:0 12px;font-size:14px;font-weight:700;white-space:nowrap}
+.quizbtn{border:0;background:var(--red);color:#fff;border-radius:10px;padding:9px 16px;font-weight:700;min-height:44px;white-space:nowrap}
+.sm{display:none}
+.quizbtn b{background:#fff;color:var(--red);border-radius:99px;padding:0 8px;margin-left:6px;font-size:14px}
+main{display:grid;gap:24px;max-width:1240px;margin:0 auto;padding-block:16px 24px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+@media(min-width:761px){main{grid-template-columns:236px minmax(0,1fr)}}
+.psw{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;margin-bottom:8px}
+.psw button{border:1px solid var(--line);background:var(--paper);border-radius:10px;min-height:44px;font-weight:700}
+.psw button:disabled{opacity:.35;cursor:default}
+.psw .cur{font-size:17px}
+.psw .cur small{font-weight:500;color:var(--mute);font-size:13px}
+.pstat{font-size:13px;color:var(--mute);margin:0 0 4px}
+.pstat.pass{color:var(--ok);font-weight:700}
+.grp{margin:10px 0 4px;font-size:12px;font-weight:700;color:var(--mute)}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.item{display:flex;align-items:center;gap:6px;border:0;background:none;text-align:left;padding:4px 6px;border-radius:10px;width:100%}
+.item:hover{background:var(--soft)}
+.item.on{background:var(--soft);outline:2px solid var(--ink)}
+.item .k{font-size:22px;width:28px;text-align:center}
+.item>span:nth-child(2){font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .dot{margin-left:auto;width:7px;height:7px;border-radius:9px;background:var(--line);flex:none}
+.item .dot.seen{background:var(--ok)}
+.page{border:1px solid var(--line);border-radius:18px;background:var(--paper);padding:clamp(14px,2.2vw,24px)}
+.top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.kbox{width:clamp(104px,11vw,132px);aspect-ratio:1;border-radius:16px;background:var(--soft);display:grid;place-items:center;position:relative;border:0;padding:0;overflow:hidden}
+.kbox .big{font-size:clamp(70px,8vw,92px);line-height:1}
+.kbox svg{position:absolute;inset:6%;width:88%;height:88%}
+.kbox .no{position:absolute;top:6px;left:6px;background:var(--ind);color:#fff;font-size:11px;font-weight:700;border-radius:99px;padding:0 7px;z-index:1}
+.kbox .play{position:absolute;right:6px;bottom:6px;font-size:11px;font-weight:700;color:var(--mute);background:var(--paper);border-radius:99px;padding:0 7px;z-index:1}
+.kmeta{font-size:13px;color:var(--mute);margin:4px 0 0;text-align:center}
+.hun{font-size:clamp(26px,3vw,34px);font-weight:900;letter-spacing:-.02em;margin:0 0 4px}
+.hun small{font-size:16px;font-weight:500;color:var(--mute);margin-left:8px}
+.parts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.part{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:3px 10px 3px 6px;font-size:14px}
+.part .jp{font-size:22px;line-height:1}
+.plus{align-self:center;color:var(--mute);font-weight:700}
+.story{font-size:clamp(16px,1.6vw,18px);font-weight:500;line-height:1.7;margin:14px 0 0;padding:12px 16px;border-radius:12px;background:color-mix(in srgb,var(--hl) 28%,var(--paper));border-left:5px solid var(--hl);word-break:keep-all}
+.story mark{background:none;color:inherit}
+.story b{color:var(--red)}
+.rd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:14px}
+.rd h4{margin:0 0 4px;font-size:13px;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:4px}
+.rrow{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:10px;padding:3px 0;align-items:baseline}
+.rrow .r{font-weight:700;color:var(--ind);font-size:16px;min-width:56px}
+.ex{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px}
+.ex span .jp{font-weight:700;font-size:16px}
+.ex span i{font-style:normal;color:var(--mute)}
+.none{color:var(--mute);font-size:14px}
+.note{margin-top:12px;background:var(--soft);border-radius:12px;padding:8px 12px;font-size:14px;word-break:keep-all}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
+.nav button{border:1px solid var(--line);background:var(--paper);border-radius:10px;min-height:44px;padding:0 16px;font-weight:700}
+.nav button:disabled{opacity:.4;cursor:default}
+.credit{font-size:12px;color:var(--mute);margin-top:8px}
+.ov{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;padding:max(16px,env(safe-area-inset-top,0px)) max(5vw,16px) 32px}
+.qwrap{max-width:560px;margin:0 auto}
+.qhead{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.meter{flex:1;height:8px;background:var(--soft);border-radius:9px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ok);border-radius:9px}
+.qhead button,.close{border:1px solid var(--line);background:var(--paper);border-radius:10px;min-height:40px;padding:0 12px}
+.qcard{border:1px solid var(--line);border-radius:18px;background:var(--paper);padding:24px;text-align:center}
+.qcard .ask{font-size:15px;color:var(--mute);margin:0 0 6px}
+.qcard .q{font-size:clamp(72px,18vw,110px);line-height:1.15}
+.qcard .q.txt{font-size:clamp(28px,7vw,40px);font-weight:900;font-family:"Noto Sans KR",sans-serif;padding:18px 0}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.opts button{border:2px solid var(--line);background:var(--paper);border-radius:12px;min-height:58px;padding:8px;font-size:18px;font-weight:700}
+.opts button.jpo{font-family:"Noto Serif JP",serif;font-size:30px}
+.opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--paper))}
+.opts button.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--paper))}
+.fb{margin-top:16px;text-align:left;font-size:15px;background:var(--soft);border-radius:12px;padding:12px 14px}
+.fb mark{background:none;color:inherit}.fb b{color:var(--red)}
+.next{margin-top:14px;width:100%;border:0;background:var(--ink);color:var(--bg);border-radius:12px;min-height:50px;font-weight:700;font-size:17px}
+.next.alt{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.done h2{font-size:30px;margin:8px 0}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin:18px 0}
+.sum div{background:var(--soft);border-radius:12px;padding:12px}
+.sum b{display:block;font-size:30px}
+.pwrap{max-width:980px;margin:0 auto}
+.phead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.phead h2{margin:0 auto 0 0;font-size:24px;letter-spacing:-.02em}
+.phead input{font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--paper);color:var(--ink);width:min(260px,100%)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.pcard{border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:8px 10px;text-align:left}
+.pcard.on{outline:2px solid var(--ink)}
+.pcard b{font-size:14px}
+.pcard b small{color:var(--ok);margin-left:6px}
+.pcard .ks{display:block;font-size:20px;letter-spacing:.06em;line-height:1.4}
+.pcard .ks em{font-style:normal;background:var(--hl);border-radius:4px}
+.lvh{font-size:15px;color:var(--mute);margin:18px 0 8px}
+.guide{max-width:760px;margin:0 auto;font-size:16px;line-height:1.75;word-break:keep-all}
+.guide h2{font-size:clamp(26px,4vw,34px);letter-spacing:-.02em;margin:6px 0 4px}
+.guide h3{font-size:20px;margin:28px 0 6px;letter-spacing:-.01em}
+.guide .lead{color:var(--mute);margin:0 0 10px}
+.guide .jp{font-size:1.08em}
+.guide .box{background:var(--soft);border-radius:12px;padding:12px 16px;margin:10px 0}
+.guide .hl{background:color-mix(in srgb,var(--hl) 28%,var(--paper));border-left:5px solid var(--hl)}
+.scroll{overflow-x:auto}
+.guide table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
+.guide th,.guide td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.guide th{font-size:13px;color:var(--mute)}
+.guide .r{color:var(--ind);font-weight:700}
+.guide b.red{color:var(--red)}
+.gtop{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;background:var(--bg);padding-block:6px;z-index:1}
+.loading{padding:40px 0;color:var(--mute)}
+@media(max-width:760px){header h1{font-size:17px}.tabs button{padding:5px 8px;font-size:13px}.ghost{min-height:40px;padding:0 10px}.quizbtn{min-height:40px;padding:6px 12px}main{padding-block:10px 20px;gap:10px}#list{display:flex;overflow-x:auto;gap:6px;padding-bottom:4px}.list{display:contents}.grp{display:none}.item{flex:0 0 auto;width:auto;flex-direction:column;gap:0;padding:4px 8px}.item>span:nth-child(2){font-size:12px}.item .k{font-size:22px;width:auto}.item .dot{margin:2px auto 0}}
+@media(max-width:520px){header{gap:6px}header h1{margin-right:auto}.lg{display:none}.sm{display:inline}.tabs{order:3;width:100%}.tabs button{flex:1}.play{font-size:0!important;padding:0 6px!important}.play::after{content:'▶';font-size:10px}.kmeta{font-size:12px}.kbox{width:92px}.kbox .big{font-size:62px}.hun{font-size:24px}.top{gap:14px}.story{margin-top:10px;padding:10px 12px;font-size:16px}.rd{gap:12px;margin-top:10px}.rrow{grid-template-columns:minmax(0,1fr);gap:0;padding:2px 0 4px}.rrow .r{font-size:15px}.ex{font-size:13px;flex-direction:column;gap:0}.ex span .jp{font-size:15px}.part{font-size:13px;padding:2px 8px 2px 4px}.part .jp{font-size:20px}.parts{gap:4px}.nav button{min-height:40px;padding:0 12px;font-size:14px}.btns{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<header>
+  <h1>상용한자 <span>노트</span></h1>
+  <div class="tabs" id="tabs"></div>
+  <button class="ghost" id="guideBtn"><span class="lg">읽기 </span>안내</button>
+  <button class="quizbtn" id="quizBtn"><span class="lg" id="qLbl">시험</span><span class="sm">시험</span><b id="dueN">10</b></button>
+</header>
+
+<main>
+  <aside>
+    <div class="psw"><button id="pPrev" aria-label="이전 파트">◀</button><button class="cur" id="pCur">Part 1</button><button id="pNext" aria-label="다음 파트">▶</button></div>
+    <p class="pstat" id="pStat"></p>
+    <div id="list"></div>
+  </aside>
+  <section>
+    <article class="page" id="page"><p class="loading">한자 데이터를 불러오는 중…</p></article>
+    <div class="nav"><button id="prev">← 이전 한자</button><button id="nextK">다음 한자 →</button></div>
+    <p class="credit">읽기·획순 자료: KANJIDIC, JMdict(EDRDG, CC BY-SA), KanjiVG(CC BY-SA). 연상 문장은 이 앱에서 새로 쓴 것이에요. 통과 기록은 이 브라우저에만 저장돼요.</p>
+  </section>
+</main>
+
+<div class="ov" id="ov" hidden><div class="qwrap" id="quiz"></div></div>
+<div class="ov" id="pov" hidden><div class="pwrap" id="plist"></div></div>
+<div class="ov" id="gov" hidden>
+<div class="guide">
+<div class="gtop"><b>공부를 시작하기 전에</b><button class="close" id="gClose">닫기</button></div>
+<h2>음독과 훈독, 이것만 알고 시작해요</h2>
+<p class="lead">한자 하나에 읽는 법이 여러 개인 이유와, 단어가 될 때 소리가 바뀌는 규칙을 한 페이지로 정리했어요.</p>
+
+<h3>1. 음독과 훈독은 무엇인가요?</h3>
+<p>일본 한자는 읽는 방법이 두 갈래예요.</p>
+<div class="scroll"><table>
+<tr><th></th><th>음독 (音読み)</th><th>훈독 (訓読み)</th></tr>
+<tr><td><b>정체</b></td><td>중국 발음을 일본식으로 받아들인 소리</td><td>원래 있던 일본말을 한자에 붙인 읽기</td></tr>
+<tr><td><b>예: 山</b></td><td><span class="r">さん</span> (한국어 '산'과 친척)</td><td><span class="r">やま</span> (일본 고유어 '산')</td></tr>
+<tr><td><b>예: 食</b></td><td><span class="r">しょく</span> (식)</td><td><span class="r">た</span>べる (먹다)</td></tr>
+<tr><td><b>이 앱 표시</b></td><td>파란 글씨 히라가나</td><td>파란 글씨, 괄호 안은 오쿠리가나</td></tr>
+</table></div>
+<div class="box hl"><b>한국인의 큰 장점:</b> 음독은 한국 한자음과 뿌리가 같아서 규칙적으로 닮았어요. 받침만 봐도 짐작할 수 있어요.</div>
+<div class="scroll"><table>
+<tr><th>한국어 받침</th><th>일본어 음독 끝소리</th><th>예</th></tr>
+<tr><td>ㄱ</td><td>く・き</td><td class="jp">学 학→がく, 国 국→こく, 駅 역→えき</td></tr>
+<tr><td>ㄹ</td><td>つ・ち</td><td class="jp">日 일→にち, 発 발→はつ, 出 출→しゅつ</td></tr>
+<tr><td>ㅂ</td><td>う (장음)</td><td class="jp">合 합→ごう, 急 급→きゅう, 十 십→じゅう</td></tr>
+<tr><td>ㅇ</td><td>う・い (장음)</td><td class="jp">東 동→とう, 生 생→せい, 京 경→きょう</td></tr>
+<tr><td>ㄴ・ㅁ</td><td>ん</td><td class="jp">山 산→さん, 三 삼→さん, 金 금→きん</td></tr>
+</table></div>
+
+<h3>2. 언제 음독, 언제 훈독으로 읽나요?</h3>
+<div class="box">
+<p style="margin:0">• <b>한자 두 개 이상이 붙은 단어</b> → 대부분 음독: <span class="jp">学生(がくせい), 電車(でんしゃ)</span><br>
+• <b>한자 하나만 쓰거나 뒤에 히라가나가 붙으면</b> → 대부분 훈독: <span class="jp">山(やま), 食べる(たべる), 新しい(あたらしい)</span></p>
+</div>
+<p>예외도 있어요. 음독과 훈독을 섞어 읽는 단어예요.</p>
+<p>• <b>음+훈 (重箱読み, 주바코 읽기)</b>: <span class="jp">本屋(ほん+や) 서점, 台所(だい+どころ) 부엌</span><br>
+• <b>훈+음 (湯桶読み, 유토 읽기)</b>: <span class="jp">場所(ば+しょ) 장소, 手本(て+ほん) 본보기</span></p>
+
+<h3>3. 음독이 여러 개인 이유</h3>
+<p>한자가 중국에서 <b>여러 시대에 걸쳐 여러 번</b> 들어왔기 때문이에요. 들어올 때마다 그 시대 중국 발음이 따라왔어요.</p>
+<div class="scroll"><table>
+<tr><th>이름</th><th>들어온 때</th><th>주로 쓰는 곳</th><th>예</th></tr>
+<tr><td>오음 (呉音)</td><td>5~6세기, 한반도를 거쳐</td><td>불교, 오래된 말</td><td class="jp">人 <span class="r">にん</span>, 行 <span class="r">ぎょう</span>, 生 <span class="r">しょう</span></td></tr>
+<tr><td>한음 (漢音)</td><td>7~9세기, 당나라 유학생</td><td>가장 많이 쓰는 기본 소리</td><td class="jp">人 <span class="r">じん</span>, 行 <span class="r">こう</span>, 生 <span class="r">せい</span></td></tr>
+<tr><td>당음 (唐音)</td><td>송나라 이후, 선종 승려</td><td>일부 단어만</td><td class="jp">行 <span class="r">あん</span> (行灯 あんどん)</td></tr>
+</table></div>
+<p>그래서 <span class="jp">一生(いっしょう) 평생</span>과 <span class="jp">学生(がくせい) 학생</span>처럼 같은 生도 단어마다 소리가 달라요. <b>단어 단위로 외우는 게</b> 가장 빨라요.</p>
+
+<h3>4. 훈독이 여러 개인 이유</h3>
+<p>뜻이 비슷한 일본 고유어 여러 개를 한 한자에 몰아서 붙였기 때문이에요. 뒤에 붙는 히라가나(오쿠리가나)가 어떤 말인지 알려 줘요.</p>
+<div class="box"><span class="jp">生</span> → <span class="jp">生きる(いきる) 살다 · 生まれる(うまれる) 태어나다 · 生(なま) 날것 · 生える(はえる) 나다</span></div>
+
+<h3>5. 두 글자가 만나면 소리가 바뀌는 규칙</h3>
+<p><b class="red">① 연탁 (連濁): 뒷글자 첫소리가 탁음이 돼요</b><br>
+<span class="jp">出(で)+口(くち) → 出口(で<b class="red">ぐ</b>ち)</span>, <span class="jp">本(ほん)+棚(たな) → 本棚(ほん<b class="red">だ</b>な)</span>, <span class="jp">時(とき)+時 → 時々(とき<b class="red">ど</b>き)</span><br>
+주로 <b>훈독 단어끼리</b> 붙을 때 일어나요. 뒷말에 이미 탁음이 있으면 일어나지 않아요: <span class="jp">大風(おお<b>か</b>ぜ)</span>.</p>
+<p><b class="red">② 촉음화 (促音化): 앞글자 끝이 っ로 줄어요</b><br>
+앞 글자가 <b>く・き・ち・つ</b>로 끝나고 뒷글자가 <b>か・さ・た・は행</b>으로 시작하면 っ가 돼요.<br>
+<span class="jp">学(がく)+校(こう) → が<b class="red">っ</b>こう</span>, <span class="jp">一(いち)+緒(しょ) → い<b class="red">っ</b>しょ</span>, <span class="jp">日(にち)+記(き) → に<b class="red">っ</b>き</span>, <span class="jp">出(しゅつ)+発(はつ) → しゅ<b class="red">っぱ</b>つ</span></p>
+<p><b class="red">③ 반탁음화: っ・ん 뒤의 は행은 ぱ행이 돼요</b><br>
+<span class="jp">一分(いっ<b class="red">ぷ</b>ん), 六百(ろっ<b class="red">ぴ</b>ゃく), 出発(しゅっ<b class="red">ぱ</b>つ), 散歩(さん<b class="red">ぽ</b>)</span><br>
+숫자 + 세는 말에서 특히 많아요: <span class="jp">一本(いっぽん) 二本(にほん) 三本(さんぼん)</span></p>
+<p><b class="red">④ 모음 변화: 앞말 끝 모음이 바뀌어요</b><br>
+<span class="jp">雨(あめ)→雨戸(あ<b class="red">ま</b>ど), 酒(さけ)→酒屋(さ<b class="red">か</b>や), 船(ふね)→船旅(ふ<b class="red">な</b>たび), 木(き)→木陰(<b class="red">こ</b>かげ)</span></p>
+
+<h3>6. 숙자훈: 단어째 외우는 특별한 읽기</h3>
+<p>글자 하나하나의 소리가 아니라 <b>단어 전체에 읽기를 붙인</b> 경우예요. 규칙이 없으니 그대로 외워요. 이 앱에서는 '잠깐!' 메모에 표시해 둘게요.</p>
+<div class="box jp">今日(きょう) 오늘 · 明日(あした) 내일 · 大人(おとな) 어른 · 一人(ひとり) 한 명 · 二十歳(はたち) 스무 살 · 土産(みやげ) 선물 · 時計(とけい) 시계 · 下手(へた) 서툶</div>
+
+<h3>7. 이 앱으로 공부하는 법</h3>
+<p>① 파트 하나(10자)를 골라 한 장씩 넘기며 읽어요. 큰 한자를 누르면 획순이 그려져요.<br>
+② 연상 문장을 소리 내어 읽고, 부품이 글자 어디에 있는지 찾아봐요.<br>
+③ 음독·훈독은 외우려 하지 말고 <b>대표 단어</b>로 익혀요.<br>
+④ 오른쪽 위 <b>시험</b> 버튼으로 10자를 모두 맞힐 때까지 풀어요. 통과하면 다음 파트로!</p>
+<button class="next" id="gStart">공부 시작하기</button>
+</div>
+</div>
+
+<script>
+{
+const LEVELS=[{id:'n5n3',name:'N5~N3',file:'data/n5n3.json'},{id:'n2',name:'N2',file:'data/n2.json'},{id:'n1',name:'N1',file:'data/n1.json'}];
+const DATA={};
+const PER=10;
+const LVNAME={5:'N5',4:'N4',3:'N3',2:'N2',1:'N1'};
+const GRADE=g=>g<=6?'초'+g:'중학';
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const KEY='kanji-note-v3';
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.passed)S={passed:{},seen:{},lv:'n5n3',part:1,guided:false};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const $=id=>document.getElementById(id);
+let lv=S.lv||'n5n3',part=S.part||1,cur=0;
+const parts=()=>{const d=DATA[lv]||[],a=[];for(let i=0;i<d.length;i+=PER)a.push(d.slice(i,i+PER));return a};
+const list=()=>parts()[part-1]||[];
+const pkey=(l,p)=>l+'-'+p;
+function setHash(){try{history.replaceState(null,'','#'+lv+'-'+part)}catch(e){}}
+function go(l,p,i){lv=l;part=Math.max(1,Math.min(p,parts().length||1));cur=i||0;S.lv=lv;S.part=part;save();setHash();render();scrollTo(0,0)}
+function renderTabs(){
+  $('tabs').innerHTML=LEVELS.map(L=>'<button data-l="'+L.id+'" class="'+(L.id===lv?'on':'')+'"'+((DATA[L.id]||[]).length?'':' disabled title="준비 중"')+'>'+L.name+'</button>').join('');
+  $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.l,1));
+}
+function renderSide(){
+  const P=parts(),L=list();
+  $('pCur').innerHTML='Part '+part+' <small>/ '+P.length+' ▾</small>';
+  $('pPrev').disabled=part<=1;$('pNext').disabled=part>=P.length;
+  const ps=S.passed[pkey(lv,part)];const seen=L.filter(c=>S.seen[c.k]).length;
+  $('pStat').className='pstat'+(ps?' pass':'');
+  $('pStat').textContent=(ps?'✓ 시험 통과 ('+ps.slice(5).replace('-','/')+')':'시험 전')+' · '+seen+'/'+L.length+'자 공부함';
+  let html='',lastG=null;
+  L.forEach((c,i)=>{if(c.g!==lastG){html+=(lastG!==null?'</div>':'')+'<p class="grp">'+c.g+'</p><div class="list">';lastG=c.g}
+    html+='<button class="item'+(i===cur?' on':'')+'" data-i="'+i+'"><span class="k jp">'+c.k+'</span><span>'+c.hun+'</span><span class="dot'+(S.seen[c.k]?' seen':'')+'"></span></button>'});
+  $('list').innerHTML=html+(L.length?'</div>':'');
+  $('list').querySelectorAll('.item').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;render()});
+}
+function readRows(arr){return arr.map(([r,ex])=>'<div class="rrow"><span class="r jp">'+r+'</span><div class="ex">'+ex.map(([w,y,m])=>'<span><span class="jp">'+w+'</span> <i>'+y+'</i> '+m+'</span>').join('')+'</div></div>').join('')}
+let anim=null;
+function drawStrokes(c){
+  const box=$('kbox');if(!box||!c.kvg)return;
+  const old=box.querySelector('svg');if(old){old.remove();box.querySelector('.big').style.visibility='';return}
+  box.querySelector('.big').style.visibility='hidden';
+  const ns='http://www.w3.org/2000/svg';const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 109 109');
+  svg.innerHTML='<path d="M54.5 0V109M0 54.5H109" stroke="var(--line)" stroke-dasharray="3 3" fill="none"/>'+c.kvg.map(d=>'<path d="'+d+'" fill="none" stroke="var(--line)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>').join('')+c.kvg.map(d=>'<path class="s" d="'+d+'" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>').join('');
+  box.appendChild(svg);
+  const ss=[...svg.querySelectorAll('.s')];
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  ss.forEach(p=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=reduce?0:L});
+  if(reduce)return;
+  let i=0;clearTimeout(anim);
+  const step=()=>{if(i>=ss.length||!svg.isConnected)return;const p=ss[i];p.style.transition='stroke-dashoffset .45s ease-out';p.style.stroke='var(--red)';p.style.strokeDashoffset=0;setTimeout(()=>p.style.stroke='var(--ink)',450);i++;anim=setTimeout(step,560)};
+  step();
+}
+function renderPage(){
+  const L=list(),c=L[cur];
+  if(!c){$('page').innerHTML='<p class="loading">이 레벨은 아직 준비 중이에요.</p>';return}
+  if(!S.seen[c.k]){S.seen[c.k]=1;save()}
+  $('page').innerHTML='<div class="top"><div><button class="kbox" id="kbox" aria-label="획순 보기"><span class="no">'+String(c.n).padStart(4,'0')+'</span><span class="big jp">'+c.k+'</span><span class="play">획순 ▶</span></button><p class="kmeta">'+c.st+'획 · '+GRADE(c.grade)+' · '+LVNAME[c.lv]+'</p></div>'+
+  '<div><p class="hun">'+c.hun+(c.sub?'<small>'+c.sub+'</small>':'')+'</p>'+
+  '<div class="parts">'+c.parts.map(([p,m])=>'<span class="part"><span class="jp">'+p+'</span>'+m+'</span>').join('<span class="plus">+</span>')+'</div></div></div>'+
+  '<p class="story">'+c.story+'</p>'+
+  '<div class="rd"><div><h4>음독</h4>'+(c.on.length?readRows(c.on):'<span class="none">자주 쓰는 음독 없음</span>')+'</div><div><h4>훈독</h4>'+(c.kun.length?readRows(c.kun):'<span class="none">상용 훈독 없음</span>')+'</div></div>'+
+  (c.note?'<div class="note"><b>잠깐!</b> '+c.note+'</div>':'');
+  $('kbox').onclick=()=>drawStrokes(c);
+  const last=cur>=L.length-1;
+  $('prev').disabled=cur===0&&part===1;
+  $('prev').textContent=cur===0?'← 이전 파트':'← 이전 한자';
+  $('nextK').textContent=last?'Part '+part+' 시험 보기 →':'다음 한자 →';
+}
+function render(){renderTabs();renderSide();renderPage();$('qLbl').textContent='Part '+part+' 시험';$('dueN').textContent=list().length}
+$('prev').onclick=()=>{if(cur>0){cur--;render();scrollTo(0,0)}else if(part>1)go(lv,part-1,PER-1)};
+$('nextK').onclick=()=>{if(cur<list().length-1){cur++;render();scrollTo(0,0)}else startQuiz()};
+$('pPrev').onclick=()=>go(lv,part-1);$('pNext').onclick=()=>go(lv,part+1);
+$('pCur').onclick=openParts;
+
+/* ---------- part list + search ---------- */
+function openParts(){$('pov').hidden=false;document.body.style.overflow='hidden';drawParts('')}
+function closeParts(){$('pov').hidden=true;document.body.style.overflow=''}
+function drawParts(q){
+  const box=$('plist');
+  if(!box.querySelector('input')){box.innerHTML='<div class="phead"><h2>파트 목록</h2><input id="pq" placeholder="한자나 뜻으로 찾기 (예: 눈, 目)" autocomplete="off"><button class="close" id="pClose">닫기</button></div><div id="pbody"></div>';
+    $('pq').oninput=e=>drawParts(e.target.value.trim());$('pClose').onclick=closeParts}
+  let html='';
+  LEVELS.forEach(L=>{const d=DATA[L.id]||[];if(!d.length)return;let cards='';
+    for(let i=0;i<d.length;i+=PER){const p=i/PER+1,ch=d.slice(i,i+PER);
+      const hit=q?ch.filter(c=>c.k===q||c.hun.includes(q)||c.sub.includes(q)):[];if(q&&!hit.length)continue;
+      cards+='<button class="pcard'+(L.id===lv&&p===part?' on':'')+'" data-l="'+L.id+'" data-p="'+p+'" data-i="'+(hit.length?ch.indexOf(hit[0]):0)+'"><b>Part '+p+(S.passed[pkey(L.id,p)]?'<small>✓ 통과</small>':'')+'</b><span class="ks jp">'+ch.map(c=>hit.includes(c)?'<em>'+c.k+'</em>':c.k).join('')+'</span></button>'}
+    if(cards)html+='<p class="lvh">'+L.name+' · '+d.length+'자</p><div class="pgrid">'+cards+'</div>'});
+  $('pbody').innerHTML=html||'<p class="loading">찾는 한자가 없어요.</p>';
+  $('pbody').querySelectorAll('.pcard').forEach(b=>b.onclick=()=>{closeParts();go(b.dataset.l,+b.dataset.p,+b.dataset.i)});
+}
+
+/* ---------- guide ---------- */
+function openGuide(){$('gov').hidden=false;$('gov').scrollTop=0;document.body.style.overflow='hidden'}
+function closeGuide(){$('gov').hidden=true;document.body.style.overflow='';S.guided=true;save()}
+$('guideBtn').onclick=openGuide;$('gClose').onclick=closeGuide;$('gStart').onclick=closeGuide;
+
+/* ---------- part quiz: repeat until every kanji is answered correctly ---------- */
+let Q=null;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mainReading=c=>{const r=c.kun[0]||c.on[0];return r?r[0]:null};
+function makeQ(c){
+  const pool=list().length>=4?list():DATA[lv];
+  let t=['hun','read','kanji'][Math.floor(Math.random()*3)];
+  if(t==='read'&&!mainReading(c))t='hun';
+  const others=shuffle(pool.filter(x=>x.k!==c.k&&x.hun!==c.hun)).slice(0,3);
+  if(t==='hun')return{ask:'이 한자의 뜻과 음은?',q:c.k,qjp:true,ans:c.hun,opts:shuffle([c.hun,...others.map(o=>o.hun)])};
+  if(t==='read'){const r=mainReading(c);const rs=[...new Set(pool.filter(x=>x.k!==c.k).map(mainReading).filter(Boolean))].filter(x=>x!==r);return{ask:'이 한자를 일본어로 읽으면?',q:c.k,qjp:true,ans:r,opts:shuffle([r,...shuffle(rs).slice(0,3)]),cls:'jp'}}
+  return{ask:'뜻과 음에 맞는 한자는?',q:c.hun,qjp:false,ans:c.k,opts:shuffle([c.k,...others.map(o=>o.k)]),cls:'jpo'};
+}
+function startQuiz(){
+  const L=list();if(!L.length)return;
+  Q={lv,part,queue:shuffle(L.slice()).map(c=>({c,miss:false})),total:L.length,cleared:0,first:0,wrong:new Set(),answered:false};
+  $('ov').hidden=false;document.body.style.overflow='hidden';showQ();
+}
+function closeQuiz(){$('ov').hidden=true;document.body.style.overflow='';render()}
+function head(){return '<div class="qhead"><b>Part '+Q.part+'</b><div class="meter"><i style="width:'+(Q.cleared/Q.total*100)+'%"></i></div><span>'+Q.cleared+' / '+Q.total+'</span><button id="qx">닫기</button></div>'}
+function showQ(){
+  const box=$('quiz');
+  if(!Q.queue.length){
+    S.passed[pkey(Q.lv,Q.part)]=today();save();
+    const hasNext=Q.part<parts().length;
+    box.innerHTML=head()+'<div class="qcard done"><p class="ask">Part '+Q.part+' 통과</p><h2>'+Q.total+'자 모두 맞혔어요!</h2>'+
+    '<div class="sum"><div><b>'+Q.first+'</b>한 번에 맞힘</div><div><b>'+Q.wrong.size+'</b>다시 풀어서 맞힘</div></div>'+
+    (Q.wrong.size?'<p>헷갈렸던 한자: <span class="jp" style="font-size:22px">'+[...Q.wrong].join(' ')+'</span></p>':'')+
+    '<div class="btns"><button class="next alt" id="qre">다시 시험 보기</button><button class="next" id="qgo">'+(hasNext?'Part '+(Q.part+1)+' 공부하기':'책으로 돌아가기')+'</button></div></div>';
+    $('qx').onclick=closeQuiz;$('qre').onclick=startQuiz;
+    $('qgo').onclick=()=>{closeQuiz();if(hasNext)go(Q.lv,Q.part+1)};return}
+  const item=Q.queue[0];const q=item.q||(item.q=makeQ(item.c));Q.answered=false;
+  box.innerHTML=head()+'<div class="qcard"><p class="ask">'+q.ask+(item.miss?' · 다시 도전':'')+'</p><div class="q '+(q.qjp?'jp':'txt')+'">'+q.q+'</div>'+
+    '<div class="opts">'+q.opts.map(o=>'<button class="'+(q.cls||'')+'">'+o+'</button>').join('')+'</div><div id="fbx"></div></div>';
+  $('qx').onclick=closeQuiz;
+  box.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>answer(b,q,item));
+}
+function answer(b,q,item){
+  if(Q.answered)return;Q.answered=true;
+  const ok=b.textContent===q.ans,c=item.c;
+  $('quiz').querySelectorAll('.opts button').forEach(x=>{if(x.textContent===q.ans)x.classList.add('right')});
+  if(!ok)b.classList.add('wrong');
+  Q.queue.shift();
+  if(ok){Q.cleared++;if(!item.miss)Q.first++}
+  else{item.miss=true;item.q=null;Q.wrong.add(c.k);Q.queue.splice(Math.min(3,Q.queue.length),0,item)}
+  $('fbx').innerHTML='<div class="fb">'+(ok?'<b style="color:var(--ok)">정답!</b>':'<b>아쉬워요.</b> 맞힐 때까지 조금 뒤에 다시 나와요.')+
+    '<br><span class="jp" style="font-size:22px">'+c.k+'</span> '+c.hun+' · '+c.story+'</div><button class="next" id="qn">다음</button>';
+  $('qn').onclick=showQ;$('qn').focus();
+}
+$('quizBtn').onclick=startQuiz;
+
+/* ---------- boot ---------- */
+function fromHash(){const m=location.hash.match(/^#(n5n3|n2|n1)-(\d+)$/);if(m){lv=m[1];part=+m[2];cur=0}if(location.hash==='#guide')openGuide()}
+addEventListener('hashchange',()=>{fromHash();render()});
+Promise.all(LEVELS.map(L=>fetch(L.file).then(r=>r.ok?r.json():[]).catch(()=>[]).then(d=>{DATA[L.id]=d}))).then(()=>{
+  fromHash();
+  if(!(DATA[lv]||[]).length)lv='n5n3';
+  part=Math.max(1,Math.min(part,parts().length||1));
+  render();
+  if(!S.guided)openGuide();
+});
+}
+</script>
+
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+</html>
