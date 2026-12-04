@@ -384,6 +384,12 @@ function say(par,x,y,txt,t,d,col){const g=mk('g',{opacity:0},par);const w=txt.le
   const tx=mk('text',{x,y:y+3,'text-anchor':'middle','font-size':15,'font-weight':700,fill:col||'var(--ink)','font-family':'"Noto Sans KR","Noto Serif JP","Hiragino Sans",sans-serif'},g);tx.textContent=txt;
   A(g,[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],t,.3);if(d)fadeOut(g,t+d,.3);return g}
 function inkAll(g,t){[...g.querySelectorAll('path')].forEach(p=>A(p,[{},{stroke:'var(--ink)'}],t,.6))}
+function treeG(par,cx,base,s){const g=mk('g',{},par),T=mk('g',{},g);g.style.transform='translate('+cx+'px,'+base+'px)';
+  mk('rect',{x:-9*s,y:-80*s,width:18*s,height:80*s,rx:5*s,fill:'#8b5a2b'},T);mk('circle',{cx:0,cy:-110*s,r:50*s,fill:'#5cb85c'},T);
+  mk('circle',{cx:-32*s,cy:-90*s,r:28*s,fill:'#4cae4c'},T);mk('circle',{cx:32*s,cy:-90*s,r:28*s,fill:'#4cae4c'},T);
+  T.style.transformOrigin='0 0';T.style.transform='scale(0)';g.T=T;return g}
+function grow(g,t){A(g.T,[{transform:'scale(0)'},{transform:'scale(1.12)',offset:.75},{transform:'scale(1)'}],t,.8,{easing:'ease-out'})}
+function sway(gs,t){gs.forEach((g,i)=>A(g.T,[{transform:'rotate(0)'},{transform:'rotate(4deg)'},{transform:'rotate(-4deg)'},{transform:'rotate(0)'}],t+i*.08,.9,{fill:'none'}))}
 const ANIM={
  油(st,c){
   const P=c.kvg;
@@ -457,7 +463,97 @@ const ANIM={
   A(T,[{transform:'scale(1.12,1)'},{transform:'scale(1.16,.94)'},{transform:'scale(1.12,1)'}],3.3,.3,{iterations:3,fill:'none'});
   say(st,150,24,'답답해! 곤란해…',3.4,1,'#c0392b');
   const k=glyph(st,P,[2,3,4,5],'#2e7d32');
-  fadeOut(tr,4.5,.6);fadeIn(k,4.6,.6);inkAll(fen,5.5);inkAll(k,5.5);return 6.2}
+  fadeOut(tr,4.5,.6);fadeIn(k,4.6,.6);inkAll(fen,5.5);inkAll(k,5.5);return 6.2},
+ 林(st,c){
+  const P=c.kvg;mk('rect',{x:20,y:236,width:260,height:6,rx:3,fill:'#a3c98a'},st);
+  const t1=treeG(st,kp(28,0)[0],238,.75),t2=treeG(st,kp(80,0)[0],238,.75);
+  grow(t1,.3);say(st,92,40,'나무(木) 하나',.5,1.2,'#2e7d32');
+  grow(t2,1.6);say(st,208,40,'하나 더!',1.8,1.1,'#2e7d32');
+  sway([t1,t2],3);say(st,150,40,'나란히 서면 수풀!',3,1.2,'#1b5e20');
+  const a=glyph(st,P,[0,1,2,3],'#2e7d32'),b=glyph(st,P,[4,5,6,7],'#43a047');
+  fadeOut(t1,4.3,.6);fadeOut(t2,4.3,.6);fadeIn(a,4.4,.6);fadeIn(b,4.5,.6);inkAll(a,5.5);inkAll(b,5.5);return 6.2},
+ 森(st,c){
+  const P=c.kvg;mk('rect',{x:20,y:262,width:260,height:6,rx:3,fill:'#a3c98a'},st);
+  const t1=treeG(st,150,140,.62),t2=treeG(st,kp(27,0)[0],264,.62),t3=treeG(st,kp(84,0)[0],264,.62);
+  grow(t1,.3);say(st,150,28,'나무 하나',.4,1,'#2e7d32');
+  grow(t2,1.3);grow(t3,2.0);say(st,150,28,'둘, 셋!',1.5,1.2,'#2e7d32');
+  sway([t1,t2,t3],3);say(st,150,28,'빽빽한 깊은 숲!',3,1.2,'#1b5e20');
+  const a=glyph(st,P,[0,1,2,3],'#2e7d32'),b=glyph(st,P,[4,5,6,7],'#43a047'),d=glyph(st,P,[8,9,10,11],'#388e3c');
+  [t1,t2,t3].forEach(t=>fadeOut(t,4.3,.6));fadeIn(a,4.4,.6);fadeIn(b,4.5,.6);fadeIn(d,4.6,.6);inkAll(a,5.6);inkAll(b,5.6);inkAll(d,5.6);return 6.3},
+ 好(st,c){
+  const P=c.kvg;mk('rect',{x:20,y:250,width:260,height:6,rx:3,fill:'#f3c6d3'},st);
+  const W=mk('g',{},st);W.style.transform='translate(95px,250px)';
+  mk('path',{d:'M0 -95 L-34 0 L34 0 Z',fill:'#f06292'},W);mk('circle',{cx:0,cy:-112,r:17,fill:'#ffe0c2',stroke:'#c2185b','stroke-width':3},W);
+  mk('path',{d:'M-17 -118 Q0 -140 17 -118 Q22 -100 14 -95 M-17 -118 Q-22 -100 -14 -95',fill:'#5d4037'},W);
+  const arm=mk('path',{d:'M8 -80 L34 -66',stroke:'#ffe0c2','stroke-width':7,'stroke-linecap':'round'},W);
+  fadeIn(W,0,.5);say(st,95,40,'여자(女)',.3,1.2,'#c2185b');
+  const K=mk('g',{},st),KB=mk('g',{},K);K.style.transform='translate(330px,250px)';
+  mk('rect',{x:-13,y:-46,width:26,height:46,rx:10,fill:'#42a5f5'},KB);mk('circle',{cx:0,cy:-60,r:14,fill:'#ffe0c2',stroke:'#1565c0','stroke-width':3},KB);
+  A(K,[{transform:'translate(330px,250px)'},{transform:'translate(205px,250px)'}],1,1,{easing:'ease-out'});
+  A(KB,[{transform:'translateY(0)'},{transform:'translateY(-8px)'},{transform:'translateY(0)'}],1,.33,{iterations:3,fill:'none'});
+  say(st,215,40,'아이(子)',1.2,1.2,'#1565c0');
+  A(K,[{transform:'translate(205px,250px)'},{transform:'translate(150px,180px)'},{transform:'translate(132px,195px)'}],2.4,.6);
+  arm.style.transformBox='fill-box';arm.style.transformOrigin='0% 0%';A(arm,[{transform:'rotate(0)'},{transform:'rotate(-25deg) scale(1.2)'}],2.8,.3);
+  for(let i=0;i<4;i++){const h=mk('path',{d:'M0 4 C-9 -4 -9 -12 -3 -12 C0 -12 0 -9 0 -8 C0 -9 0 -12 3 -12 C9 -12 9 -4 0 4Z',fill:'#e53935',opacity:0},st);
+    const x=110+i*22,y=150;A(h,[{opacity:0,transform:'translate('+x+'px,'+y+'px) scale(.6)'},{opacity:1,transform:'translate('+(x+(i%2?6:-6))+'px,'+(y-40)+'px) scale(1.5)',offset:.5},{opacity:0,transform:'translate('+x+'px,'+(y-80)+'px) scale(1.8)'}],3+i*.18,1.2)}
+  say(st,150,40,'안고 있으니 좋아!',3.1,1.1,'#d81b60');
+  const a=glyph(st,P,[0,1,2],'#c2185b'),b=glyph(st,P,[3,4,5],'#1565c0');
+  fadeOut(W,4.3,.6);fadeOut(K,4.3,.6);fadeIn(a,4.4,.6);fadeIn(b,4.5,.6);inkAll(a,5.5);inkAll(b,5.5);return 6.2},
+ 男(st,c){
+  const P=c.kvg,F=mk('g',{},st);
+  mk('rect',{x:82,y:40,width:136,height:110,rx:6,fill:'#c8a26b',stroke:'#7b5530','stroke-width':4},F);
+  mk('path',{d:'M150 40 V150 M82 95 H218',stroke:'#7b5530','stroke-width':4},F);
+  const crops=[];[[116,67],[184,67],[116,122],[184,122]].forEach(([x,y])=>{const s=mk('path',{d:'M'+x+' '+(y+12)+' V'+(y-4)+' M'+x+' '+(y+2)+' q-10 -4 -12 -14 M'+x+' '+(y-2)+' q10 -4 12 -14',stroke:'#2e7d32','stroke-width':4,fill:'none','stroke-linecap':'round'},F);s.style.opacity=0;crops.push(s)});
+  fadeIn(F,0,.5);say(st,150,26,'밭(田)',.3,1.1,'#7b5530');
+  const M=mk('g',{},st),MB=mk('g',{},M);M.style.transform='translate(150px,262px)';
+  mk('circle',{cx:0,cy:-74,r:13,fill:'#fff',stroke:'#2d3d9a','stroke-width':4},MB);
+  mk('path',{d:'M0 -61 L0 -24 M0 -24 L-14 0 M0 -24 L14 0 M0 -52 L-22 -40 M0 -52 L22 -40',stroke:'#2d3d9a','stroke-width':5,'stroke-linecap':'round',fill:'none'},MB);
+  const hoe=mk('path',{d:'M-22 -40 L-40 -92 M-40 -92 L-26 -100',stroke:'#6d4c41','stroke-width':5,'stroke-linecap':'round',fill:'none'},MB);
+  fadeIn(M,.9,.4);MB.style.transformOrigin='0 0';
+  for(let i=0;i<3;i++){A(MB,[{transform:'rotate(0)'},{transform:'rotate(-12deg) translateY(-4px)',offset:.45},{transform:'rotate(8deg) translateY(2px)',offset:.7},{transform:'rotate(0)'}],1.3+i*.7,.6,{fill:'none'})}
+  say(st,232,200,'영차! 힘(力)',1.4,1.6,'#c62828');
+  crops.forEach((s,i)=>fadeIn(s,1.8+i*.35,.4));
+  for(let i=0;i<3;i++){const d=mk('path',{d:'M0 -6 C3 -2 4 1 4 3 A4 4 0 0 1 -4 3 C-4 1 -3 -2 0 -6Z',fill:'#64b5f6',opacity:0},st);
+    A(d,[{opacity:1,transform:'translate('+(164+i*6)+'px,184px)'},{opacity:0,transform:'translate('+(176+i*10)+'px,206px)'}],1.6+i*.6,.6)}
+  say(st,150,26,'밭에서 힘쓰는 사내!',3.4,1,'#2d3d9a');
+  const a=glyph(st,P,[0,1,2,3,4],'#7b5530'),b=glyph(st,P,[5,6],'#c62828');
+  fadeOut(F,4.4,.6);fadeOut(M,4.4,.6);fadeIn(a,4.5,.6);fadeIn(b,4.6,.6);inkAll(a,5.6);inkAll(b,5.6);return 6.3},
+ 鳴(st,c){
+  const P=c.kvg,B=mk('g',{},st);B.style.transform='translate(205px,170px)';
+  mk('path',{d:'M-40 30 Q-10 60 40 30 L58 10 Q30 20 20 0 Z',fill:'#f9a825'},B);
+  mk('ellipse',{cx:0,cy:5,rx:48,ry:40,fill:'#ffd54f',stroke:'#f57f17','stroke-width':3},B);
+  mk('circle',{cx:-20,cy:-30,r:26,fill:'#ffd54f',stroke:'#f57f17','stroke-width':3},B);
+  mk('circle',{cx:-26,cy:-36,r:4.5,fill:'#222'},B);
+  mk('path',{d:'M12 40 V62 M24 40 V62 M6 62 H18 M18 62 H30',stroke:'#e65100','stroke-width':4,'stroke-linecap':'round'},B);
+  const up=mk('path',{d:'M-44 -34 L-64 -30 L-44 -24 Z',fill:'#ff7043'},B),lo=mk('path',{d:'M-44 -24 L-62 -24 L-44 -18 Z',fill:'#f4511e'},B);
+  [up,lo].forEach(e=>{e.style.transformBox='fill-box';e.style.transformOrigin='100% 50%'});
+  fadeIn(B,0,.5);say(st,205,40,'새(鳥)',.3,1.1,'#f57f17');
+  for(let i=0;i<4;i++){const t=1.3+i*.45;A(up,[{transform:'rotate(0)'},{transform:'rotate(22deg)'},{transform:'rotate(0)'}],t,.3,{fill:'none'});A(lo,[{transform:'rotate(0)'},{transform:'rotate(-22deg)'},{transform:'rotate(0)'}],t,.3,{fill:'none'})}
+  const [qx,qy]=kp(18,48);
+  for(let i=0;i<4;i++){const n=mk('text',{'font-size':26,'font-weight':900,fill:'#e65100',opacity:0,'text-anchor':'middle'},st);n.textContent=i%2?'♫':'♪';
+    A(n,[{opacity:1,transform:'translate(140px,140px) scale(.6)'},{opacity:1,transform:'translate('+(qx+(i%2?14:-14))+'px,'+(qy+(i<2?-10:18))+'px) scale(1.1)'},{opacity:0,transform:'translate('+qx+'px,'+qy+'px) scale(.8)'}],1.35+i*.45,.9)}
+  say(st,100,250,'입(口)을 벌려 짹짹!',1.5,1.6,'#e65100');
+  const m=glyph(st,P,[0,1,2],'#e65100');fadeIn(m,3.2,.6);
+  say(st,150,40,'새가 우니 울 명!',3.4,1,'#f57f17');
+  const b=glyph(st,P,[3,4,5,6,7,8,9,10,11,12,13],'#f57f17');
+  fadeOut(B,4.3,.6);fadeIn(b,4.4,.6);inkAll(m,5.5);inkAll(b,5.5);return 6.2},
+ 岩(st,c){
+  const P=c.kvg,Mt=mk('g',{},st);
+  mk('path',{d:'M40 150 L105 40 L150 95 L190 30 L260 150 Z',fill:'#81c784',stroke:'#2e7d32','stroke-width':4,'stroke-linejoin':'round'},Mt);
+  mk('path',{d:'M180 47 L190 30 L202 50 L194 46 L188 52 Z',fill:'#fff'},Mt);
+  mk('rect',{x:20,y:262,width:260,height:6,rx:3,fill:'#bdbdbd'},st);
+  fadeIn(Mt,0,.5);say(st,150,24,'산(山)',.3,1.1,'#2e7d32');
+  const R=mk('g',{},st),RR=mk('g',{},R);
+  mk('path',{d:'M-46 10 L-38 -26 L-6 -40 L32 -30 L48 4 L30 34 L-30 36 Z',fill:'#9e9e9e',stroke:'#424242','stroke-width':4,'stroke-linejoin':'round'},RR);
+  mk('path',{d:'M-20 -10 L-4 4 M12 -16 L20 0',stroke:'#616161','stroke-width':3,'stroke-linecap':'round'},RR);
+  R.style.transform='translate(190px,10px)';R.style.opacity=0;fadeIn(R,.9,.3);
+  A(R,[{transform:'translate(190px,10px)'},{transform:'translate(220px,110px)',offset:.45},{transform:'translate(170px,200px)',offset:.85},{transform:'translate(160px,226px)'}],1.1,1.5,{easing:'ease-in'});
+  A(RR,[{transform:'rotate(0)'},{transform:'rotate(-300deg)'}],1.1,1.5,{easing:'ease-in'});
+  A(st,[{transform:'translateY(0)'},{transform:'translateY(4px)'},{transform:'translateY(-3px)'},{transform:'translateY(0)'}],2.6,.3,{fill:'none'});
+  say(st,150,24,'쿵! 큰 돌(石)',2.6,.9,'#424242');
+  say(st,150,24,'산에 있는 큰 돌은 바위!',3.6,.9,'#2e7d32');
+  const a=glyph(st,P,[0,1,2],'#2e7d32'),b=glyph(st,P,[3,4,5,6,7],'#424242');
+  fadeOut(Mt,4.3,.6);fadeOut(R,4.3,.6);fadeIn(a,4.4,.6);fadeIn(b,4.5,.6);inkAll(a,5.5);inkAll(b,5.5);return 6.2},
 };
 let animRun=[],animT=[];
 /* sound cues for story animations: footsteps (noise bursts) and a voice line (device TTS) */
@@ -465,10 +561,30 @@ function at(t,fn){animT.push(setTimeout(fn,t*1000))}
 function stepSnd(){if(S.mute)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
   const n=AC.sampleRate*0.07,buf=AC.createBuffer(1,n,AC.sampleRate),d=buf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);
   const src=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();src.buffer=buf;f.type='lowpass';f.frequency.value=900;g.gain.value=0.9;src.connect(f).connect(g).connect(AC.destination);src.start()}catch(e){}}
-function voice(txt,lang,rate,pitch){if(S.mute||!('speechSynthesis' in window))return;try{const u=new SpeechSynthesisUtterance(txt);u.lang=lang||'ko-KR';u.rate=rate||1;u.pitch=pitch||1;
+function ac(){AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}
+function sweep(f0,f1,dur,type,vol,dt){if(S.mute)return;try{const a=ac(),t=a.currentTime+(dt||0),o=a.createOscillator(),g=a.createGain();o.type=type||'sine';
+  o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||.2,t+.02);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g).connect(a.destination);o.start(t);o.stop(t+dur+.05)}catch(e){}}
+function noiseSnd(dur,f,vol,type,q){if(S.mute)return;try{const a=ac(),n=a.sampleRate*dur,buf=a.createBuffer(1,n,a.sampleRate),d=buf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/n);
+  const src=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain();src.buffer=buf;fl.type=type||'bandpass';fl.frequency.value=f;fl.Q.value=q||.8;g.gain.value=vol||.4;src.connect(fl).connect(g).connect(a.destination);src.start()}catch(e){}}
+const popSnd=()=>sweep(300,900,.18,'sine',.25);
+const rustle=()=>noiseSnd(.9,2500,.25,'bandpass',.6);
+const chirp=()=>{sweep(2600,4200,.08,'sine',.18);sweep(2800,4600,.08,'sine',.16,.11)};
+const heart=()=>{sweep(660,990,.15,'triangle',.18);sweep(880,1320,.2,'triangle',.15,.12)};
+const thud=()=>{sweep(140,40,.45,'sine',.6);noiseSnd(.25,300,.6,'lowpass')};
+const grunt=()=>noiseSnd(.12,500,.5,'lowpass');
+const VOX={}; /* recorded voice files by line, e.g. {'휴우~ 시원하다!':'vox/hyu.mp3'} */
+let animAud=[];
+function voice(txt,lang,rate,pitch){if(S.mute)return;if(VOX[txt]){try{const au=new Audio(VOX[txt]);animAud.push(au);au.play().catch(()=>{});return}catch(e){}}if(!('speechSynthesis' in window))return;try{const u=new SpeechSynthesisUtterance(txt);u.lang=lang||'ko-KR';u.rate=rate||1;u.pitch=pitch||1;
   const vs=speechSynthesis.getVoices().filter(x=>x.lang&&x.lang.replace('_','-').toLowerCase().startsWith((lang||'ko-KR').slice(0,2).toLowerCase())),GOOD=/natural|neural|online|premium|enhanced|siri|google|yuna|sunhi|heami|injoon|seoyeon/i,v=vs.find(x=>GOOD.test(x.name)&&!/compact/i.test(x.name))||vs.find(x=>!/compact|espeak/i.test(x.name))||vs[0];if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
 const ANIMSND={
- 休:()=>{for(let i=0;i<8;i++)at(1.05+i*.2,stepSnd);at(3.1,()=>voice('휴우~ 시원하다!','ko-KR',1,1))}
+ 休:()=>{for(let i=0;i<8;i++)at(1.05+i*.2,stepSnd);at(3.1,()=>voice('휴우~ 시원하다!','ko-KR',1,1))},
+ 林:()=>{at(.3,popSnd);at(1.6,popSnd);at(3,rustle);at(3.05,()=>voice('나무가 둘이면 수풀!'))},
+ 森:()=>{at(.3,popSnd);at(1.3,popSnd);at(2,popSnd);at(3,rustle);at(3.4,chirp);at(3.05,()=>voice('나무가 셋이면 깊은 숲!'))},
+ 好:()=>{for(let i=0;i<6;i++)at(1+i*.17,stepSnd);at(3,heart);at(3.1,()=>voice('아이 좋아!'))},
+ 男:()=>{for(let i=0;i<3;i++){at(1.6+i*.7,grunt)}at(1.4,()=>voice('영차! 영차!'))},
+ 鳴:()=>{for(let i=0;i<4;i++)at(1.3+i*.45,chirp)},
+ 岩:()=>{at(1.2,()=>noiseSnd(1.3,700,.18,'lowpass'));at(2.6,thud);at(2.7,()=>voice('쿵! 바위다!'))}
 };
 function openAnim(c){
   $('aov').hidden=false;document.body.style.overflow='hidden';
@@ -479,13 +595,13 @@ function playAnim(c){
   const st=$('stage');animRun.forEach(a=>a.cancel());st.innerHTML='';
   mk('rect',{x:0,y:0,width:300,height:300,rx:24,fill:'var(--soft)'},st);
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  animT.forEach(clearTimeout);animT=[];if('speechSynthesis' in window)speechSynthesis.cancel();
+  animT.forEach(clearTimeout);animT=[];animAud.forEach(a=>{try{a.pause()}catch(e){}});animAud=[];if('speechSynthesis' in window)speechSynthesis.cancel();
   const end=ANIM[c.k](st,c);
   if(!reduce){if(ANIMSND[c.k])ANIMSND[c.k]();at(end-.6,()=>voice(c.hun,'ko-KR',.95))}
   animRun=st.getAnimations?st.getAnimations({subtree:true}):document.getAnimations();
   if(reduce)animRun.forEach(a=>{a.currentTime=end*1000});
 }
-function closeAnim(){animT.forEach(clearTimeout);animT=[];if('speechSynthesis' in window)speechSynthesis.cancel();animRun.forEach(a=>a.cancel());animRun=[];$('aov').hidden=true;document.body.style.overflow=''}
+function closeAnim(){animT.forEach(clearTimeout);animT=[];animAud.forEach(a=>{try{a.pause()}catch(e){}});animAud=[];if('speechSynthesis' in window)speechSynthesis.cancel();animRun.forEach(a=>a.cancel());animRun=[];$('aov').hidden=true;document.body.style.overflow=''}
 
 /* ---------- part list + search ---------- */
 function openParts(){$('pov').hidden=false;document.body.style.overflow='hidden';drawParts('')}
