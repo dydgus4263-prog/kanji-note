@@ -162,12 +162,23 @@ main{display:grid;gap:24px;max-width:1240px;margin:0 auto;padding-block:16px 24p
 .guide b.red{color:var(--red)}
 .gtop{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;background:var(--bg);padding-block:6px;z-index:1}
 .loading{padding:40px 0;color:var(--mute)}
+.srch{position:relative;flex:0 1 170px;min-width:0}
+.srch input{width:100%;box-sizing:border-box;height:34px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);padding:0 10px 0 30px;font:inherit;font-size:14px}
+.srch input:focus{outline:2px solid var(--ind);outline-offset:-1px;background:var(--paper)}
+.srch::before{content:'🔍';position:absolute;left:9px;top:50%;transform:translateY(-50%);font-size:13px;opacity:.6;pointer-events:none}
+.sres{position:absolute;top:calc(100% + 4px);left:0;width:min(300px,calc(100vw - 32px));max-height:min(360px,60vh);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px #0003;z-index:20;padding:4px}
+.sres button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:var(--ink);text-align:left;padding:6px 8px;border-radius:8px;font:inherit;font-size:15px}
+.sres button.on,.sres button:hover{background:var(--soft)}
+.sres .k{font-size:24px;width:30px;text-align:center}
+.sres small{margin-left:auto;color:var(--mute);font-size:12px;white-space:nowrap}
+.sres p{margin:8px;color:var(--mute);font-size:14px}
 @media(max-width:760px){header h1{font-size:17px}.tabs button{padding:5px 8px;font-size:13px}.ghost{min-height:40px;padding:0 10px}.quizbtn{min-height:40px;padding:6px 12px}main{padding-block:10px 20px;gap:10px}#list{display:flex;overflow-x:auto;gap:6px;padding-bottom:4px}.list{display:contents}.grp{display:none}.item{flex:0 0 auto;width:auto;flex-direction:column;gap:0;padding:4px 8px}.item>span:nth-child(2){font-size:12px}.item .k{font-size:22px;width:auto}.item .dot{margin:2px auto 0}}
-@media(max-width:520px){header{gap:6px}header h1{margin-right:auto}.lg{display:none}.sm{display:inline}.tabs{order:3;width:100%}.tabs button{flex:1}.play{font-size:0!important;padding:0 6px!important}.play::after{content:'▶';font-size:10px}.kmeta{font-size:12px}.kbox{width:92px}.kbox .big{font-size:62px}.hun{font-size:24px}.top{gap:14px}.story{margin-top:10px;padding:10px 12px;font-size:16px}.rd{gap:12px;margin-top:10px}.rrow{grid-template-columns:minmax(0,1fr);gap:0;padding:2px 0 4px}.rrow .r{font-size:15px}.ex{font-size:13px;flex-direction:column;gap:0}.ex span .jp{font-size:15px}.part{font-size:13px;padding:2px 8px 2px 4px}.part .jp{font-size:20px}.parts{gap:4px}.nav button{min-height:40px;padding:0 12px;font-size:14px}.btns{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){header{gap:6px}header h1{margin-right:auto}.lg{display:none}.sm{display:inline}.tabs{order:3;flex:1 1 auto}.tabs button{flex:1}.srch{order:3;flex:0 1 120px}.play{font-size:0!important;padding:0 6px!important}.play::after{content:'▶';font-size:10px}.kmeta{font-size:12px}.kbox{width:92px}.kbox .big{font-size:62px}.hun{font-size:24px}.top{gap:14px}.story{margin-top:10px;padding:10px 12px;font-size:16px}.rd{gap:12px;margin-top:10px}.rrow{grid-template-columns:minmax(0,1fr);gap:0;padding:2px 0 4px}.rrow .r{font-size:15px}.ex{font-size:13px;flex-direction:column;gap:0}.ex span .jp{font-size:15px}.part{font-size:13px;padding:2px 8px 2px 4px}.part .jp{font-size:20px}.parts{gap:4px}.nav button{min-height:40px;padding:0 12px;font-size:14px}.btns{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 <header>
   <h1>한자 <span>처방전</span></h1>
+  <div class="srch"><input id="sq" type="search" placeholder="한자 찾기 (예: 일)" autocomplete="off" aria-label="한자 검색"><div class="sres" id="sres" hidden></div></div>
   <div class="tabs" id="tabs"></div>
   <button class="ghost" id="guideBtn"><span class="lg">읽기 </span>안내</button>
   <button class="quizbtn" id="quizBtn"><span class="lg" id="qLbl">시험</span><span class="sm">시험</span><b id="dueN">10</b></button>
@@ -630,6 +641,41 @@ $('tabs').addEventListener('click',e=>{if(tipLong){e.stopPropagation();e.prevent
 /* ---------- boot ---------- */
 function fromHash(){const m=location.hash.match(/^#(n5n3|n2|n1)-(\d+)$/);if(m){lv=m[1];part=+m[2];cur=0}if(location.hash==='#guide')openGuide()}
 addEventListener('hashchange',()=>{fromHash();render()});
+
+const KANA=t=>t.replace(/[ァ-ン]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-96));
+function searchK(q){
+  q=q.trim();if(!q)return[];
+  const out=[],qs=q.replace(/\s+/g,''),kana=/^[ぁ-んァ-ンー]+$/.test(qs),kq=KANA(qs);
+  const kj=[...qs].filter(ch=>/[㐀-鿿]/.test(ch));
+  LEVELS.forEach((L,li)=>(DATA[L.id]||[]).forEach((c,idx)=>{
+    let sc=-1;
+    if(kj.length){if(kj.includes(c.k))sc=kj.indexOf(c.k)}
+    else if(kana){const rs=[...(c.on||[]),...(c.kun||[])].map(r=>KANA(r[0]).replace(/[().\-]/g,''));const rf=[...(c.on||[]),...(c.kun||[])].map(r=>KANA(r[0]).split('(')[0].replace(/[.\-]/g,''));
+      if(rf.includes(kq)||rs.includes(kq))sc=0;else if(rs.some(r=>r.startsWith(kq)))sc=2}
+    else{const w=c.hun.split(/\s+/),h=c.hun.replace(/\s+/g,'');
+      if(h===qs)sc=0;else if(w[w.length-1]===qs)sc=1;else if(w.includes(qs))sc=2;else if(h.includes(qs))sc=3}
+    if(sc>=0)out.push({c,l:L.id,idx,sc,li})}));
+  return out.sort((a,b)=>a.sc-b.sc||a.li-b.li||a.idx-b.idx).slice(0,60);
+}
+let sHits=[],sSel=0;
+function drawS(){
+  const q=$('sq').value,box=$('sres');
+  if(!q.trim()){box.hidden=true;return}
+  sHits=searchK(q);sSel=Math.min(sSel,Math.max(0,sHits.length-1));
+  box.innerHTML=sHits.length?sHits.map((h,n)=>'<button data-n="'+n+'" class="'+(n===sSel?'on':'')+'"><span class="k jp">'+h.c.k+'</span><span>'+h.c.hun+'</span><small>'+lvName(h.l)+' · Part '+(Math.floor(h.idx/PER)+1)+'</small></button>').join(''):'<p>찾는 한자가 없어요.</p>';
+  box.hidden=false;
+  box.querySelectorAll('button').forEach(b=>b.onmousedown=e=>{e.preventDefault();pickS(+b.dataset.n)});
+}
+function pickS(n){const h=sHits[n];if(!h)return;$('sq').value='';$('sres').hidden=true;$('sq').blur();go(h.l,Math.floor(h.idx/PER)+1,h.idx%PER)}
+$('sq').addEventListener('input',()=>{sSel=0;drawS()});
+$('sq').addEventListener('focus',drawS);
+$('sq').addEventListener('blur',()=>setTimeout(()=>{$('sres').hidden=true},150));
+$('sq').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){e.preventDefault();pickS(sSel)}
+  else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!sHits.length)return;sSel=(sSel+(e.key==='ArrowDown'?1:-1)+sHits.length)%sHits.length;drawS();const b=$('sres').querySelector('.on');b&&b.scrollIntoView({block:'nearest'})}
+  else if(e.key==='Escape'){$('sq').value='';drawS();$('sq').blur()}
+  e.stopPropagation();
+});
 Promise.all(LEVELS.map(L=>fetch(L.file).then(r=>r.ok?r.json():[]).catch(()=>[]).then(d=>{DATA[L.id]=d}))).then(()=>{
   fromHash();
   if(!(DATA[lv]||[]).length)lv='n5n3';
