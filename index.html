@@ -448,7 +448,17 @@ const ANIM={
   const k=glyph(st,P,[2,3,4,5],'#2e7d32');
   fadeOut(tr,4.5,.6);fadeIn(k,4.6,.6);inkAll(fen,5.5);inkAll(k,5.5);return 6.2}
 };
-let animRun=[];
+let animRun=[],animT=[];
+/* sound cues for story animations: footsteps (noise bursts) and a voice line (device TTS) */
+function at(t,fn){animT.push(setTimeout(fn,t*1000))}
+function stepSnd(){if(S.mute)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+  const n=AC.sampleRate*0.07,buf=AC.createBuffer(1,n,AC.sampleRate),d=buf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);
+  const src=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();src.buffer=buf;f.type='lowpass';f.frequency.value=900;g.gain.value=0.9;src.connect(f).connect(g).connect(AC.destination);src.start()}catch(e){}}
+function voice(txt,lang,rate,pitch){if(S.mute||!('speechSynthesis' in window))return;try{const u=new SpeechSynthesisUtterance(txt);u.lang=lang||'ko-KR';u.rate=rate||1;u.pitch=pitch||1;
+  const vs=speechSynthesis.getVoices(),v=vs.find(x=>x.lang&&x.lang.replace('_','-').toLowerCase().startsWith((lang||'ko-KR').slice(0,2).toLowerCase()));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+const ANIMSND={
+ 休:()=>{for(let i=0;i<8;i++)at(1.05+i*.2,stepSnd);at(3.1,()=>voice('휴우~ 시원하다!','ko-KR',.95,1.15))}
+};
 function openAnim(c){
   $('aov').hidden=false;document.body.style.overflow='hidden';
   $('acap').innerHTML=c.story;$('aTitle').innerHTML='<span class="jp">'+c.k+'</span> '+c.hun;
@@ -458,11 +468,13 @@ function playAnim(c){
   const st=$('stage');animRun.forEach(a=>a.cancel());st.innerHTML='';
   mk('rect',{x:0,y:0,width:300,height:300,rx:24,fill:'var(--soft)'},st);
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  animT.forEach(clearTimeout);animT=[];if('speechSynthesis' in window)speechSynthesis.cancel();
   const end=ANIM[c.k](st,c);
+  if(!reduce){if(ANIMSND[c.k])ANIMSND[c.k]();at(end-.6,()=>voice(c.hun,'ko-KR',.9))}
   animRun=st.getAnimations?st.getAnimations({subtree:true}):document.getAnimations();
   if(reduce)animRun.forEach(a=>{a.currentTime=end*1000});
 }
-function closeAnim(){animRun.forEach(a=>a.cancel());animRun=[];$('aov').hidden=true;document.body.style.overflow=''}
+function closeAnim(){animT.forEach(clearTimeout);animT=[];if('speechSynthesis' in window)speechSynthesis.cancel();animRun.forEach(a=>a.cancel());animRun=[];$('aov').hidden=true;document.body.style.overflow=''}
 
 /* ---------- part list + search ---------- */
 function openParts(){$('pov').hidden=false;document.body.style.overflow='hidden';drawParts('')}
