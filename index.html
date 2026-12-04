@@ -79,6 +79,12 @@ main{display:grid;gap:24px;max-width:1240px;margin:0 auto;padding-block:16px 24p
 .ex span .jp{font-weight:700;font-size:16px}
 .ex span i{font-style:normal;color:var(--mute)}
 .none{color:var(--mute);font-size:14px}
+.exs{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:8px 12px;border:1px solid var(--line);border-radius:12px}
+.exs .lab{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--mute);margin-top:9px}
+.exj{margin:0;font-size:18px;line-height:1.9}
+.exj rt{font-size:10px;color:var(--mute)}
+.exj b.t{color:var(--red)}
+.exk{margin:0;font-size:14px;color:var(--mute)}
 .note{margin-top:12px;background:var(--soft);border-radius:12px;padding:8px 12px;font-size:14px;word-break:keep-all}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
 .nav button{border:1px solid var(--line);background:var(--paper);border-radius:10px;min-height:44px;padding:0 16px;font-weight:700}
@@ -303,6 +309,7 @@ function drawStrokes(c){
   const step=()=>{if(i>=ss.length||!svg.isConnected)return;const p=ss[i];p.style.transition='stroke-dashoffset .45s ease-out';p.style.stroke='var(--red)';p.style.strokeDashoffset=0;setTimeout(()=>p.style.stroke='var(--ink)',450);i++;anim=setTimeout(step,560)};
   step();
 }
+function ruby(t,k){return t.replace(/([\u4e00-\u9fff々〆ヶ]+)\[([^\]]+)\]/g,(m,w,r)=>'<ruby>'+w.split('').map(ch=>ch===k?'<b class="t">'+ch+'</b>':ch).join('')+'<rt>'+r+'</rt></ruby>')}
 function renderPage(){
   const L=list(),c=L[cur];
   if(!c){$('page').innerHTML='<p class="loading">이 레벨은 아직 준비 중이에요.</p>';return}
@@ -312,6 +319,7 @@ function renderPage(){
   '<div class="parts">'+c.parts.map(([p,m])=>'<span class="part"><span class="jp">'+p+'</span>'+m+'</span>').join('<span class="plus">+</span>')+'</div></div></div>'+
   '<p class="story">'+c.story+'</p>'+
   '<div class="rd"><div><h4>음독</h4>'+(c.on.length?readRows(c.on):'<span class="none">자주 쓰는 음독 없음</span>')+'</div><div><h4>훈독</h4>'+(c.kun.length?readRows(c.kun):'<span class="none">상용 훈독 없음</span>')+'</div></div>'+
+  (c.ex?'<div class="exs"><span class="lab">예문</span><div><p class="exj jp">'+ruby(c.ex[0],c.k)+'</p><p class="exk">'+c.ex[1]+'</p></div></div>':'')+
   (c.note?'<div class="note"><b>잠깐!</b> '+c.note+'</div>':'');
   $('kbox').onclick=()=>drawStrokes(c);
   const last=cur>=L.length-1;
