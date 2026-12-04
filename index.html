@@ -81,7 +81,11 @@ main{display:grid;gap:24px;max-width:1240px;margin:0 auto;padding-block:16px 24p
 .none{color:var(--mute);font-size:14px}
 .exs{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:8px 12px;border:1px solid var(--line);border-radius:12px}
 .exs .lab{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--mute);margin-top:9px}
-.exj{margin:0;font-size:18px;line-height:1.9}
+.exj{margin:0;font-size:18px;line-height:1.9;cursor:pointer;border-radius:8px}
+.exj:hover{background:var(--soft)}
+.exj .spk{font-size:14px;margin-left:6px;opacity:.6}
+.exj.on .spk{opacity:1}
+.exj.on{background:color-mix(in srgb,var(--hl) 30%,var(--paper))}
 .exj rt{font-size:10px;color:var(--mute)}
 .exj b.t{color:var(--red)}
 .exk{margin:0;font-size:14px;color:var(--mute)}
@@ -310,6 +314,20 @@ function drawStrokes(c){
   step();
 }
 function ruby(t,k){return t.replace(/([\u4e00-\u9fff々〆ヶ]+)\[([^\]]+)\]/g,(m,w,r)=>'<ruby>'+w.split('').map(ch=>ch===k?'<b class="t">'+ch+'</b>':ch).join('')+'<rt>'+r+'</rt></ruby>')}
+/* read the example aloud: kana version (from the [readings]) so the voice never misreads a kanji */
+let jaVoice=null;
+function pickVoice(){try{const vs=speechSynthesis.getVoices();jaVoice=vs.find(v=>/^ja/i.test(v.lang)&&/google|kyoko|otoya|haruka|nanami/i.test(v.name))||vs.find(v=>/^ja/i.test(v.lang))||null}catch(e){}}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function speak(t,el){
+  if(!('speechSynthesis' in window)){alertTip(el,'이 기기에서는 소리 듣기를 지원하지 않아요.');return}
+  const kana=t.replace(/[\u4e00-\u9fff々〆ヶ]+\[([^\]]+)\]/g,'$1');
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(kana);u.lang='ja-JP';if(jaVoice)u.voice=jaVoice;u.rate=0.9;
+  el.classList.add('on');u.onend=u.onerror=()=>el.classList.remove('on');
+  speechSynthesis.speak(u);
+  if(!jaVoice)setTimeout(()=>{pickVoice();if(!jaVoice&&!speechSynthesis.speaking)alertTip(el,'일본어 음성이 없어요. 휴대폰 설정에서 일본어 음성(TTS)을 설치하면 들을 수 있어요.')},1200);
+}
+function alertTip(el,msg){const n=document.createElement('p');n.className='exk';n.style.color='var(--red)';n.textContent=msg;el.parentNode.appendChild(n);setTimeout(()=>n.remove(),4000)}
 function renderPage(){
   const L=list(),c=L[cur];
   if(!c){$('page').innerHTML='<p class="loading">이 레벨은 아직 준비 중이에요.</p>';return}
@@ -319,9 +337,10 @@ function renderPage(){
   '<div class="parts">'+c.parts.map(([p,m])=>'<span class="part"><span class="jp">'+p+'</span>'+m+'</span>').join('<span class="plus">+</span>')+'</div></div></div>'+
   '<p class="story">'+c.story+'</p>'+
   '<div class="rd"><div><h4>음독</h4>'+(c.on.length?readRows(c.on):'<span class="none">자주 쓰는 음독 없음</span>')+'</div><div><h4>훈독</h4>'+(c.kun.length?readRows(c.kun):'<span class="none">상용 훈독 없음</span>')+'</div></div>'+
-  (c.ex?'<div class="exs"><span class="lab">예문</span><div><p class="exj jp">'+ruby(c.ex[0],c.k)+'</p><p class="exk">'+c.ex[1]+'</p></div></div>':'')+
+  (c.ex?'<div class="exs"><span class="lab">예문</span><div><p class="exj jp" id="exj" role="button" tabindex="0" title="눌러서 듣기">'+ruby(c.ex[0],c.k)+'<span class="spk" aria-hidden="true">🔈</span></p><p class="exk">'+c.ex[1]+'</p></div></div>':'')+
   (c.note?'<div class="note"><b>잠깐!</b> '+c.note+'</div>':'');
   $('kbox').onclick=()=>drawStrokes(c);
+  if(c.ex){const ej=$('exj');ej.onclick=()=>speak(c.ex[0],ej);ej.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();speak(c.ex[0],ej)}}}
   const last=cur>=L.length-1;
   $('prev').disabled=cur===0&&part===1;
   $('prev').textContent=cur===0?'← 이전 파트':'← 이전 한자';
