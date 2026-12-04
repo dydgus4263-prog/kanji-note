@@ -120,6 +120,19 @@ main{display:grid;gap:24px;max-width:1240px;margin:0 auto;padding-block:16px 24p
 .pcard .ks{display:block;font-size:20px;letter-spacing:.06em;line-height:1.4}
 .pcard .ks em{font-style:normal;background:var(--hl);border-radius:4px}
 .lvh{font-size:15px;color:var(--mute);margin:18px 0 8px}
+.rq{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.rq button{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:6px 12px;font-size:13px;min-height:34px}
+.rq button.all{background:var(--ind);border-color:var(--ind);color:#fff;font-weight:700}
+.rq button small{color:var(--ok);margin-left:4px;font-weight:700}
+.rq button.all small{color:#fff}
+.pick{display:grid;gap:10px;margin-top:18px}
+.qhead .snd{min-width:44px;padding:0 8px;font-size:18px}
+.lvtip{position:fixed;z-index:50;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;border:0;background:var(--red);color:#fff;font-weight:900;font-size:16px;line-height:26px;padding:0;box-shadow:0 3px 10px rgba(0,0,0,.2);animation:pop .18s ease-out}
+.lvbub{position:fixed;z-index:51;max-width:min(320px,calc(100vw - 32px));background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.6;box-shadow:0 10px 30px rgba(0,0,0,.18);animation:bub .18s ease-out}
+.lvbub b{display:block;font-size:16px;margin-bottom:4px}
+@keyframes pop{from{opacity:0;transform:translateX(-50%) scale(.8)}to{opacity:1;transform:translateX(-50%) scale(1)}}
+@keyframes bub{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.tabs button{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .guide{max-width:760px;margin:0 auto;font-size:16px;line-height:1.75;word-break:keep-all}
 .guide h2{font-size:clamp(26px,4vw,34px);letter-spacing:-.02em;margin:6px 0 4px}
 .guide h3{font-size:20px;margin:28px 0 6px;letter-spacing:-.01em}
@@ -317,16 +330,22 @@ function openParts(){$('pov').hidden=false;document.body.style.overflow='hidden'
 function closeParts(){$('pov').hidden=true;document.body.style.overflow=''}
 function drawParts(q){
   const box=$('plist');
-  if(!box.querySelector('input')){box.innerHTML='<div class="phead"><h2>파트 목록</h2><input id="pq" placeholder="한자나 뜻으로 찾기 (예: 눈, 目)" autocomplete="off"><button class="close" id="pClose">닫기</button></div><div id="pbody"></div>';
+  if(!box.querySelector('input')){box.innerHTML='<div class="phead"><h2>파트 목록 · 범위 시험</h2><input id="pq" placeholder="한자나 뜻으로 찾기 (예: 눈, 目)" autocomplete="off"><button class="close" id="pClose">닫기</button></div><div id="pbody"></div>';
     $('pq').oninput=e=>drawParts(e.target.value.trim());$('pClose').onclick=closeParts}
   let html='';
   LEVELS.forEach(L=>{const d=DATA[L.id]||[];if(!d.length)return;let cards='';
     for(let i=0;i<d.length;i+=PER){const p=i/PER+1,ch=d.slice(i,i+PER);
       const hit=q?ch.filter(c=>c.k===q||c.hun.includes(q)||c.sub.includes(q)):[];if(q&&!hit.length)continue;
       cards+='<button class="pcard'+(L.id===lv&&p===part?' on':'')+'" data-l="'+L.id+'" data-p="'+p+'" data-i="'+(hit.length?ch.indexOf(hit[0]):0)+'"><b>Part '+p+(S.passed[pkey(L.id,p)]?'<small>✓ 통과</small>':'')+'</b><span class="ks jp">'+ch.map(c=>hit.includes(c)?'<em>'+c.k+'</em>':c.k).join('')+'</span></button>'}
-    if(cards)html+='<p class="lvh">'+L.name+' · '+d.length+'자</p><div class="pgrid">'+cards+'</div>'});
+    let rq='';
+    if(!q){const np=Math.ceil(d.length/PER);
+      rq='<div class="rq"><button class="all" data-l="'+L.id+'" data-a="1" data-b="'+np+'">'+L.name+' 전체 시험'+(S.passed[rkey(L.id,1,np)]?'<small>✓</small>':'')+'</button>';
+      for(let a=1;a<=np;a+=10){const b=Math.min(a+9,np);if(b===a&&np>1&&a!==1)continue;rq+='<button data-l="'+L.id+'" data-a="'+a+'" data-b="'+b+'">Part '+a+'~'+b+(S.passed[rkey(L.id,a,b)]?'<small>✓</small>':'')+'</button>'}
+      rq+='</div>'}
+    if(cards)html+='<p class="lvh">'+L.name+' · '+d.length+'자</p>'+rq+'<div class="pgrid">'+cards+'</div>'});
   $('pbody').innerHTML=html||'<p class="loading">찾는 한자가 없어요.</p>';
   $('pbody').querySelectorAll('.pcard').forEach(b=>b.onclick=()=>{closeParts();go(b.dataset.l,+b.dataset.p,+b.dataset.i)});
+  $('pbody').querySelectorAll('.rq button').forEach(b=>b.onclick=()=>{closeParts();pickRange(b.dataset.l,+b.dataset.a,+b.dataset.b)});
 }
 
 /* ---------- guide ---------- */
@@ -339,7 +358,7 @@ let Q=null;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const mainReading=c=>{const r=c.kun[0]||c.on[0];return r?r[0]:null};
 function makeQ(c){
-  const pool=list().length>=4?list():DATA[lv];
+  const pool=(Q&&Q.pool&&Q.pool.length>=4)?Q.pool:(list().length>=4?list():DATA[lv]);
   let t=['hun','read','kanji'][Math.floor(Math.random()*3)];
   if(t==='read'&&!mainReading(c))t='hun';
   const others=shuffle(pool.filter(x=>x.k!==c.k&&x.hun!==c.hun)).slice(0,3);
@@ -347,28 +366,67 @@ function makeQ(c){
   if(t==='read'){const r=mainReading(c);const rs=[...new Set(pool.filter(x=>x.k!==c.k).map(mainReading).filter(Boolean))].filter(x=>x!==r);return{ask:'이 한자를 일본어로 읽으면?',q:c.k,qjp:true,ans:r,opts:shuffle([r,...shuffle(rs).slice(0,3)]),cls:'jp'}}
   return{ask:'뜻과 음에 맞는 한자는?',q:c.hun,qjp:false,ans:c.k,opts:shuffle([c.k,...others.map(o=>o.k)]),cls:'jpo'};
 }
+const rkey=(l,a,b)=>l+'-r'+a+'-'+b;
+const lvName=l=>(LEVELS.find(L=>L.id===l)||{}).name||l;
+function rangeKanji(l,a,b){return (DATA[l]||[]).slice((a-1)*PER,b*PER)}
+function rangeLabel(l,a,b){const np=Math.ceil((DATA[l]||[]).length/PER);return a===1&&b===np?lvName(l)+' 전체':lvName(l)+' Part '+a+'~'+b}
 function startQuiz(){
   const L=list();if(!L.length)return;
-  Q={lv,part,queue:shuffle(L.slice()).map(c=>({c,miss:false})),total:L.length,cleared:0,first:0,wrong:new Set(),answered:false};
+  Q={type:'part',lv,part,label:'Part '+part,pool:L,queue:shuffle(L.slice()).map(c=>({c,miss:false})),total:L.length,cleared:0,first:0,wrong:new Set(),answered:false};
   $('ov').hidden=false;document.body.style.overflow='hidden';showQ();
 }
+function pickRange(l,a,b){
+  const K=rangeKanji(l,a,b);if(!K.length)return;
+  const label=rangeLabel(l,a,b);
+  $('ov').hidden=false;document.body.style.overflow='hidden';
+  const ns=[20,50].filter(n=>n<K.length);
+  $('quiz').innerHTML='<div class="qhead"><b>'+label+' 시험</b><div class="meter"></div><button id="qx">닫기</button></div><div class="qcard done"><p class="ask">'+label+' · '+K.length+'자</p><h2>몇 문제 풀까요?</h2><p>틀린 한자는 맞힐 때까지 조금 뒤에 다시 나와요.'+(K.length>100?'<br>전체 시험은 시간이 꽤 걸려요. 처음엔 20문제부터 추천해요.':'')+'</p><div class="pick">'+
+    ns.map(n=>'<button class="next alt" data-n="'+n+'">랜덤 '+n+'문제</button>').join('')+'<button class="next" data-n="'+K.length+'">전체 '+K.length+'문제</button></div></div>';
+  $('qx').onclick=closeQuiz;
+  $('quiz').querySelectorAll('.pick button').forEach(x=>x.onclick=()=>startRange(l,a,b,+x.dataset.n));
+}
+function startRange(l,a,b,n){
+  const K=rangeKanji(l,a,b),pick=shuffle(K.slice()).slice(0,n);
+  Q={type:'range',lv:l,a,b,n,all:n>=K.length,label:rangeLabel(l,a,b),pool:K,queue:pick.map(c=>({c,miss:false})),total:pick.length,cleared:0,first:0,wrong:new Set(),answered:false};
+  $('ov').hidden=false;document.body.style.overflow='hidden';showQ();
+}
+/* sounds: ding-dong for right, short buzz for wrong */
+let AC=null;
+function tone(f,t0,dur,type,vol){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+0.015);g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);o.connect(g).connect(AC.destination);o.start(t0);o.stop(t0+dur+0.05)}
+function sfx(ok){
+  if(S.mute)return;
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const t=AC.currentTime+0.01;
+    if(ok){tone(1318.5,t,0.45,'sine',0.28);tone(2637,t,0.25,'sine',0.05);tone(1046.5,t+0.17,0.7,'sine',0.28);tone(2093,t+0.17,0.35,'sine',0.05)}
+    else{tone(196,t,0.32,'square',0.09);tone(185,t,0.32,'sawtooth',0.05)}
+  }catch(e){}
+}
 function closeQuiz(){$('ov').hidden=true;document.body.style.overflow='';render()}
-function head(){return '<div class="qhead"><b>Part '+Q.part+'</b><div class="meter"><i style="width:'+(Q.cleared/Q.total*100)+'%"></i></div><span>'+Q.cleared+' / '+Q.total+'</span><button id="qx">닫기</button></div>'}
+function head(){return '<div class="qhead"><b>'+Q.label+'</b><div class="meter"><i style="width:'+(Q.cleared/Q.total*100)+'%"></i></div><span>'+Q.cleared+' / '+Q.total+'</span><button class="snd" id="qs" aria-label="효과음 켜기/끄기">'+(S.mute?'🔇':'🔊')+'</button><button id="qx">닫기</button></div>'}
+function bindHead(){$('qx').onclick=closeQuiz;$('qs').onclick=()=>{S.mute=!S.mute;save();$('qs').textContent=S.mute?'🔇':'🔊'}}
 function showQ(){
   const box=$('quiz');
+  if(!Q.queue.length&&Q.type==='range'){
+    if(Q.all){S.passed[rkey(Q.lv,Q.a,Q.b)]=today();save()}
+    box.innerHTML=head()+'<div class="qcard done"><p class="ask">'+Q.label+(Q.all?' 시험 통과':' 랜덤 '+Q.total+'문제')+'</p><h2>'+Q.total+'문제 모두 맞혔어요!</h2>'+
+    '<div class="sum"><div><b>'+Q.first+'</b>한 번에 맞힘</div><div><b>'+Q.wrong.size+'</b>다시 풀어서 맞힘</div></div>'+
+    (Q.wrong.size?'<p>헷갈렸던 한자: <span class="jp" style="font-size:22px">'+[...Q.wrong].join(' ')+'</span></p>':'')+
+    '<div class="btns"><button class="next alt" id="qre">다시 시험 보기</button><button class="next" id="qgo">책으로 돌아가기</button></div></div>';
+    bindHead();const R=Q;$('qre').onclick=()=>startRange(R.lv,R.a,R.b,R.n);$('qgo').onclick=closeQuiz;return}
   if(!Q.queue.length){
     S.passed[pkey(Q.lv,Q.part)]=today();save();
     const hasNext=Q.part<parts().length;
     box.innerHTML=head()+'<div class="qcard done"><p class="ask">Part '+Q.part+' 통과</p><h2>'+Q.total+'자 모두 맞혔어요!</h2>'+
     '<div class="sum"><div><b>'+Q.first+'</b>한 번에 맞힘</div><div><b>'+Q.wrong.size+'</b>다시 풀어서 맞힘</div></div>'+
     (Q.wrong.size?'<p>헷갈렸던 한자: <span class="jp" style="font-size:22px">'+[...Q.wrong].join(' ')+'</span></p>':'')+
+    (Q.part%10===0?'<button class="next alt" id="qrg" style="width:100%;margin-top:10px">Part '+(Q.part-9)+'~'+Q.part+' 묶음 시험 보기</button>':'')+
     '<div class="btns"><button class="next alt" id="qre">다시 시험 보기</button><button class="next" id="qgo">'+(hasNext?'Part '+(Q.part+1)+' 공부하기':'책으로 돌아가기')+'</button></div></div>';
-    $('qx').onclick=closeQuiz;$('qre').onclick=startQuiz;
+    if(Q.part%10===0){const P=Q.part,L=Q.lv;$('qrg').onclick=()=>pickRange(L,P-9,P)}
+    bindHead();$('qre').onclick=startQuiz;
     $('qgo').onclick=()=>{closeQuiz();if(hasNext)go(Q.lv,Q.part+1)};return}
   const item=Q.queue[0];const q=item.q||(item.q=makeQ(item.c));Q.answered=false;
   box.innerHTML=head()+'<div class="qcard"><p class="ask">'+q.ask+(item.miss?' · 다시 도전':'')+'</p><div class="q '+(q.qjp?'jp':'txt')+'">'+q.q+'</div>'+
     '<div class="opts">'+q.opts.map(o=>'<button class="'+(q.cls||'')+'">'+o+'</button>').join('')+'</div><div id="fbx"></div></div>';
-  $('qx').onclick=closeQuiz;
+  bindHead();
   box.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>answer(b,q,item));
 }
 function answer(b,q,item){
@@ -376,6 +434,7 @@ function answer(b,q,item){
   const ok=b.textContent===q.ans,c=item.c;
   $('quiz').querySelectorAll('.opts button').forEach(x=>{if(x.textContent===q.ans)x.classList.add('right')});
   if(!ok)b.classList.add('wrong');
+  sfx(ok);
   Q.queue.shift();
   if(ok){Q.cleared++;if(!item.miss)Q.first++}
   else{item.miss=true;item.q=null;Q.wrong.add(c.k);Q.queue.splice(Math.min(3,Q.queue.length),0,item)}
@@ -384,6 +443,37 @@ function answer(b,q,item){
   $('qn').onclick=showQ;$('qn').focus();
 }
 $('quizBtn').onclick=startQuiz;
+
+/* ---------- level tips: hover (or long-press) a tab, then tap the ! ---------- */
+const LVTIP={
+  n2:'<b>N2가 생각보다 적죠?</b>N2까지는 이 정도만 외우면 합격할 수 있어요. 일상 대화도 이 정도만 공부하면 충분해요.',
+  n1:'<b>N1은 갑자기 양이 너무 많죠?</b>N1에는 일본 사람들도 어려워하는 한자가 많아요. 부담 갖지 말고 자주 보이는 것부터 천천히 가요.'
+};
+let tipT=null,tipHide=null,tipBtn=null,tipLong=false;
+function tipClear(){clearTimeout(tipT);clearTimeout(tipHide);document.querySelectorAll('.lvtip,.lvbub').forEach(e=>e.remove());tipBtn=null}
+function tipShow(btn){
+  tipClear();tipBtn=btn;const r=btn.getBoundingClientRect();
+  const t=document.createElement('button');t.className='lvtip';t.textContent='!';t.setAttribute('aria-label',btn.textContent+' 안내 보기');
+  t.style.left=(r.left+r.width/2)+'px';t.style.top=(r.bottom+6)+'px';document.body.appendChild(t);
+  t.onmouseenter=()=>clearTimeout(tipHide);t.onmouseleave=()=>{tipHide=setTimeout(()=>{if(!document.querySelector('.lvbub'))tipClear()},500)};
+  t.onclick=e=>{e.stopPropagation();bubShow(btn,r)};
+}
+function bubShow(btn,r){
+  document.querySelectorAll('.lvbub').forEach(e=>e.remove());
+  const b=document.createElement('div');b.className='lvbub';b.innerHTML=LVTIP[btn.dataset.l];document.body.appendChild(b);
+  const w=b.offsetWidth,x=Math.max(16,Math.min(r.left+r.width/2-w/2,innerWidth-16-w));
+  b.style.left=x+'px';b.style.top=(r.bottom+38)+'px';b.onclick=e=>e.stopPropagation();
+}
+document.addEventListener('click',()=>{if(document.querySelector('.lvbub'))tipClear()});
+addEventListener('scroll',()=>{if(document.querySelector('.lvtip'))tipClear()},{passive:true});
+addEventListener('resize',tipClear);
+$('tabs').addEventListener('mouseover',e=>{const b=e.target.closest('button[data-l]');if(!b||!LVTIP[b.dataset.l]||b===tipBtn)return;clearTimeout(tipT);clearTimeout(tipHide);tipT=setTimeout(()=>tipShow(b),700)});
+$('tabs').addEventListener('mouseout',e=>{const b=e.target.closest('button[data-l]');if(!b||b.contains(e.relatedTarget))return;clearTimeout(tipT);if(b===tipBtn)tipHide=setTimeout(()=>{if(!document.querySelector('.lvbub'))tipClear()},500)});
+$('tabs').addEventListener('touchstart',e=>{const b=e.target.closest('button[data-l]');tipLong=false;if(!b||!LVTIP[b.dataset.l])return;clearTimeout(tipT);tipT=setTimeout(()=>{tipLong=true;tipShow(b)},550)},{passive:true});
+$('tabs').addEventListener('touchend',()=>clearTimeout(tipT));
+$('tabs').addEventListener('touchmove',()=>clearTimeout(tipT),{passive:true});
+$('tabs').addEventListener('contextmenu',e=>{if(e.target.closest('button[data-l]'))e.preventDefault()});
+$('tabs').addEventListener('click',e=>{if(tipLong){e.stopPropagation();e.preventDefault();tipLong=false}},true);
 
 /* ---------- boot ---------- */
 function fromHash(){const m=location.hash.match(/^#(n5n3|n2|n1)-(\d+)$/);if(m){lv=m[1];part=+m[2];cur=0}if(location.hash==='#guide')openGuide()}
