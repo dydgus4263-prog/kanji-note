@@ -1,7 +1,7 @@
 {
  "id": "./",
- "name": "상용한자 노트",
- "short_name": "한자노트",
+ "name": "쏙쏙 들어오는 일본어 상용한자",
+ "short_name": "쏙쏙 상용한자",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
