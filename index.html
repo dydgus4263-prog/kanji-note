@@ -407,7 +407,159 @@ function treeG(par,cx,base,s){const g=mk('g',{},par),T=mk('g',{},g);g.style.tran
   T.style.transformOrigin='0 0';T.style.transform='scale(0)';g.T=T;return g}
 function grow(g,t){A(g.T,[{transform:'scale(0)'},{transform:'scale(1.12)',offset:.75},{transform:'scale(1)'}],t,.8,{easing:'ease-out'})}
 function sway(gs,t){gs.forEach((g,i)=>A(g.T,[{transform:'rotate(0)'},{transform:'rotate(4deg)'},{transform:'rotate(-4deg)'},{transform:'rotate(0)'}],t+i*.08,.9,{fill:'none'}))}
+/* scene helpers: piece = movable part strokes, drawS = strokes drawn in order, badge = number bubble, emo = emoji prop, man = stick figure */
+function piece(par,P,ids,col){const o=mk('g',{opacity:0},par);mk('g',{transform:'translate('+KX+' '+KX+') scale('+KS+')'},o);
+  ids.forEach(i=>mk('path',{d:P[i],fill:'none',stroke:col,'stroke-width':4.5,'stroke-linecap':'round','stroke-linejoin':'round'},o.firstChild));return o}
+function slide(o,dx,dy,t,d,ea){o.style.transform='translate('+dx+'px,'+dy+'px)';A(o,[{opacity:1,transform:'translate('+dx+'px,'+dy+'px)'},{opacity:1,transform:'translate(0,0)'}],t,d,{easing:ea||'ease-out'})}
+function drawK(par,P,ids,col,t,per){const g=mk('g',{transform:'translate('+KX+' '+KX+') scale('+KS+')'},par);
+  ids.forEach((i,n)=>{const p=mk('path',{d:P[i],fill:'none',stroke:col,'stroke-width':4.5,'stroke-linecap':'round','stroke-linejoin':'round',pathLength:1,opacity:0},g);p.style.strokeDasharray='1';p.style.strokeDashoffset='1';
+    A(p,[{strokeDashoffset:1,opacity:1},{strokeDashoffset:0,opacity:1}],t+n*per,per*.9,{easing:'ease-out'})});return g}
+function badge(par,x,y,txt,t,col){const g=mk('g',{opacity:0},par),I=mk('g',{},g);g.style.transform='translate('+x+'px,'+y+'px)';
+  mk('circle',{r:14,fill:col},I);const tx=mk('text',{'text-anchor':'middle','dominant-baseline':'central','font-size':15,'font-weight':900,fill:'#fff',y:1},I);tx.textContent=txt;
+  A(g,[{opacity:0},{opacity:1}],t,.15);A(I,[{transform:'scale(.3)'},{transform:'scale(1.3)',offset:.6},{transform:'scale(1)'}],t,.35);at2(t,popSnd);BAD.push(g);return g}
+let BAD=[];function clearB(t){BAD.forEach(g=>A(g,[{opacity:1},{opacity:0}],t,.3));BAD=[]}
+function emo(par,x,y,e,sz,t,d){const tx=mk('text',{'text-anchor':'middle','dominant-baseline':'central','font-size':sz,opacity:0,'font-family':'"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'},par);tx.textContent=e;
+  tx.style.transform='translate('+x+'px,'+y+'px)';A(tx,[{opacity:0,transform:'translate('+x+'px,'+y+'px) scale(.3)'},{opacity:1,transform:'translate('+x+'px,'+y+'px) scale(1.15)',offset:.7},{opacity:1,transform:'translate('+x+'px,'+y+'px) scale(1)'}],t,d||.4);return tx}
+function man(par,x,y,s){const g=mk('g',{opacity:0},par),M=mk('g',{},g);g.style.transform='translate('+x+'px,'+y+'px) scale('+(s||1)+')';
+  mk('circle',{cx:0,cy:-78,r:13,fill:'#fff',stroke:'#2d3d9a','stroke-width':4},M);
+  mk('path',{d:'M0 -65 L0 -25 M0 -55 L-16 -38 M0 -55 L14 -40 M0 -25 L-12 0 M0 -25 L12 0',stroke:'#2d3d9a','stroke-width':5,'stroke-linecap':'round',fill:'none'},M);return {g,M}}
+function at2(t,f){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)at(t,f)}
+const thud0=()=>{sweep(160,60,.25,'sine',.35)};
+const chime=()=>{sweep(1046,1568,.25,'triangle',.15);sweep(1318,1976,.3,'triangle',.12,.12)};
+function counter(par,x,y,a,b,t,d,col){const tx=mk('text',{x,y,'text-anchor':'middle','dominant-baseline':'central','font-size':56,'font-weight':900,fill:col,opacity:0},par);tx.textContent=a;fadeIn(tx,t,.2);
+  const N=14;for(let i=1;i<=N;i++)at(t+d*i/N,()=>{tx.textContent=Math.round(a+(b-a)*Math.pow(i/N,2))});at2(t+d,popSnd);return tx}
 const ANIM={
+ 百(st,c){
+  const P=c.kvg,pap=mk('rect',{x:60,y:40,width:180,height:220,rx:8,fill:'#fff',stroke:'#bdbdbd','stroke-width':3,opacity:0},st);fadeIn(pap,.1,.4);
+  say(st,150,26,'하얀(白) 종이에',.3,1.1,'#7f8c8d');
+  const a=drawK(st,P,[0],'#e67e22',1.2,.5);say(st,150,26,'맨 위에 한 줄(一)',1.3,1,'#e67e22');
+  const n=counter(st,150,170,1,100,2.3,1.6,'#2d3d9a');say(st,150,26,'세다 보면 어느새…',2.3,1.5,'#2d3d9a');
+  say(st,150,26,'백!',4.0,1,'var(--red)');fadeOut(n,4.6,.3);fadeOut(pap,4.6,.4);
+  const b=drawK(st,P,[1,2,3,4,5],'#7f8c8d',4.7,.22);inkAll(a,6.0);inkAll(b,6.0);return 6.7},
+ 千(st,c){
+  const P=c.kvg,a=drawK(st,P,[1,2],'#2e86de',.3,.5);say(st,150,26,'열(十) 위에',.4,1.1,'#2e86de');
+  const b=piece(st,P,[0],'#e67e22');slide(b,0,-150,1.5,.5,'ease-in');at2(2.0,thud0);say(st,150,26,'삐침(丿) 하나를 얹으면',1.6,1.2,'#e67e22');
+  say(st,150,276,'10 × 100 = 1000',2.9,1.6,'#2d3d9a');say(st,150,26,'열이 백 번 모여 천!',3.1,1.3,'var(--red)');
+  inkAll(a,4.6);inkAll(b,4.6);return 5.3},
+ 万(st,c){
+  const P=c.kvg,a=drawK(st,P,[0],'#27ae60',.3,.5);say(st,150,26,'한 줄(一)로 묶은 돈 꾸러미',.4,1.3,'#27ae60');
+  const bills=[];for(let i=0;i<4;i++)bills.push(emo(st,110+i*27,kp(0,20)[1]+30,'💴',30,.6+i*.15,.3));
+  const b=drawK(st,P,[1,2],'#e67e22',1.8,.5);say(st,150,26,'굽은 팔(勹)로 끌어안으니',1.9,1.2,'#e67e22');
+  const more=[];for(let i=0;i<12;i++){const x=40+((i*53)%220),y=60+((i*71)%200);more.push(emo(st,x,y,i%2?'💴':'💰',24,3.1+i*.06,.25))}at2(3.1,chime);
+  say(st,150,26,'셀 수 없이 많은 만!',3.2,1.2,'var(--red)');bills.concat(more).forEach(e=>fadeOut(e,4.5,.3));
+  inkAll(a,4.7);inkAll(b,4.7);return 5.4},
+ 円(st,c){
+  const P=c.kvg,a=drawK(st,P,[0,1],'#2e86de',.3,.5);say(st,150,26,'은행 창구(冂)',.4,1.1,'#2e86de');
+  const coins=[];for(let i=0;i<5;i++){const e=emo(st,150,kp(0,92)[1]-i*16,'🪙',34,1.4+i*.2,.25);coins.push(e);at2(1.4+i*.2,()=>sweep(2400,2600,.06,'square',.06))}
+  say(st,150,26,'동전이 동그랗게 쌓이니',1.5,1.3,'#b7950b');
+  coins.forEach(e=>fadeOut(e,3.0,.3));const b=drawK(st,P,[2,3],'#b7950b',3.1,.4);
+  say(st,150,26,'둥글 원, 일본 돈 엔(¥)!',3.2,1.3,'var(--red)');inkAll(a,4.6);inkAll(b,4.6);return 5.3},
+ 日(st,c){
+  const P=c.kvg,fr=drawK(st,P,[0,1,3],'#2e86de',.2,.45);say(st,150,24,'네모난 창문',.3,1.1,'#2e86de');
+  const sun=emo(st,150,320,'☀️',90,1.3,.2);A(sun,[{transform:'translate(150px,320px)'},{transform:'translate(150px,150px)'}],1.3,1.1,{easing:'ease-out'});
+  say(st,150,24,'창 너머로 해가 꽉 차게',1.4,1.4,'#e67e22');
+  fadeOut(sun,3.0,.4);const bar=drawK(st,P,[2],'#e67e22',3.0,.4);say(st,150,24,'해가 뜨고 지면 하루, 날!',3.2,1.3,'var(--red)');
+  inkAll(fr,4.6);inkAll(bar,4.6);return 5.3},
+ 月(st,c){
+  const P=c.kvg,sky=mk('rect',{x:0,y:0,width:300,height:300,rx:24,fill:'#2b2f63',opacity:0},st);fadeIn(sky,.1,.5);
+  for(let i=0;i<7;i++)emo(st,30+((i*97)%240),30+((i*61)%240),'✦',12,.5+i*.1,.3).setAttribute('fill','#fff');
+  const m=emo(st,150,150,'🌙',130,.6,.5);say(st,150,24,'밤하늘의 초승달',.8,1.3,'#7a6400');
+  fadeOut(m,2.3,.4);const g=drawK(st,P,[0,1,2,3],'#ffd54f',2.4,.35);say(st,150,24,'그림자 두 줄 넣으면 달!',3.0,1.3,'#c9a400');
+  A(sky,[{opacity:1},{opacity:0}],4.4,.5);inkAll(g,4.6);return 5.3},
+ 火(st,c){
+  const P=c.kvg,f=emo(st,150,160,'🔥',120,.2,.5);say(st,150,26,'가운데 큰 불꽃',.4,1.2,'#e67e22');
+  A(f,[{transform:'translate(150px,160px) scale(1)'},{transform:'translate(150px,160px) scale(1.08,.94)'},{transform:'translate(150px,160px) scale(1)'}],.8,.35,{iterations:5,fill:'none'});
+  for(let i=0;i<6;i++){const sx=i%2?1:-1,d=mk('circle',{r:6,fill:'#ff7043',opacity:0},st);
+    A(d,[{opacity:1,transform:'translate(150px,170px)'},{opacity:1,transform:'translate('+(150+sx*70)+'px,'+(120+(i%3)*10)+'px)'},{opacity:0,transform:'translate('+(150+sx*95)+'px,'+(150+(i%3)*10)+'px)'}],1.4+i*.2,.7)}
+  at2(1.4,()=>noiseSnd(1.2,1200,.2,'bandpass',.5));say(st,150,26,'양옆으로 불똥이 튀니',1.6,1.2,'#e67e22');
+  fadeOut(f,3.0,.4);const g=drawK(st,P,[0,1,2,3],'#e74c3c',3.0,.35);say(st,150,26,'불!',3.3,1,'var(--red)');inkAll(g,4.8);return 5.5},
+ 水(st,c){
+  const P=c.kvg,a=drawK(st,P,[0],'#2e86de',.3,.8);say(st,150,26,'가운데 굵은 물줄기',.4,1.3,'#2e86de');
+  for(let i=0;i<8;i++){const sx=i%2?1:-1,d=emo(st,150,150,'💧',22,1.4+i*.15,.2);
+    A(d,[{transform:'translate(150px,150px)'},{transform:'translate('+(150+sx*(60+i*6))+'px,'+(90+i*8)+'px)'},{transform:'translate('+(150+sx*(85+i*6))+'px,'+(230)+'px)',opacity:0}],1.4+i*.15,.8,{easing:'ease-out'})}
+  at2(1.4,()=>noiseSnd(1.4,3000,.18,'highpass',.4));say(st,150,26,'양옆으로 물방울이 튀며 흐르니',1.6,1.4,'#2e86de');
+  const b=drawK(st,P,[1,2,3],'#5dade2',3.1,.35);say(st,150,26,'물!',3.4,1,'var(--red)');inkAll(a,4.6);inkAll(b,4.6);return 5.3},
+ 木(st,c){
+  const P=c.kvg,gr=mk('rect',{x:20,y:kp(0,52)[1],width:260,height:5,rx:2,fill:'#a3c98a',opacity:0},st);fadeIn(gr,.1,.3);
+  const t=treeG(st,150,kp(0,52)[1],.9);grow(t,.3);at2(.3,popSnd);say(st,150,24,'곧게 선 줄기와 가지',.5,1.3,'#2e7d32');
+  const roots=mk('path',{d:'M150 '+kp(0,52)[1]+' q-20 30 -60 55 M150 '+kp(0,52)[1]+' q20 30 60 55 M150 '+kp(0,52)[1]+' v40',stroke:'#8b5a2b','stroke-width':6,fill:'none','stroke-linecap':'round',pathLength:1,opacity:0},st);
+  roots.style.strokeDasharray='1';A(roots,[{strokeDashoffset:1,opacity:1},{strokeDashoffset:0,opacity:1}],1.7,.7);say(st,150,24,'땅 아래로 두 갈래 뿌리',1.8,1.2,'#8b5a2b');
+  sway([t],2.6);fadeOut(t,3.2,.4);fadeOut(roots,3.2,.4);fadeOut(gr,3.2,.4);
+  const g=drawK(st,P,[0,1,2,3],'#27ae60',3.3,.35);say(st,150,24,'그대로 나무 한 그루!',3.5,1.2,'var(--red)');inkAll(g,5.0);return 5.7},
+ 金(st,c){
+  const P=c.kvg,soil=mk('rect',{x:40,y:kp(0,50)[1],width:220,height:150,rx:10,fill:'#d7b98e',opacity:0},st);fadeIn(soil,.1,.4);
+  const a=drawK(st,P,[0,1],'#2e86de',.3,.5);say(st,150,24,'지붕(人) 아래',.4,1,'#2e86de');
+  const b=drawK(st,P,[2,3,4,7],'#8b5a2b',1.4,.3);say(st,150,24,'깊은 땅(土) 속에',1.5,1.1,'#8b5a2b');
+  const d=drawK(st,P,[5,6],'#f1c40f',2.7,.3);const sp=[];[[22,62],[86,60]].forEach(([x,y])=>{const[X,Y]=kp(x,y);sp.push(emo(st,X,Y-10,'✨',30,2.8,.3))});at2(2.8,chime);
+  say(st,150,24,'반짝이는 알갱이(丷)',2.8,1.2,'#b7950b');fadeOut(soil,4.0,.4);sp.forEach(e=>fadeOut(e,4.0,.3));
+  const bag=emo(st,250,250,'💰',40,4.1,.3);fadeOut(bag,5.2,.3);say(st,150,24,'캐낸 쇠·금·돈!',4.1,1.1,'var(--red)');
+  inkAll(a,5.3);inkAll(b,5.3);inkAll(d,5.3);return 6.0},
+ 一(st,c){
+  const P=c.kvg,f=emo(st,150,150,'👉',96,0,.5);say(st,150,50,'손가락 하나를 옆으로 눕히면…',.4,1.4,'#2d3d9a');
+  A(f,[{opacity:1},{opacity:0,transform:'translate(150px,150px) scale(.6)'}],1.8,.5);
+  const g=drawK(st,P,[0],'#e67e22',1.9,.6);say(st,150,50,'막대 한 줄',2.0,1,'#e67e22');
+  badge(st,150,200,'1',2.6,'#e67e22');say(st,150,50,'하나!',3.1,1,'var(--red)');
+  clearB(3.6);inkAll(g,3.8);return 4.6},
+ 二(st,c){
+  const P=c.kvg,a=piece(st,P,[0],'#e67e22'),b=piece(st,P,[1],'#2e86de');
+  slide(a,0,-160,.3,.6);say(st,150,40,'짧은 막대 위',.5,1.1,'#e67e22');badge(st,40,kp(0,40)[1]+30,'1',.9,'#e67e22');
+  slide(b,-300,0,1.6,.6);say(st,150,40,'긴 막대 아래',1.8,1.1,'#2e86de');badge(st,40,kp(0,85)[1]+30,'2',2.2,'#2e86de');
+  say(st,150,40,'나란히 두 줄이면 둘!',3.1,1.1,'var(--red)');clearB(3.7);inkAll(a,3.9);inkAll(b,3.9);return 4.7},
+ 三(st,c){
+  const P=c.kvg,cols=['#e67e22','#27ae60','#2e86de'],ys=[28,55,90];
+  [0,1,2].forEach(i=>{const p=piece(st,P,[i],cols[i]);slide(p,0,-180,.3+i*.9,.55,'ease-in');at2(.8+i*.9,thud0);badge(st,268,kp(0,ys[i])[1],String(i+1),.8+i*.9,cols[i]);inkAll(p,3.9)});
+  say(st,150,24,'한 줄씩 쌓아 올려서…',.4,2.2,'#2d3d9a');say(st,150,24,'세 번이면 셋!',3.0,1.1,'var(--red)');clearB(3.7);return 4.7},
+ 四(st,c){
+  const P=c.kvg,box=drawK(st,P,[0,1,4],'#e67e22',.2,.45);say(st,150,24,'네모난 방(囗)',.4,1.2,'#e67e22');
+  const m=man(st,150,230,.8);fadeIn(m.g,1.3,.4);
+  const sides=[[150,kp(0,20)[1]-6],[kp(88,0)[0]+8,150],[150,kp(0,92)[1]+8],[kp(18,0)[0]-8,150]];
+  m.M.style.transformOrigin='0 -60px';
+  sides.forEach(([x,y],i)=>{const t=1.7+i*.5;A(m.M,[{transform:'rotate(0)'},{transform:'rotate('+[0,12,0,-12][i]+'deg)'}],t,.3,{fill:'none'});badge(st,x,y,String(i+1),t+.1,'#2e86de')});
+  say(st,150,24,'사방 네 벽을 둘러보니',1.8,1.5,'#2d3d9a');
+  fadeOut(m.g,3.7,.4);const l=drawK(st,P,[2,3],'#2e86de',3.8,.45);say(st,150,24,'다리(儿) 쭉! 넷!',3.9,1,'var(--red)');
+  clearB(4.7);inkAll(box,4.9);inkAll(l,4.9);return 5.6},
+ 五(st,c){
+  const P=c.kvg,h=emo(st,150,165,'🖐️',120,.1,.5);say(st,150,30,'한 손 손가락을 꼽으면',.4,2.4,'#2d3d9a');
+  [[96,150],[118,92],[150,78],[182,92],[212,128]].forEach(([x,y],i)=>badge(st,x,y-16,String(i+1),.9+i*.35,'#e67e22'));
+  fadeOut(h,3.0,.4);clearB(3.0);
+  const g=drawK(st,P,[0,1,2,3],'#e67e22',3.1,.4);say(st,150,30,'꺾인 선이 오가며 다섯!',3.2,1.4,'var(--red)');
+  inkAll(g,4.9);return 5.6},
+ 六(st,c){
+  const P=c.kvg,dots=[];
+  for(let i=0;i<8;i++){const x=90+(i%4)*40,y=i<4?120:200;const d=mk('circle',{cx:x,cy:y,r:13,fill:'#ffd54f',stroke:'#e67e22','stroke-width':3,opacity:0},st);fadeIn(d,.2+i*.12,.3);dots.push(d)}
+  say(st,150,40,'여덟(八) 개가 있는데',.4,1.4,'#e67e22');
+  const lid=piece(st,P,[0,1],'#2e86de');slide(lid,0,-160,1.9,.6,'ease-in');at2(2.5,thud0);
+  [1,2].forEach(i=>fadeOut(dots[i],2.4,.3));say(st,150,40,'뚜껑(亠)이 둘을 가리니',2.2,1.2,'#2e86de');
+  [0,3,4,5,6,7].forEach((i,n)=>badge(st,+dots[i].getAttribute('cx'),+dots[i].getAttribute('cy'),String(n+1),3.0+n*.18,'#e67e22'));
+  say(st,150,40,'남은 건 여섯!',4.1,1,'var(--red)');
+  dots.forEach(d=>fadeOut(d,4.9,.3));clearB(4.9);const g=drawK(st,P,[2,3],'#e67e22',5.0,.4);
+  inkAll(lid,5.9);inkAll(g,5.9);return 6.6},
+ 七(st,c){
+  const P=c.kvg,a=drawK(st,P,[0],'#2e86de',.3,.6);say(st,150,30,'가로선 하나에',.4,1.2,'#2e86de');
+  const b=drawK(st,P,[1],'#e67e22',1.5,1.1);say(st,150,30,'꺾인 꼬리(乚)가 꿰뚫고 휘어지니',1.6,1.5,'#e67e22');
+  for(let i=0;i<6;i++){const a2=i*Math.PI/3,s=emo(st,150+Math.cos(a2)*110,160+Math.sin(a2)*100,'✨',26,3.1+i*.08,.3);fadeOut(s,4.3,.4)}
+  at2(3.1,chime);say(st,150,30,'행운의 숫자 일곱!',3.2,1.2,'var(--red)');
+  inkAll(a,4.6);inkAll(b,4.6);return 5.3},
+ 八(st,c){
+  const P=c.kvg,a=piece(st,P,[0],'#e67e22'),b=piece(st,P,[1],'#2e86de');
+  [a,b].forEach((p,i)=>{p.style.transform='translate('+(i?-40:40)+'px,0)';fadeIn(p,.2,.4)});
+  say(st,150,30,'두 선이 붙어 있다가',.4,1.2,'#2d3d9a');
+  A(a,[{transform:'translate(40px,0)'},{transform:'translate(0,0)'}],1.6,.8,{easing:'ease-out'});A(b,[{transform:'translate(-40px,0)'},{transform:'translate(0,0)'}],1.6,.8,{easing:'ease-out'});
+  say(st,150,30,'양쪽으로 쫙 갈라지니',1.7,1.2,'#2d3d9a');
+  for(let i=0;i<5;i++){const s=emo(st,70+i*40,265,'🎉',24,3.0+i*.1,.3);fadeOut(s,4.2,.4)}at2(3.0,chime);
+  say(st,150,30,'번창하는 여덟!',3.1,1.2,'var(--red)');inkAll(a,4.4);inkAll(b,4.4);return 5.1},
+ 九(st,c){
+  const P=c.kvg,a=drawK(st,P,[0],'#2e86de',.3,.6);say(st,150,24,'삐침(丿) 하나에',.4,1.1,'#2e86de');
+  const b=drawK(st,P,[1],'#e67e22',1.5,1.0);say(st,150,24,'굽은 팔(乙)을 끝까지 뻗으니',1.6,1.4,'#e67e22');
+  for(let i=1;i<=9;i++){const x=22+(i-1)*32,g=badge(st,x,276,String(i),2.9+i*.1,i===9?'var(--red)':'#9e9e9e');fadeOut(g,4.6,.3)}
+  say(st,150,24,'한 자리 수의 끝, 아홉!',3.9,1.1,'var(--red)');inkAll(a,4.8);inkAll(b,4.8);return 5.5},
+ 十(st,c){
+  const P=c.kvg,a=piece(st,P,[0],'#e67e22'),b=piece(st,P,[1],'#2e86de');
+  slide(a,-300,0,.3,.6);say(st,150,24,'가로선',.5,.9,'#e67e22');slide(b,0,-300,1.3,.6,'ease-in');say(st,150,24,'세로선',1.5,.8,'#2e86de');
+  at2(1.9,thud0);const s=emo(st,kp(53,46)[0],kp(53,46)[1],'💥',40,1.9,.2);fadeOut(s,2.5,.3);
+  say(st,150,24,'열십자로 딱 맞물리니',2.4,1.1,'#2d3d9a');
+  const h=emo(st,150,262,'🙌',44,3.4,.3);fadeOut(h,4.6,.3);say(st,150,24,'손가락 꽉 찬 열!',3.5,1.1,'var(--red)');
+  inkAll(a,4.7);inkAll(b,4.7);return 5.4},
  油(st,c){
   const P=c.kvg;
   const bot=mk('g',{},st);const B=mk('g',{},bot);
@@ -663,7 +815,7 @@ const thud=()=>{sweep(140,40,.45,'sine',.6);noiseSnd(.25,300,.6,'lowpass')};
 const grunt=()=>noiseSnd(.12,500,.5,'lowpass');
 const VOXL=['휴우~ 시원하다!','나무가 둘이면 수풀!','나무가 셋이면 깊은 숲!','아이 좋아!','영차! 영차!','쿵! 바위다!']; /* -> vox/ko-f|m/a{i}.mp3 */
 let animAud=[];
-function voice(txt,lang,rate,pitch,k){if(S.mute)return;const li=VOXL.indexOf(txt),url=li>=0?VOXBASE+'ko-'+vg()+'/a'+li+'.mp3':k?VOXBASE+'ko-'+vg()+'/'+vhex(k)+'.mp3':null;if(url){const au=new Audio(url);animAud.push(au);au.onerror=()=>voiceTTS(txt,lang,rate,pitch);au.play().catch(e=>{if(!e||e.name!=='NotAllowedError')voiceTTS(txt,lang,rate,pitch)});return}voiceTTS(txt,lang,rate,pitch)}
+function voice(txt,lang,rate,pitch,k){if(S.mute)return;const li=VOXL.indexOf(txt),url=li>=0?VOXBASE+'ko-'+vg()+'/a'+li+'.mp3':k?VOXBASE+'ko-'+vg()+'/'+vhex(k)+'.mp3':null;if(url){const au=new Audio(url);animAud.push(au);let fb=0;const tts=()=>{if(!fb++)voiceTTS(txt,lang,rate,pitch)};au.onerror=tts;au.play().catch(e=>{if(!e||e.name!=='NotAllowedError')tts()});return}voiceTTS(txt,lang,rate,pitch)}
 function voiceTTS(txt,lang,rate,pitch){if(!('speechSynthesis' in window))return;try{const u=new SpeechSynthesisUtterance(txt);u.lang=lang||'ko-KR';u.rate=rate||1;u.pitch=pitch||1;
   const vs=speechSynthesis.getVoices().filter(x=>x.lang&&x.lang.replace('_','-').toLowerCase().startsWith((lang||'ko-KR').slice(0,2).toLowerCase())),GOOD=/natural|neural|online|premium|enhanced|siri|google|yuna|sunhi|heami|injoon|seoyeon/i,v=vs.find(x=>GOOD.test(x.name)&&!/compact/i.test(x.name))||vs.find(x=>!/compact|espeak/i.test(x.name))||vs[0];if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
 const ANIMSND={
@@ -687,7 +839,7 @@ function playAnim(c){
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   animT.forEach(clearTimeout);animT=[];animAud.forEach(a=>{try{a.pause()}catch(e){}});animAud=[];if('speechSynthesis' in window)speechSynthesis.cancel();
   const end=(ANIM[c.k]||genAnim)(st,c);
-  if(!reduce){if(ANIMSND[c.k])ANIMSND[c.k]();at(end-.6,()=>voice(c.hun,'ko-KR',.95,1,c.k))}
+  if(!reduce){if(ANIMSND[c.k])ANIMSND[c.k]();at(end-.6,()=>voice(c.hun.replace(/ /g,', '),'ko-KR',.8,1,c.k))}
   animRun=st.getAnimations?st.getAnimations({subtree:true}):document.getAnimations();
   if(reduce)animRun.forEach(a=>{a.currentTime=end*1000});
 }
