@@ -5719,44 +5719,126 @@ const ANIM={
   const o=guy(st,40,240,.5);const pr=emo(st,40,180,'🙏',18,.6);const sn=emo(st,250,60,'☀️',40,1.2);mv(sn,250,90,250,55,1.2,.5);at2(1.3,chime);
   dr.forEach((d,i)=>fadeOut(d,1.6+i*.15,.3));say(st,150,24,'마르니',1.9,1.3,'#e67e22');
   return fin(st,c,[gr,ln,o.g,pr,sn,...cl],3.5,'마를, 건!')},
- 島(st,c){return sc(st,c,{e:[['🌊',150,220,70,.2,3.2],['🏝️',150,180,60,.5,3.2],['🐦',60,80,36,.8,3.2,[90,70,1.0,.8]]],snd:[[.2,()=>noiseSnd(.6,500,.1,'lowpass',1)],[1.0,chirp]],
-  s:[['새(鳥)가 쉬어 가는',.3,.8,'#2e86de'],['바다 위 산(山)',1.1,.8,'#e67e22'],['섬, 도!',2.0,1,'var(--red)']],d:[[[0,1,2,3,4,5,6],'#2e86de',2.8,.1],[[7,8,9],'#e67e22',3.5,.13]],end:4.6})},
- 岸(st,c){return sc(st,c,{e:[['⛰️',150,90,50,.2,3.2],['🪨',90,190,50,.6,3.2],['🌊',220,220,50,1.0,3.2],['🛡️',150,200,30,1.3,3.2]],snd:[[1.0,()=>noiseSnd(.6,500,.1,'lowpass',1)],[1.3,thud0]],
-  s:[['산(山) 아래 벼랑(厂)이',.3,.9,'#2e86de'],['물을 막아(干) 주니',1.2,.8,'#e67e22'],['기슭, 언덕 안!',2.1,1,'var(--red)']],d:[[[0,1,2],'#2e86de',2.8,.13],[[3,4],'#8e44ad',3.25,.13],[[5,6,7],'#e67e22',3.6,.12]],end:4.6})},
- 雇(st,c){return sc(st,c,{e:[['🚪',90,190,60,.2,3.2],['🐦',230,180,40,.5,3.2,[110,180,.9,.6]],['👷',200,200,50,1.4,3.2]],snd:[[.5,chirp],[1.4,stepSnd]],
-  s:[['집(戸)에 새(隹)를 들이듯',.3,.9,'#2e86de'],['일꾼을 들이니',1.2,.8,'#e67e22'],['고용하다, 고!',2.1,1,'var(--red)']],d:[[[0,1,2,3],'#2e86de',2.8,.13],[[4,5,6,7,8,9,10,11],'#e67e22',3.4,.08]],end:4.6})},
- 双(st,c){return sc(st,c,{e:[['✋',110,190,56,.2,3.2],['✋',200,190,56,.6,3.2],['👯',150,110,36,1.2,3.2]],snd:[[.2,popSnd],[.6,popSnd],[1.2,chime]],
-  s:[['손(又) 두 개가 나란히',.3,1,'#2e86de'],['쌍, 두 쌍!',1.6,1,'var(--red)']],d:[[[0,1],'#2e86de',2.6,.15],[[2,3],'#e67e22',3.0,.15]],end:4.2})},
- 隻(st,c){return sc(st,c,{e:[['🐦',150,120,50,.2,3.2,[150,170,.7,.5]],['✋',150,200,56,.5,3.2],['1️⃣',230,120,30,1.3,3.2]],snd:[[.2,chirp],[1.3,thud0]],
-  s:[['손(又)에 새(隹) 한 마리만',.3,1,'#2e86de'],['한 짝, 한 척',1.3,.8,'#e67e22'],['외짝, 척!',2.2,1,'var(--red)']],d:[[[0,1,2,3,4,5,6,7],'#2e86de',2.9,.08],[[8,9],'#e67e22',3.6,.15]],end:4.6})},
- 般(st,c){return sc(st,c,{e:[['🚣',100,190,60,.2,3.2,[200,190,1.2,1.2]],['🌊',150,230,50,.3,3.2],['🗺️',230,100,30,1.4,3.2]],snd:[[.5,()=>noiseSnd(.5,600,.1,'lowpass',1)],[1.4,popSnd]],
-  s:[['배(舟)를 노(殳)로 저어',.3,.9,'#2e86de'],['두루 다니니',1.2,.7,'#e67e22'],['일반, 반!',2.0,1,'var(--red)']],d:[[[0,1,2,3,4,5],'#2e86de',2.7,.1],[[6,7,8,9],'#e67e22',3.4,.12]],end:4.5})},
- 航(st,c){return sc(st,c,{e:[['🚢',90,190,60,.2,3.2,[200,190,1.4,1.0]],['🦒',230,140,40,.6,3.2],['🌊',150,230,50,.3,3.2]],snd:[[.6,()=>sweep(200,150,.6,'sawtooth',.08)],[1.4,()=>noiseSnd(.5,600,.1,'lowpass',1)]],
-  s:[['배(舟)가 목(亢)을 쭉 빼고',.3,.9,'#2e86de'],['물길을 가르니',1.2,.7,'#e67e22'],['항해, 항!',2.0,1,'var(--red)']],d:[[[0,1,2,3,4,5],'#2e86de',2.7,.1],[[6,7,8,9],'#e67e22',3.4,.12]],end:4.5})},
- 舟(st,c){return sc(st,c,{e:[['🛶',150,180,80,.2,3.2,[150,172,.5,1.5]],['🌊',150,230,60,.3,3.2]],snd:[[.3,()=>noiseSnd(.8,500,.1,'lowpass',1)]],
-  s:[['작은 배 모양 그대로',.3,1,'#2e86de'],['배, 주!',1.6,1,'var(--red)']],d:[[[0,1,2,3,4,5],'#2e86de',2.6,.13]],end:4.0})},
- 硬(st,c){return sc(st,c,{e:[['🪨',100,190,60,.2,3.2],['🔨',200,150,44,.6,3.2,[140,180,.9,.3]],['💥',120,160,30,1.2,3.2]],snd:[[1.1,thud],[1.4,thud]],
-  s:[['돌(石)은 아무리 고쳐도(更)',.3,1,'#2e86de'],['꿈쩍도 안 하니',1.4,.8,'#e67e22'],['단단하다, 경!',2.3,1,'var(--red)']],d:[[[0,1,2,3,4],'#2e86de',3.0,.12],[[5,6,7,8,9,10,11],'#e67e22',3.7,.09]],end:4.9})},
- 砂(st,c){return sc(st,c,{e:[['🪨',100,190,60,.2,3.2],['💥',100,170,30,.8,3.2],['🏖️',210,190,56,1.1,3.2]],snd:[[.8,thud],[1.1,()=>noiseSnd(.5,2000,.06,'highpass',1)]],
-  s:[['돌(石)이 부서져',.3,.8,'#2e86de'],['작아진(少) 알갱이',1.1,.8,'#e67e22'],['모래, 사!',2.0,1,'var(--red)']],d:[[[0,1,2,3,4],'#2e86de',2.8,.12],[[5,6,7,8],'#e67e22',3.5,.12]],end:4.6})},
- 磨(st,c){return sc(st,c,{e:[['🧣',110,170,50,.2,3.2,[140,170,.6,1.2]],['🪨',150,210,56,.4,3.2],['✨',210,150,30,1.4,3.2]],snd:[[.6,()=>noiseSnd(.8,1500,.06,'bandpass',2)],[1.4,chime]],
-  s:[['삼(麻) 천과 돌(石)로',.3,.9,'#2e86de'],['쓱쓱 문지르니',1.2,.8,'#e67e22'],['갈다, 마!',2.1,1,'var(--red)']],d:[[[0,1,2,3,4,5,6,7,8,9,10],'#2e86de',2.8,.07],[[11,12,13,14,15],'#e67e22',3.7,.1]],end:4.8})},
- 略(st,c){return sc(st,c,{e:[['🟩',100,190,60,.2,3.2],['✂️',200,170,40,.7,3.2,[140,170,.9,.6]],['📝',230,90,30,1.4,3.2]],snd:[[.9,()=>noiseSnd(.3,3000,.08,'highpass',1)],[1.4,popSnd]],
-  s:[['밭(田)을 각각(各)',.3,.8,'#2e86de'],['대충 나누니',1.1,.7,'#e67e22'],['간략하다, 략!',1.9,1,'var(--red)']],d:[[[0,1,2,3,4],'#2e86de',2.7,.12],[[5,6,7,8,9,10],'#e67e22',3.4,.1]],end:4.5})},
- 畳(st,c){return sc(st,c,{e:[['🟫',150,220,70,.2,3.2],['🟫',150,190,70,.6,3.2],['🟫',150,160,70,1.0,3.2]],snd:[[.2,thud0],[.6,thud0],[1.0,thud0]],
-  s:[['네모난(田) 것을 덮고(冖)',.3,.9,'#2e86de'],['또(且) 쌓으니',1.2,.7,'#e67e22'],['겹치다, 다다미!',2.0,1,'var(--red)']],d:[[[0,1,2,3,4],'#2e86de',2.8,.1],[[5,6],'#8e44ad',3.35,.12],[[7,8,9,10,11],'#e67e22',3.65,.1]],end:4.7})},
- 畜(st,c){return sc(st,c,{e:[['🐄',110,190,60,.2,3.2,[130,190,1,1]],['🟩',210,200,50,.5,3.2],['🌾',210,150,30,1.2,3.2]],snd:[[.2,grunt],[1.2,stepSnd]],
-  s:[['검은(玄) 소를',.3,.7,'#2e86de'],['밭(田)에서 기르니',1.0,.8,'#e67e22'],['가축, 축!',1.9,1,'var(--red)']],d:[[[0,1,2,3,4],'#2e86de',2.7,.12],[[5,6,7,8,9],'#e67e22',3.4,.1]],end:4.5})},
- 委(st,c){return sc(st,c,{e:[['🌾',100,180,56,.2,3.2],['👩‍🌾',210,190,60,.6,3.2],['🤲',150,110,30,1.2,3.2]],snd:[[.6,popSnd],[1.2,chime]],
-  s:[['여자(女)에게 벼(禾) 거두는',.3,1,'#2e86de'],['일을 넘기니',1.3,.7,'#e67e22'],['맡기다, 위!',2.1,1,'var(--red)']],d:[[[0,1,2,3,4],'#2e86de',2.8,.12],[[5,6,7],'#e67e22',3.5,.13]],end:4.5})},
- 姓(st,c){return sc(st,c,{e:[['🤰',100,190,60,.2,3.2],['👶',200,200,50,.8,3.2],['🏷️',200,120,36,1.3,3.2]],snd:[[.8,heart],[1.3,popSnd]],
-  s:[['여자(女)에게서 태어나며(生)',.3,1,'#2e86de'],['물려받는 이름',1.3,.7,'#e67e22'],['성씨, 성!',2.1,1,'var(--red)']],d:[[[0,1,2],'#2e86de',2.8,.13],[[3,4,5,6,7],'#e67e22',3.3,.11]],end:4.5})},
- 宇(st,c){return sc(st,c,{e:[['🏠',150,190,70,.2,3.2],['🌌',150,90,80,.8,3.2]],snd:[[.2,thud0],[.8,()=>sweep(300,900,.8,'sine',.1)]],
-  s:[['지붕(宀)이 끝없이 뻗어(于)',.3,1,'#2e86de'],['덮은 하늘',1.3,.7,'#e67e22'],['집·우주, 우!',2.1,1,'var(--red)']],d:[[[0,1,2],'#2e86de',2.8,.13],[[3,4,5],'#e67e22',3.3,.13]],end:4.4})},
- 宝(st,c){return sc(st,c,{e:[['🏠',150,190,80,.2,3.2],['💎',150,200,36,.8,3.2],['✨',200,140,30,1.2,3.2]],snd:[[.8,chime],[1.2,chime]],
-  s:[['집(宀) 안에 고이 둔',.3,.8,'#2e86de'],['구슬(玉)',1.1,.6,'#e67e22'],['보물, 보!',1.8,1,'var(--red)']],d:[[[0,1,2],'#2e86de',2.6,.13],[[3,4,5,6,7],'#e67e22',3.1,.11]],end:4.3})},
- 羽(st,c){return sc(st,c,{e:[['🪽',110,180,60,.2,3.2],['🪽',200,180,60,.5,3.2],['🕊️',150,90,40,1.1,3.2,[150,60,1.3,.6]]],snd:[[.2,()=>noiseSnd(.3,1500,.08,'bandpass',1)],[.5,()=>noiseSnd(.3,1500,.08,'bandpass',1)],[1.1,chirp]],
-  s:[['새 날개 두 쪽 모양',.3,1,'#2e86de'],['깃·날개, 우!',1.6,1,'var(--red)']],d:[[[0,1,2],'#2e86de',2.6,.13],[[3,4,5],'#e67e22',3.05,.13]],end:4.2})},
+ 島(st,c){
+  const sea=mk('rect',{x:0,y:180,width:300,height:120,fill:'#5dade2',opacity:0},st);fadeIn(sea,.1,.3);at2(.2,()=>noiseSnd(1.5,500,.04,'lowpass',1));
+  const mt=mk('path',{d:'M90 185 L150 90 L210 185 Z',fill:'#82c46c',stroke:'#1e8449','stroke-width':2,opacity:0},st);fadeIn(mt,.3,.4);say(st,150,24,'바다 위 산(山)에',.3,.9,'#2e86de');
+  const bd=emo(st,-20,60,'🐦',30,.8);A(bd,[{transform:'translate(-20px,60px)'},{transform:'translate(100px,40px)'},{transform:'translate(150px,82px)'}],.9,1.0);at2(1.9,chirp);
+  const tr=emo(st,175,150,'🌴',26,1.4);say(st,150,24,'새(鳥)가 쉬어 가니 섬이니',1.3,1.8,'#e67e22');
+  return fin(st,c,[sea,mt,bd,tr],3.5,'섬, 도!')},
+ 岸(st,c){
+  const sea=mk('rect',{x:0,y:190,width:300,height:110,fill:'#5dade2',opacity:0},st);fadeIn(sea,.1,.3);
+  const cl=mk('path',{d:'M140 300 L140 140 L300 120 L300 300 Z',fill:'#a0522d',opacity:0},st);fadeIn(cl,.2,.3);const mt=emo(st,240,90,'⛰️',40,.3);
+  say(st,150,24,'산(山) 아래 벼랑(厂)이',.3,1.0,'#2e86de');const wv=emo(st,20,190,'🌊',40,.6);mv(wv,20,190,120,180,.7,.6,'ease-in');at2(1.3,thud);
+  mv(wv,120,180,50,195,1.4,.5);const o=guy(st,200,135,.5);arm(o,'r',-90,1.6,.3);say(st,150,24,'물을 막으니(干) 기슭이니',1.4,1.8,'#e67e22');
+  return fin(st,c,[sea,cl,mt,wv,o.g],3.5,'언덕, 안!')},
+ 雇(st,c){
+  const gr=ground(st),hs=mk('rect',{x:160,y:120,width:110,height:110,fill:'#fdebd0',stroke:'#a04000',opacity:0},st);fadeIn(hs,.1,.3);
+  const dr=mk('rect',{x:180,y:160,width:30,height:70,fill:'#a04000',opacity:0},st);fadeIn(dr,.2,.3);const ow=guy(st,240,230,.6);
+  say(st,150,24,'집(戸)에 새(隹)를 들이듯',.3,1.1,'#2e86de');const bd=emo(st,40,90,'🐦',24,.4);mv(bd,40,90,195,170,.6,.7);at2(1.3,chirp);
+  const w=guy(st,30,230,.6,'#27ae60');walk(w,150,1.3,.8);const ct=emo(st,240,120,'📝',22,2.1);at2(2.2,chime);
+  say(st,150,24,'일꾼을 고용하니',1.5,1.7,'#e67e22');
+  return fin(st,c,[gr,hs,dr,ow.g,bd,w.g,ct],3.5,'품 팔, 고!')},
+ 双(st,c){
+  const gr=ground(st);say(st,150,24,'손(又) 두 개가',.3,.8,'#2e86de');const h=[emo(st,40,150,'🫲',40,.4),emo(st,260,150,'🫱',40,.4)];
+  mv(h[0],40,150,120,150,.8,.6);mv(h[1],260,150,180,150,.8,.6);at2(1.4,popSnd);
+  const tw=[emo(st,110,230,'👯',30,1.6),emo(st,190,230,'🧦',30,1.7)];at2(1.7,chime);say(st,150,24,'나란하니 쌍이니',1.2,1.8,'#e67e22');
+  return fin(st,c,[gr,...h,...tw],3.4,'두, 쌍!')},
+ 隻(st,c){
+  const gr=ground(st),o=guy(st,120,230,.8);say(st,150,24,'손(又)에 새(隹) 한 마리만',.3,1.1,'#2e86de');
+  const bs=[emo(st,170,70,'🐦',24,.3),emo(st,210,60,'🐦',24,.3),emo(st,250,80,'🐦',24,.3)];arm(o,'r',-120,.7,.3);
+  mv(bs[0],170,70,150,140,.9,.4);at2(1.3,chirp);mv(bs[1],210,60,330,20,1.0,.6);mv(bs[2],250,80,340,60,1.0,.6);
+  const one=mk('text',{x:150,y:110,'text-anchor':'middle','font-size':26,'font-weight':900,fill:'#c0392b',opacity:0},st);one.textContent='1';fadeIn(one,1.8,.2);
+  const bt=emo(st,250,210,'🚤',30,2.0);at2(2.0,chime);say(st,150,24,'쥐었으니 한 짝·한 척이니',1.4,1.8,'#e67e22');
+  return fin(st,c,[gr,o.g,one,bt,...bs],3.5,'외짝, 척!')},
+ 般(st,c){
+  const sea=mk('rect',{x:0,y:190,width:300,height:110,fill:'#5dade2',opacity:0},st);fadeIn(sea,.1,.3);
+  const bt=mk('g',{},st);mk('path',{d:'M-40 180 L40 180 L30 200 L-30 200 Z',fill:'#8b5a2b'},bt);const p=mk('g',{},bt);guy(p,0,180,.45);
+  const oar=mk('line',{x1:15,y1:160,x2:40,y2:210,stroke:'#5d4037','stroke-width':4},bt);bt.style.opacity=0;
+  say(st,150,24,'배(舟)를 노(殳)로 저어',.3,1.0,'#2e86de');A(bt,[{opacity:1,transform:'translate(40px,0)'},{opacity:1,transform:'translate(260px,0)'}],.4,2.2,{easing:'linear'});
+  oar.style.transformBox='fill-box';oar.style.transformOrigin='top';A(oar,[{transform:'rotate(0deg)'},{transform:'rotate(30deg)'},{transform:'rotate(0deg)'},{transform:'rotate(30deg)'},{transform:'rotate(0deg)'}],.5,2.0);
+  [.7,1.2,1.7,2.2].forEach(t=>at2(t,()=>noiseSnd(.2,600,.05,'lowpass',1)));const ps=[emo(st,60,90,'🏝️',26,1.0),emo(st,240,90,'🏘️',26,1.4)];
+  say(st,150,24,'두루 다니니 일반이니',1.4,1.8,'#e67e22');
+  return fin(st,c,[sea,bt,...ps],3.5,'일반, 반!')},
+ 航(st,c){
+  const sea=mk('rect',{x:0,y:190,width:300,height:110,fill:'#5dade2',opacity:0},st);fadeIn(sea,.1,.3);const sh=emo(st,50,180,'🚢',50,.2);
+  say(st,150,24,'배(舟)가 목(亢)을 쭉 빼고',.3,1.1,'#2e86de');grow(sh,50,180,.7,1,1.2,.3);mv(sh,50,180,240,180,1.0,1.6,'linear',1.2);
+  at2(1.0,()=>sweep(200,200,.6,'sawtooth',.06));const cp=emo(st,200,70,'🧭',30,1.5);const wk=road(st,'M30 200 L220 200',1.0,1.6,'#fff',3);
+  say(st,150,24,'항해하니',1.5,1.6,'#e67e22');
+  return fin(st,c,[sea,sh,cp,wk],3.4,'배, 항!')},
+ 舟(st,c){
+  const sea=mk('rect',{x:0,y:190,width:300,height:110,fill:'#5dade2',opacity:0},st);fadeIn(sea,.1,.3);say(st,150,24,'작은 배 모양이니',.3,1.2,'#2e86de');
+  const bt=road(st,'M90 170 Q150 215 210 170 L90 170',.5,.8,'#8b5a2b',5);const ms=road(st,'M150 170 L150 90',1.2,.3,'#5d4037',4);const sl=mk('path',{d:'M152 95 L195 150 L152 150 Z',fill:'#fff',stroke:'#aaa',opacity:0},st);fadeIn(sl,1.4,.3);
+  const g=mk('g',{},st);g.appendChild(bt);g.appendChild(ms);g.appendChild(sl);A(g,[{transform:'translateY(0)'},{transform:'translateY(5px)'},{transform:'translateY(0)'},{transform:'translateY(5px)'}],1.6,1.4);
+  at2(1.6,()=>noiseSnd(1.2,500,.04,'lowpass',1));say(st,150,24,'배이니',1.7,1.4,'#e67e22');
+  return fin(st,c,[sea,g],3.4,'배, 주!')},
+ 硬(st,c){
+  const gr=ground(st),rk=emo(st,170,200,'🪨',60,.2);const o=guy(st,70,230,.75);say(st,150,24,'돌(石)은 아무리 고쳐도(更)',.3,1.2,'#2e86de');
+  const hm=emo(st,110,160,'🔨',28,.5);[.8,1.3,1.8].forEach(t=>{A(hm,[{transform:'translate(110px,140px) rotate(-40deg)'},{transform:'translate(140px,180px) rotate(20deg)'}],t,.25);at2(t+.25,thud)});
+  const sp=emo(st,160,160,'💥',22,1.1);const sw=emo(st,70,120,'😵',22,2.1);say(st,150,24,'단단하니 굳으니',1.6,1.6,'#e67e22');
+  return fin(st,c,[gr,rk,o.g,hm,sp,sw],3.5,'굳을, 경!')},
+ 砂(st,c){
+  const gr=ground(st),rk=emo(st,150,170,'🪨',70,.2);say(st,150,24,'돌(石)이 부서져',.3,.8,'#2e86de');const hm=emo(st,220,100,'🔨',30,.5);
+  A(hm,[{transform:'translate(220px,100px) rotate(0deg)'},{transform:'translate(170px,140px) rotate(-60deg)'}],.7,.3);at2(1.0,thud);fadeOut(rk,1.0,.2);
+  const pc=[emo(st,120,190,'🪨',30,1.0),emo(st,180,195,'🪨',26,1.0)];pc.forEach(p=>fadeOut(p,1.6,.2));
+  const sd=mk('path',{d:'M70 230 Q150 180 230 230 Z',fill:'#f4d03f',opacity:0},st);fadeIn(sd,1.6,.4);at2(1.6,()=>noiseSnd(.8,4000,.04,'highpass',1));
+  const hg=emo(st,250,150,'⏳',30,2.1);say(st,150,24,'작아진(少) 모래이니',1.2,1.8,'#e67e22');
+  return fin(st,c,[gr,hm,sd,hg],3.5,'모래, 사!')},
+ 磨(st,c){
+  const gr=ground(st),gm=mk('rect',{x:110,y:160,width:80,height:50,rx:20,fill:'#7f8c8d',opacity:0},st);fadeIn(gm,.1,.3);
+  say(st,150,24,'삼(麻) 천과 돌(石)로',.3,.9,'#2e86de');const cl=emo(st,150,155,'🧽',30,.5);
+  A(cl,[{transform:'translate(120px,155px)'},{transform:'translate(180px,155px)'},{transform:'translate(120px,155px)'},{transform:'translate(180px,155px)'},{transform:'translate(150px,155px)'}],.7,1.4);
+  at2(.7,()=>noiseSnd(1.4,2500,.05,'bandpass',2));A(gm,[{fill:'#7f8c8d'},{fill:'#d5f5e3'}],1.0,1.2);const sp=[emo(st,110,140,'✨',22,2.1),emo(st,195,140,'✨',22,2.2)];at2(2.1,chime);
+  say(st,150,24,'문질러 닦고 가니',1.3,1.8,'#e67e22');
+  return fin(st,c,[gr,gm,cl,...sp],3.5,'갈, 마!')},
+ 略(st,c){
+  const gr=ground(st),fd=mk('rect',{x:50,y:90,width:200,height:140,fill:'#a9dfbf',stroke:'#1e8449',opacity:0},st);fadeIn(fd,.1,.3);
+  say(st,150,24,'밭(田)을 각각(各) 구역만',.3,1.1,'#2e86de');const ln=[road(st,'M150 90 L150 230',.7,.4,'#7e5109',4),road(st,'M50 160 L250 160',1.0,.4,'#7e5109',4)];
+  const zz=road(st,'M60 100 L90 130 L70 140',1.4,.3,'#c0392b',3);const pn=emo(st,240,80,'✏️',24,1.4);mv(pn,240,80,90,130,1.4,.3);
+  const fw=road(st,'M190 60 L100 60',1.8,.3,'#c0392b',3);const lb=mk('text',{x:150,y:55,'text-anchor':'middle','font-size':14,'font-weight':700,fill:'#c0392b',opacity:0},st);lb.textContent='생략!';fadeIn(lb,2.0,.2);
+  say(st,150,24,'대충 나누니 줄이니',1.5,1.7,'#e67e22');
+  return fin(st,c,[gr,fd,zz,pn,fw,lb,...ln],3.4,'간략할, 략!')},
+ 畳(st,c){
+  const gr=ground(st);say(st,150,24,'밭(田)처럼 네모난 것을 덮고(冖)',.3,1.3,'#2e86de');
+  const mt=[0,1,2,3].map(i=>{const r=mk('rect',{x:90,y:210-i*16,width:120,height:14,rx:2,fill:'#c5e1a5',stroke:'#558b2f','stroke-width':2,opacity:0},st);
+    A(r,[{opacity:1,transform:'translateY(-120px)'},{opacity:1,transform:'none'}],.6+i*.35,.3,{easing:'ease-in'});at2(.9+i*.35,thud0);return r});
+  const o=guy(st,250,230,.55);say(st,150,24,'또(且) 쌓으니 다다미·겹치니',1.6,1.8,'#e67e22');
+  return fin(st,c,[gr,o.g,...mt],3.6,'겹쳐질, 첩!')},
+ 畜(st,c){
+  const gr=ground(st),fd=mk('rect',{x:30,y:180,width:240,height:50,fill:'#a9dfbf',opacity:0},st);fadeIn(fd,.1,.3);
+  const fc=[0,1,2,3,4,5].map(i=>road(st,`M${40+i*44} 230 L${40+i*44} 180`,.2+i*.05,.2,'#8b5a2b',3));say(st,150,24,'밭(田)에서 검은(玄) 소를',.3,1.1,'#2e86de');
+  const cw=emo(st,320,190,'🐄',40,.5);mv(cw,320,190,180,190,.6,.8);at2(1.4,()=>sweep(200,150,.5,'sawtooth',.06));const o=guy(st,80,230,.6);const gs=emo(st,110,190,'🌿',22,1.5);mv(gs,110,190,160,195,1.6,.4);
+  say(st,150,24,'기르니 가축이니',1.4,1.7,'#e67e22');
+  return fin(st,c,[gr,fd,cw,o.g,gs,...fc],3.5,'짐승, 축!')},
+ 委(st,c){
+  const gr=ground(st),a=guy(st,60,230,.75),w=guy(st,230,230,.7,'#c0392b');const rc=[emo(st,170,215,'🌾',26,.2),emo(st,195,215,'🌾',26,.25),emo(st,260,215,'🌾',26,.3)];
+  say(st,150,24,'여자(女)에게',.3,.7,'#2e86de');const sc=emo(st,85,170,'🌙',22,.6);arm(a,'r',-80,.6,.3);mv(sc,85,170,210,175,.9,.6);at2(1.5,popSnd);
+  lean(w,25,1.7,.3);const ok=emo(st,230,120,'👌',22,2.0);say(st,150,24,'벼(禾) 거두는 일을 맡기니',1.0,1.9,'#e67e22');
+  return fin(st,c,[gr,a.g,w.g,sc,ok,...rc],3.5,'맡길, 위!')},
+ 姓(st,c){
+  const gr=ground(st),m=guy(st,90,230,.85,'#c0392b');say(st,150,24,'여자(女)에게서 태어나며(生)',.3,1.2,'#2e86de');const bb=emo(st,150,200,'👶',30,.8);grow(bb,150,200,.8,.3,1,.3);at2(.9,heart);
+  const tg=mk('rect',{x:180,y:120,width:80,height:40,rx:6,fill:'#fff',stroke:'#2e86de','stroke-width':2,opacity:0},st);fadeIn(tg,1.5,.2);
+  const tx=mk('text',{x:220,y:147,'text-anchor':'middle','font-size':20,'font-weight':900,fill:'#2e86de',opacity:0},st);tx.textContent='金氏';fadeIn(tx,1.6,.2);at2(1.6,chime);
+  const ln=road(st,'M165 190 L195 160',1.5,.2,'#2e86de',2);say(st,150,24,'물려받는 성씨이니',1.5,1.8,'#e67e22');
+  return fin(st,c,[gr,m.g,bb,tg,tx,ln],3.5,'성, 성!')},
+ 宇(st,c){
+  const bg=mk('rect',{x:0,y:0,width:300,height:300,fill:'#1b2631',opacity:0},st);say(st,150,24,'지붕(宀)이 끝없이 뻗어(于)',.3,1.3,'#2e86de');
+  const rf=mk('path',{d:'M150 80 L60 150 L240 150 Z',fill:'#c0392b',opacity:0},st);fadeIn(rf,.3,.3);rf.style.transformBox='fill-box';rf.style.transformOrigin='center';
+  A(rf,[{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(4)'}],1.0,1.0);fadeIn(bg,1.2,.6);at2(1.0,()=>sweep(200,600,1.0,'sine',.06));
+  const ss=[emo(st,60,80,'⭐',16,1.6),emo(st,240,70,'🪐',30,1.7),emo(st,150,190,'🌍',40,1.8)];say(st,150,24,'덮은 하늘·집이니 우주이니',1.6,1.7,'#e67e22');
+  return fin(st,c,[bg,rf,...ss],3.5,'집·우주, 우!')},
+ 宝(st,c){
+  const gr=ground(st),hs=mk('path',{d:'M60 230 L60 120 L150 70 L240 120 L240 230 Z',fill:'#fdebd0',stroke:'#a04000','stroke-width':2,opacity:0},st);fadeIn(hs,.1,.3);
+  say(st,150,24,'집(宀) 안에 고이 둔',.3,1.0,'#2e86de');const bx=emo(st,150,190,'🧰',50,.5);at2(1.2,()=>sweep(300,500,.3,'sine',.05));
+  const gm=emo(st,150,175,'💎',30,1.3);mv(gm,150,175,150,120,1.3,.5);at2(1.6,chime);const sp=[emo(st,110,110,'✨',20,1.7),emo(st,190,110,'✨',20,1.8)];
+  say(st,150,24,'구슬(玉)이니 보물이니',1.3,1.8,'#e67e22');
+  return fin(st,c,[gr,hs,bx,gm,...sp],3.5,'보배, 보!')},
+ 羽(st,c){
+  const gr=ground(st);say(st,150,24,'새의 날개 두 쪽 모양이니',.3,1.4,'#2e86de');
+  const wl=mk('g',{},st),wr=mk('g',{},st);[0,1,2].map(i=>mk('path',{d:`M145 ${100+i*25} Q100 ${90+i*25} 80 ${110+i*25}`,fill:'none',stroke:'#5d6d7e','stroke-width':6,'stroke-linecap':'round'},wl));
+  [0,1,2].map(i=>mk('path',{d:`M155 ${100+i*25} Q200 ${90+i*25} 220 ${110+i*25}`,fill:'none',stroke:'#5d6d7e','stroke-width':6,'stroke-linecap':'round'},wr));
+  [wl,wr].forEach((w,i)=>{w.style.transformBox='view-box';w.style.transformOrigin='150px 130px';w.style.opacity=0;A(w,[{opacity:1,transform:'rotate(0deg)'},{opacity:1,transform:`rotate(${i?-25:25}deg)`},{opacity:1,transform:'rotate(0deg)'},{opacity:1,transform:`rotate(${i?-25:25}deg)`},{opacity:1,transform:'rotate(0deg)'}],.5,1.6)});
+  [.7,1.1,1.5,1.9].forEach(t=>at2(t,()=>noiseSnd(.15,1200,.05,'bandpass',1)));const fh=emo(st,240,200,'🪶',30,1.8);say(st,150,24,'깃·날개이니',1.8,1.4,'#e67e22');
+  return fin(st,c,[gr,wl,wr,fh],3.4,'깃, 우!')},
  翌(st,c){return sc(st,c,{e:[['🕊️',110,120,50,.2,3.2],['🧍',200,190,56,.6,3.2],['🌅',150,210,40,1.1,3.2],['📅',240,100,30,1.4,3.2]],snd:[[.2,chirp],[1.1,()=>sweep(400,800,.5,'sine',.1)],[1.4,popSnd]],
   s:[['날개(羽) 펴고 일어서는(立)',.3,1,'#2e86de'],['새 날',1.3,.6,'#e67e22'],['다음날, 익!',2.0,1,'var(--red)']],d:[[[0,1,2,3,4,5],'#2e86de',2.8,.1],[[6,7,8,9,10],'#e67e22',3.5,.1]],end:4.6})},
  央(st,c){return sc(st,c,{e:[['🪵',150,120,90,.2,3.2],['🧍',150,190,60,.6,3.2],['🎯',230,190,30,1.2,3.2]],snd:[[.2,thud0],[1.2,chime]],
