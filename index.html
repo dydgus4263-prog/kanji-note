@@ -422,6 +422,27 @@ function emo(par,x,y,e,sz,t,d){const tx=mk('text',{'text-anchor':'middle','domin
 function man(par,x,y,s){const g=mk('g',{opacity:0},par),M=mk('g',{},g);g.style.transform='translate('+x+'px,'+y+'px) scale('+(s||1)+')';
   mk('circle',{cx:0,cy:-78,r:13,fill:'#fff',stroke:'#2d3d9a','stroke-width':4},M);
   mk('path',{d:'M0 -65 L0 -25 M0 -55 L-16 -38 M0 -55 L14 -40 M0 -25 L-12 0 M0 -25 L12 0',stroke:'#2d3d9a','stroke-width':5,'stroke-linecap':'round',fill:'none'},M);return {g,M}}
+/* rich scene helpers (2026-12-05): guy = stick figure with movable arms; walk/arm/hop/lean; mv/wob for props; fin = fade scene + draw parts in stroke order */
+function guy(par,x,y,s,col){col=col||'#2d3d9a';s=s||1;const g=mk('g',{},par),M=mk('g',{},g);g.style.transform='translate('+x+'px,'+y+'px) scale('+s+')';
+  mk('circle',{cx:0,cy:-78,r:13,fill:'#fff',stroke:col,'stroke-width':4},M);
+  mk('path',{d:'M0 -65 L0 -25 M0 -25 L-12 0 M0 -25 L12 0',stroke:col,'stroke-width':5,'stroke-linecap':'round',fill:'none'},M);
+  const arm=r=>{const sh=mk('g',{transform:'translate(0 -55)'},M),a=mk('g',{},sh);mk('path',{d:'M0 0 L0 30',stroke:col,'stroke-width':5,'stroke-linecap':'round',fill:'none'},a);a.style.transformOrigin='0 0';a.style.transform='rotate('+r+'deg)';return a};
+  return {g,M,x,y,s,ra:arm(-25),la:arm(25),rd:-25,ld:25}}
+function gT(o,x,y){return 'translate('+x+'px,'+y+'px) scale('+o.s+')'}
+function walk(o,x,t,d,y){y=y==null?o.y:y;A(o.g,[{transform:gT(o,o.x,o.y)},{transform:gT(o,x,y)}],t,d,{easing:'ease-out'});
+  const n=Math.max(1,Math.round(d/.4));A(o.M,[{transform:'translateY(0)'},{transform:'translateY(-5px)'},{transform:'translateY(0)'}],t,d/n,{iterations:n,fill:'none'});
+  for(let i=0;i<n;i++)at2(t+i*d/n,stepSnd);o.x=x;o.y=y}
+function arm(o,side,deg,t,d){const a=side=='r'?o.ra:o.la,k=side=='r'?'rd':'ld';A(a,[{transform:'rotate('+o[k]+'deg)'},{transform:'rotate('+deg+'deg)'}],t,d||.4);o[k]=deg}
+function hop(o,t,h){A(o.M,[{transform:'translateY(0)'},{transform:'translateY('+(-(h||30))+'px)'},{transform:'translateY(0)'}],t,.5,{fill:'none',easing:'ease-out'})}
+function lean(o,deg,t,d){o.M.style.transformOrigin='0 0';A(o.M,[{transform:'rotate(0)'},{transform:'rotate('+deg+'deg)'}],t,d||.4)}
+function mv(el,x0,y0,x1,y1,t,d,ea,sc){sc=sc||1;A(el,[{transform:'translate('+x0+'px,'+y0+'px) scale('+sc+')'},{transform:'translate('+x1+'px,'+y1+'px) scale('+sc+')'}],t,d,{easing:ea||'ease-in-out'})}
+function wob(el,x,y,t){A(el,[0,14,-14,8,0].map(r=>({transform:'translate('+x+'px,'+y+'px) rotate('+r+'deg)'})),t,.5)}
+function grow(el,x,y,t,s0,s1,d){A(el,[{transform:'translate('+x+'px,'+y+'px) scale('+s0+')'},{transform:'translate('+x+'px,'+y+'px) scale('+s1+')'}],t,d||.5)}
+function ground(par){return mk('rect',{x:20,y:230,width:260,height:6,rx:3,fill:'#a3c98a'},par)}
+function fin(st,c,objs,t,label){objs.forEach((g,n)=>fadeOut(g,t+n*.02,.5));const P=c.kvg,n=P.length,own={};(c.pg||[[...P.keys()]]).forEach((ids,i)=>ids.forEach(s=>own[s]=i));
+  const COL=['#2e86de','#e67e22','#8e44ad','#16a085'],per=Math.min(.18,Math.max(.07,1.6/n)),t0=t+.5,gs=[];
+  for(let s=0;s<n;s++)gs.push(drawK(st,P,[s],COL[(own[s]||0)%4],t0+s*per,per));
+  say(st,150,24,label,t0,n*per+.8,'var(--red)');at2(t0+.1,chime);const te=t0+n*per+.3;gs.forEach(g=>inkAll(g,te));return te+.7}
 function at2(t,f){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)at(t,f)}
 const thud0=()=>{sweep(160,60,.25,'sine',.35)};
 const chime=()=>{sweep(1046,1568,.25,'triangle',.15);sweep(1318,1976,.3,'triangle',.12,.12)};
@@ -841,30 +862,79 @@ const ANIM={
   const w=mk('circle',{cx:150,cy:kp(0,50)[1],r:40,fill:'none',stroke:'#e67e22','stroke-width':4,'stroke-dasharray':'8 6',opacity:0},st);
   A(w,[{opacity:1,transform:'rotate(0)'},{opacity:1,transform:'rotate(360deg)'}],3.3,1,{});w.style.transformOrigin='150px '+kp(0,50)[1]+'px';w.style.transformBox='view-box';
   say(st,150,24,'위에서 보면 바퀴와 굴대',3.3,1.2,'#e67e22');fadeOut(w,4.4,.3);say(st,150,24,'수레!',4.5,.9,'var(--red)');inkAll(g,4.6);return 5.3},
- 早(st,c){return sc(st,c,{e:[['🌾',150,240,80,.1,3.3],['☀️',150,300,70,.6,3.3,[150,150,.6,1.2]],['😴',250,80,40,1.9,3.3]],snd:[[2.0,chirp]],
-  s:[['풀숲(十) 위로',.2,1,'#27ae60'],['해(日)가 막 고개를 내미니',1.2,1.3,'#e67e22'],['모두 자는 이른 아침!',2.6,1.1,'var(--red)']],d:[[[0,1,2,3],'#e67e22',3.4],[[4,5],'#27ae60',4.3,.3]],end:5.6})},
- 昼(st,c){return sc(st,c,{e:[['📏',60,150,50,.2,3.3],['☀️',40,250,60,.3,3.3,[150,90,.5,1.6]]],snd:[[2.1,chime]],
-  s:[['땅(一) 위에 뜬 해(日)가',.3,1.3,'#e67e22'],['자(尺)로 잰 듯 하늘 한가운데',1.7,1.3,'#8b5a2b'],['낮!',3.1,1,'var(--red)']],d:[[[8],'#8b5a2b',.2,.4],[[0,1,2,3],'#8b5a2b',3.4],[[4,5,6,7],'#e67e22',4.2]],end:5.7})},
- 春(st,c){return sc(st,c,{e:[['☀️',150,60,56,.1,3.4],['🌱',90,250,40,.9,3.4],['🌷',150,250,40,1.1,3.4],['🌱',210,250,40,1.3,3.4],['🚶',-20,200,50,1.8,3.4,[120,200,1.8,1.2]],['🦋',240,140,34,2.3,3.4]],snd:[[2.4,chirp]],
-  s:[['따스한 해(日) 아래',.2,1,'#e67e22'],['풀잎(三)이 돋고',1.0,1,'#27ae60'],['사람(人)들이 밖으로 나오니',1.9,1.2,'#2d3d9a'],['봄!',3.1,1,'var(--red)']],
-  d:[[[0,1,2],'#27ae60',3.5],[[3,4],'#2d3d9a',4.1,.3],[[5,6,7,8],'#e67e22',4.6]],end:6.1})},
- 映(st,c){return sc(st,c,{e:[['☀️',150,60,56,.1,3.4],['🌊',150,250,70,.8,3.4],['🧍',150,200,50,1.0,3.4]],snd:[[1.8,chime]],
-  s:[['해(日)가 하늘 한가운데(央)에서',.2,1.4,'#e67e22'],['물에 모습이 비치니',1.7,1.3,'#2e86de'],['비치다!',3.1,1,'var(--red)']],d:[[[0,1,2,3],'#e67e22',3.5],[[4,5,6,7,8],'#2e86de',4.3]],end:5.9})},
- 曜(st,c){return sc(st,c,{e:[['☀️',60,60,50,.1,3.5],['🦜',170,170,90,.5,3.5],['✨',220,110,34,1.6,3.5],['✨',120,120,30,1.8,3.5],['📅',250,260,40,2.6,3.5]],snd:[[1.6,chime]],
-  s:[['해(日)빛을 받아',.2,1,'#e67e22'],['새(隹)의 깃털(羽)이 반짝',1.3,1.3,'#27ae60'],['빛나다, 요일!',2.7,1.1,'var(--red)']],
-  d:[[[0,1,2,3],'#e67e22',3.6,.15],[[4,5,6,7,8,9],'#2e86de',4.2,.12],[[10,11,12,13,14,15,16,17],'#27ae60',5.0,.1]],end:6.6})},
- 朝(st,c){return sc(st,c,{e:[['🌾',150,250,60,.1,3.4],['☀️',110,300,56,.3,3.4,[110,150,.3,1.2]],['🌙',230,70,46,.8,3.4]],
-  s:[['풀숲(十) 사이로 해(日)가 뜨는데',.3,1.4,'#e67e22'],['달(月)은 아직 하늘에',1.8,1.2,'#c9a400'],['아침!',3.1,1,'var(--red)']],
-  d:[[[0,1],'#27ae60',3.5,.3],[[2,3,4,5,6,7],'#e67e22',4.0,.15],[[8,9,10,11],'#c9a400',5.0,.2]],end:6.4})},
- 有(st,c){return sc(st,c,{e:[['✋',110,180,80,.2,3.0],['🍖',190,150,70,1.0,3.0,[140,140,1.4,.5]]],snd:[[2.0,heart]],
-  s:[['손(ナ)에',.3,.9,'#2e86de'],['고기(月)를 들고 있으니',1.2,1.2,'#e74c3c'],['가진 게 있다!',2.5,1,'var(--red)']],d:[[[0,1],'#2e86de',3.1,.3],[[2,3,4,5],'#e74c3c',3.8]],end:5.2})},
- 服(st,c){return sc(st,c,{e:[['🧎',130,190,90,.2,3.4],['👕',240,100,60,1.2,3.4,[140,170,1.6,.7]],['🤲',230,200,40,1.3,3.4]],snd:[[2.3,popSnd]],
-  s:[['무릎 꿇은(卩) 사람의 몸(月)에',.3,1.4,'#2d3d9a'],['손(又)으로 입혀 주니',1.8,1.2,'#e67e22'],['옷!',3.1,1,'var(--red)']],
-  d:[[[0,1,2,3],'#2d3d9a',3.5],[[4,5],'#8e44ad',4.4,.3],[[6,7],'#e67e22',4.9,.3]],end:6.2})},
- 肉(st,c){return sc(st,c,{e:[['🥩',150,160,120,.2,2.7]],snd:[[1.3,()=>noiseSnd(.4,800,.3,'lowpass')]],
-  s:[['고기 덩어리(冂) 안에',.3,1.1,'#e74c3c'],['근육 결(人)이 두 줄',1.4,1.1,'#c0392b'],['고기!',2.6,1,'var(--red)']],d:[[[0,1],'#e74c3c',2.8,.3],[[2,3,4,5],'#c0392b',3.5]],end:5.0})},
- 口(st,c){return sc(st,c,{e:[['😮',150,150,130,.2,2.2]],snd:[[.6,()=>sweep(300,500,.6,'sawtooth',.06)]],
-  s:[['"아~" 하고 크게 벌린 입',.3,1.5,'#e74c3c'],['네모나게 그리면 입!',2.2,1.1,'var(--red)']],d:[[[0,1,2],'#e74c3c',2.3,.4]],end:4.2})},
+ 早(st,c){
+  const gr=ground(st),sun=emo(st,150,250,'☀️',70,.2);mv(sun,150,250,150,150,.3,1.6,'ease-out');
+  const gs=[60,105,150,195,240].map((x,i)=>emo(st,x,210,'🌿',46,.1+i*.05));
+  say(st,150,30,'해(日)가 풀숲(十) 위로 빼꼼',.4,1.6,'#e67e22');
+  const z=emo(st,240,150,'💤',34,2.0);const h=emo(st,60,150,'🏠',60,.1);
+  say(st,150,30,'모두 아직 쿨쿨 자는',2.0,1.5,'#2d3d9a');at2(2.1,()=>sweep(300,200,.8,'sine',.04));
+  return fin(st,c,[gr,sun,z,h,...gs],3.7,'이른 아침, 조!')},
+ 昼(st,c){
+  const gr=ground(st),sun=emo(st,40,180,'☀️',60,.2);
+  A(sun,[{transform:'translate(40px,180px)'},{transform:'translate(90px,100px)'},{transform:'translate(150px,70px)'}],.4,1.6,{easing:'ease-out'});
+  say(st,150,30,'땅(一) 위로 해(日)가 쭉 올라',.4,1.6,'#2e86de');
+  const r=emo(st,150,140,'📏',50,2.0);A(r,[{transform:'translate(150px,140px) rotate(90deg)'},{transform:'translate(150px,140px) rotate(90deg)'}],2.0,.1);
+  const o=guy(st,210,230,.8);arm(o,'r',-160,2.2,.4);
+  say(st,150,30,'자(尺)로 잰 듯 하늘 한가운데',2.0,1.5,'#e67e22');at2(2.4,chime);
+  return fin(st,c,[gr,sun,r,o.g],3.8,'낮, 주!')},
+ 春(st,c){
+  const gr=ground(st),sun=emo(st,230,70,'☀️',56,.2),h=emo(st,60,190,'🏠',70,.1);
+  say(st,150,30,'따스한 해(日) 아래',.3,1.1,'#8e44ad');
+  const sp=[120,160,200,240].map((x,i)=>{const e=emo(st,x,215,'🌱',30,1.2+i*.15);at2(1.2+i*.15,popSnd);return e});
+  say(st,150,30,'풀잎(三)이 쏙쏙 돋고',1.2,1.1,'#2e86de');
+  const o=guy(st,60,230,.8);fadeIn(o.g,2.2,.2);walk(o,160,2.3,1.0);arm(o,'r',-170,3.3,.3);arm(o,'l',170,3.3,.3);
+  say(st,150,30,'사람(人)들이 밖으로 쭉~',2.3,1.4,'#e67e22');
+  return fin(st,c,[gr,sun,h,o.g,...sp],4.0,'봄, 춘!')},
+ 映(st,c){
+  const sun=emo(st,150,60,'☀️',56,.2);say(st,150,24,'해(日)가 한가운데(央)서 쨍',.3,1.3,'#2e86de');
+  const pond=mk('ellipse',{cx:150,cy:245,rx:120,ry:30,fill:'#9fd3f5',opacity:0},st);fadeIn(pond,.6,.4);
+  const gr=mk('rect',{x:20,y:206,width:260,height:6,rx:3,fill:'#a3c98a'},st);
+  const o=guy(st,40,206,.7);walk(o,150,1.0,1.1);
+  const rf=guy(st,150,206,.7,'#6fa8dc');rf.g.style.transform='translate(150px,212px) scale(.7,-.7)';rf.g.style.opacity=0;A(rf.g,[{opacity:0},{opacity:.55}],2.2,.6);
+  at2(2.2,()=>noiseSnd(.5,1500,.04,'bandpass',1));say(st,150,24,'물에 모습이 비치니',2.2,1.4,'#e67e22');
+  return fin(st,c,[sun,pond,gr,o.g,rf.g],3.9,'비칠, 영!')},
+ 曜(st,c){
+  const sun=emo(st,60,60,'☀️',56,.2);say(st,150,24,'해(日)빛을 받아',.3,1.1,'#2e86de');
+  const b=emo(st,-30,170,'🐦',70,.6);mv(b,-30,170,170,160,.6,1.2,'ease-out');at2(1.2,chirp);
+  const sp=[[140,120],[200,130],[175,195]].map(([x,y],i)=>{const e=emo(st,x,y,'✨',30,1.9+i*.15);return e});at2(1.9,chime);
+  say(st,150,24,'새(隹) 깃털(羽)이 반짝',1.8,1.2,'#e67e22');
+  const cal=emo(st,240,240,'📅',40,3.0);say(st,150,24,'해·달·별 이름 붙은 날',3.0,1.0,'#8e44ad');
+  return fin(st,c,[sun,b,cal,...sp],4.0,'요일, 요!')},
+ 朝(st,c){
+  const gr=ground(st),moon=emo(st,70,70,'🌙',50,.2);say(st,150,24,'달(月)은 아직 하늘에',.3,1.2,'#8e44ad');
+  const sun=emo(st,220,250,'☀️',60,1.2);mv(sun,220,250,220,150,1.3,1.4,'ease-out');
+  const gs=[60,110,160,210,260].map((x,i)=>emo(st,x,212,'🌿',44,.1+i*.05));
+  say(st,150,24,'풀숲(十) 사이로 해(日)가 쑥',1.4,1.4,'#e67e22');
+  const o=guy(st,120,230,.7);fadeIn(o.g,2.8,.2);arm(o,'r',-120,2.9,.3);arm(o,'l',120,2.9,.3);hop(o,3.2,16);at2(3.2,chirp);
+  return fin(st,c,[gr,moon,sun,o.g,...gs],4.0,'아침, 조!')},
+ 有(st,c){
+  const gr=ground(st),o=guy(st,-30,230,.85);walk(o,140,.2,1.2);
+  const m=emo(st,0,0,'🍖',44,.2);A(m,[{transform:'translate(-5px,158px)'},{transform:'translate(165px,158px)'}],.2,1.2,{easing:'ease-out'});
+  arm(o,'r',-90,.2,.2);say(st,150,24,'손(ナ)에 고기(月)를 들고',.4,1.5,'#2e86de');
+  arm(o,'r',-170,1.8,.4);A(m,[{transform:'translate(165px,158px)'},{transform:'translate(142px,110px)'}],1.8,.4);
+  at2(2.1,chime);say(st,150,24,'"나 이거 있다!"',2.1,1.3,'#e67e22');
+  return fin(st,c,[gr,o.g,m],3.7,'있을, 유!')},
+ 服(st,c){
+  const gr=ground(st),a={g:emo(st,100,200,'🧎',70,.2)};say(st,150,24,'무릎 꿇은(卩) 사람에게',.3,1.4,'#e67e22');
+  const b=guy(st,260,230,.8,'#16a085');walk(b,170,1.2,.9);arm(b,'l',100,1.9,.3);
+  const s=emo(st,240,160,'👕',46,1.2);mv(s,240,170,150,172,1.2,.9,'ease-out');mv(s,150,172,100,195,2.2,.5,'ease-in');
+  at2(2.6,()=>noiseSnd(.4,1200,.05,'bandpass',1));say(st,150,24,'손(又)으로 입혀 주는',1.8,1.3,'#16a085');
+  const sp=emo(st,100,140,'✨',30,2.8);
+  return fin(st,c,[gr,a.g,b.g,s,sp],3.9,'옷, 복!')},
+ 肉(st,c){
+  const bd=mk('rect',{x:60,y:205,width:180,height:16,rx:6,fill:'#c8a27a'},st);const m=emo(st,150,160,'🥩',110,.2);
+  say(st,150,24,'큼직한 덩어리(冂)',.3,1.2,'#2e86de');
+  const k=emo(st,250,80,'🔪',50,1.2);A(k,[{transform:'translate(250px,80px)'},{transform:'translate(150px,150px) rotate(-30deg)'},{transform:'translate(150px,190px) rotate(-30deg)'}],1.3,.8);
+  at2(2.0,thud0);at2(2.3,thud0);const l1=mk('path',{d:'M115 140 L140 185 M160 140 L185 185',stroke:'#fff','stroke-width':5,'stroke-linecap':'round',opacity:0},st);fadeIn(l1,2.1,.3);
+  say(st,150,24,'자르니 결(人)이 두 줄',2.0,1.4,'#e67e22');
+  return fin(st,c,[bd,m,k,l1],3.7,'고기, 육!')},
+ 口(st,c){
+  const o=guy(st,70,240,.9,'#16a085');const sth=emo(st,80,195,'🩺',34,.3);
+  say(st,150,24,'"아~ 해 보세요"',.4,1.3,'#16a085');arm(o,'r',-80,.5,.3);
+  const f=emo(st,200,150,'😐',110,.6);
+  A(f,[{opacity:1},{opacity:0}],1.6,.15);const f2=emo(st,200,150,'😮',110,1.6,.3);at2(1.7,()=>sweep(400,700,.6,'sine',.06));
+  say(st,150,24,'크게 벌린 네모난 입',1.8,1.5,'#2e86de');
+  return fin(st,c,[o.g,sth,f,f2],3.6,'입, 구!')},
  古(st,c){return sc(st,c,{e:[['🗣️',40,200,36,.2,3.3],['🗣️',80,200,36,.35,3.3],['🗣️',120,200,36,.5,3.3],['🗣️',160,200,36,.65,3.3],['🗣️',200,200,36,.8,3.3],['📜',255,200,40,1.5,3.3],['👴',255,110,40,2.2,3.3]],
   s:[['열(十) 사람의 입(口)을 거쳐',.3,1.6,'#e67e22'],['전해 내려온 이야기',2.0,1.1,'#8b5a2b'],['오래되었다!',3.1,1,'var(--red)']],d:[[[0,1],'#2e86de',3.4,.3],[[2,3,4],'#e67e22',4.0]],end:5.4})},
  品(st,c){return sc(st,c,{p:[[[0,1,2],'#e67e22',0,-220,.3,.4],[[3,4,5],'#2e86de',0,-220,.9,.4],[[6,7,8],'#27ae60',0,-220,1.5,.4]],e:[['🏪',255,50,40,2.2,3.6]],
