@@ -1380,7 +1380,7 @@ const ANIM={
  言(st,c){
   const f=emo(st,90,170,'🗣️',100,.2);say(st,150,24,'입(口)에서',.3,.9,'#2e86de');
   const br=emo(st,150,150,'💨',30,.9);mv(br,150,150,200,130,.9,.5);say(st,150,24,'입김(亠)과 함께',.9,1.0,'#8e44ad');
-  const w=[0,1].map(i=>{const t=mk('rect',{x:180,y:150+i*30,width:0,height:8,rx:4,fill:'#e67e22'},st);A(t,[{width:0},{width:80}],1.6+i*.25,.4);return t});
+  const w=[0,1].map(i=>{const t=mk('rect',{x:180,y:150+i*30,width:80,height:8,rx:4,fill:'#e67e22'},st);t.style.transformBox='fill-box';t.style.transformOrigin='left';t.style.transform='scaleX(0)';A(t,[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],1.6+i*.25,.4);return t});
   for(let i=0;i<2;i++)at2(1.6+i*.25,popSnd);say(st,150,24,'소리(二)가 술술',1.7,1.3,'#e67e22');
   return fin(st,c,[f,br,...w],3.4,'말씀, 언!')},
  計(st,c){
@@ -1559,7 +1559,7 @@ const ANIM={
  目(st,c){
   const e=emo(st,150,150,'👁️',130,.2);say(st,150,24,'얼굴의 눈을',.3,1.0,'#2e86de');
   A(e,[{transform:'translate(150px,150px) rotate(0)'},{transform:'translate(150px,150px) rotate(90deg)'}],1.0,.6);at2(1.0,()=>sweep(300,600,.5,'sine',.05));
-  say(st,150,24,'세로로 세우니',1.0,1.2,'#e67e22');const bl=mk('rect',{x:90,y:90,width:120,height:0,fill:'#2c3e50'},st);A(bl,[{height:0},{height:120},{height:0}],2.2,.4);
+  say(st,150,24,'세로로 세우니',1.0,1.2,'#e67e22');const bl=mk('rect',{x:90,y:90,width:120,height:120,fill:'#2c3e50'},st);bl.style.transformBox='fill-box';bl.style.transformOrigin='top';bl.style.transform='scaleY(0)';A(bl,[{transform:'scaleY(0)'},{transform:'scaleY(1)'},{transform:'scaleY(0)'}],2.2,.4);
   say(st,150,24,'깜빡! 눈',2.2,1.0,'#8e44ad');
   return fin(st,c,[e,bl],3.3,'눈, 목!')},
  自(st,c){
@@ -1743,7 +1743,7 @@ const ANIM={
   return fin(st,c,[gm,id,...ln],3.6,'다스릴·이치, 리!')},
  野(st,c){
   const vl=emo(st,60,190,'🏘️',60,.2);say(st,150,24,'마을(里) 밖으로',.3,1.0,'#2e86de');
-  const fd=mk('rect',{x:100,y:200,width:0,height:30,fill:'#a3c98a'},st);A(fd,[{width:0},{width:200}],.8,1.0);
+  const fd=mk('rect',{x:100,y:200,width:200,height:30,fill:'#a3c98a'},st);fd.style.transformBox='fill-box';fd.style.transformOrigin='left';fd.style.transform='scaleX(0)';A(fd,[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],.8,1.0);
   const o=guy(st,90,230,.7);walk(o,260,1.0,1.4);const fl=[150,200,250].map((x,i)=>emo(st,x,190,'🌼',24,1.3+i*.2));
   say(st,150,24,'쭉 뻗은(予) 넓은 들',1.1,1.6,'#e67e22');
   return fin(st,c,[vl,fd,o.g,...fl],3.6,'들, 야!')},
@@ -2124,46 +2124,123 @@ const ANIM={
   const ey=[emo(st,110,130,'👀',24,.7),emo(st,190,130,'👀',24,.8)];const th=emo(st,150,80,'💭',60,1.4);const pc=emo(st,150,75,'🏖️',28,1.7);
   say(st,150,24,'마음(心)속에 떠올리니',1.4,1.4,'#e67e22');at2(1.7,chime);
   return fin(st,c,[a.g,b.g,th,pc,...ey],3.4,'생각, 상!')},
- 念(st,c){return sc(st,c,{e:[['⏰',150,90,50,.2,3.2],['❤️',150,200,70,.8,3.2],['💭',230,130,40,1.4,3.2]],snd:[[.9,heart]],
-  s:[['지금(今)',.3,.8,'#2e86de'],['마음(心)에 꼭 품은',1.1,1.2,'#c0392b'],['생각!',2.5,1,'var(--red)']],d:[[[0,1,2,3],'#2e86de',3.2,.2],[[4,5,6,7],'#c0392b',4.0,.2]],end:5.4})},
- 愛(st,c){return sc(st,c,{e:[['🤲',150,80,50,.2,3.2],['❤️',150,170,60,.6,3.2],['🧣',150,130,40,1.0,3.2],['🚶',150,240,50,1.5,3.2]],snd:[[.6,heart],[1.2,heart]],
-  s:[['손(爫)으로 마음(心)을 덮어 감싸고',.3,1.5,'#c0392b'],['천천히(夂) 다가가니',1.9,1.1,'#8e44ad'],['사랑!',3.1,1,'var(--red)']],d:[[[0,1,2,3],'#e67e22',3.4,.15],[[4,5],'#7f8c8d',4.0,.2],[[6,7,8,9],'#c0392b',4.4,.15],[[10,11,12],'#8e44ad',5.0,.2]],end:6.5})},
- 恐(st,c){return sc(st,c,{e:[['👷',80,120,50,.2,3.2],['⚔️',180,110,70,.6,3.2],['😨',150,220,70,1.3,3.2]],snd:[[.6,thud0],[1.4,heart]],
-  s:[['장인(工)이 만든 큰 무기를 보고',.3,1.5,'#7f8c8d'],['마음(心)이 덜덜',1.9,1,'#c0392b'],['두렵다!',2.9,1,'var(--red)']],d:[[[0,1,2],'#7f8c8d',3.3,.2],[[3,4,5],'#8b5a2b',3.9,.2],[[6,7,8,9],'#c0392b',4.5,.2]],end:6})},
- 息(st,c){return sc(st,c,{e:[['👃',150,100,60,.2,3.2],['💨',150,160,40,.8,3.2,[150,210,.8,.8]],['🫁',150,220,60,1.3,3.2]],snd:[[.8,()=>noiseSnd(1,500,.2,'lowpass',.4)]],
-  s:[['코(自)로 들이쉰 공기가',.3,1.2,'#e67e22'],['가슴(心)까지 들어가니',1.6,1.2,'#c0392b'],['숨!',2.9,1,'var(--red)']],d:[[[0,1,2,3,4,5],'#e67e22',3.3,.14],[[6,7,8,9],'#c0392b',4.2,.2]],end:5.7})},
- 悲(st,c){return sc(st,c,{e:[['🙅',150,100,60,.2,3.2],['💔',150,200,60,.9,3.2],['😢',230,190,40,1.5,3.2],['💧',230,230,24,1.8,3.2,[230,270,1.8,.6]]],
-  s:[['뜻대로 되지 않아(非)',.3,1.2,'#7f8c8d'],['마음(心)이',1.6,.9,'#c0392b'],['슬프다!',2.7,1,'var(--red)']],d:[[[0,1,2,3,4,5,6,7],'#7f8c8d',3.3,.12],[[8,9,10,11],'#c0392b',4.3,.2]],end:5.7})},
- 忘(st,c){return sc(st,c,{e:[['❤️',150,200,70,.2,3.2],['💭',150,100,60,.6,1.6],['🤷',230,180,50,1.6,3.2]],
-  s:[['마음(心)에서',.3,.9,'#c0392b'],['사라져(亡) 버리니',1.2,1.2,'#7f8c8d'],['잊다!',2.6,1,'var(--red)']],d:[[[0,1,2],'#7f8c8d',3.3,.22],[[3,4,5,6],'#c0392b',4.0,.2]],end:5.4})},
- 慣(st,c){return sc(st,c,{e:[['🧶',150,190,60,.2,3.2],['🪡',220,120,40,.5,3.2,[150,170,.7,.8]],['😎',80,120,40,1.6,3.2]],snd:[[.8,popSnd],[1.2,popSnd]],
-  s:[['마음(忄)을 한 가지에 꿰어(貫)',.3,1.4,'#c0392b'],['오래 하니',1.8,.9,'#8e44ad'],['익숙하다!',2.8,1,'var(--red)']],d:[[[0,1,2],'#c0392b',3.3,.2],[[3,4,5,6,7,8,9,10,11,12,13],'#8e44ad',3.9,.09]],end:5.7})},
- 怒(st,c){return sc(st,c,{e:[['🧹',100,200,50,.2,3.2],['👉',200,120,40,.5,3.2],['😡',150,200,70,1.3,3.2],['💢',210,160,36,1.6,3.2]],snd:[[1.4,grunt]],
-  s:[['종(奴)처럼 부림당하니',.3,1.2,'#8b5a2b'],['마음(心)이 부글부글',1.6,1.1,'#c0392b'],['성내다!',2.8,1,'var(--red)']],d:[[[0,1,2,3,4],'#8b5a2b',3.3,.15],[[5,6,7,8],'#c0392b',4.2,.2]],end:5.6})},
- 怖(st,c){return sc(st,c,{e:[['👻',220,140,60,.2,3.2],['🏳️',150,90,40,.5,3.2],['😰',100,200,70,.9,3.2,[106,200,.9,.15]]],snd:[[.8,heart],[1.2,heart]],
-  s:[['마음(忄)이 천(布)처럼',.3,1.1,'#c0392b'],['펄럭펄럭 떨리니',1.5,1.1,'#2e86de'],['무섭다!',2.8,1,'var(--red)']],d:[[[0,1,2],'#c0392b',3.3,.22],[[3,4,5,6,7],'#2e86de',4.0,.18]],end:5.5})},
- 忙(st,c){return sc(st,c,{e:[['📞',80,110,40,.2,3.2],['📄',220,110,40,.3,3.2],['⏰',150,80,40,.4,3.2],['🥵',150,200,70,.9,3.2]],snd:[[.4,popSnd],[.6,popSnd],[.8,popSnd]],
-  s:[['할 일이 너무 많아',.3,1,'#7f8c8d'],['마음(忄)을 잃을(亡) 지경',1.4,1.2,'#c0392b'],['바쁘다!',2.8,1,'var(--red)']],d:[[[0,1,2],'#c0392b',3.3,.22],[[3,4,5],'#7f8c8d',4.0,.22]],end:5.3})},
- 恥(st,c){return sc(st,c,{e:[['👂',100,150,60,.2,3.2],['😳',190,190,70,.6,3.2],['🔥',100,100,30,1.2,3.2]],
-  s:[['귀(耳)까지 빨개질 만큼',.3,1.2,'#e67e22'],['마음(心)이',1.6,.9,'#c0392b'],['부끄럽다!',2.7,1,'var(--red)']],d:[[[0,1,2,3,4,5],'#e67e22',3.3,.14],[[6,7,8,9],'#c0392b',4.2,.2]],end:5.6})},
- 決(st,c){return sc(st,c,{e:[['🌊',80,190,60,.2,3.2],['⛏️',200,150,50,.5,3.2],['➡️',200,220,40,1.2,3.2]],snd:[[.7,thud0],[1.3,()=>noiseSnd(1,700,.2,'lowpass',.4)]],
-  s:[['물(氵)길을 터서(夬)',.3,1.1,'#2e86de'],['흐를 방향을 정하니',1.5,1.1,'#8b5a2b'],['결단하다!',2.8,1,'var(--red)']],d:[[[0,1,2],'#2e86de',3.3,.2],[[3,4,5,6],'#8b5a2b',3.9,.2]],end:5.3})},
- 法(st,c){return sc(st,c,{e:[['⛰️',90,110,60,.2,3.2],['💧',110,120,30,.6,3.2,[220,220,.6,1.2]],['⚖️',230,100,40,1.6,3.2]],snd:[[.6,()=>noiseSnd(1.2,700,.2,'lowpass',.4)]],
-  s:[['물(氵)이 높은 데서 낮은 데로',.3,1.4,'#2e86de'],['흘러가듯(去) 당연한',1.8,1,'#8b5a2b'],['법!',2.9,1,'var(--red)']],d:[[[0,1,2],'#2e86de',3.3,.2],[[3,4,5,6,7],'#8b5a2b',3.9,.18]],end:5.4})},
- 治(st,c){return sc(st,c,{e:[['🌊',80,170,60,.2,3.2,[100,170,.4,1.0]],['🧱',180,190,50,.7,3.2],['🧱',220,190,50,.9,3.2],['👷',240,130,40,1.2,3.2]],snd:[[.8,thud0],[1.0,thud0]],
-  s:[['물(氵)이 넘치지 않게',.3,1.1,'#2e86de'],['둑(台)을 쌓으니',1.5,1,'#8b5a2b'],['다스리다, 고치다!',2.7,1.1,'var(--red)']],d:[[[0,1,2],'#2e86de',3.3,.2],[[3,4,5,6,7],'#8b5a2b',3.9,.18]],end:5.4})},
- 済(st,c){return sc(st,c,{e:[['🌊',150,220,80,.2,3.2],['🛶',70,180,50,.5,3.2,[230,180,.5,1.4]],['✅',230,100,40,2.0,3.2]],snd:[[2.0,chime]],
-  s:[['물(氵)을 가지런히(斉) 건너',.3,1.3,'#2e86de'],['일을 다 마치니',1.7,1,'#8e44ad'],['건너다, 끝나다!',2.8,1.1,'var(--red)']],d:[[[0,1,2],'#2e86de',3.3,.2],[[3,4,5,6,7,8,9,10],'#8e44ad',3.9,.12]],end:5.6})},
- 活(st,c){return sc(st,c,{e:[['💧',90,120,40,.2,3.2,[150,170,.4,.8]],['👅',150,200,60,.6,3.2],['😋',230,180,50,1.4,3.2],['🌱',230,100,36,1.8,3.2]],snd:[[1.0,popSnd]],
-  s:[['물(氵)로 혀(舌)를 적시며',.3,1.2,'#2e86de'],['생생하게',1.6,.9,'#c0392b'],['살다!',2.7,1,'var(--red)']],d:[[[0,1,2],'#2e86de',3.3,.2],[[3,4,5,6,7,8],'#c0392b',3.9,.15]],end:5.4})},
- 求(st,c){return sc(st,c,{e:[['🥶',100,200,70,.2,3.2],['❄️',70,90,36,.4,3.2],['🧥',220,170,60,.9,3.2],['🙏',100,130,40,1.5,3.2]],
-  s:[['추운 날',.3,.8,'#2e86de'],['따뜻한 털옷을 애타게',1.1,1.3,'#8b5a2b'],['구하다!',2.6,1,'var(--red)']],d:[[[0,1,2,3,4,5,6],'#8b5a2b',3.3,.18]],end:5.2})},
- 演(st,c){return sc(st,c,{e:[['🎭',150,200,70,.2,3.2],['🐯',220,150,50,.8,3.2],['💡',150,70,40,.5,3.2],['👏',70,220,40,1.6,3.2]],snd:[[1.6,chime]],
-  s:[['물 흐르듯(氵) 범(寅)처럼 힘차게',.3,1.5,'#2e86de'],['무대에서 펼쳐 보이니',1.9,1.1,'#e67e22'],['펴다, 공연!',3.0,1,'var(--red)']],d:[[[0,1,2],'#2e86de',3.4,.2],[[3,4,5,6,7,8,9,10,11,12,13],'#e67e22',4.0,.09]],end:5.9})},
- 流(st,c){return sc(st,c,{e:[['🌊',150,220,90,.2,3.2],['👶',60,180,40,.5,3.2,[250,190,.5,2.0]],['〰️',150,150,40,1.0,3.2]],snd:[[.5,()=>noiseSnd(2,600,.2,'lowpass',.4)]],
-  s:[['물(氵)에 아이가',.3,.9,'#2e86de'],['둥둥 떠내려가니(㐬)',1.2,1.3,'#8e44ad'],['흐르다!',2.7,1,'var(--red)']],d:[[[0,1,2],'#2e86de',3.3,.2],[[3,4,5,6,7,8,9],'#8e44ad',3.9,.14]],end:5.5})},
- 消(st,c){return sc(st,c,{e:[['🔥',150,200,90,.2,1.8],['🪣',80,110,50,.6,3.2],['💦',150,140,50,1.0,3.2],['💨',150,200,50,1.8,3.2]],snd:[[1.0,()=>noiseSnd(.8,1500,.25,'highpass',.4)]],
-  s:[['물(氵)을 끼얹으니',.3,1,'#2e86de'],['불이 작아져(肖)',1.4,1,'#e67e22'],['사라지다, 끄다!',2.6,1.1,'var(--red)']],d:[[[0,1,2],'#2e86de',3.3,.2],[[3,4,5,6,7,8,9],'#e67e22',3.9,.14]],end:5.5})},
+ 念(st,c){
+  const o=emo(st,150,190,'🧑',90,.2),cl=emo(st,240,70,'🕐',36,.3);say(st,150,24,'지금(今) 이 순간',.3,1.0,'#2e86de');
+  const ht=emo(st,150,240,'❤️',30,1.0);const th=emo(st,150,90,'💭',60,1.2);const st2=emo(st,150,85,'⭐',26,1.5);at2(1.5,chime);
+  A(ht,[{transform:'translate(150px,240px) scale(1)'},{transform:'translate(150px,240px) scale(1.3)'},{transform:'translate(150px,240px) scale(1)'}],1.6,.5,{iterations:2});
+  say(st,150,24,'마음(心)에 꼭 품은 생각',1.2,1.6,'#e67e22');
+  return fin(st,c,[o,cl,ht,th,st2],3.4,'생각, 념!')},
+ 愛(st,c){
+  const gr=ground(st),a=guy(st,40,230,.85),b=guy(st,230,230,.8,'#e84393');say(st,150,24,'천천히(夂) 다가가',.3,1.2,'#8e44ad');
+  walk(a,150,.5,1.4);const ht=emo(st,190,170,'💖',40,1.6);arm(a,'r',-60,1.9,.3);const hd=emo(st,190,150,'🫳',30,2.0);
+  say(st,150,24,'손(爫)으로 마음(心)을 덮어 감싸니',1.7,1.6,'#e74c3c');at2(2.1,heart);at2(2.4,heart);
+  return fin(st,c,[gr,a.g,b.g,ht,hd],3.6,'사랑, 애!')},
+ 恐(st,c){
+  const gr=ground(st),cn=emo(st,200,180,'🗿',110,.2);say(st,150,24,'장인(工)이 만든 거대한 것',.3,1.4,'#2e86de');
+  const o=guy(st,70,230,.8);A(o.M,[{transform:'translateX(-2px)'},{transform:'translateX(2px)'}],1.2,.08,{iterations:14,direction:'alternate',fill:'none'});
+  const fc=emo(st,70,120,'😨',34,1.3);const ht=emo(st,70,190,'💔',24,1.5);at2(1.3,()=>sweep(500,200,.6,'sawtooth',.05));
+  say(st,150,24,'마음(心)이 덜덜 두려우니',1.4,1.5,'#e67e22');
+  return fin(st,c,[gr,cn,o.g,fc,ht],3.5,'두려울, 공!')},
+ 息(st,c){
+  const o=guy(st,150,260,1.4);say(st,150,24,'코(自)로 쓰읍~',.3,1.0,'#2e86de');
+  const air=[0,1,2].map(i=>{const e=emo(st,250,80+i*20,'💨',26,.5+i*.2);mv(e,250,80+i*20,155,110,.5+i*.2,.6);return e});at2(.5,()=>noiseSnd(1.0,800,.05,'bandpass',1));
+  const lg=emo(st,150,190,'🫁',44,1.3);grow(lg,150,190,1.3,.8,1.3,.6);say(st,150,24,'가슴(心)까지 들어가니',1.3,1.5,'#e67e22');
+  return fin(st,c,[o.g,lg,...air],3.3,'숨쉴, 식!')},
+ 悲(st,c){
+  const gr=ground(st),bx=emo(st,200,200,'🧱',50,.2),o=guy(st,100,230,.85);say(st,150,24,'아무리 해도 안 되니(非)',.3,1.3,'#2e86de');
+  walk(o,160,.4,.5);at2(.9,thud);walk(o,100,1.0,.4);lean(o,15,1.4,.4);
+  const cl=emo(st,100,80,'🌧️',40,1.6);const tr=emo(st,110,130,'😢',30,1.7);at2(1.7,()=>sweep(500,250,1.0,'sine',.04));
+  say(st,150,24,'마음(心)이 슬프니',1.6,1.4,'#e67e22');
+  return fin(st,c,[gr,bx,o.g,cl,tr],3.5,'슬플, 비!')},
+ 忘(st,c){
+  const o=emo(st,150,190,'😶',90,.2),th=emo(st,150,80,'💭',60,.4),k=emo(st,150,75,'🔑',26,.5);say(st,150,24,'마음(心)속에 있던 것이',.3,1.2,'#2e86de');
+  A(k,[{opacity:1,transform:'translate(150px,75px) scale(1)'},{opacity:0,transform:'translate(150px,60px) scale(.2)'}],1.3,.6);at2(1.3,()=>sweep(800,200,.6,'sine',.04));
+  const q=emo(st,150,75,'❓',30,1.9);say(st,150,24,'없어져(亡) 버리니',1.4,1.4,'#e67e22');
+  return fin(st,c,[o,th,k,q],3.4,'잊을, 망!')},
+ 慣(st,c){
+  const gr=ground(st),o=guy(st,120,230,.9);say(st,150,24,'마음(忄)을 한 가지에 꿰어(貫)',.3,1.4,'#2e86de');
+  const bl=emo(st,180,120,'⚽',30,.6);A(bl,[{transform:'translate(150px,170px)'},{transform:'translate(150px,110px)'}],.6,.25,{iterations:10,direction:'alternate'});for(let i=0;i<5;i++)at2(.6+i*.5,thud0);
+  const cn=counter(st,240,80,1,100,.6,2.0,'#e67e22');say(st,150,24,'오래 하니 척척',1.7,1.3,'#e67e22');
+  return fin(st,c,[gr,o.g,bl,cn],3.5,'익숙할, 관!')},
+ 怒(st,c){
+  const gr=ground(st),bs=guy(st,70,230,.9,'#7f8c8d'),o=guy(st,190,230,.8);say(st,150,24,'종(奴)처럼 부림당하니',.3,1.3,'#2e86de');
+  arm(bs,'r',-90,.5,.3);const bx=emo(st,190,140,'📦',30,.6);arm(o,'r',-170,.6,.2);arm(o,'l',170,.6,.2);
+  const ag=emo(st,190,110,'💢',36,1.6);hop(o,1.6,20);at2(1.6,()=>sweep(200,120,.5,'sawtooth',.08));fadeOut(bx,1.6,.1);
+  const fc=emo(st,240,80,'😡',40,1.9);say(st,150,24,'마음(心)이 부글부글',1.6,1.4,'#e74c3c');
+  return fin(st,c,[gr,bs.g,o.g,bx,ag,fc],3.5,'성낼, 노!')},
+ 怖(st,c){
+  const rm=mk('rect',{x:0,y:0,width:300,height:300,rx:24,fill:'#2c3e50',opacity:0},st);fadeIn(rm,.1,.4);
+  const cl=emo(st,200,140,'👻',80,.4);A(cl,[{transform:'translate(200px,140px) skewX(0)'},{transform:'translate(200px,140px) skewX(10deg)'}],.6,.2,{iterations:8,direction:'alternate'});
+  at2(.6,()=>noiseSnd(1.2,400,.05,'lowpass',1));say(st,150,24,'천(布)이 펄럭펄럭',.3,1.3,'#bdc3c7');
+  const o=emo(st,80,200,'😱',60,1.4);A(o,[{transform:'translate(78px,200px)'},{transform:'translate(82px,200px)'}],1.4,.06,{iterations:16,direction:'alternate'});
+  say(st,150,24,'마음(忄)이 떨리니 무서워',1.5,1.5,'#e67e22');
+  return fin(st,c,[rm,cl,o],3.5,'두려워할, 포!')},
+ 忙(st,c){
+  const o=guy(st,150,240,1.0);say(st,150,24,'할 일이 산더미',.3,1.0,'#2e86de');
+  const it=['📞','📄','⏰','📧','🍳'].map((e,i)=>{const x=emo(st,40+i*55,80+(i%2)*30,e,30,.4+i*.15);at2(.4+i*.15,popSnd);return x});
+  A(o.g,[{transform:'translate(100px,240px)'},{transform:'translate(200px,240px)'}],1.0,.3,{iterations:6,direction:'alternate'});
+  const sw=emo(st,150,130,'💫',30,1.6);say(st,150,24,'마음(忄) 잃어버릴(亡) 지경',1.3,1.6,'#e67e22');
+  return fin(st,c,[o.g,sw,...it],3.5,'바쁠, 망!')},
+ 恥(st,c){
+  const o=emo(st,150,170,'😳',110,.2);say(st,150,24,'실수했다…',.3,.9,'#2e86de');
+  const e1=mk('circle',{cx:95,cy:150,r:14,fill:'#e74c3c',opacity:0},st),e2=mk('circle',{cx:205,cy:150,r:14,fill:'#e74c3c',opacity:0},st);A(e1,[{opacity:0},{opacity:.8}],1.0,.6);A(e2,[{opacity:0},{opacity:.8}],1.0,.6);
+  const ear=emo(st,240,120,'👂',30,1.1);say(st,150,24,'귀(耳)까지 빨개진 마음(心)',1.1,1.6,'#e74c3c');at2(1.2,()=>sweep(300,600,.6,'sine',.04));
+  return fin(st,c,[o,e1,e2,ear],3.3,'부끄러울, 치!')},
+ 決(st,c){
+  const dm=mk('rect',{x:140,y:120,width:20,height:110,fill:'#8b5a2b',opacity:0},st);fadeIn(dm,.2,.3);
+  const wt=mk('rect',{x:20,y:150,width:120,height:80,fill:'#5dade2',opacity:0},st);fadeIn(wt,.2,.3);say(st,150,24,'고인 물(氵)의 둑을',.3,1.1,'#2e86de');
+  const o=guy(st,190,230,.8),sh=emo(st,170,170,'⛏️',30,.8);arm(o,'l',100,.8,.2);[1.0,1.3].forEach(t=>at2(t,thud));
+  A(dm,[{opacity:1},{opacity:0}],1.5,.3);const fl=mk('rect',{x:140,y:190,width:160,height:40,fill:'#5dade2'},st);fl.style.transformBox='fill-box';fl.style.transformOrigin='left';fl.style.transform='scaleX(0)';A(fl,[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],1.5,.8);at2(1.5,()=>noiseSnd(1.2,700,.07,'lowpass',1));
+  say(st,150,24,'터서(夬) 흐를 방향을 정하니',1.4,1.6,'#e67e22');
+  return fin(st,c,[dm,wt,fl,o.g,sh],3.5,'결단할, 결!')},
+ 法(st,c){
+  const hl=mk('path',{d:'M0 80 L120 80 L280 240 L0 240 Z',fill:'#a3c98a',opacity:0},st);fadeIn(hl,.2,.3);
+  const rv=road(st,'M20 90 L120 95 L270 230',.6,1.3,'#5dade2',14);at2(.6,()=>noiseSnd(1.4,800,.05,'bandpass',1));
+  say(st,150,24,'물(氵)이 높은 데서 낮은 데로',.3,1.5,'#2e86de');const bk=emo(st,240,80,'⚖️',40,2.0);at2(2.0,chime);say(st,150,24,'흘러가듯(去) 당연한 것',1.8,1.4,'#e67e22');
+  return fin(st,c,[hl,rv,bk],3.4,'법, 법!')},
+ 治(st,c){
+  const rv=mk('rect',{x:0,y:140,width:300,height:60,fill:'#5dade2',opacity:0},st);fadeIn(rv,.2,.3);
+  const wv=emo(st,150,130,'🌊',50,.4);A(wv,[{transform:'translate(150px,130px)'},{transform:'translate(150px,110px)'}],.4,.3,{iterations:4,direction:'alternate'});say(st,150,24,'넘치려는 물(氵)',.3,1.0,'#2e86de');
+  const bk=[0,1,2,3,4].map(i=>{const e=emo(st,40+i*55,215,'🧱',36,1.0+i*.2);at2(1.0+i*.2,thud0);return e});
+  const o=guy(st,260,250,.6);say(st,150,24,'둑(台)을 쌓아 다스리니',1.1,1.6,'#e67e22');fadeOut(wv,2.2,.4);
+  return fin(st,c,[rv,wv,o.g,...bk],3.5,'다스릴, 치!')},
+ 済(st,c){
+  const rv=mk('rect',{x:0,y:150,width:300,height:90,fill:'#5dade2',opacity:0},st);fadeIn(rv,.2,.3);
+  const st2=[60,120,180,240].map((x,i)=>emo(st,x,200,'🪨',30,.3+i*.1));say(st,150,24,'물(氵) 위 가지런한(斉) 징검돌',.3,1.5,'#2e86de');
+  const o=guy(st,20,190,.6);A(o.g,[60,120,180,240,290].reduce((a,x,i)=>{a.push({transform:'translate('+x+'px,190px) scale(.6)'});return a},[{transform:'translate(20px,190px) scale(.6)'}]),1.0,1.5);
+  [1.2,1.5,1.8,2.1].forEach(t=>at2(t,popSnd));const ok=emo(st,260,90,'✅',36,2.5);at2(2.5,chime);say(st,150,24,'건너서 일을 다 마치니',1.8,1.4,'#e67e22');
+  return fin(st,c,[rv,o.g,ok,...st2],3.6,'건널·마칠, 제!')},
+ 活(st,c){
+  const pl=emo(st,150,190,'🥀',80,.2);say(st,150,24,'시들시들한 꽃에',.3,1.0,'#7f8c8d');
+  const wc=emo(st,240,90,'🚿',44,.9);const dr=[0,1,2].map(i=>{const e=emo(st,220-i*15,110,'💧',20,1.1+i*.15);mv(e,220-i*15,110,170-i*15,170,1.1+i*.15,.4,'ease-in');return e});
+  at2(1.1,()=>noiseSnd(.6,2000,.04,'highpass',1));fadeOut(pl,1.8,.2);const fl=emo(st,150,190,'🌷',80,1.8);grow(fl,150,190,1.8,.6,1,.4);
+  say(st,150,24,'물(氵)로 혀(舌)를 적시니 생생',1.2,1.6,'#2e86de');
+  return fin(st,c,[pl,wc,fl,...dr],3.5,'살, 활!')},
+ 求(st,c){
+  const sn=[0,1,2,3,4].map(i=>{const e=emo(st,30+i*60,20,'❄️',22,.2);mv(e,30+i*60,20,30+i*60,240,.2+i*.1,2.0,'linear');return e});
+  const o=guy(st,110,230,.9);A(o.M,[{transform:'translateX(-2px)'},{transform:'translateX(2px)'}],.3,.08,{iterations:10,direction:'alternate',fill:'none'});
+  say(st,150,24,'추운 날 덜덜',.3,1.0,'#2e86de');const ct=emo(st,230,150,'🧥',50,1.1);arm(o,'r',-100,1.2,.3);
+  const ht=emo(st,180,100,'🥺',30,1.3);say(st,150,24,'털옷(求)을 애타게 구하니',1.3,1.6,'#e67e22');
+  return fin(st,c,[o.g,ct,ht,...sn],3.4,'구할, 구!')},
+ 演(st,c){
+  const sg=mk('rect',{x:30,y:200,width:240,height:20,fill:'#8e44ad',opacity:0},st);fadeIn(sg,.2,.3);
+  const cl=mk('rect',{x:30,y:40,width:240,height:160,fill:'#c0392b',opacity:0},st);A(cl,[{opacity:1},{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-160px)'}],.2,1.0);
+  const tg=emo(st,150,160,'🐯',70,.9);say(st,150,24,'막이 오르고',.3,1.0,'#2e86de');
+  A(tg,[{transform:'translate(100px,160px)'},{transform:'translate(200px,150px)'}],1.3,.4,{iterations:3,direction:'alternate'});at2(1.4,()=>sweep(200,120,.6,'sawtooth',.06));
+  say(st,150,24,'범(寅)처럼 힘차게 펼쳐 보이니',1.3,1.6,'#e67e22');const cp=[60,240].map(x=>emo(st,x,250,'👏',30,2.3));
+  return fin(st,c,[sg,cl,tg,...cp],3.6,'펼·연기, 연!')},
+ 流(st,c){
+  const rv=mk('rect',{x:0,y:140,width:300,height:100,fill:'#5dade2',opacity:0},st);fadeIn(rv,.2,.3);say(st,150,24,'물(氵) 위에',.3,.8,'#2e86de');
+  const bt=emo(st,-30,170,'🛟',50,.4);A(bt,[{transform:'translate(-30px,175px) rotate(0)'},{transform:'translate(330px,175px) rotate(360deg)'}],.5,2.3,{easing:'linear'});
+  const kd=emo(st,-30,160,'🧒',34,.4);A(kd,[{transform:'translate(-30px,160px)'},{transform:'translate(330px,160px)'}],.5,2.3,{easing:'linear'});
+  at2(.5,()=>noiseSnd(2.2,700,.05,'lowpass',1));say(st,150,24,'아이(㐬)가 둥둥 떠내려가니',1.0,1.6,'#e67e22');
+  return fin(st,c,[rv,bt,kd],3.4,'흐를, 류!')},
+ 消(st,c){
+  const fi=emo(st,150,180,'🔥',100,.2);say(st,150,24,'활활 타는 불에',.3,1.0,'#e74c3c');
+  const o=guy(st,60,230,.8),bk=emo(st,90,160,'🪣',34,.8);arm(o,'r',-120,.9,.3);
+  const wt=[0,1,2].map(i=>{const e=emo(st,110,150,'💧',24,1.1+i*.1);mv(e,110,150,140+i*15,170,1.1+i*.1,.3);return e});at2(1.2,()=>noiseSnd(.8,2000,.06,'highpass',1));
+  grow(fi,150,180,1.3,1,.2,.7);fadeOut(fi,2.0,.2);const sm=emo(st,150,170,'💨',40,1.9);say(st,150,24,'물(氵)을 끼얹으니 작아져(肖) 꺼지니',1.1,1.7,'#2e86de');
+  return fin(st,c,[fi,o.g,bk,sm,...wt],3.5,'사라질, 소!')},
  渡(st,c){return sc(st,c,{e:[['🌊',150,220,90,.2,3.2],['📏',100,140,40,.6,3.2],['🚶',60,190,50,.8,3.2,[240,190,.9,1.4]]],snd:[[.5,()=>noiseSnd(2,600,.2,'lowpass',.4)]],
   s:[['물(氵)의 깊이를 재어(度) 가며',.3,1.4,'#2e86de'],['한 걸음씩',1.8,.9,'#8b5a2b'],['건너다!',2.8,1,'var(--red)']],d:[[[0,1,2],'#2e86de',3.3,.2],[[3,4,5,6,7,8,9,10,11],'#8b5a2b',3.9,.11]],end:5.6})},
  深(st,c){return sc(st,c,{e:[['🌊',150,110,90,.2,3.2],['🤿',150,130,50,.6,3.2,[150,240,.7,1.4]],['❓',230,240,36,1.8,3.2]],snd:[[.7,()=>sweep(500,120,1.4,'sine',.2)]],
