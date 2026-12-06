@@ -12811,7 +12811,7 @@ const growSt=n=>{let i=0;GROW.forEach((g,j)=>{if(n>=g.p)i=j});return i};
 const josa=w=>{const c=w.charCodeAt(w.length-1)-44032;return c>=0&&c<11172&&c%28?'이':'가'};
 function drawMochi(){$('mochiBtn').innerHTML=mochiSVG(growSt(growN()))}
 function openGrow(){const n=growN(),st=growSt(n),nx=GROW[st+1];
-  $('mcard').innerHTML='<div class="gbig">'+mochiSVG(st)+'</div><h2>'+who()+GROW[st].n+' 모찌</h2><p style="margin:0 0 10px">'+GROW[st].t+'</p><label class="gname">내 이름 <input id="gnick" maxlength="10" placeholder="예: 용현" value="'+(S.nick||'').replace(/"/g,'')+'"></label>'+
+  $('mcard').innerHTML='<div class="gbig">'+mochiSVG(st)+'</div><h2>'+GROW[st].n+' '+mname()+'</h2><p style="margin:0 0 10px">'+GROW[st].t+'</p><label class="gname">이름 <input id="gnick" maxlength="10" placeholder="모찌" value="'+(S.nick||'').replace(/"/g,'')+'"></label>'+
   (nx?'<div class="gbar"><i style="width:'+Math.round((n-GROW[st].p)/(nx.p-GROW[st].p)*100)+'%"></i></div><p style="margin:0;font-size:14px">파트 '+(nx.p-n)+'개 더 통과하면 <b>'+nx.n+'</b>'+josa(nx.n)+' 돼요 (지금 '+n+'개 통과)</p>':'<p style="margin:10px 0 0;font-weight:700">모든 파트 통과! 최고 단계예요 🎉</p>')+
   '<div class="glist">'+GROW.map((g,i)=>'<div data-i="'+i+'" class="'+(i>st?'lock':i===st?'now':'')+(i&&i<=st?' open':'')+'"><div class="gi">'+mochiSVG(i)+'</div>'+(i>st?'?':g.n)+'</div>').join('')+'</div>'+(st?'<p class="gtip">지나온 단계를 누르면 그때 이야기를 다시 볼 수 있어요</p>':'')+
   '<button class="next" id="gmClose" style="width:100%;margin-top:16px">닫기</button>';
@@ -12828,7 +12828,8 @@ let lastAct=Date.now();['pointerdown','keydown','wheel','touchstart'].forEach(e=
 setInterval(()=>{if(document.visibilityState==='visible'&&Date.now()-lastAct<120000){S.tm+=15;save()}},15000);
 const dayDiff=(a,b)=>Math.round((new Date(b+'T00:00')-new Date(a+'T00:00'))/864e5);
 const fmtTm=s=>{const h=Math.floor(s/3600),m=Math.round(s%3600/60);return h?h+'시간'+(m?' '+m+'분':''):Math.max(1,m)+'분'};
-const who=()=>S.nick?S.nick+'의 ':'';
+const mname=()=>S.nick||'모찌',ga=w=>w+(josa(w)==='이'?'이':'가');
+const GEV=['','초등학교에 입학했어요!','중학교에 입학했어요!','고등학교에 입학했어요!','의대에 합격했어요!','인턴이 되었어요!','레지던트가 되었어요!','전문의가 되었어요!','교수가 되었어요!'];
 const GSTORY=[null,
 [['一[いち]、二[に]、三[さん]！ 小学[しょうがく]せいの モチに なった！','하나, 둘, 셋! 초등학생 모찌가 됐다!'],
  ['月[げつ]よう日[び]、 父[ちち]と 母[はは]に 「いって きます！」','월요일, 아빠 엄마에게 "다녀오겠습니다!"'],
@@ -12866,12 +12867,12 @@ function growUp(to){const from=S.mst||0;S.mst=to;
   S.gh[to]={from,dd:dayDiff(S.gs.d0,today())+1,tm:S.tm-S.gs.tm,k:kanjiN()-S.gs.k};
   S.gs={d0:today(),tm:S.tm,k:kanjiN()};save();showLvUp(to)}
 function showLvUp(to,replay){const h=S.gh[to]||{from:to-1},from=h.from==null?to-1:h.from,st=GSTORY[to]||[];
-  const line=h.dd?'<p class="lvs1">'+who()+GROW[from].n+' 모찌가<br><b>'+h.dd+'일</b> 동안 <b>총 '+fmtTm(h.tm)+'</b> 공부해서<br><b>한자 '+h.k+'자</b>를 외웠어요!</p>':'<p class="lvs1">'+who()+GROW[from].n+' 모찌가 열심히 공부했어요!</p>';
+  const line=h.dd?'<p class="lvs1">'+ga(GROW[from].n+' '+mname())+'<br><b>'+h.dd+'일</b> 동안 <b>총 '+fmtTm(h.tm)+'</b> 공부해서<br><b>한자 '+h.k+'자</b>를 외웠어요!</p>':'<p class="lvs1">'+ga(GROW[from].n+' '+mname())+' 열심히 공부했어요!</p>';
   $('lvbox').innerHTML=line+
   '<div class="lvstage" id="lvstg"><div id="lvold">'+mochiSVG(from)+'</div><div id="lvnew" style="opacity:0">'+mochiSVG(to)+'</div><div class="lvflash" id="lvfl"></div>'+
   Array.from({length:10},(_,i)=>'<span class="lvsp">'+(i%2?'✦':'★')+'</span>').join('')+'<span class="lvpop" id="lvpp">뿅!</span></div>'+
-  '<div id="lvmid" style="opacity:0"><h2>'+who()+GROW[to].n+' 모찌가 되었어요!</h2><p class="lvsub">그동안 공부하느라 고생했어요 '+(to>=8?'👑':'🎉')+'</p></div>'+
-  (st.length?'<div class="lvst" id="lvst" style="opacity:0"><p class="lvq">'+GROW[to].n+' 모찌 수준이라면 이제 이런 일본어도 읽을 수 있어요 (누르면 읽어 줘요)</p>'+
+  '<div id="lvmid" style="opacity:0"><h2>'+ga(mname())+' '+GEV[to]+'</h2><p class="lvsub">그동안 공부하느라 고생했어요 '+(to>=8?'👑':'🎉')+'</p></div>'+
+  (st.length?'<div class="lvst" id="lvst" style="opacity:0"><p class="lvq">'+GROW[to].n+' '+mname()+' 수준이라면 이제 이런 일본어도 읽을 수 있어요 (누르면 읽어 줘요)</p>'+
    st.map((l,i)=>'<p class="lvl" data-i="'+i+'"><span class="jp">'+ruby(l[0])+'</span><small>'+l[1]+'</small></p>').join('')+'</div>':'')+
   '<div class="lvbtns" id="lvbt" style="opacity:0">'+(st.length?'<button class="next alt" id="lvall">🔊 전체 듣기</button>':'')+'<button class="next" id="lvok">'+(replay?'닫기':'계속 공부하기')+'</button></div>';
   $('lvov').hidden=false;$('lvov').scrollTop=0;document.body.style.overflow='hidden';
@@ -12980,7 +12981,7 @@ function showQ(){
     if(Q.part%10===0){const P=Q.part,L=Q.lv;$('qrg').onclick=()=>pickRange(L,P-9,P)}
     if(PW.length>=4){const lb='Part '+Q.part+' 단어';$('qwd').onclick=()=>pickWord(PW,lb)}
     bindHead();$('qre').onclick=startQuiz;
-    if(up!=null){box.querySelector('.qcard.done').insertAdjacentHTML('afterbegin','<div class="lvup"><div class="gbig">'+mochiSVG(up)+'</div><b>모찌가 '+GROW[up].n+josa(GROW[up].n)+' 됐어요!</b><span>'+GROW[up].t+' · 눌러서 이야기 다시 보기</span></div>');const u=up;box.querySelector('.lvup').onclick=()=>showLvUp(u,true);growUp(up)}
+    if(up!=null){box.querySelector('.qcard.done').insertAdjacentHTML('afterbegin','<div class="lvup"><div class="gbig">'+mochiSVG(up)+'</div><b>'+ga(mname())+' '+GEV[up]+'</b><span>'+GROW[up].t+' · 눌러서 이야기 다시 보기</span></div>');const u=up;box.querySelector('.lvup').onclick=()=>showLvUp(u,true);growUp(up)}
     $('qgo').onclick=()=>{closeQuiz();if(hasNext)go(Q.lv,Q.part+1)};return}
   const item=Q.queue[0];const q=item.q||(item.q=item.w?makeWQ(item.w):makeQ(item.c));Q.answered=false;
   box.innerHTML=head()+'<div class="qcard"><p class="ask">'+q.ask+(item.miss?' · 다시 도전':'')+'</p><div class="q '+(q.qjp?'jp':'txt')+(q.wq?' wq" style="--wq:min(84px,calc((min(100vw,560px) - 110px) / '+q.wq+'))':'')+'">'+q.q+'</div>'+
