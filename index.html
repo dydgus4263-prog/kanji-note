@@ -98,7 +98,7 @@ main{display:grid;gap:24px;max-width:1240px;margin:0 auto;padding-block:16px 24p
 .gbig{width:150px;height:150px;margin:0 auto 6px;background:#d6ecff;border-radius:28px;overflow:hidden}.gbig svg{width:100%;height:100%;display:block}
 .gbar{height:12px;background:var(--soft);border-radius:99px;overflow:hidden;margin:10px 0 6px}.gbar i{display:block;height:100%;background:var(--red);border-radius:99px}
 .glist{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:14px}.glist div{font-size:11px;color:var(--mute);line-height:1.2}.glist .gi{aspect-ratio:1;background:#d6ecff;border-radius:12px;overflow:hidden;margin-bottom:3px}.glist .gi svg{width:100%;height:100%;display:block}.glist .lock .gi svg{filter:brightness(0) opacity(.2)}.glist .now{color:var(--ink);font-weight:900}
-.lvup{background:#fff7d6;border-radius:16px;padding:10px;margin-bottom:12px;text-align:center}.lvup .gbig{width:110px;height:110px;animation:gpop .6s ease-out}.lvup b{display:block;font-size:18px}@keyframes gpop{0%{transform:scale(.4) rotate(-10deg)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+.lvup{background:#fff7d6;border-radius:16px;padding:10px;margin-bottom:12px;text-align:center}.lvup .gbig{width:110px;height:110px;animation:gpop .6s ease-out}.lvup b{display:block;font-size:18px}.lvov{position:fixed;inset:0;z-index:40;background:radial-gradient(circle at 50% 30%,#fff9e0,#ffe7ef 60%,#e6f2ff);overflow:auto;display:grid;place-items:center;padding:max(14px,env(safe-area-inset-top,0px)) 16px 20px}.lvov[hidden]{display:none}.lvbox{max-width:440px;width:100%;text-align:center;color:#3d2b20}.lvs1{margin:0;font-size:16px;line-height:1.6;word-break:keep-all}.lvs1 b{color:#e85d75}.lvstage{position:relative;width:min(150px,20vh);height:min(150px,20vh);margin:4px auto 0;perspective:500px;cursor:pointer}.lvstage>div{position:absolute;inset:0}.lvstage svg{width:100%;height:100%;display:block}.lvflash{background:radial-gradient(circle,#fff 0,#fff8 45%,#fff0 70%);border-radius:50%;opacity:0}.lvsp{position:absolute;left:50%;top:50%;font-size:22px;color:#ffb703;opacity:0;margin:-14px 0 0 -9px}.lvpop{position:absolute;right:-6px;top:6px;font-size:26px;font-weight:900;color:#e85d75;opacity:0;transform:rotate(12deg)}.lvbox h2{margin:2px 0 2px;font-size:21px}.lvbox .lvsub{margin:0 0 10px;color:#7a6457}.lvst{background:#fff;border-radius:18px;padding:12px 14px 8px;box-shadow:0 4px 18px rgba(0,0,0,.08);text-align:left}.lvq{margin:0 0 6px;font-size:13.5px;color:#7a6457;text-align:center;word-break:keep-all}.lvl{margin:0;padding:4px 4px;border-top:1px dashed #eee;cursor:pointer;border-radius:8px}.lvl:first-of-type{border-top:0}.lvl .jp{font-size:17px;line-height:1.75;display:block}.lvl rt{font-size:10px;color:#e85d75}.lvl small{display:block;color:#7a6457;font-size:13px;line-height:1.4}.lvl.on{background:#fff3c4}.lvbtns{display:flex;gap:10px;margin-top:12px}.lvbtns button{flex:1}.gname{display:flex;gap:8px;align-items:center;justify-content:center;margin:0 0 12px;font-size:14px}.gname input{font:inherit;width:130px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit;text-align:center}.glist .open{cursor:pointer}.glist .open .gi{outline:2px dashed #ffb703;outline-offset:-2px;border-radius:12px}.gtip{margin:6px 0 0;font-size:12.5px;color:var(--mute)}@keyframes gpop{0%{transform:scale(.4) rotate(-10deg)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
 @media(max-width:760px){.mochi{width:40px;height:40px;border-radius:10px}}
 .ov{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;padding:max(16px,env(safe-area-inset-top,0px)) max(5vw,16px) 32px}
 .qwrap{max-width:560px;margin:0 auto}
@@ -230,6 +230,7 @@ main{display:grid;gap:24px;max-width:1240px;margin:0 auto;padding-block:16px 24p
 <div class="ov" id="aov" hidden><div class="awrap"><div class="ahead"><b id="aTitle"></b><button class="close" id="aRe">↻ 다시 보기</button><button class="close" id="aClose">닫기</button></div><svg id="stage" viewBox="0 0 300 300" role="img" aria-label="연상 영상"></svg><p class="acap story" id="acap"></p></div></div>
 <div class="ov" id="pov" hidden><div class="pwrap" id="plist"></div></div>
 <div class="ov vov" id="mov" hidden><div class="vcard" id="mcard"></div></div>
+<div class="lvov" id="lvov" hidden><div class="lvbox" id="lvbox"></div></div>
 <div class="ov vov" id="vov" hidden><div class="vcard"><h2>목소리를 골라 주세요</h2><p>같은 성별의 목소리로 예문과 뜻을 읽어 드려요.<br>나중에 안내 화면에서 바꿀 수 있어요.</p><div class="vpick"><button data-g="f"><span>👩</span>여자예요</button><button data-g="m"><span>👨</span>남자예요</button></div></div></div>
 <div class="ov" id="gov" hidden>
 <div class="guide">
@@ -12810,12 +12811,92 @@ const growSt=n=>{let i=0;GROW.forEach((g,j)=>{if(n>=g.p)i=j});return i};
 const josa=w=>{const c=w.charCodeAt(w.length-1)-44032;return c>=0&&c<11172&&c%28?'이':'가'};
 function drawMochi(){$('mochiBtn').innerHTML=mochiSVG(growSt(growN()))}
 function openGrow(){const n=growN(),st=growSt(n),nx=GROW[st+1];
-  $('mcard').innerHTML='<div class="gbig">'+mochiSVG(st)+'</div><h2>'+GROW[st].n+' 모찌</h2><p style="margin:0">'+GROW[st].t+'</p>'+
+  $('mcard').innerHTML='<div class="gbig">'+mochiSVG(st)+'</div><h2>'+who()+GROW[st].n+' 모찌</h2><p style="margin:0 0 10px">'+GROW[st].t+'</p><label class="gname">내 이름 <input id="gnick" maxlength="10" placeholder="예: 용현" value="'+(S.nick||'').replace(/"/g,'')+'"></label>'+
   (nx?'<div class="gbar"><i style="width:'+Math.round((n-GROW[st].p)/(nx.p-GROW[st].p)*100)+'%"></i></div><p style="margin:0;font-size:14px">파트 '+(nx.p-n)+'개 더 통과하면 <b>'+nx.n+'</b>'+josa(nx.n)+' 돼요 (지금 '+n+'개 통과)</p>':'<p style="margin:10px 0 0;font-weight:700">모든 파트 통과! 최고 단계예요 🎉</p>')+
-  '<div class="glist">'+GROW.map((g,i)=>'<div class="'+(i>st?'lock':i===st?'now':'')+'"><div class="gi">'+mochiSVG(i)+'</div>'+(i>st?'?':g.n)+'</div>').join('')+'</div>'+
+  '<div class="glist">'+GROW.map((g,i)=>'<div data-i="'+i+'" class="'+(i>st?'lock':i===st?'now':'')+(i&&i<=st?' open':'')+'"><div class="gi">'+mochiSVG(i)+'</div>'+(i>st?'?':g.n)+'</div>').join('')+'</div>'+(st?'<p class="gtip">지나온 단계를 누르면 그때 이야기를 다시 볼 수 있어요</p>':'')+
   '<button class="next" id="gmClose" style="width:100%;margin-top:16px">닫기</button>';
-  $('mov').hidden=false;$('gmClose').onclick=()=>{$('mov').hidden=true}}
+  $('mov').hidden=false;$('gmClose').onclick=()=>{$('mov').hidden=true};
+  $('gnick').oninput=e=>{S.nick=e.target.value.trim().slice(0,10);save()};$('gnick').onchange=()=>openGrow();
+  $('mcard').querySelectorAll('.glist .open').forEach(x=>x.onclick=()=>{$('mov').hidden=true;showLvUp(+x.dataset.i,true)})}
 if(S.mst==null){S.mst=growSt(growN());save()}
+/* 레벨업 이야기: 공부 시간·날짜 기록, 변신 애니메이션, 단계별 일본어 이야기 */
+const LVN={n5n3:632,n2:367,n1:1137};
+const kanjiN=()=>Object.keys(S.passed).reduce((s,k)=>{const m=k.match(/^(n5n3|n2|n1)-(\d+)$/);return m?s+Math.max(0,Math.min(PER,LVN[m[1]]-(m[2]-1)*PER)):s},0);
+if(!S.tm)S.tm=0;if(!S.gh)S.gh={};
+if(!S.gs){S.gs={d0:today(),tm:S.tm,k:(S.mst||0)>0?kanjiN():0};save()}
+let lastAct=Date.now();['pointerdown','keydown','wheel','touchstart'].forEach(e=>addEventListener(e,()=>{lastAct=Date.now()},{passive:true,capture:true}));
+setInterval(()=>{if(document.visibilityState==='visible'&&Date.now()-lastAct<120000){S.tm+=15;save()}},15000);
+const dayDiff=(a,b)=>Math.round((new Date(b+'T00:00')-new Date(a+'T00:00'))/864e5);
+const fmtTm=s=>{const h=Math.floor(s/3600),m=Math.round(s%3600/60);return h?h+'시간'+(m?' '+m+'분':''):Math.max(1,m)+'분'};
+const who=()=>S.nick?S.nick+'의 ':'';
+const GSTORY=[null,
+[['一[いち]、二[に]、三[さん]！ 小学[しょうがく]せいの モチに なった！','하나, 둘, 셋! 초등학생 모찌가 됐다!'],
+ ['月[げつ]よう日[び]、 父[ちち]と 母[はは]に 「いって きます！」','월요일, 아빠 엄마에게 "다녀오겠습니다!"'],
+ ['大[おお]きい かばんの 中[なか]に 本[ほん]が 三[さん]さつ。','커다란 가방 속에 책이 세 권.'],
+ ['雨[あめ]の 日[ひ]も 休[やす]まないで、 友[とも]だちと 学[がっ]こうへ！','비 오는 날도 쉬지 않고 친구랑 학교로!']],
+[['中学生[ちゅうがくせい]の モチ！ 新[あたら]しい 服[ふく]は ちょっと 大[おお]きい。','중학생 모찌! 새 교복은 좀 커요.'],
+ ['毎朝[まいあさ] 七時[しちじ]に 起[お]きて、 歩[ある]いて 学校[がっこう]へ 行[い]く。','매일 아침 7시에 일어나 걸어서 학교에 가요.'],
+ ['先生[せんせい]「今日[きょう]は 漢字[かんじ]の 試験[しけん]です！」','선생님 "오늘은 한자 시험이에요!"'],
+ ['帰[かえ]りに 友[とも]だちと お茶[ちゃ]を 飲[の]んだ。','돌아오는 길에 친구랑 차를 마셨어요.']],
+[['高校生[こうこうせい]の モチ。 めがねを かけて 毎日[まいにち] 勉強[べんきょう]。','고등학생 모찌. 안경 쓰고 매일 공부.'],
+ ['「わたし、 医者[いしゃ]に なりたい！」','"나, 의사가 되고 싶어!"'],
+ ['夜[よる] おそくまで 本[ほん]を 読[よ]んで、 問題[もんだい]を 考[かんが]える。','밤늦게까지 책을 읽고 문제를 생각해요.'],
+ ['母[はは]「たまには 休[やす]んでね」 ……そして、 合格[ごうかく]！','엄마 "가끔은 좀 쉬렴" …… 그리고, 합격!']],
+[['医学部[いがくぶ]に 入[はい]った モチ！','의대에 들어간 모찌!'],
+ ['白[しろ]い 服[ふく]を 着[き]て、 初[はじ]めての 実習[じっしゅう]。','하얀 가운을 입고 첫 실습.'],
+ ['体[からだ]の 名前[なまえ]が 多[おお]すぎて、 頭[あたま]が 痛[いた]い……','몸의 이름이 너무 많아서 머리가 아파……'],
+ ['でも 夢[ゆめ]は 大[おお]きい。「みんなを 助[たす]ける 医者[いしゃ]に なる！」','그래도 꿈은 커요. "모두를 돕는 의사가 될 거야!"']],
+[['インターンの モチ。 はじめて 病院[びょういん]で 働[はたら]く。','인턴 모찌. 처음으로 병원에서 일해요.'],
+ ['「モチ先生[せんせい]！」と 呼[よ]ばれて、 胸[むね]が どきどき。','"모찌 선생님!" 하고 불리니 가슴이 두근두근.'],
+ ['夜[よる]も 患者[かんじゃ]さんの 部屋[へや]を 回[まわ]る。','밤에도 환자분 병실을 돌아요.'],
+ ['「熱[ねつ]が 下[さ]がりました。ありがとう」 その 一言[ひとこと]で 疲[つか]れが 消[き]えた。','"열이 내렸어요. 고마워요" 그 한마디에 피로가 사라졌어요.']],
+[['レジデントの モチ。 コーヒーが 一番[いちばん]の 友[とも]だち。','레지던트 모찌. 커피가 제일 친한 친구.'],
+ ['朝[あさ]から 晩[ばん]まで 診察[しんさつ]と 手術[しゅじゅつ]。','아침부터 밤까지 진찰과 수술.'],
+ ['眠[ねむ]くても、 患者[かんじゃ]さんの 前[まえ]では 笑顔[えがお]。','졸려도 환자분 앞에서는 웃는 얼굴.'],
+ ['先生[せんせい]「よく がんばったね」 その 言葉[ことば]が うれしかった。','교수님 "잘 버텼구나" 그 말이 기뻤어요.']],
+[['専門医[せんもんい]の 試験[しけん]に 合格[ごうかく]！','전문의 시험에 합격!'],
+ ['今日[きょう]から モチは 「漢字[かんじ]の お医者[いしゃ]さん」。','오늘부터 모찌는 "한자 의사 선생님".'],
+ ['難[むずか]しい 漢字[かんじ]も 一目[ひとめ]で 診断[しんだん]！','어려운 한자도 한눈에 진단!'],
+ ['処方[しょほう]「毎日[まいにち] 十字[じゅうじ]ずつ 読[よ]むこと」','처방 "매일 열 자씩 읽을 것"']],
+[['ついに 教授[きょうじゅ]に なった モチ！','드디어 교수가 된 모찌!'],
+ ['二千百三十六字[にせんひゃくさんじゅうろくじ]を 全部[ぜんぶ] 覚[おぼ]えた。','2136자를 전부 외웠어요.'],
+ ['講義[こうぎ]の 日[ひ]、 学生[がくせい]たちの 目[め]が 輝[かがや]く。','강의 날, 학생들 눈이 반짝반짝.'],
+ ['「赤[あか]ちゃんだった わたしも、 ここまで 来[き]たよ。 ありがとう！」','"아기였던 나도 여기까지 왔어. 고마워!"']]];
+function growUp(to){const from=S.mst||0;S.mst=to;
+  S.gh[to]={from,dd:dayDiff(S.gs.d0,today())+1,tm:S.tm-S.gs.tm,k:kanjiN()-S.gs.k};
+  S.gs={d0:today(),tm:S.tm,k:kanjiN()};save();showLvUp(to)}
+function showLvUp(to,replay){const h=S.gh[to]||{from:to-1},from=h.from==null?to-1:h.from,st=GSTORY[to]||[];
+  const line=h.dd?'<p class="lvs1">'+who()+GROW[from].n+' 모찌가<br><b>'+h.dd+'일</b> 동안 <b>총 '+fmtTm(h.tm)+'</b> 공부해서<br><b>한자 '+h.k+'자</b>를 외웠어요!</p>':'<p class="lvs1">'+who()+GROW[from].n+' 모찌가 열심히 공부했어요!</p>';
+  $('lvbox').innerHTML=line+
+  '<div class="lvstage" id="lvstg"><div id="lvold">'+mochiSVG(from)+'</div><div id="lvnew" style="opacity:0">'+mochiSVG(to)+'</div><div class="lvflash" id="lvfl"></div>'+
+  Array.from({length:10},(_,i)=>'<span class="lvsp">'+(i%2?'✦':'★')+'</span>').join('')+'<span class="lvpop" id="lvpp">뿅!</span></div>'+
+  '<div id="lvmid" style="opacity:0"><h2>'+who()+GROW[to].n+' 모찌가 되었어요!</h2><p class="lvsub">그동안 공부하느라 고생했어요 '+(to>=8?'👑':'🎉')+'</p></div>'+
+  (st.length?'<div class="lvst" id="lvst" style="opacity:0"><p class="lvq">'+GROW[to].n+' 모찌 수준이라면 이제 이런 일본어도 읽을 수 있어요 (누르면 읽어 줘요)</p>'+
+   st.map((l,i)=>'<p class="lvl" data-i="'+i+'"><span class="jp">'+ruby(l[0])+'</span><small>'+l[1]+'</small></p>').join('')+'</div>':'')+
+  '<div class="lvbtns" id="lvbt" style="opacity:0">'+(st.length?'<button class="next alt" id="lvall">🔊 전체 듣기</button>':'')+'<button class="next" id="lvok">'+(replay?'닫기':'계속 공부하기')+'</button></div>';
+  $('lvov').hidden=false;$('lvov').scrollTop=0;document.body.style.overflow='hidden';
+  const an=[],T=(el,k,t,d,o)=>{const a=el.animate(k,Object.assign({delay:t*1000,duration:d*1000,fill:'both',easing:'ease-out'},o||{}));an.push(a);return a},tm=[];
+  const later=(t,f)=>tm.push(setTimeout(f,t*1000));
+  const old=$('lvold'),nw=$('lvnew');
+  T(old,[{transform:'scale(.3)',opacity:0},{transform:'scale(1.1)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],0,.5);
+  T(old,[{transform:'rotate(0)'},{transform:'rotate(-8deg)'},{transform:'rotate(8deg)'},{transform:'rotate(-8deg)'},{transform:'rotate(0)'}],1.1,.6,{easing:'linear',fill:'none'});
+  T(old,[{transform:'rotateY(0) scale(1)',opacity:1,filter:'brightness(1)'},{transform:'rotateY(1440deg) scale(.85)',opacity:1,filter:'brightness(1.8)',offset:.92},{transform:'rotateY(1620deg) scale(.6)',opacity:0,filter:'brightness(3)'}],1.8,1.3,{easing:'ease-in',fill:'forwards'});
+  T($('lvfl'),[{transform:'scale(.2)',opacity:0},{transform:'scale(1.4)',opacity:1,offset:.35},{transform:'scale(2)',opacity:0}],2.95,.8);
+  T(nw,[{transform:'rotateY(90deg) scale(.3)',opacity:0},{transform:'rotateY(0) scale(1.25)',opacity:1,offset:.6},{transform:'scale(.95)',opacity:1,offset:.8},{transform:'scale(1)',opacity:1}],3.05,.7);
+  $('lvstg').querySelectorAll('.lvsp').forEach((s,i)=>{const a=i/10*Math.PI*2,r=78+(i%3)*12;
+    T(s,[{transform:'translate(0,0) scale(.3) rotate(0)',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px) scale(1.1) rotate(180deg)`,opacity:1,offset:.7},{transform:`translate(${Math.cos(a)*r*1.15}px,${Math.sin(a)*r*1.15}px) scale(.6) rotate(240deg)`,opacity:0}],3.05,1)});
+  T($('lvpp'),[{transform:'rotate(12deg) scale(.2)',opacity:0},{transform:'rotate(12deg) scale(1.3)',opacity:1,offset:.3},{transform:'rotate(12deg) scale(1)',opacity:1,offset:.8},{transform:'rotate(12deg) scale(1)',opacity:0}],3.1,1.4);
+  T($('lvmid'),[{transform:'translateY(10px)',opacity:0},{transform:'none',opacity:1}],3.6,.5);
+  if($('lvst'))T($('lvst'),[{opacity:0},{opacity:1}],4.3,.4);
+  $('lvbox').querySelectorAll('.lvl').forEach((l,i)=>T(l,[{transform:'translateX(-12px)',opacity:0},{transform:'none',opacity:1}],4.5+i*.45,.4));
+  T($('lvbt'),[{opacity:0},{opacity:1}],4.4+st.length*.45,.4);
+  if(!S.mute){later(1.8,()=>{try{sweep(300,900,1.1,'sine',.06)}catch(e){}});later(3.05,()=>{try{popSnd();chime()}catch(e){}})}
+  const skip=()=>{tm.forEach(clearTimeout);an.forEach(a=>{try{a.finish()}catch(e){}})};
+  $('lvstg').onclick=skip;
+  $('lvbox').querySelectorAll('.lvl').forEach(l=>l.onclick=()=>speakTTS(st[l.dataset.i][0],l));
+  if($('lvall'))$('lvall').onclick=()=>{skip();speakTTS(st.map(l=>l[0]).join('。'),$('lvall'))};
+  $('lvok').onclick=()=>{skip();try{speechSynthesis.cancel()}catch(e){}$('lvov').hidden=true;document.body.style.overflow=''}}
+
 $('mochiBtn').onclick=openGrow;drawMochi();
 $('guideBtn').onclick=openGuide;$('gClose').onclick=closeGuide;$('gStart').onclick=closeGuide;
 
@@ -12887,7 +12968,7 @@ function showQ(){
     '<div class="btns"><button class="next alt" id="qre">'+(isW?'새 단어로 다시':(left?'남은 한자 다시':'오답 노트 보기'))+'</button><button class="next" id="qgo">책으로 돌아가기</button></div></div>';
     bindHead();$('qre').onclick=()=>isW?startWord(R.src,R.base,R.n):(left?startWrong():openWrong());$('qgo').onclick=closeQuiz;return}
   if(!Q.queue.length){
-    S.passed[pkey(Q.lv,Q.part)]=today();save();const gs=growSt(growN());let up=null;if(gs>(S.mst||0)){S.mst=gs;save();up=gs}drawMochi();
+    S.passed[pkey(Q.lv,Q.part)]=today();save();const gs=growSt(growN());let up=null;if(gs>(S.mst||0))up=gs;drawMochi();
     const PW=partWords(Q.lv,Q.part);
     const hasNext=Q.part<parts().length;
     box.innerHTML=head()+'<div class="qcard done"><p class="ask">Part '+Q.part+' 통과</p><h2>'+Q.total+'자 모두 맞혔어요!</h2>'+
@@ -12899,7 +12980,7 @@ function showQ(){
     if(Q.part%10===0){const P=Q.part,L=Q.lv;$('qrg').onclick=()=>pickRange(L,P-9,P)}
     if(PW.length>=4){const lb='Part '+Q.part+' 단어';$('qwd').onclick=()=>pickWord(PW,lb)}
     bindHead();$('qre').onclick=startQuiz;
-    if(up!=null){box.querySelector('.qcard.done').insertAdjacentHTML('afterbegin','<div class="lvup"><div class="gbig">'+mochiSVG(up)+'</div><b>모찌가 '+GROW[up].n+josa(GROW[up].n)+' 됐어요!</b><span>'+GROW[up].t+'</span></div>');try{chime()}catch(e){}}
+    if(up!=null){box.querySelector('.qcard.done').insertAdjacentHTML('afterbegin','<div class="lvup"><div class="gbig">'+mochiSVG(up)+'</div><b>모찌가 '+GROW[up].n+josa(GROW[up].n)+' 됐어요!</b><span>'+GROW[up].t+' · 눌러서 이야기 다시 보기</span></div>');const u=up;box.querySelector('.lvup').onclick=()=>showLvUp(u,true);growUp(up)}
     $('qgo').onclick=()=>{closeQuiz();if(hasNext)go(Q.lv,Q.part+1)};return}
   const item=Q.queue[0];const q=item.q||(item.q=item.w?makeWQ(item.w):makeQ(item.c));Q.answered=false;
   box.innerHTML=head()+'<div class="qcard"><p class="ask">'+q.ask+(item.miss?' · 다시 도전':'')+'</p><div class="q '+(q.qjp?'jp':'txt')+(q.wq?' wq" style="--wq:min(84px,calc((min(100vw,560px) - 110px) / '+q.wq+'))':'')+'">'+q.q+'</div>'+
