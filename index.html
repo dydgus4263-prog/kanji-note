@@ -140,6 +140,28 @@ main{display:grid;gap:24px;max-width:1240px;margin:0 auto;padding-block:16px 24p
 .rq button small{color:var(--ok);margin-left:4px;font-weight:700}
 .rq button.all small{color:#fff}
 .pick{display:grid;gap:10px;margin-top:18px}
+.pick .next{margin-top:0}
+.qcard .q.wq{font-size:var(--wq,72px);padding:6px 0;white-space:nowrap}
+.opts button.wm{font-size:16px;line-height:1.3}
+.opts button.wr{font-size:clamp(14px,4.4vw,19px);white-space:nowrap;padding:8px 4px;letter-spacing:-.02em}
+.fb .brk{display:block;margin-top:4px;color:var(--mute);font-size:14px}
+.fb .brk .jp{color:var(--ink);font-size:17px}
+.say{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:1px 8px;font-size:13px;margin-left:4px;vertical-align:middle}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.g2 .next,.g3 .next{margin-top:0;min-height:58px;font-size:15px;line-height:1.25;padding:6px 4px}
+.g2 .next small,.g3 .next small{display:block;font-size:12px;font-weight:500;opacity:.75}
+.plab{margin:6px 0 -2px;font-size:13px;color:var(--mute);text-align:left}
+.linkb{border:0;background:none;color:var(--mute);text-decoration:underline;font-size:14px;margin-top:14px;padding:6px}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;max-height:min(44vh,420px);overflow:auto;margin:12px 0 4px;padding:2px}
+.wgrid button{position:relative;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;padding:6px 4px 5px}
+.wgrid .jp{display:block;font-size:30px;line-height:1.2}
+.wgrid small{display:block;font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wgrid i{position:absolute;top:3px;right:5px;font-style:normal;font-size:11px;font-weight:700;color:var(--red)}
+.tip{font-size:13px;color:var(--mute);margin:8px 0 0}
+#bmsg{min-height:1.4em;margin:12px 0 0;font-size:15px}
+@media(max-width:520px){.qcard{padding:18px 16px}.qhead{margin-bottom:12px}.qcard h2{font-size:22px;margin:6px 0}.sum{grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0}.sum div{padding:8px}.sum b{font-size:24px}.qcard .btns{grid-template-columns:repeat(2,minmax(0,1fr))}.qcard .btns .next{font-size:15px}.opts{margin-top:12px}.fb{margin-top:12px;padding:10px 12px}}
+@media(max-height:700px){.qcard .q.wq{font-size:min(64px,var(--wq,64px))}}
 .qhead .snd{min-width:44px;padding:0 8px;font-size:18px}
 .lvtip{position:fixed;z-index:50;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;border:0;background:var(--red);color:#fff;font-weight:900;font-size:16px;line-height:26px;padding:0;box-shadow:0 3px 10px rgba(0,0,0,.2);animation:pop .18s ease-out}
 .lvbub{position:fixed;z-index:51;max-width:min(320px,calc(100vw - 32px));background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.6;box-shadow:0 10px 30px rgba(0,0,0,.18);animation:bub .18s ease-out}
@@ -203,7 +225,7 @@ main{display:grid;gap:24px;max-width:1240px;margin:0 auto;padding-block:16px 24p
 <div class="ov vov" id="vov" hidden><div class="vcard"><h2>목소리를 골라 주세요</h2><p>같은 성별의 목소리로 예문과 뜻을 읽어 드려요.<br>나중에 안내 화면에서 바꿀 수 있어요.</p><div class="vpick"><button data-g="f"><span>👩</span>여자예요</button><button data-g="m"><span>👨</span>남자예요</button></div></div></div>
 <div class="ov" id="gov" hidden>
 <div class="guide">
-<div class="gtop"><b>공부를 시작하기 전에</b><span><button class="close" id="gVox">목소리 바꾸기</button> <button class="close" id="gClose">닫기</button></span></div>
+<div class="gtop"><b>공부를 시작하기 전에</b><span><button class="close" id="gBak">기록 백업</button> <button class="close" id="gVox">목소리 바꾸기</button> <button class="close" id="gClose">닫기</button></span></div>
 <h2>음독과 훈독, 이것만 알고 시작해요</h2>
 <p class="lead">한자 하나에 읽는 법이 여러 개인 이유와, 단어가 될 때 소리가 바뀌는 규칙을 한 페이지로 정리했어요.</p>
 
@@ -270,7 +292,9 @@ main{display:grid;gap:24px;max-width:1240px;margin:0 auto;padding-block:16px 24p
 <p>① 파트 하나(10자)를 골라 한 장씩 넘기며 읽어요. 큰 한자를 누르면 획순이 그려져요.<br>
 ② 연상 문장을 소리 내어 읽고, 부품이 글자 어디에 있는지 찾아봐요.<br>
 ③ 음독·훈독은 외우려 하지 말고 <b>대표 단어</b>로 익혀요.<br>
-④ 오른쪽 위 <b>시험</b> 버튼으로 10자를 모두 맞힐 때까지 풀어요. 통과하면 다음 파트로!</p>
+④ 오른쪽 위 <b>시험</b> 버튼으로 10자를 모두 맞힐 때까지 풀어요. 통과하면 다음 파트로!<br>
+⑤ 통과한 한자로 된 <b>단어 퀴즈</b>를 풀며 한자를 단어로 넓혀요. 틀린 한자는 <b>오답 노트</b>에 모이니 가끔 복습해요.<br>
+⑥ 기록은 이 기기에만 저장돼요. 폰을 바꾸기 전에 위의 <b>기록 백업</b>으로 파일을 받아 두세요.</p>
 <button class="next" id="gStart">공부 시작하기</button>
 </div>
 </div>
@@ -288,6 +312,7 @@ const KEY='kanji-note-v3';
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.passed)S={passed:{},seen:{},lv:'n5n3',part:1,guided:false};
+if(!S.wrong)S.wrong={};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const $=id=>document.getElementById(id);
 let lv=S.lv||'n5n3',part=S.part||1,cur=0;
@@ -12794,45 +12819,156 @@ function showQ(){
     (Q.wrong.size?'<p>헷갈렸던 한자: <span class="jp" style="font-size:22px">'+[...Q.wrong].join(' ')+'</span></p>':'')+
     '<div class="btns"><button class="next alt" id="qre">다시 시험 보기</button><button class="next" id="qgo">책으로 돌아가기</button></div></div>';
     bindHead();const R=Q;$('qre').onclick=()=>startRange(R.lv,R.a,R.b,R.n);$('qgo').onclick=closeQuiz;return}
+  if(!Q.queue.length&&(Q.type==='wrong'||Q.type==='word')){
+    const R=Q,isW=R.type==='word',left=Object.keys(S.wrong).length;
+    box.innerHTML=head()+'<div class="qcard done"><p class="ask">'+R.label+' 끝</p><h2>'+R.total+(isW?'개 단어를':'자를')+' 모두 맞혔어요!</h2>'+
+    '<div class="sum"><div><b>'+R.first+'</b>한 번에 맞힘</div><div><b>'+R.wrong.size+'</b>다시 풀어서 맞힘</div></div>'+
+    (isW?'':'<p>'+(left?'한 번에 맞힌 한자는 오답 노트에서 빠졌어요. 남은 한자 '+left+'자':'오답 노트가 깨끗해졌어요! 🎉')+'</p>')+
+    (R.wrong.size?'<p>헷갈렸던 '+(isW?'단어':'한자')+': <span class="jp" style="font-size:20px">'+[...R.wrong].join(' ')+'</span></p>':'')+
+    '<div class="btns"><button class="next alt" id="qre">'+(isW?'새 단어로 다시':(left?'남은 한자 다시':'오답 노트 보기'))+'</button><button class="next" id="qgo">책으로 돌아가기</button></div></div>';
+    bindHead();$('qre').onclick=()=>isW?startWord(R.src,R.base,R.n):(left?startWrong():openWrong());$('qgo').onclick=closeQuiz;return}
   if(!Q.queue.length){
     S.passed[pkey(Q.lv,Q.part)]=today();save();
+    const PW=partWords(Q.lv,Q.part);
     const hasNext=Q.part<parts().length;
     box.innerHTML=head()+'<div class="qcard done"><p class="ask">Part '+Q.part+' 통과</p><h2>'+Q.total+'자 모두 맞혔어요!</h2>'+
     '<div class="sum"><div><b>'+Q.first+'</b>한 번에 맞힘</div><div><b>'+Q.wrong.size+'</b>다시 풀어서 맞힘</div></div>'+
     (Q.wrong.size?'<p>헷갈렸던 한자: <span class="jp" style="font-size:22px">'+[...Q.wrong].join(' ')+'</span></p>':'')+
+    (PW.length>=4?'<button class="next alt" id="qwd" style="width:100%;margin-top:10px">📝 이 한자들로 된 단어 퀴즈 ('+PW.length+'개)</button>':'')+
     (Q.part%10===0?'<button class="next alt" id="qrg" style="width:100%;margin-top:10px">Part '+(Q.part-9)+'~'+Q.part+' 묶음 시험 보기</button>':'')+
     '<div class="btns"><button class="next alt" id="qre">다시 시험 보기</button><button class="next" id="qgo">'+(hasNext?'Part '+(Q.part+1)+' 공부하기':'책으로 돌아가기')+'</button></div></div>';
     if(Q.part%10===0){const P=Q.part,L=Q.lv;$('qrg').onclick=()=>pickRange(L,P-9,P)}
+    if(PW.length>=4){const lb='Part '+Q.part+' 단어';$('qwd').onclick=()=>pickWord(PW,lb)}
     bindHead();$('qre').onclick=startQuiz;
     $('qgo').onclick=()=>{closeQuiz();if(hasNext)go(Q.lv,Q.part+1)};return}
-  const item=Q.queue[0];const q=item.q||(item.q=makeQ(item.c));Q.answered=false;
-  box.innerHTML=head()+'<div class="qcard"><p class="ask">'+q.ask+(item.miss?' · 다시 도전':'')+'</p><div class="q '+(q.qjp?'jp':'txt')+'">'+q.q+'</div>'+
+  const item=Q.queue[0];const q=item.q||(item.q=item.w?makeWQ(item.w):makeQ(item.c));Q.answered=false;
+  box.innerHTML=head()+'<div class="qcard"><p class="ask">'+q.ask+(item.miss?' · 다시 도전':'')+'</p><div class="q '+(q.qjp?'jp':'txt')+(q.wq?' wq" style="--wq:min(84px,calc((min(100vw,560px) - 110px) / '+q.wq+'))':'')+'">'+q.q+'</div>'+
     '<div class="opts">'+q.opts.map(o=>'<button class="'+(q.cls||'')+'">'+o+'</button>').join('')+'</div><div id="fbx"></div></div>';
   bindHead();
   box.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>answer(b,q,item));
 }
 function answer(b,q,item){
   if(Q.answered)return;Q.answered=true;
-  const ok=b.textContent===q.ans,c=item.c;
+  const ok=b.textContent===q.ans,c=item.c,w=item.w;
   $('quiz').querySelectorAll('.opts button').forEach(x=>{if(x.textContent===q.ans)x.classList.add('right')});
   if(!ok)b.classList.add('wrong');
   sfx(ok);
   Q.queue.shift();
   if(ok){Q.cleared++;if(!item.miss)Q.first++}
-  else{item.miss=true;item.q=null;Q.wrong.add(c.k);Q.queue.splice(Math.min(3,Q.queue.length),0,item)}
+  else{item.miss=true;item.q=null;Q.wrong.add(w?w.w:c.k);Q.queue.splice(Math.min(3,Q.queue.length),0,item)}
+  if(c){if(!ok){S.wrong[c.k]=(S.wrong[c.k]||0)+1;save()}else if(Q.type==='wrong'&&!item.miss&&S.wrong[c.k]){delete S.wrong[c.k];save()}}
+  const X=w?kidx():null;
   $('fbx').innerHTML='<div class="fb">'+(ok?'<b style="color:var(--ok)">정답!</b>':'<b>아쉬워요.</b> 맞힐 때까지 조금 뒤에 다시 나와요.')+
-    '<br><span class="jp" style="font-size:22px">'+c.k+'</span> '+c.hun+' · '+c.story+'</div><button class="next" id="qn">다음</button>';
+    (w?'<br><span class="jp" style="font-size:22px">'+w.w+'</span> <span class="jp">'+w.y+'</span> · '+w.m+' <button class="say" id="qsay" aria-label="읽기 듣기">🔈</button><span class="brk">'+w.ks.map(k=>'<span class="jp">'+k+'</span> '+X[k].c.hun).join(' + ')+'</span>'
+      :'<br><span class="jp" style="font-size:22px">'+c.k+'</span> '+c.hun+' · '+c.story)+'</div><button class="next" id="qn">다음</button>';
+  if(w)$('qsay').onclick=e=>speakTTS(w.y,e.currentTarget);
   $('qn').onclick=showQ;$('qn').focus();
 }
-function chooseQuiz(){
-  const L=list();
-  $('ov').hidden=false;document.body.style.overflow='hidden';
-  let h='<div class="qhead"><b>시험</b><div class="meter"></div><button id="qx">닫기</button></div><div class="qcard done"><h2>어떤 시험을 볼까요?</h2><p>파트 시험은 10자, 레벨 시험은 문제 수를 고를 수 있어요.</p><div class="pick">';
-  if(L.length)h+='<button class="next" data-t="part">'+lvName(lv)+' Part '+part+' 시험 ('+L.length+'자)</button>';
-  LEVELS.forEach(X=>{const n=(DATA[X.id]||[]).length;if(!n)return;const np=Math.ceil(n/PER);h+='<button class="next alt" data-l="'+X.id+'" data-b="'+np+'">'+X.name+' 전체 시험 ('+n+'자)'+(S.passed[rkey(X.id,1,np)]?' ✓':'')+'</button>'});
-  $('quiz').innerHTML=h+'</div></div>';$('qx').onclick=closeQuiz;
-  $('quiz').querySelectorAll('.pick button').forEach(x=>x.onclick=()=>x.dataset.t==='part'?startQuiz():pickRange(x.dataset.l,1,+x.dataset.b));
+/* ---------- wrong-kanji notebook, word quiz, backup ---------- */
+let KIDX=null,WORDS=null;
+function kidx(){if(KIDX)return KIDX;KIDX={};LEVELS.forEach(L=>(DATA[L.id]||[]).forEach((c,i)=>{KIDX[c.k]={c,l:L.id,i}}));return KIDX}
+const isKj=ch=>/[㐀-鿿]/.test(ch);
+/* every example word in the book whose kanji are all joyo kanji in the app */
+function words(){if(WORDS)return WORDS;const X=kidx(),had={};WORDS=[];
+  LEVELS.forEach(L=>(DATA[L.id]||[]).forEach(c=>[...c.on,...c.kun].forEach(([r,ex])=>ex.forEach(([w,y,m])=>{
+    const key=w+'|'+y;if(had[key])return;const ks=[...new Set([...w].filter(isKj))];
+    if(!ks.length||ks.some(k=>!X[k]))return;had[key]=1;WORDS.push({w,y,m,ks,key})}))));
+  return WORDS}
+/* kanji the learner has passed a test on */
+function learned(){const X=new Set();
+  for(const key in S.passed){let m=key.match(/^(n5n3|n2|n1)-(\d+)$/);if(m){rangeKanji(m[1],+m[2],+m[2]).forEach(c=>X.add(c.k));continue}
+    m=key.match(/^(n5n3|n2|n1)-r(\d+)-(\d+)$/);if(m)rangeKanji(m[1],+m[2],+m[3]).forEach(c=>X.add(c.k))}
+  return X}
+function learnedWords(){const L=learned();return words().filter(w=>w.ks.every(k=>L.has(k)))}
+function partWords(l,p){const L=learned(),P=new Set(rangeKanji(l,p,p).map(c=>c.k));P.forEach(k=>L.add(k));return words().filter(w=>w.ks.some(k=>P.has(k))&&w.ks.every(k=>L.has(k)))}
+function makeWQ(w){
+  const src=(Q&&Q.src)||[],nr=x=>x.key!==w.key&&x.ks.some(k=>w.ks.includes(k)),fr=x=>x.key!==w.key&&x.ks.length===w.ks.length;
+  const near=[...shuffle(src.filter(nr)),...shuffle(words().filter(nr))],far=[...shuffle(src.filter(fr)).slice(0,60),...shuffle(words().filter(fr)).slice(0,60)];
+  const dis=(f,ok)=>{const out=[],own=f(w);for(const x of [...near,...far]){const v=f(x);if(v&&v!==own&&!out.includes(v)&&(!ok||ok(x)))out.push(v);if(out.length===3)break}
+    if(out.length<3)for(const x of far){const v=f(x);if(v&&v!==own&&!out.includes(v))out.push(v);if(out.length===3)break}return out};
+  const t=['read','mean','word'][Math.floor(Math.random()*3)],len=[...w.w].length;
+  if(t==='read')return{ask:'이 단어를 일본어로 읽으면?',q:w.w,qjp:true,wq:len,ans:w.y,opts:shuffle([w.y,...dis(x=>x.y,x=>Math.abs(x.y.length-w.y.length)<=1)]),cls:'jp wr'};
+  if(t==='mean')return{ask:'이 단어의 뜻은?',q:w.w,qjp:true,wq:len,ans:w.m,opts:shuffle([w.m,...dis(x=>x.m)]),cls:'wm'};
+  return{ask:'뜻에 맞는 단어는?',q:w.m,qjp:false,ans:w.w,opts:shuffle([w.w,...dis(x=>x.w)]),cls:'jpo'};
 }
+function startWord(src,label,n){
+  const pick=shuffle(src.slice()).slice(0,n);
+  Q={type:'word',src,base:label,label:label+' 퀴즈',n,queue:pick.map(w=>({w,miss:false})),total:pick.length,cleared:0,first:0,wrong:new Set(),answered:false};
+  $('ov').hidden=false;document.body.style.overflow='hidden';showQ();
+}
+function pickWord(src,label){
+  if(src.length<=12)return startWord(src,label,src.length);
+  $('ov').hidden=false;document.body.style.overflow='hidden';
+  const ns=[10,20].filter(n=>n<src.length);
+  $('quiz').innerHTML='<div class="qhead"><b>'+label+' 퀴즈</b><div class="meter"></div><button id="qx">닫기</button></div><div class="qcard done"><p class="ask">'+label+' · '+src.length+'개</p><h2>몇 문제 풀까요?</h2><p>시험을 통과한 한자로만 된 단어가 나와요. 한자를 알면 처음 보는 단어도 읽고 뜻을 짐작할 수 있어요.</p><div class="pick">'+
+    ns.map(n=>'<button class="next alt" data-n="'+n+'">랜덤 '+n+'문제</button>').join('')+'<button class="next" data-n="'+src.length+'">전체 '+src.length+'문제</button></div></div>';
+  $('qx').onclick=closeQuiz;
+  $('quiz').querySelectorAll('.pick button').forEach(x=>x.onclick=()=>startWord(src,label,+x.dataset.n));
+}
+const wrongList=()=>{const X=kidx();return Object.keys(S.wrong).filter(k=>X[k]).sort((a,b)=>S.wrong[b]-S.wrong[a])};
+function openWrong(){
+  const X=kidx(),ks=wrongList();
+  $('ov').hidden=false;document.body.style.overflow='hidden';
+  $('quiz').innerHTML='<div class="qhead"><b>오답 노트</b><div class="meter"></div><button id="qx">닫기</button></div><div class="qcard done">'+
+    (ks.length?'<p class="ask">시험에서 틀린 한자 '+ks.length+'자 · 많이 틀린 순서</p><div class="wgrid">'+ks.map(k=>'<button data-k="'+k+'"><span class="jp">'+k+'</span><small>'+X[k].c.hun+'</small>'+(S.wrong[k]>1?'<i>×'+S.wrong[k]+'</i>':'')+'</button>').join('')+'</div>'+
+      '<p class="tip">한자를 누르면 그 페이지로 가요. 복습 시험에서 한 번에 맞히면 노트에서 빠져요.</p><button class="next" id="wgo">복습 시험 보기 ('+Math.min(ks.length,20)+'자)</button>'
+    :'<h2>오답 노트가 비어 있어요</h2><p>시험에서 틀린 한자가 여기에 모여요.<br>많이 틀린 한자부터 다시 볼 수 있어요.</p><button class="next" id="qgo">돌아가기</button>')+'</div>';
+  $('qx').onclick=closeQuiz;
+  if(!ks.length){$('qgo').onclick=closeQuiz;return}
+  $('wgo').onclick=startWrong;
+  $('quiz').querySelectorAll('.wgrid button').forEach(b=>b.onclick=()=>{const h=X[b.dataset.k];closeQuiz();go(h.l,Math.floor(h.i/PER)+1,h.i%PER)});
+}
+function startWrong(){
+  const X=kidx(),ks=wrongList();if(!ks.length)return openWrong();
+  const pick=ks.slice(0,20).map(k=>X[k].c),pool=pick.length>=4?pick:pick.concat(shuffle((DATA[X[ks[0]].l]||[]).filter(c=>!S.wrong[c.k])).slice(0,6));
+  Q={type:'wrong',label:'오답 복습',pool,queue:shuffle(pick.slice()).map(c=>({c,miss:false})),total:pick.length,cleared:0,first:0,wrong:new Set(),answered:false};
+  $('ov').hidden=false;document.body.style.overflow='hidden';showQ();
+}
+function chooseQuiz(){
+  const L=list(),nw=wrongList().length,LW=learnedWords();
+  $('ov').hidden=false;document.body.style.overflow='hidden';
+  let h='<div class="qhead"><b>시험</b><div class="meter"></div><button id="qx">닫기</button></div><div class="qcard done"><h2>어떤 시험을 볼까요?</h2><div class="pick">';
+  if(L.length)h+='<button class="next" data-t="part">'+lvName(lv)+' Part '+part+' 시험 ('+L.length+'자)</button>';
+  h+='<div class="g2"><button class="next alt" data-t="wrong">📕 오답 노트<small>틀린 한자 '+nw+'자</small></button><button class="next alt" data-t="word">📝 단어 퀴즈<small>'+(LW.length>=4?'배운 한자 단어 '+LW.length+'개':'파트 통과하면 열려요')+'</small></button></div>';
+  h+='<p class="plab">레벨 무작위 시험 · 문제 수를 고를 수 있어요</p><div class="g3">';
+  LEVELS.forEach(X=>{const n=(DATA[X.id]||[]).length;if(!n)return;const np=Math.ceil(n/PER);h+='<button class="next alt" data-l="'+X.id+'" data-b="'+np+'">'+X.name+(S.passed[rkey(X.id,1,np)]?' ✓':'')+'<small>'+n+'자</small></button>'});
+  $('quiz').innerHTML=h+'</div></div><button class="linkb" id="qbak">학습 기록 백업 · 불러오기</button></div>';$('qx').onclick=closeQuiz;$('qbak').onclick=openBackup;
+  $('quiz').querySelectorAll('.pick button').forEach(x=>x.onclick=()=>{const t=x.dataset.t;
+    if(t==='part')startQuiz();else if(t==='wrong')openWrong();else if(t==='word')LW.length>=4?pickWord(LW,'단어'):noWords();else pickRange(x.dataset.l,1,+x.dataset.b)});
+}
+function noWords(){
+  $('quiz').innerHTML='<div class="qhead"><b>단어 퀴즈</b><div class="meter"></div><button id="qx">닫기</button></div><div class="qcard done"><h2>아직 단어 퀴즈가 없어요</h2><p>파트 시험을 통과하면 그 한자들로 된 단어가 퀴즈에 나와요.<br>통과한 한자가 늘수록 단어도 많아져요.</p><button class="next" id="qgo">'+lvName(lv)+' Part '+part+' 시험 보기</button></div>';
+  $('qx').onclick=closeQuiz;$('qgo').onclick=startQuiz;
+}
+/* ---------- backup: progress lives only in this browser, so let the learner keep a file ---------- */
+function bstat(o){return '통과 '+Object.keys(o.passed||{}).length+'개 · 공부한 한자 '+Object.keys(o.seen||{}).length+'자 · 오답 노트 '+Object.keys(o.wrong||{}).length+'자'}
+function openBackup(){
+  $('ov').hidden=false;document.body.style.overflow='hidden';
+  $('quiz').innerHTML='<div class="qhead"><b>학습 기록 백업</b><div class="meter"></div><button id="qx">닫기</button></div><div class="qcard done"><h2>기록을 파일로 보관해요</h2>'+
+    '<p>공부 기록은 이 기기 안에만 저장돼요. 앱을 지우거나 폰을 바꾸기 전에 파일로 내보내 두고, 새 기기에서 불러오세요.</p><p class="tip">지금 기록: '+bstat(S)+'</p>'+
+    '<div class="pick"><button class="next" id="bex">기록 내보내기 (파일 저장)</button><button class="next alt" id="bim">기록 불러오기</button></div><input type="file" id="bfile" accept=".json,application/json" hidden><p id="bmsg"></p></div>';
+  $('qx').onclick=closeQuiz;$('bex').onclick=exportRec;$('bim').onclick=()=>$('bfile').click();
+  $('bfile').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(importRec).catch(()=>bmsg('파일을 읽지 못했어요.',1));e.target.value=''};
+}
+function bmsg(t,bad){const m=$('bmsg');if(m){m.innerHTML=t;m.style.color=bad?'var(--red)':'var(--ok)'}}
+function exportRec(){
+  const o={app:'kanji-note',v:1,at:new Date().toISOString(),passed:S.passed,seen:S.seen,wrong:S.wrong,vg:S.vg||null};
+  const name='hanja-prescription-backup-'+today()+'.json',blob=new Blob([JSON.stringify(o)],{type:'application/json'});
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
+    bmsg('“'+name+'” 파일을 저장했어요. 다운로드 폴더를 확인하세요.')}catch(e){bmsg('저장하지 못했어요.',1)}
+}
+function importRec(txt){
+  let o;try{o=JSON.parse(txt)}catch(e){}
+  if(!o||o.app!=='kanji-note'||typeof o.passed!=='object'){bmsg('한자 처방전 기록 파일이 아니에요.',1);return}
+  bmsg('파일 기록: '+bstat(o)+'<br>지금 기록과 합쳐요. 지금 기록은 지워지지 않아요.<button class="next" id="bok">합쳐서 불러오기</button>');
+  $('bok').onclick=()=>{
+    for(const k in o.passed){const v=o.passed[k];if(typeof v==='string'&&(!S.passed[k]||v<S.passed[k]))S.passed[k]=v}
+    for(const k in (o.seen||{}))S.seen[k]=1;
+    for(const k in (o.wrong||{})){const n=+o.wrong[k]||0;if(n>0)S.wrong[k]=Math.max(S.wrong[k]||0,n)}
+    if(!S.vg&&(o.vg==='f'||o.vg==='m'))S.vg=o.vg;
+    save();render();openBackup();bmsg('불러왔어요! 지금 기록: '+bstat(S))}
+}
+$('gBak').onclick=()=>{closeGuide();openBackup()};
 $('quizBtn').onclick=chooseQuiz;
 $('aClose').onclick=closeAnim;
 
