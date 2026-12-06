@@ -94,6 +94,12 @@ main{display:grid;gap:24px;max-width:1240px;margin:0 auto;padding-block:16px 24p
 .nav button{border:1px solid var(--line);background:var(--paper);border-radius:10px;min-height:44px;padding:0 16px;font-weight:700}
 .nav button:disabled{opacity:.4;cursor:default}
 .credit{font-size:12px;color:var(--mute);margin-top:6px;text-align:right}.credit summary{cursor:pointer;list-style:none;display:inline;opacity:.5}.credit summary::-webkit-details-marker{display:none}.credit[open]{text-align:left}
+.mochi{width:44px;height:44px;border:1px solid var(--line);background:#d6ecff;border-radius:12px;padding:0;overflow:hidden;flex:0 0 auto}.mochi svg{width:100%;height:100%;display:block}
+.gbig{width:150px;height:150px;margin:0 auto 6px;background:#d6ecff;border-radius:28px;overflow:hidden}.gbig svg{width:100%;height:100%;display:block}
+.gbar{height:12px;background:var(--soft);border-radius:99px;overflow:hidden;margin:10px 0 6px}.gbar i{display:block;height:100%;background:var(--red);border-radius:99px}
+.glist{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:14px}.glist div{font-size:11px;color:var(--mute);line-height:1.2}.glist .gi{aspect-ratio:1;background:#d6ecff;border-radius:12px;overflow:hidden;margin-bottom:3px}.glist .gi svg{width:100%;height:100%;display:block}.glist .lock .gi svg{filter:brightness(0) opacity(.2)}.glist .now{color:var(--ink);font-weight:900}
+.lvup{background:#fff7d6;border-radius:16px;padding:10px;margin-bottom:12px;text-align:center}.lvup .gbig{width:110px;height:110px;animation:gpop .6s ease-out}.lvup b{display:block;font-size:18px}@keyframes gpop{0%{transform:scale(.4) rotate(-10deg)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+@media(max-width:760px){.mochi{width:40px;height:40px;border-radius:10px}}
 .ov{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;padding:max(16px,env(safe-area-inset-top,0px)) max(5vw,16px) 32px}
 .qwrap{max-width:560px;margin:0 auto}
 .awrap{max-width:420px;margin:0 auto}
@@ -203,6 +209,7 @@ main{display:grid;gap:24px;max-width:1240px;margin:0 auto;padding-block:16px 24p
   <h1>한자 <span>처방전</span></h1>
   <div class="srch"><input id="sq" type="search" placeholder="한자 찾기 (예: 일)" autocomplete="off" aria-label="한자 검색"><div class="sres" id="sres" hidden></div></div>
   <div class="tabs" id="tabs"></div>
+  <button class="mochi" id="mochiBtn" aria-label="내 모찌 성장"></button>
   <button class="ghost" id="guideBtn"><span class="lg">읽기 </span>안내</button>
   <button class="quizbtn" id="quizBtn"><span class="lg" id="qLbl">시험</span><span class="sm">시험</span><b id="dueN">10</b></button>
 </header>
@@ -222,6 +229,7 @@ main{display:grid;gap:24px;max-width:1240px;margin:0 auto;padding-block:16px 24p
 <div class="ov" id="ov" hidden><div class="qwrap" id="quiz"></div></div>
 <div class="ov" id="aov" hidden><div class="awrap"><div class="ahead"><b id="aTitle"></b><button class="close" id="aRe">↻ 다시 보기</button><button class="close" id="aClose">닫기</button></div><svg id="stage" viewBox="0 0 300 300" role="img" aria-label="연상 영상"></svg><p class="acap story" id="acap"></p></div></div>
 <div class="ov" id="pov" hidden><div class="pwrap" id="plist"></div></div>
+<div class="ov vov" id="mov" hidden><div class="vcard" id="mcard"></div></div>
 <div class="ov vov" id="vov" hidden><div class="vcard"><h2>목소리를 골라 주세요</h2><p>같은 성별의 목소리로 예문과 뜻을 읽어 드려요.<br>나중에 안내 화면에서 바꿀 수 있어요.</p><div class="vpick"><button data-g="f"><span>👩</span>여자예요</button><button data-g="m"><span>👨</span>남자예요</button></div></div></div>
 <div class="ov" id="gov" hidden>
 <div class="guide">
@@ -12758,6 +12766,57 @@ function openVox(){$('vov').hidden=false;document.body.style.overflow='hidden';$
 $('vov').querySelectorAll('.vpick button').forEach(b=>b.onclick=()=>{S.vg=b.dataset.g;save();$('vov').hidden=true;document.body.style.overflow='';
   playFile(VOXBASE+'ko-'+S.vg+'/'+vhex('休')+'.mp3?v=2',null,null);if(!S.guided)openGuide()});
 $('gVox').onclick=()=>{$('gov').hidden=true;openVox()};
+const GROW=[
+ {n:'아기',p:0,d:0,t:'응애! 이제 막 태어났어요'},
+ {n:'초등학생',p:5,d:2,t:'책가방 메고 등교!'},
+ {n:'중학생',p:20,d:3,t:'교복이 조금 커요'},
+ {n:'고등학생',p:40,d:4,t:'안경 쓰고 열공 중'},
+ {n:'의대생',p:65,d:5,t:'드디어 의대 합격!'},
+ {n:'인턴',p:95,d:6,t:'청진기를 처음 받았어요'},
+ {n:'레지던트',p:130,d:7,t:'커피로 버티는 중…'},
+ {n:'전문의',p:170,d:8,t:'한자 진료 척척!'},
+ {n:'교수',p:215,d:9,t:'상용한자 2136자 정복!'}];
+function mochiSVG(st){const g=GROW[st].d;
+ const L='#5b3a29',sc=[.62,.7,.76,.82,.86,.9,.94,.96,.98,1][g],hr=26*sc,cx=50,cy=46-(1-sc)*4+(g<2?8:0);
+ let b='',f='',top='',hand='';
+ const torso=(fill,coat)=>{const w=34*sc+6,y0=cy+hr*.72;let s=`<path d="M${cx-w/2} 100 L${cx-w/2} ${y0+8} Q${cx-w/2} ${y0} ${cx-w/2+8} ${y0} L${cx+w/2-8} ${y0} Q${cx+w/2} ${y0} ${cx+w/2} ${y0+8} L${cx+w/2} 100 Z" fill="${fill}" stroke="${L}" stroke-width="2.2"/>`;
+  if(coat)s+=`<path d="M${cx-9} ${y0} L${cx} ${y0+13} L${cx+9} ${y0}" fill="${coat}" stroke="${L}" stroke-width="1.6"/><path d="M${cx} ${y0+13} L${cx} 100" stroke="#b2bec3" stroke-width="1.4"/>`;return s};
+ const steth=()=>{const w=34*sc+6,y0=cy+hr*.72;return `<path d="M${cx-8} ${y0+1} Q${cx-w/2+3} ${y0+16} ${cx-6} ${y0+24}" fill="none" stroke="#4a5568" stroke-width="2.4"/><path d="M${cx+8} ${y0+1} Q${cx+w/2-2} ${y0+14} ${cx+w/2-5} ${y0+24}" fill="none" stroke="#4a5568" stroke-width="2.4"/><circle cx="${cx+w/2-5}" cy="${y0+26}" r="3.2" fill="#dfe6e9" stroke="#4a5568" stroke-width="1.8"/>`};
+ if(g===0){b=`<path d="M${cx-14} 100 Q${cx-16} ${cy+hr*.6} ${cx} ${cy+hr*.6} Q${cx+16} ${cy+hr*.6} ${cx+14} 100 Z" fill="#ffe3ec" stroke="${L}" stroke-width="2"/><path d="M${cx-9} ${cy+hr*.75} Q${cx} ${cy+hr*1.15} ${cx+9} ${cy+hr*.75}" fill="#fff" stroke="${L}" stroke-width="1.6"/>`;
+   top=`<path d="M${cx} ${cy-hr} q-2 -7 4 -8 q5 0 3 5" fill="none" stroke="${L}" stroke-width="2"/>`;}
+ else if(g===1){b=torso('#ffd166');top=`<path d="M${cx-hr*.9} ${cy-hr*.35} Q${cx} ${cy-hr*1.55} ${cx+hr*.9} ${cy-hr*.35} Z" fill="#ffd166" stroke="${L}" stroke-width="2"/><circle cx="${cx}" cy="${cy-hr*1.02}" r="2.6" fill="#ef476f"/>`;}
+ else if(g===2){b=torso('#8ecae6')+`<path d="M${cx-12} ${cy+hr*.72} L${cx-12} 100 M${cx+12} ${cy+hr*.72} L${cx+12} 100" stroke="#d62828" stroke-width="4"/>`;top=`<path d="M${cx-hr*.95} ${cy-hr*.3} Q${cx} ${cy-hr*1.5} ${cx+hr*.95} ${cy-hr*.3} Z" fill="#ffd60a" stroke="${L}" stroke-width="2"/><path d="M${cx-hr*.95} ${cy-hr*.3} L${cx-hr*1.25} ${cy-hr*.15}" stroke="${L}" stroke-width="2"/>`;}
+ else if(g===3){b=torso('#1d3557','#fff');}
+ else if(g===4){b=torso('#2b2d42','#fff')+`<path d="M${cx-4} ${cy+hr*.72+2} l4 4 l4 -4" fill="#e63946"/>`;f=`<g fill="none" stroke="${L}" stroke-width="1.8"><circle cx="${cx-hr*.38}" cy="${cy+hr*.08}" r="${hr*.2}"/><circle cx="${cx+hr*.38}" cy="${cy+hr*.08}" r="${hr*.2}"/><path d="M${cx-hr*.18} ${cy+hr*.06} L${cx+hr*.18} ${cy+hr*.06}"/></g>`;hand=`<rect x="${cx+hr*.75}" y="${cy+hr*.95}" width="13" height="16" rx="2" fill="#457b9d" stroke="${L}" stroke-width="1.6"/>`;}
+ else{b=torso('#fff','#4a7ec2');if(g>=6)b+=steth();
+   if(g===5)hand=`<rect x="${cx+hr*.7}" y="${cy+hr*.95}" width="14" height="17" rx="2" fill="#e63946" stroke="${L}" stroke-width="1.6"/><text x="${cx+hr*.7+7}" y="${cy+hr*.95+12}" font-size="8" text-anchor="middle" fill="#fff" font-weight="900">醫</text>`;
+   if(g===6)hand=`<rect x="${cx-hr*.95}" y="${cy+hr*1.05}" width="10" height="6" rx="1" fill="#fff" stroke="#4a7ec2" stroke-width="1.4"/>`;
+   if(g===7)hand=`<path d="M${cx+hr*.8} ${cy+hr*.95} l12 0 l-2 15 l-8 0 z" fill="#fff" stroke="${L}" stroke-width="1.6"/><path d="M${cx+hr*.8+3} ${cy+hr*.95-3} q2 -3 0 -6 M${cx+hr*.8+8} ${cy+hr*.95-3} q2 -3 0 -6" stroke="#b2bec3" stroke-width="1.4" fill="none"/>`;
+   if(g===8)top=`<path d="M${cx-hr*.95} ${cy-hr*.45} Q${cx} ${cy-hr*.95} ${cx+hr*.95} ${cy-hr*.45}" fill="none" stroke="#4a5568" stroke-width="3"/><circle cx="${cx}" cy="${cy-hr*.78}" r="${hr*.3}" fill="#e9eef3" stroke="#4a5568" stroke-width="2.4"/><text x="${cx}" y="${cy-hr*.78+hr*.13}" font-size="${hr*.34}" text-anchor="middle" fill="#e63946" font-weight="900">字</text>`;
+   if(g===9){top=`<path d="M${cx-hr*1.05} ${cy-hr*.82} L${cx} ${cy-hr*1.22} L${cx+hr*1.05} ${cy-hr*.82} L${cx} ${cy-hr*.45} Z" fill="#2d3436" stroke="${L}" stroke-width="1.6"/><path d="M${cx-hr*.55} ${cy-hr*.62} L${cx-hr*.55} ${cy-hr*.38} Q${cx} ${cy-hr*.2} ${cx+hr*.55} ${cy-hr*.38} L${cx+hr*.55} ${cy-hr*.62}" fill="#2d3436"/><path d="M${cx+hr*.8} ${cy-hr*.85} L${cx+hr*.95} ${cy-hr*.2}" stroke="#ffd60a" stroke-width="2"/><circle cx="${cx+hr*.95}" cy="${cy-hr*.18}" r="2.2" fill="#ffd60a"/>`;
+     f=`<path d="M${cx-hr*.55} ${cy-hr*.22} l${hr*.3} -${hr*.06} M${cx+hr*.55} ${cy-hr*.22} l-${hr*.3} -${hr*.06}" stroke="#b2bec3" stroke-width="2.4" stroke-linecap="round"/>`;}}
+ const sleepy=g===7;
+ const eyes=g===0?`<path d="M${cx-hr*.48} ${cy+hr*.08} q${hr*.12} -${hr*.14} ${hr*.24} 0 M${cx+hr*.24} ${cy+hr*.08} q${hr*.12} -${hr*.14} ${hr*.24} 0" fill="none" stroke="${L}" stroke-width="2" stroke-linecap="round"/>`
+  :g===9||g===5?`<path d="M${cx-hr*.5} ${cy+hr*.1} q${hr*.13} -${hr*.16} ${hr*.26} 0 M${cx+hr*.24} ${cy+hr*.1} q${hr*.13} -${hr*.16} ${hr*.26} 0" fill="none" stroke="${L}" stroke-width="2.2" stroke-linecap="round"/>`
+  :`<circle cx="${cx-hr*.38}" cy="${cy+hr*.08}" r="${hr*.09}" fill="${L}"/><circle cx="${cx+hr*.38}" cy="${cy+hr*.08}" r="${hr*.09}" fill="${L}"/>`+(sleepy?`<path d="M${cx-hr*.5} ${cy+hr*.25} q${hr*.12} ${hr*.08} ${hr*.24} 0 M${cx+hr*.26} ${cy+hr*.25} q${hr*.12} ${hr*.08} ${hr*.24} 0" fill="none" stroke="#a29bfe" stroke-width="1.6"/>`:'');
+ const mouth=g===0?`<circle cx="${cx}" cy="${cy+hr*.42}" r="${hr*.16}" fill="#ff8fab" stroke="${L}" stroke-width="1.4"/><circle cx="${cx}" cy="${cy+hr*.42}" r="${hr*.06}" fill="#fff"/>`
+  :`<path d="M${cx-hr*.14} ${cy+hr*.33} q${hr*.14} ${hr*.16} ${hr*.28} 0" fill="none" stroke="${L}" stroke-width="2" stroke-linecap="round"/>`;
+ const blush=`<ellipse cx="${cx-hr*.62}" cy="${cy+hr*.32}" rx="${hr*.17}" ry="${hr*.1}" fill="#ffb3c1"/><ellipse cx="${cx+hr*.62}" cy="${cy+hr*.32}" rx="${hr*.17}" ry="${hr*.1}" fill="#ffb3c1"/>`;
+ return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">${b}<ellipse cx="${cx}" cy="${cy}" rx="${hr*1.05}" ry="${hr*.95}" fill="#fff" stroke="${L}" stroke-width="2.4"/>${blush}${eyes}${mouth}${f}${top}${hand}</svg>`;
+}
+
+const growN=()=>Object.keys(S.passed).filter(k=>/^(n5n3|n2|n1)-\d+$/.test(k)).length;
+const growSt=n=>{let i=0;GROW.forEach((g,j)=>{if(n>=g.p)i=j});return i};
+const josa=w=>{const c=w.charCodeAt(w.length-1)-44032;return c>=0&&c<11172&&c%28?'이':'가'};
+function drawMochi(){$('mochiBtn').innerHTML=mochiSVG(growSt(growN()))}
+function openGrow(){const n=growN(),st=growSt(n),nx=GROW[st+1];
+  $('mcard').innerHTML='<div class="gbig">'+mochiSVG(st)+'</div><h2>'+GROW[st].n+' 모찌</h2><p style="margin:0">'+GROW[st].t+'</p>'+
+  (nx?'<div class="gbar"><i style="width:'+Math.round((n-GROW[st].p)/(nx.p-GROW[st].p)*100)+'%"></i></div><p style="margin:0;font-size:14px">파트 '+(nx.p-n)+'개 더 통과하면 <b>'+nx.n+'</b>'+josa(nx.n)+' 돼요 (지금 '+n+'개 통과)</p>':'<p style="margin:10px 0 0;font-weight:700">모든 파트 통과! 최고 단계예요 🎉</p>')+
+  '<div class="glist">'+GROW.map((g,i)=>'<div class="'+(i>st?'lock':i===st?'now':'')+'"><div class="gi">'+mochiSVG(i)+'</div>'+(i>st?'?':g.n)+'</div>').join('')+'</div>'+
+  '<button class="next" id="gmClose" style="width:100%;margin-top:16px">닫기</button>';
+  $('mov').hidden=false;$('gmClose').onclick=()=>{$('mov').hidden=true}}
+if(S.mst==null){S.mst=growSt(growN());save()}
+$('mochiBtn').onclick=openGrow;drawMochi();
 $('guideBtn').onclick=openGuide;$('gClose').onclick=closeGuide;$('gStart').onclick=closeGuide;
 
 /* ---------- part quiz: repeat until every kanji is answered correctly ---------- */
@@ -12828,7 +12887,7 @@ function showQ(){
     '<div class="btns"><button class="next alt" id="qre">'+(isW?'새 단어로 다시':(left?'남은 한자 다시':'오답 노트 보기'))+'</button><button class="next" id="qgo">책으로 돌아가기</button></div></div>';
     bindHead();$('qre').onclick=()=>isW?startWord(R.src,R.base,R.n):(left?startWrong():openWrong());$('qgo').onclick=closeQuiz;return}
   if(!Q.queue.length){
-    S.passed[pkey(Q.lv,Q.part)]=today();save();
+    S.passed[pkey(Q.lv,Q.part)]=today();save();const gs=growSt(growN());let up=null;if(gs>(S.mst||0)){S.mst=gs;save();up=gs}drawMochi();
     const PW=partWords(Q.lv,Q.part);
     const hasNext=Q.part<parts().length;
     box.innerHTML=head()+'<div class="qcard done"><p class="ask">Part '+Q.part+' 통과</p><h2>'+Q.total+'자 모두 맞혔어요!</h2>'+
@@ -12840,6 +12899,7 @@ function showQ(){
     if(Q.part%10===0){const P=Q.part,L=Q.lv;$('qrg').onclick=()=>pickRange(L,P-9,P)}
     if(PW.length>=4){const lb='Part '+Q.part+' 단어';$('qwd').onclick=()=>pickWord(PW,lb)}
     bindHead();$('qre').onclick=startQuiz;
+    if(up!=null){box.querySelector('.qcard.done').insertAdjacentHTML('afterbegin','<div class="lvup"><div class="gbig">'+mochiSVG(up)+'</div><b>모찌가 '+GROW[up].n+josa(GROW[up].n)+' 됐어요!</b><span>'+GROW[up].t+'</span></div>');try{chime()}catch(e){}}
     $('qgo').onclick=()=>{closeQuiz();if(hasNext)go(Q.lv,Q.part+1)};return}
   const item=Q.queue[0];const q=item.q||(item.q=item.w?makeWQ(item.w):makeQ(item.c));Q.answered=false;
   box.innerHTML=head()+'<div class="qcard"><p class="ask">'+q.ask+(item.miss?' · 다시 도전':'')+'</p><div class="q '+(q.qjp?'jp':'txt')+(q.wq?' wq" style="--wq:min(84px,calc((min(100vw,560px) - 110px) / '+q.wq+'))':'')+'">'+q.q+'</div>'+
