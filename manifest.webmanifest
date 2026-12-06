@@ -6,7 +6,7 @@
  "scope": "./",
  "display": "standalone",
  "background_color": "#d6ecff",
- "theme_color": "#2d3d9a",
+ "theme_color": "#15161a",
  "lang": "ko",
  "description": "쉬운 한자부터 부품과 연상 문장으로 외우는 상용한자 2136자",
  "icons": [
