@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#15161a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -214,6 +214,33 @@ main{display:grid;gap:24px;max-width:1240px;margin:0 auto;padding-block:16px 24p
 .sres p{margin:8px;color:var(--mute);font-size:14px}
 @media(max-width:760px){header h1{font-size:17px}.tabs button{padding:5px 8px;font-size:13px}.ghost{min-height:40px;padding:0 10px}.quizbtn{min-height:40px;padding:6px 12px}main{padding-block:10px 20px;gap:10px}#list{display:flex;overflow-x:auto;gap:6px;padding-bottom:4px}.list{display:contents}.grp{display:none}.item{flex:0 0 auto;width:auto;flex-direction:column;gap:0;padding:4px 8px}.item>span:nth-child(2){font-size:12px}.item .k{font-size:22px;width:auto}.item .dot{margin:2px auto 0}}
 @media(max-width:520px){header{gap:6px}header h1{margin-right:auto}.lg{display:none}.sm{display:inline}.tabs{order:3;flex:1 1 auto}.tabs button{flex:1}.srch{order:3;flex:0 1 120px}.play{font-size:0!important;padding:0 6px!important}.play::after{content:'▶';font-size:10px}.kmeta{font-size:12px}.kbox{width:92px}.kbox .big{font-size:62px}.hun{font-size:24px}.top{gap:14px}.story{margin-top:10px;padding:10px 12px;font-size:16px}.rd{gap:12px;margin-top:10px}.rrow{grid-template-columns:minmax(0,1fr);gap:0;padding:2px 0 4px}.rrow .r{font-size:15px}.ex{font-size:13px;flex-direction:column;gap:0}.ex span .jp{font-size:15px}.part{font-size:13px;padding:2px 8px 2px 4px}.part .jp{font-size:20px}.parts{gap:4px}.nav button{min-height:40px;padding:0 12px;font-size:14px}.btns{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== 2026-12-07 책 디자인(하늘색·흰 종이), 항상 밝은 화면 ===== */
+:root,:root[data-theme=dark]{color-scheme:light}
+/* 책 느낌: 흰 종이 · 보라 번호 · 갈색 줄 · 빨간 강조 */
+:root{--bg:light-dark(#f7f6f2,#17171a);--paper:light-dark(#ffffff,#202024);--ink:light-dark(#1d1d1f,#ecebe7);--mute:light-dark(#7a7670,#a19d96);--line:light-dark(#d9c9b4,#4a4038);--soft:light-dark(#f4f1ec,#2a2928);--red:light-dark(#d9302c,#ff6b5e);--ind:light-dark(#2f8fd6,#7cc4ff);--hl:light-dark(#fde2e1,#4a2422);--rule:light-dark(#c49a72,#8a6a4c)}
+body{background:var(--bg);font-family:"Noto Sans KR",sans-serif}
+.jp,.kbox .big{font-family:"Noto Serif JP","Noto Serif KR",serif}
+header{background:var(--paper);border-bottom:1px solid var(--line);box-shadow:none}
+header h1{font-weight:900;letter-spacing:-.5px}header h1 span{color:var(--red)}
+header .tabs{background:var(--soft);border-radius:8px}header .tabs button{border-radius:6px}header .tabs button.on{background:var(--ind);color:#fff}
+.quizbtn{background:var(--ind);border-radius:8px;box-shadow:none}.quizbtn b{background:#fff;color:var(--ind)}
+.page{border:1px solid var(--line);border-radius:14px;background:var(--paper);box-shadow:0 1px 0 var(--line)}
+.kbox{background:transparent;border-radius:12px;border:1px solid var(--line)}
+.kbox .no{background:var(--ind);border-radius:99px 99px 99px 99px;font-size:12px;padding:1px 9px;top:-1px;left:-1px;border-radius:12px 0 12px 0}
+.story{background:transparent;border:0;border-bottom:1px dashed var(--line);border-radius:0;padding:4px 2px 10px;font-weight:500}
+.story b{color:inherit;font-weight:700}.story mark b,.story mark{color:var(--red)!important;font-weight:700}
+.rd{gap:0;border-top:2px solid var(--rule);border-bottom:2px solid var(--rule)}
+.rd>div{padding:8px 10px}.rd>div+div{border-left:1px solid var(--line)}
+.rd h4{background:var(--soft);color:var(--ink);font-weight:700;border-bottom:1px solid var(--line);margin:-8px -10px 6px;padding:6px 10px}
+.note{background:transparent;border:1px solid var(--line);border-radius:10px;position:relative;padding-top:14px}
+.note::before{content:"잠깐만요";position:absolute;top:-10px;left:10px;background:var(--paper);color:var(--red);font-size:12px;font-weight:700;padding:0 6px;border-left:2px solid var(--red);border-right:2px solid var(--red)}
+.part{border-radius:8px}.nav button,.psw button{border-radius:8px}
+.item.on{outline:2px solid var(--ind);background:var(--paper)}.item .dot.seen{background:var(--ind)}
+.qcard{border-radius:14px!important;border:1px solid var(--line)!important;box-shadow:none!important}
+.opts button{border-radius:10px!important}.next{border-radius:10px}.next:not(.alt){background:var(--ind)}
+
+@media(min-width:900px) and (min-height:640px){main{min-height:calc(100dvh - 72px);align-content:center;padding-block:24px 48px}}
 </style>
 
 <header>
@@ -441,7 +468,7 @@ function glyph(par,paths,ids,color){const g=mk('g',{transform:'translate('+KX+' 
 function A(el,kf,t,d,o){return el.animate(kf,Object.assign({delay:t*1000,duration:d*1000,fill:'forwards',easing:'ease-in-out'},o||{}))}
 const fadeIn=(el,t,d)=>A(el,[{opacity:0},{opacity:1}],t,d||.5);
 const fadeOut=(el,t,d)=>A(el,[{opacity:1},{opacity:0}],t,d||.5);
-function say(par,x,y,txt,t,d,col){const g=mk('g',{opacity:0},par);const w=txt.length*14+20;
+function say(par,x,y,txt,t,d,col){if(window.__snd&&txt.includes('('+window.__snd+')'))txt=txt.split('('+window.__snd+')').join('').replace(/ +([,!])/g,'$1');const g=mk('g',{opacity:0},par);const w=txt.length*14+20;
   mk('rect',{x:x-w/2,y:y-18,width:w,height:30,rx:15,fill:'var(--paper)',stroke:col||'var(--line)','stroke-width':2},g);
   const tx=mk('text',{x,y:y+3,'text-anchor':'middle','font-size':15,'font-weight':700,fill:col||'var(--ink)','font-family':'"Noto Sans KR","Noto Serif JP","Hiragino Sans",sans-serif'},g);tx.textContent=txt;
   A(g,[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],t,.3);if(d)fadeOut(g,t+d,.3);return g}
@@ -492,7 +519,7 @@ function gate(par,t){const g=mk('g',{opacity:0},par);mk('rect',{x:60,y:50,width:
   l.style.transformOrigin='74px 150px';r.style.transformOrigin='226px 150px';fadeIn(g,t||.2,.4);return {g,l,r}}
 function gopen(G,t,d){A(G.l,[{transform:'scaleX(1)'},{transform:'scaleX(.15)'}],t,d||.6);A(G.r,[{transform:'scaleX(1)'},{transform:'scaleX(.15)'}],t,d||.6);at2(t,()=>sweep(200,120,.5,'sawtooth',.04))}
 function lane(par){const r=mk('rect',{x:0,y:200,width:300,height:40,fill:'#d5d8dc',opacity:0},par);fadeIn(r,.2,.3);return r}
-function fin(st,c,objs,t,label){objs.forEach((g,n)=>fadeOut(g,t+n*.02,.5));const P=c.kvg,n=P.length,own={};(c.pg||[[...P.keys()]]).forEach((ids,i)=>ids.forEach(s=>own[s]=i));
+function fin(st,c,objs,t,label){return t+.8;objs.forEach((g,n)=>fadeOut(g,t+n*.02,.5));const P=c.kvg,n=P.length,own={};(c.pg||[[...P.keys()]]).forEach((ids,i)=>ids.forEach(s=>own[s]=i));
   const COL=['#2e86de','#e67e22','#8e44ad','#16a085'],per=Math.min(.18,Math.max(.07,1.6/n)),t0=t+.5,gs=[];
   for(let s=0;s<n;s++)gs.push(drawK(st,P,[s],COL[(own[s]||0)%4],t0+s*per,per));
   say(st,150,24,label,t0,n*per+.8,'var(--red)');at2(t0+.1,chime);const te=t0+n*per+.3;gs.forEach(g=>inkAll(g,te));return te+.7}
@@ -12658,7 +12685,7 @@ const ANIM={
 };
 /* generic story animation for every kanji: each part pops up as a picture (emoji) or as its own strokes,
    they team up, then fly to their place and draw themselves into the kanji. data: c.parts, c.pg (stroke ids per part), c.pe (emoji per part) */
-const hasAnim=c=>!!(ANIM[c.k]||(c.pg&&c.pg.length));
+const hasAnim=c=>!!ANIM[c.k];
 const PCOL=['#e67e22','#2e86de','#27ae60','#c2185b'];
 function genAnim(st,c){
   const P=c.kvg,n=c.parts.length,sp=n<=2?130:n===3?92:70,R=n<=2?44:n===3?36:29,Y=n>=3?140:128;
@@ -12746,8 +12773,8 @@ function playAnim(c){
   mk('rect',{x:0,y:0,width:300,height:300,rx:24,fill:'var(--soft)'},st);
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   animT.forEach(clearTimeout);animT=[];animAud.forEach(a=>{try{a.pause()}catch(e){}});animAud=[];if('speechSynthesis' in window)speechSynthesis.cancel();
-  const end=(ANIM[c.k]||genAnim)(st,c);
-  if(!reduce){if(ANIMSND[c.k])ANIMSND[c.k]();at(end-.6,()=>voice(c.hun.replace(/ /g,', '),'ko-KR',.8,1,c.k))}
+  window.__snd=c.hun.trim().split(/\s+/).pop();const end=(ANIM[c.k]||genAnim)(st,c);
+  if(!reduce){if(ANIMSND[c.k])ANIMSND[c.k]()}
   animRun=st.getAnimations?st.getAnimations({subtree:true}):document.getAnimations();
   if(reduce)animRun.forEach(a=>{a.currentTime=end*1000});
 }
