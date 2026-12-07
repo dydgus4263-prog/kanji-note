@@ -12836,11 +12836,11 @@ const GROW=[
  {n:'아기',p:0,d:0,t:'응애! 이제 막 태어났어요'},
  {n:'초등학생',p:11,d:2,t:'책가방 메고 등교!'},
  {n:'중학생',p:30,d:3,t:'교복이 조금 커요'},
- {n:'고등학생',p:47,d:4,t:'안경 쓰고 열공 중'},
- {n:'의대생',p:64,d:5,t:'드디어 의대 합격!'},
- {n:'인턴',p:104,d:6,t:'청진기를 처음 받았어요'},
- {n:'레지던트',p:141,d:7,t:'커피로 버티는 중…'},
- {n:'전문의',p:179,d:8,t:'한자 진료 척척!'},
+ {n:'고등학생',p:56,d:4,t:'안경 쓰고 열공 중'},
+ {n:'의대생',p:82,d:5,t:'드디어 의대 합격!'},
+ {n:'인턴',p:119,d:6,t:'청진기를 처음 받았어요'},
+ {n:'레지던트',p:151,d:7,t:'커피로 버티는 중…'},
+ {n:'전문의',p:183,d:8,t:'한자 진료 척척!'},
  {n:'교수',p:215,d:9,t:'상용한자 2136자 정복!'}];
 function mochiSVG(st){const g=GROW[st].d;
  const L='#5b3a29',sc=[.62,.7,.76,.82,.86,.9,.94,.96,.98,1][g],hr=26*sc,cx=50,cy=46-(1-sc)*4+(g<2?8:0);
@@ -12871,7 +12871,7 @@ function mochiSVG(st){const g=GROW[st].d;
  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">${b}<ellipse cx="${cx}" cy="${cy}" rx="${hr*1.05}" ry="${hr*.95}" fill="#fff" stroke="${L}" stroke-width="2.4"/>${blush}${eyes}${mouth}${f}${top}${hand}</svg>`;
 }
 
-const growN=()=>Object.keys(S.passed).filter(k=>/^(n5|n4|n3|n2|n1)-\d+$/.test(k)).length;
+const growN=()=>Object.keys(S.passed).filter(k=>/^(n5|n4|n3|n2|n1)-\d+$/.test(k)).length+(S.pbonus||0);
 const growSt=n=>{let i=0;GROW.forEach((g,j)=>{if(n>=g.p)i=j});return i};
 const josa=w=>{const c=w.charCodeAt(w.length-1)-44032;return c>=0&&c<11172&&c%28?'이':'가'};
 function drawMochi(){$('mochiBtn').innerHTML=mochiSVG(growSt(growN()))}
@@ -12916,7 +12916,7 @@ function openGrow(sel){const n=growN(),st=growSt(n),nx=GROW[st+1],v=typeof sel!=
   $('mcard').querySelectorAll('.glist .open').forEach(x=>x.onclick=()=>openGrow(+x.dataset.i))}
 if(S.mst==null){S.mst=growSt(growN());save()}
 /* 레벨업 이야기: 공부 시간·날짜 기록, 변신 애니메이션, 단계별 일본어 이야기 */
-const LVN={n5:103,n4:181,n3:340,n2:399,n1:1113};
+const LVN={n5:103,n4:181,n3:515,n2:368,n1:969};
 const kanjiN=()=>Object.keys(S.passed).reduce((s,k)=>{const m=k.match(/^(n5|n4|n3|n2|n1)-(\d+)$/);return m?s+Math.max(0,Math.min(PER,LVN[m[1]]-(m[2]-1)*PER)):s},0);
 if(!S.tm)S.tm=0;if(!S.gh)S.gh={};
 if(!S.gs){S.gs={d0:today(),tm:S.tm,k:(S.mst||0)>0?kanjiN():0};save()}
@@ -13333,7 +13333,15 @@ $('sq').addEventListener('keydown',e=>{
   else if(e.key==='Escape'){$('sq').value='';drawS();$('sq').blur()}
   e.stopPropagation();
 });
+/* 2026-12-08 레벨 조정(일본 초등 학년 기준): 옛 N2·N1 파트 통과 기록을 한자 단위로 새 파트에 옮김. 기록은 지우지 않음 */
+function migrate6(){if(S.lvv6)return;const n0=growN(),OLD={n2:'党的協総領設保改第結府査委軍案団基各島革価勢減応無再税検営可身比防補境展導副算条独輸述線率農州武象域張額環欧担準賞辺造被技復移個評課脳極含蔵量整型製況針専谷史階管兵接器授細効丸湾録省旧橋岸周材批健戸央券編捜竹超並療修採競拡故介根販異歴将幅般貿講装諸劇河航鉄児禁印逆標換久油暴輪占植清倍均億圧芸署伸停爆陸玉波帯延羽固則乱普司康測豊善厚齢囲卒略承順級岩練了庁城救層版令角絡損募裏仏績築貨志混昇血温季星永著誌庫刊像香坂底布寺宇巨震希触依汚枚複郵仲栄札恵板節骨傾届巻燃包駐賃紹雇替預焼簡章臓律贈照宙薄群秒操奥詰双刺壁仮純看翌快片敬悩泉皮漁荒貯硬埋柱祭袋筆訓浴童宝封胸砂塩賢腕較兆床畑毛緑尊祝柔殿濃液衣肩零幼荷泊黄甘臣浅掃雲掘捨軟沈凍乳恋紅郊腰炭踊冊勇械珍卵湖狭喫干虫刷湯溶暖鉱泣涙匹孫鋭枝塗軒毒叫拝氷乾棒祈拾粉糸綿汗銅湿咲召脂蒸肌耕鈍泥隅灯辛磨麦姓筒鼻粒詞胃畳机膚濯塔沸灰菓帽枯涼舟貝符憎皿肯燥畜坊挟曇滴伺',n1:'氏統派策提挙企藤沢裁証援施井護態鮮視幹宮衛監審義訴株姿閣韓衆岡影松撃佐核融票渉響阪推請士討攻崎督催及憲離激摘系郎盟従隊織振弁就献厳維浜遺塁邦素遣抗模雄益緊宣昭廃江僚吉盛皇臨踏壊債興源儀創障継筋狙闘葬避逮迫惑崩紀聴脱博患締執房撤削密措載陣我為抑幕染奈傷択秀徴弾償功拠秘拒刑塚致繰尾描鈴盤項喪伴養懸街契掲躍棄邸籍縮還属慮枠露沖緩需射購揮充跡貢鹿却端獲郡併徹貴埼衝焦奪災浦析譲称納樹挑誘紛至宗促慎控握俊銭渋銃携診託撮誕侵括掛謝孝駆透津稲裂敏是排裕堅訳芝綱典賀扱顧訟戒祉誉歓奏勧騒閥甲縄郷揺免既薦隣華範隠徳哲杉里釈己妥威豪熊滞微隆症暫忠倉肝喚沿妙唱索誠襲懇俳柄驚麻剤瀬趣陥斎貫仙慰序旬兼聖旨即柳舎偽覇詳抵脅茂犠旗距雅飾網竜詩繁翼茨潟敵魅嫌斉敷擁圏酸罰滅礎腐脚潮梅尽僕桜滑孤炎賠句寿鋼頑鎖彩摩励縦輝蓄軸巡稼瞬砲噴誇祥牲秩帝唆阻泰賄撲堀菊絞縁唯膨矢耐塾漏慶猛芳懲剣彰棋丁恒揚冒曽倫陳憶潜梨仁克岳概拘墓黙須偏雰遇諮卓亀糧簿炉牧殊殖艦輩穴奇慢鶴謀拍朗丈寛覆胞隔浄没暇肺貞鑑飼陰銘随烈尋稿丹啓丘棟壌漫玄粘悟舗妊熟恩騰往豆遂狂栃岐陛緯培衰艇屈径淡抽披廷錦准奨浸剰胆繊駒虚霊帳悔諭惨虐翻墜沼据肥徐糖搭盾脈滝軌俵妨擦鯨荘諾雷漂懐勘栽拐駄添冠斜鏡浪亜覧詐壇勲魔酬紫紋卸奮欄逸涯拓眼瓶獄尚阜彫穏顕巧矛垣欺釣缶粧隻葛粛愚遭架鬼庶稚滋幻煮姫誓把践呈疎仰剛疾征砕謡嫁謙后嘆菌鎌巣頻琴班棚潔酷宰廊寂伏碁俗漠邪晶墨鎮洞履劣那殴娠奉憂朴亭怪酔惜穫佳潤悼乏該赴桑髄虎盆穂壮堤飢傍疫累痴搬癒寸郭尿凶吐宴賓虜陶鐘憾畿磁弥昆粗訂芽尻傘騎寧循忍怠如寮鉛珠凝苗獣哀跳匠垂蛇澄縫僧幾眺唐呉凡憩媛溝恭刈睡錯伯穀柿陵霧魂弊妃舶餓腎窮掌麗臭釜悦刃縛暦宜盲粋辱轄猿弦窒炊洪摂飽冗桃狩朱渦紳枢碑鍛刀鼓裸猶塊旋弓幣膜扇脇腸槽鍋慈伐漬糾墳坪紺慌娯舌羅峡俸厘峰醸弔乙汁尼遍衡薫瓦猟羊款閲偵喝敢胎酵憤豚遮扉硫赦挫窃泡又慨紡恨肪扶戯忌濁奔斗迅肖鉢朽殻享藩沙媒鶏禅嘱胴迭挿嵐椎絹陪剖譜悠淑帆暁傑笛奴誰錠拳遷拙侍尺峠篤渇俺叔雌堪叙酢吟逓痕袖甚妖闇崇漆岬癖愉捉礁屯姻賭擬塀唇睦閑幽曹詠卑侮鋳抹尉隷禍酪茎汎頃帥逝汽謎匿爪鍵襟蛍寡痢庸坑藍賊搾臼畔唄孔呂拷嬢渓翁廉牙謹瞳湧窯褒醜升殉煩枕劾堕丼租桟惧婿慕罷矯某囚虹泌漸膳蚊厄藻嫡呪斬怨串嚇凸腫韻霜餅硝箸勅棺儒斑摯愁楼眉薪堆褐賜繕栓芯蜜凹艶股匂玩錬蜂衷逐斥詔椅挨憧宵妄酌蚕餌頒肢謄脊嗣凄嫉膝恣畝抄麺戴爽裾惰蛮旺冥壱瑠侯麓弧稽蹴訃蓋畏喉附但芋拭婆貼倣諦煎緻哺罵乞倹嗅蔑繭拶捗捻拉淫潰汰溺氾沃濫伎僅傲侶憬慄楷桁梗柵謁諧詣詮咽𠮟唾嘲喩吏綻墾塞塑塡臆腺肘萎苛蔽妬錮遵遡遜隙貪弐賦賂宛曖旦昧刹剝崖瞭箇箋籠醒酎痩痘瘍顎頓頰勃璽璧璃巾踪窟且丙戚虞冶羞羨舷斤毀爵勾弄朕辣采骸彙耗貌鬱'},got={};let any=false,dt=today();
+  Object.keys(S.passed).forEach(key=>{const m=key.match(/^(n2|n1)-(\d+)$/);if(!m)return;any=true;dt=S.passed[key]||dt;[...OLD[m[1]].slice((m[2]-1)*PER,m[2]*PER)].forEach(k=>got[k]=S.passed[key])});
+  if(any){Object.keys(S.passed).forEach(key=>{if(/^(n2|n1)-/.test(key)||/^n3-r/.test(key))delete S.passed[key]});
+    ['n3','n2','n1'].forEach(l=>{const d=DATA[l]||[];for(let p=1;p<=Math.ceil(d.length/PER);p++){const ch=d.slice((p-1)*PER,p*PER);if(ch.length&&ch.every(c=>got[c.k])&&!S.passed[pkey(l,p)])S.passed[pkey(l,p)]=got[ch[0].k]||dt}})}
+  {const OT=[0,11,30,47,64,104,141,179,215];let os=0;OT.forEach((t,i)=>{if(n0>=t)os=i});const n1=growN();S.pbonus=Math.max(0,n0-n1,GROW[os].p-n1)}/* 옮기면서 파트 수가 줄어도 모찌 단계는 그대로 */
+  S.lvv6=1;save()}
 Promise.all(LEVELS.map(L=>fetch(L.file).then(r=>r.ok?r.json():[]).catch(()=>[]).then(d=>{DATA[L.id]=d}))).then(()=>{
+  migrate6();
   fromHash();
   if(!(DATA[lv]||[]).length)lv='n5';
   part=Math.max(1,Math.min(part,parts().length||1));
