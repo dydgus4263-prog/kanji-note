@@ -320,7 +320,7 @@ main{display:grid;gap:24px;max-width:1240px;margin:0 auto;padding-block:16px 24p
 
 <script>
 {
-const LEVELS=[{id:'n5n3',name:'N5~N3',file:'data/n5n3.json'},{id:'n2',name:'N2',file:'data/n2.json'},{id:'n1',name:'N1',file:'data/n1.json'}];
+const LEVELS=['n5','n4','n3','n2','n1'].map(id=>({id,name:id.toUpperCase(),file:'data/'+id+'.json'}));
 const DATA={};
 const PER=10;
 const LVNAME={5:'N5',4:'N4',3:'N3',2:'N2',1:'N1'};
@@ -330,11 +330,12 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+
 const KEY='kanji-note-v3';
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S||!S.passed)S={passed:{},seen:{},lv:'n5n3',part:1,guided:false};
+if(!S||!S.passed)S={passed:{},seen:{},lv:'n5',part:1,guided:false};
 if(!S.wrong)S.wrong={};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const $=id=>document.getElementById(id);
-let lv=S.lv||'n5n3',part=S.part||1,cur=0;
+if(S.lv==='n5n3'){S.lv='n5';S.part=1}if(!S.lvv5){S.passed={};S.mst=0;delete S.gs;S.lvv5=1}
+let lv=S.lv||'n5',part=S.part||1,cur=0;
 const parts=()=>{const d=DATA[lv]||[],a=[];for(let i=0;i<d.length;i+=PER)a.push(d.slice(i,i+PER));return a};
 const list=()=>parts()[part-1]||[];
 const pkey=(l,p)=>l+'-'+p;
@@ -12801,13 +12802,13 @@ $('vov').querySelectorAll('.vpick button').forEach(b=>b.onclick=()=>{S.vg=b.data
 $('gVox').onclick=()=>{$('gov').hidden=true;openVox()};
 const GROW=[
  {n:'아기',p:0,d:0,t:'응애! 이제 막 태어났어요'},
- {n:'초등학생',p:10,d:2,t:'책가방 메고 등교!'},
- {n:'중학생',p:35,d:3,t:'교복이 조금 커요'},
- {n:'고등학생',p:70,d:4,t:'안경 쓰고 열공 중'},
- {n:'의대생',p:103,d:5,t:'드디어 의대 합격!'},
- {n:'인턴',p:159,d:6,t:'청진기를 처음 받았어요'},
- {n:'레지던트',p:178,d:7,t:'커피로 버티는 중…'},
- {n:'전문의',p:197,d:8,t:'한자 진료 척척!'},
+ {n:'초등학생',p:11,d:2,t:'책가방 메고 등교!'},
+ {n:'중학생',p:30,d:3,t:'교복이 조금 커요'},
+ {n:'고등학생',p:47,d:4,t:'안경 쓰고 열공 중'},
+ {n:'의대생',p:64,d:5,t:'드디어 의대 합격!'},
+ {n:'인턴',p:104,d:6,t:'청진기를 처음 받았어요'},
+ {n:'레지던트',p:141,d:7,t:'커피로 버티는 중…'},
+ {n:'전문의',p:179,d:8,t:'한자 진료 척척!'},
  {n:'교수',p:215,d:9,t:'상용한자 2136자 정복!'}];
 function mochiSVG(st){const g=GROW[st].d;
  const L='#5b3a29',sc=[.62,.7,.76,.82,.86,.9,.94,.96,.98,1][g],hr=26*sc,cx=50,cy=46-(1-sc)*4+(g<2?8:0);
@@ -12838,7 +12839,7 @@ function mochiSVG(st){const g=GROW[st].d;
  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">${b}<ellipse cx="${cx}" cy="${cy}" rx="${hr*1.05}" ry="${hr*.95}" fill="#fff" stroke="${L}" stroke-width="2.4"/>${blush}${eyes}${mouth}${f}${top}${hand}</svg>`;
 }
 
-const growN=()=>Object.keys(S.passed).filter(k=>/^(n5n3|n2|n1)-\d+$/.test(k)).length;
+const growN=()=>Object.keys(S.passed).filter(k=>/^(n5|n4|n3|n2|n1)-\d+$/.test(k)).length;
 const growSt=n=>{let i=0;GROW.forEach((g,j)=>{if(n>=g.p)i=j});return i};
 const josa=w=>{const c=w.charCodeAt(w.length-1)-44032;return c>=0&&c<11172&&c%28?'이':'가'};
 function drawMochi(){$('mochiBtn').innerHTML=mochiSVG(growSt(growN()))}
@@ -12852,8 +12853,8 @@ function openGrow(){const n=growN(),st=growSt(n),nx=GROW[st+1];
   $('mcard').querySelectorAll('.glist .open').forEach(x=>x.onclick=()=>{$('mov').hidden=true;showLvUp(+x.dataset.i,true)})}
 if(S.mst==null){S.mst=growSt(growN());save()}
 /* 레벨업 이야기: 공부 시간·날짜 기록, 변신 애니메이션, 단계별 일본어 이야기 */
-const LVN={n5n3:1026,n2:555,n1:555};
-const kanjiN=()=>Object.keys(S.passed).reduce((s,k)=>{const m=k.match(/^(n5n3|n2|n1)-(\d+)$/);return m?s+Math.max(0,Math.min(PER,LVN[m[1]]-(m[2]-1)*PER)):s},0);
+const LVN={n5:103,n4:181,n3:340,n2:399,n1:1113};
+const kanjiN=()=>Object.keys(S.passed).reduce((s,k)=>{const m=k.match(/^(n5|n4|n3|n2|n1)-(\d+)$/);return m?s+Math.max(0,Math.min(PER,LVN[m[1]]-(m[2]-1)*PER)):s},0);
 if(!S.tm)S.tm=0;if(!S.gh)S.gh={};
 if(!S.gs){S.gs={d0:today(),tm:S.tm,k:(S.mst||0)>0?kanjiN():0};save()}
 let lastAct=Date.now();['pointerdown','keydown','wheel','touchstart'].forEach(e=>addEventListener(e,()=>{lastAct=Date.now()},{passive:true,capture:true}));
@@ -12885,7 +12886,7 @@ const GSTORY=[null,
  ['「熱[ねつ]が 下[さ]がりました。ありがとう」 その 一言[ひとこと]で 疲[つか]れが 消[き]えた。','"열이 내렸어요. 고마워요" 그 한마디에 피로가 사라졌어요.']],
 [['レジデントの モチ。 コーヒーが 一番[いちばん]の 友[とも]だち。','레지던트 모찌. 커피가 제일 친한 친구.'],
  ['朝[あさ]から 晩[ばん]まで 手術[しゅじゅつ]と 会議[かいぎ]。','아침부터 밤까지 수술과 회의.'],
- ['眠[ねむ]くても、 患者[かんじゃ]さんの 前[まえ]では 笑顔[えがお]。','졸려도 환자분 앞에서는 웃는 얼굴.'],
+ ['眠[ねむ]くても、 病人[びょうにん]の 前[まえ]では 笑顔[えがお]。','졸려도 아픈 사람 앞에서는 웃는 얼굴.'],
  ['先生[せんせい]「よく がんばったね」 その 言葉[ことば]が うれしかった。','교수님 "잘 버텼구나" 그 말이 기뻤어요.']],
 [['専門医[せんもんい]の 試験[しけん]に 合格[ごうかく]！','전문의 시험에 합격!'],
  ['今日[きょう]から モチは 「漢字[かんじ]の お医者[いしゃ]さん」。','오늘부터 모찌는 "한자 의사 선생님".'],
@@ -13079,8 +13080,8 @@ function words(){if(WORDS)return WORDS;const X=kidx(),had={};WORDS=[];
   return WORDS}
 /* kanji the learner has passed a test on */
 function learned(){const X=new Set();
-  for(const key in S.passed){let m=key.match(/^(n5n3|n2|n1)-(\d+)$/);if(m){rangeKanji(m[1],+m[2],+m[2]).forEach(c=>X.add(c.k));continue}
-    m=key.match(/^(n5n3|n2|n1)-r(\d+)-(\d+)$/);if(m)rangeKanji(m[1],+m[2],+m[3]).forEach(c=>X.add(c.k))}
+  for(const key in S.passed){let m=key.match(/^(n5|n4|n3|n2|n1)-(\d+)$/);if(m){rangeKanji(m[1],+m[2],+m[2]).forEach(c=>X.add(c.k));continue}
+    m=key.match(/^(n5|n4|n3|n2|n1)-r(\d+)-(\d+)$/);if(m)rangeKanji(m[1],+m[2],+m[3]).forEach(c=>X.add(c.k))}
   return X}
 function learnedWords(){const L=learned();return words().filter(w=>w.ks.every(k=>L.has(k)))}
 function partWords(l,p){const L=learned(),P=new Set(rangeKanji(l,p,p).map(c=>c.k));P.forEach(k=>L.add(k));return words().filter(w=>w.ks.some(k=>P.has(k))&&w.ks.every(k=>L.has(k)))}
@@ -13128,11 +13129,11 @@ function startWrong(){
   $('ov').hidden=false;document.body.style.overflow='hidden';showQ();
 }
 /* 월반 시험: N1 공부하는 사람이 N5~N3·N2를 한 번에 인정받는 시험 (20문제, 18개 이상, 하루 한 번) */
-const SKIPN=20,SKIPOK=18,SKIPPRE={n2:['n5n3'],n1:['n5n3','n2']},LVORD=['n5n3','n2','n1'];
+const SKIPN=20,SKIPOK=18,SKIPPRE={n4:['n5'],n3:['n5','n4'],n2:['n5','n4','n3'],n1:['n5','n4','n3','n2']},LVORD=['n5','n4','n3','n2','n1'];
 const lvTodo=l=>{const np=Math.ceil((DATA[l]||[]).length/PER),a=[];for(let p=1;p<=np;p++)if(!S.passed[pkey(l,p)])a.push(p);return a};
 const skipNeed=x=>SKIPPRE[x].filter(l=>lvTodo(l).length);
 const skipOn=x=>!!SKIPPRE[x]&&Object.keys(S.passed).some(k=>k.startsWith(x+'-')&&/-\d+$/.test(k))&&skipNeed(x).length>0;
-const skipLv=()=>['n1','n2'].find(skipOn);
+const skipLv=()=>['n1','n2','n3','n4'].find(skipOn);
 if(typeof S.skipTry==='string')S.skipTry={n1:S.skipTry};if(!S.skipTry)S.skipTry={};
 const skipToday=x=>S.skipTry[x]===today();
 const lvNm=ls=>ls.map(l=>LEVELS.find(L=>L.id===l).name).join('·');
@@ -13226,7 +13227,7 @@ $('tabs').addEventListener('contextmenu',e=>{if(e.target.closest('button[data-l]
 $('tabs').addEventListener('click',e=>{if(tipLong){e.stopPropagation();e.preventDefault();tipLong=false}},true);
 
 /* ---------- boot ---------- */
-function fromHash(){const m=location.hash.match(/^#(n5n3|n2|n1)-(\d+)$/);if(m){lv=m[1];part=+m[2];cur=0}if(location.hash==='#guide')openGuide()}
+function fromHash(){const m=location.hash.match(/^#(n5|n4|n3|n2|n1)-(\d+)$/);if(m){lv=m[1];part=+m[2];cur=0}if(location.hash==='#guide')openGuide()}
 addEventListener('hashchange',()=>{fromHash();render()});
 
 const KANA=t=>t.replace(/[ァ-ン]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-96));
@@ -13265,7 +13266,7 @@ $('sq').addEventListener('keydown',e=>{
 });
 Promise.all(LEVELS.map(L=>fetch(L.file).then(r=>r.ok?r.json():[]).catch(()=>[]).then(d=>{DATA[L.id]=d}))).then(()=>{
   fromHash();
-  if(!(DATA[lv]||[]).length)lv='n5n3';
+  if(!(DATA[lv]||[]).length)lv='n5';
   part=Math.max(1,Math.min(part,parts().length||1));
   render();
   if(!S.vg)openVox();else if(!S.guided)openGuide();
