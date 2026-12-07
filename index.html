@@ -116,6 +116,7 @@ main{display:grid;gap:24px;max-width:1240px;margin:0 auto;padding-block:16px 24p
 .qcard .q.txt{font-size:clamp(28px,7vw,40px);font-weight:900;font-family:"Noto Sans KR",sans-serif;padding:18px 0}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
 .opts button{border:2px solid var(--line);background:var(--paper);border-radius:12px;min-height:58px;padding:8px;font-size:18px;font-weight:700}
+.opts button{position:relative}.opts .kn{position:absolute;left:8px;top:5px;font:600 11px/1 system-ui,sans-serif;color:var(--mute,#999);opacity:.75;letter-spacing:0}
 .opts button.jpo{font-family:"Noto Serif JP",serif;font-size:30px}
 .opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--paper))}
 .opts button.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--paper))}
@@ -13016,6 +13017,7 @@ function sfx(ok){
     else{tone(196,t,0.32,'square',0.09);tone(185,t,0.32,'sawtooth',0.05)}
   }catch(e){}
 }
+addEventListener('keydown',e=>{if($('ov').hidden||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA/.test(document.activeElement&&document.activeElement.tagName||''))return;const n='1234'.indexOf(e.key);if(n<0)return;const b=$('quiz').querySelectorAll('.opts button')[n];if(b&&!Q.answered){e.preventDefault();b.click()}});
 function closeQuiz(){$('ov').hidden=true;document.body.style.overflow='';render()}
 function head(){return '<div class="qhead"><b>'+Q.label+'</b><div class="meter"><i style="width:'+(Q.cleared/Q.total*100)+'%"></i></div><span>'+Q.cleared+' / '+Q.total+'</span><button class="snd" id="qs" aria-label="효과음 켜기/끄기">'+(S.mute?'🔇':'🔊')+'</button><button id="qx">닫기</button></div>'}
 function bindHead(){$('qx').onclick=closeQuiz;$('qs').onclick=()=>{S.mute=!S.mute;save();$('qs').textContent=S.mute?'🔇':'🔊'}}
@@ -13074,14 +13076,14 @@ function showQ(){
     $('qgo').onclick=()=>{closeQuiz();if(hasNext)go(Q.lv,Q.part+1)};return}
   const item=Q.queue[0];const q=item.q||(item.q=item.w?makeWQ(item.w):makeQ(item.c));Q.answered=false;
   box.innerHTML=head()+'<div class="qcard"><p class="ask">'+q.ask+(item.miss?' · 다시 도전':'')+'</p><div class="q '+(q.qjp?'jp':'txt')+(q.wq?' wq" style="--wq:min(84px,calc((min(100vw,560px) - 110px) / '+q.wq+'))':'')+'">'+q.q+'</div>'+
-    '<div class="opts">'+q.opts.map(o=>'<button class="'+(q.cls||'')+'">'+o+'</button>').join('')+'</div><div id="fbx"></div></div>';
+    '<div class="opts">'+q.opts.map((o,i)=>'<button class="'+(q.cls||'')+'" data-i="'+i+'"><span class="kn">'+(i+1)+'</span>'+o+'</button>').join('')+'</div><div id="fbx"></div></div>';
   bindHead();
   box.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>answer(b,q,item));
 }
 function answer(b,q,item){
   if(Q.answered)return;Q.answered=true;
-  const ok=b.textContent===q.ans,c=item.c,w=item.w;
-  $('quiz').querySelectorAll('.opts button').forEach(x=>{if(x.textContent===q.ans)x.classList.add('right')});
+  const ok=q.opts[+b.dataset.i]===q.ans,c=item.c,w=item.w;
+  $('quiz').querySelectorAll('.opts button').forEach(x=>{if(q.opts[+x.dataset.i]===q.ans)x.classList.add('right')});
   if(!ok)b.classList.add('wrong');
   sfx(ok);
   Q.queue.shift();
