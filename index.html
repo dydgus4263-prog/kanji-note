@@ -250,7 +250,7 @@ header .tabs{background:var(--soft);border-radius:8px}header .tabs button{border
   <div class="tabs" id="tabs"></div>
   <button class="mochi" id="mochiBtn" aria-label="내 모찌 성장"></button>
   <button class="ghost" id="guideBtn"><span class="lg">읽기 </span>안내</button>
-  <button class="quizbtn" id="quizBtn"><span class="lg" id="qLbl">시험</span><span class="sm">시험</span><b id="dueN">10</b></button>
+  <button class="quizbtn" id="quizBtn"><span class="lg" id="qLbl">시험</span><span class="sm">시험</span></button>
 </header>
 
 <main>
@@ -453,7 +453,7 @@ function renderPage(){
   $('prev').textContent=cur===0?'← 이전 파트':'← 이전 한자';
   $('nextK').textContent=last?'Part '+part+' 시험 보기 →':'다음 한자 →';
 }
-function render(){renderTabs();renderSide();renderPage();$('qLbl').textContent='Part '+part+' 시험';$('dueN').textContent=list().length}
+function render(){renderTabs();renderSide();renderPage();$('qLbl').textContent='시험'}
 $('prev').onclick=()=>{if(cur>0){cur--;render();scrollTo(0,0)}else if(part>1)go(lv,part-1,PER-1)};
 $('nextK').onclick=()=>{if(cur<list().length-1){cur++;render();scrollTo(0,0)}else startQuiz()};
 $('pPrev').onclick=()=>go(lv,part-1);$('pNext').onclick=()=>go(lv,part+1);
@@ -12956,9 +12956,9 @@ function showLvUp(to,replay){const h=S.gh[to]||{from:to-1},from=h.from==null?to-
   if(!S.mute){later(1.8,()=>{try{sweep(300,900,1.1,'sine',.06)}catch(e){}});later(3.05,()=>{try{popSnd();chime()}catch(e){}})}
   const skip=()=>{tm.forEach(clearTimeout);an.forEach(a=>{try{a.finish()}catch(e){}})};
   $('lvstg').onclick=skip;
-  $('lvbox').querySelectorAll('.lvl').forEach(l=>l.onclick=()=>speakTTS(st[l.dataset.i][0],l));
-  if($('lvall'))$('lvall').onclick=()=>{skip();speakTTS(st.map(l=>l[0]).join('。'),$('lvall'))};
-  $('lvok').onclick=()=>{skip();try{speechSynthesis.cancel()}catch(e){}$('lvov').hidden=true;document.body.style.overflow=''}}
+  $('lvbox').querySelectorAll('.lvl').forEach(l=>l.onclick=()=>playFile(VOXBASE+'ja-'+vg()+'/gs'+to+'-'+l.dataset.i+'.mp3?v=1',l,()=>speakTTS(st[l.dataset.i][0],l)));
+  if($('lvall'))$('lvall').onclick=()=>{skip();playFile(VOXBASE+'ja-'+vg()+'/gs'+to+'.mp3?v=1',$('lvall'),()=>speakTTS(st.map(l=>l[0]).join('。'),$('lvall')))};
+  $('lvok').onclick=()=>{skip();stopAud();try{speechSynthesis.cancel()}catch(e){}$('lvov').hidden=true;document.body.style.overflow=''}}
 
 $('mochiBtn').onclick=openGrow;drawMochi();
 $('guideBtn').onclick=openGuide;$('gClose').onclick=closeGuide;$('gStart').onclick=closeGuide;
@@ -13096,7 +13096,8 @@ function answer(b,q,item){
     (w?'<br><span class="jp" style="font-size:22px">'+w.w+'</span> <span class="jp">'+w.y+'</span> · '+w.m+' <button class="say" id="qsay" aria-label="읽기 듣기">🔈</button><span class="brk">'+w.ks.map(k=>'<span class="jp">'+k+'</span> '+X[k].c.hun).join(' + ')+'</span>'
       :'<br><span class="jp" style="font-size:22px">'+c.k+'</span> '+c.hun+' · '+c.story)+'</div><button class="next" id="qn">다음</button>';
   if(w)$('qsay').onclick=e=>speakTTS(w.y,e.currentTarget);
-  $('qn').onclick=showQ;$('qn').focus();
+  const qn=$('qn');let gone=false;const nx=()=>{if(gone)return;gone=true;showQ()};qn.onclick=nx;qn.focus();
+  if(ok)setTimeout(()=>{if(document.body.contains(qn)&&!$('ov').hidden)nx()},900);
 }
 /* ---------- wrong-kanji notebook, word quiz, backup ---------- */
 let KIDX=null,WORDS=null;
@@ -13182,10 +13183,12 @@ function chooseQuiz(){
   if(L.length)h+='<button class="next" data-t="part">'+lvName(lv)+' Part '+part+' 시험 ('+L.length+'자)</button>';
   h+='<div class="g2"><button class="next alt" data-t="wrong">📕 오답 노트<small>틀린 한자 '+nw+'자</small></button><button class="next alt" data-t="word">📝 단어 퀴즈<small>'+(LW.length>=4?'배운 한자 단어 '+LW.length+'개':'파트 통과하면 열려요')+'</small></button></div>';
   h+=skipBox();
+  {const n=(DATA[lv]||[]).length,np=Math.ceil(n/PER);let allP=true;for(let i=1;i<=np;i++)if(!S.passed[pkey(lv,i)]){allP=false;break}
+   if(n>RPASSN&&!allP)h+='<div class="skipb"><b>🚀 '+lvName(lv)+' 월반 시험</b><span>이미 아는 레벨이면 공부 없이 넘어가요. '+RPASSN+'문제 중 '+RPASSOK+'개 이상 맞히면 '+lvName(lv)+' 파트를 모두 통과한 걸로 쳐요.</span>'+(S.skipTry['r'+lv]===today()?'<button class="next alt" disabled>오늘은 도전했어요 · 내일 다시</button>':'<button class="next" id="qlvskip">월반 시험 보기 (하루 한 번)</button>')+'</div>'}
   h+='<p class="plab">레벨 무작위 시험 · 문제 수를 고를 수 있어요</p><div class="g3">';
   LEVELS.forEach(X=>{const n=(DATA[X.id]||[]).length;if(!n)return;const np=Math.ceil(n/PER);h+='<button class="next alt" data-l="'+X.id+'" data-b="'+np+'">'+X.name+(S.passed[rkey(X.id,1,np)]?' ✓':'')+'<small>'+n+'자</small></button>'});
   $('quiz').innerHTML=h+'</div></div><button class="linkb" id="qbak">학습 기록 백업 · 불러오기</button></div>';$('qx').onclick=closeQuiz;$('qbak').onclick=openBackup;
-  bindSkip();
+  bindSkip();if($('qlvskip')){const n=(DATA[lv]||[]).length;$('qlvskip').onclick=()=>startRange(lv,1,Math.ceil(n/PER),RPASSN,true)}
   $('quiz').querySelectorAll('.qmode button').forEach(b=>b.onclick=()=>{S.qmode=b.dataset.m;save();chooseQuiz()});
   $('quiz').querySelectorAll('.pick button[data-t],.pick button[data-l]').forEach(x=>x.onclick=()=>{const t=x.dataset.t;
     if(t==='part')startQuiz();else if(t==='wrong')openWrong();else if(t==='word')LW.length>=4?pickWord(LW,'단어'):noWords();else pickRange(x.dataset.l,1,+x.dataset.b)});
