@@ -142,6 +142,7 @@ main{display:grid;gap:24px;max-width:1240px;margin:0 auto;padding-block:16px 24p
 .lvh{font-size:15px;color:var(--mute);margin:18px 0 8px}
 .rq{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
 .rq button{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:6px 12px;font-size:13px;min-height:34px}
+.qmode{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 12px}.qmode button{border:2px solid var(--line);background:var(--soft);border-radius:14px;padding:10px 6px;font-weight:700;font-size:15px;display:flex;flex-direction:column;align-items:center;gap:2px}.qmode button small{font-weight:500;font-size:12px;color:var(--mute)}.qmode button.on{border-color:var(--ind);background:var(--paper);color:var(--ind)}
 .rq button.all{background:var(--ind);border-color:var(--ind);color:#fff;font-weight:700}
 .rq button.sndc{background:var(--hl);font-weight:700}
 .sndtop{display:flex;align-items:center;gap:10px;margin:6px 0}.sndtop .next{flex:0 0 auto;width:auto;padding:6px 12px;min-height:34px;font-size:13px}
@@ -12940,7 +12941,7 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()
 const mainReading=c=>{const r=c.kun[0]||c.on[0];return r?r[0]:null};
 function makeQ(c){
   const pool=(Q&&Q.pool&&Q.pool.length>=4)?Q.pool:(list().length>=4?list():DATA[lv]);
-  let t=['hun','read','kanji'][Math.floor(Math.random()*3)];
+  let t=S.qmode==='r'?'read':['hun','kanji'][Math.floor(Math.random()*2)];
   if(t==='read'&&!mainReading(c))t='hun';
   const others=shuffle(pool.filter(x=>x.k!==c.k&&x.hun!==c.hun)).slice(0,3);
   if(t==='hun')return{ask:'이 한자의 뜻과 음은?',q:c.k,qjp:true,ans:c.hun,opts:shuffle([c.hun,...others.map(o=>o.hun)])};
@@ -13148,7 +13149,7 @@ function startSkip(x){if(skipToday(x))return;const need=skipNeed(x);let pick=[];
 function chooseQuiz(){
   const L=list(),nw=wrongList().length,LW=learnedWords();
   $('ov').hidden=false;document.body.style.overflow='hidden';
-  let h='<div class="qhead"><b>시험</b><div class="meter"></div><button id="qx">닫기</button></div><div class="qcard done"><h2>어떤 시험을 볼까요?</h2><div class="pick">';
+  let h='<div class="qhead"><b>시험</b><div class="meter"></div><button id="qx">닫기</button></div><div class="qcard done"><h2>어떤 시험을 볼까요?</h2><div class="qmode"><button data-m="k"'+(S.qmode!=='r'?' class="on"':'')+'>🀄 한자 시험<small>뜻·음 ↔ 한자</small></button><button data-m="r"'+(S.qmode==='r'?' class="on"':'')+'>🗣 일본어 발음 시험<small>훈독·음독</small></button></div><div class="pick">';
   if(L.length)h+='<button class="next" data-t="part">'+lvName(lv)+' Part '+part+' 시험 ('+L.length+'자)</button>';
   h+='<div class="g2"><button class="next alt" data-t="wrong">📕 오답 노트<small>틀린 한자 '+nw+'자</small></button><button class="next alt" data-t="word">📝 단어 퀴즈<small>'+(LW.length>=4?'배운 한자 단어 '+LW.length+'개':'파트 통과하면 열려요')+'</small></button></div>';
   h+=skipBox();
@@ -13156,6 +13157,7 @@ function chooseQuiz(){
   LEVELS.forEach(X=>{const n=(DATA[X.id]||[]).length;if(!n)return;const np=Math.ceil(n/PER);h+='<button class="next alt" data-l="'+X.id+'" data-b="'+np+'">'+X.name+(S.passed[rkey(X.id,1,np)]?' ✓':'')+'<small>'+n+'자</small></button>'});
   $('quiz').innerHTML=h+'</div></div><button class="linkb" id="qbak">학습 기록 백업 · 불러오기</button></div>';$('qx').onclick=closeQuiz;$('qbak').onclick=openBackup;
   bindSkip();
+  $('quiz').querySelectorAll('.qmode button').forEach(b=>b.onclick=()=>{S.qmode=b.dataset.m;save();chooseQuiz()});
   $('quiz').querySelectorAll('.pick button[data-t],.pick button[data-l]').forEach(x=>x.onclick=()=>{const t=x.dataset.t;
     if(t==='part')startQuiz();else if(t==='wrong')openWrong();else if(t==='word')LW.length>=4?pickWord(LW,'단어'):noWords();else pickRange(x.dataset.l,1,+x.dataset.b)});
 }
