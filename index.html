@@ -13004,6 +13004,7 @@ const mainReading=c=>{const r=c.kun[0]||c.on[0];return r?r[0]:null};
 function makeQ(c){
   const pool=(Q&&Q.pool&&Q.pool.length>=4)?Q.pool:(list().length>=4?list():DATA[lv]);
   const qm=S.qmode||'k',tp=(qm.includes('k')?['hun','kanji']:[]).concat(qm.includes('r')?(qm.includes('k')?['read','read']:['read']):[]);let t=tp[Math.floor(Math.random()*tp.length)]||'hun';
+  if(Q&&(Q.type==='skip'||Q.pass))t='hun';/* 월반 시험: 한자 보고 뜻·음 고르기만(사용자 요청 2026-12-08) */
   if(t==='read'&&!mainReading(c))t='hun';
   const others=shuffle(pool.filter(x=>x.k!==c.k&&x.hun!==c.hun)).slice(0,3);
   if(t==='hun')return{ask:'이 한자의 뜻과 음은?',q:c.k,qjp:true,ans:c.hun,opts:shuffle([c.hun,...others.map(o=>o.hun)])};
