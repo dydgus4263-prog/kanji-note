@@ -354,7 +354,7 @@ function renderSide(){
   $('pStat').className='pstat'+(ps?' pass':'');
   $('pStat').textContent=(ps?'✓ 시험 통과 ('+ps.slice(5).replace('-','/')+')':'시험 전')+' · '+seen+'/'+L.length+'자 공부함';
   let html='',lastG=null;
-  L.forEach((c,i)=>{if(c.g!==lastG){html+=(lastG!==null?'</div>':'')+'<p class="grp">'+c.g+'</p><div class="list">';lastG=c.g}
+  L.forEach((c,i)=>{if(lastG===null){html+='<div class="list">';lastG=1}
     html+='<button class="item'+(i===cur?' on':'')+'" data-i="'+i+'"><span class="k jp">'+c.k+'</span><span>'+c.hun+'</span><span class="dot'+(S.seen[c.k]?' seen':'')+'"></span></button>'});
   $('list').innerHTML=html+(L.length?'</div>':'');
   $('list').querySelectorAll('.item').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;render()});
