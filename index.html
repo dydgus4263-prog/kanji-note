@@ -143,6 +143,16 @@ main{display:grid;gap:24px;max-width:1240px;margin:0 auto;padding-block:16px 24p
 .rq{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
 .rq button{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:6px 12px;font-size:13px;min-height:34px}
 .rq button.all{background:var(--ind);border-color:var(--ind);color:#fff;font-weight:700}
+.rq button.sndc{background:var(--hl);font-weight:700}
+.sndtop{display:flex;align-items:center;gap:10px;margin:6px 0}.sndtop .next{flex:0 0 auto;width:auto;padding:6px 12px;min-height:34px;font-size:13px}
+.sndhelp{font-size:13px;color:var(--mute);margin:4px 0 8px}
+.sndch button{min-width:38px}.sndch button:disabled{opacity:.35}
+.sndg{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0;background:var(--paper)}
+.sndh{display:flex;align-items:center;gap:10px}.sndh b{font-size:18px}.sndh span{color:var(--mute);font-size:15px;flex:1}
+.sndq{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:4px 12px;font-size:13px}
+.sndk{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.sndk button{border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:4px 8px;font-size:24px;line-height:1.1;display:flex;flex-direction:column;align-items:center;min-width:48px}
+.sndk button small{font-size:11px;color:var(--mute)}
 .rq button small{color:var(--ok);margin-left:4px;font-weight:700}
 .rq button.all small{color:#fff}
 .pick{display:grid;gap:10px;margin-top:18px}
@@ -12755,14 +12765,32 @@ function drawParts(q){
       cards+='<button class="pcard'+(L.id===lv&&p===part?' on':'')+'" data-l="'+L.id+'" data-p="'+p+'" data-i="'+(hit.length?ch.indexOf(hit[0]):0)+'"><b>Part '+p+(S.passed[pkey(L.id,p)]?'<small>✓ 통과</small>':'')+'</b><span class="ks jp">'+ch.map(c=>hit.includes(c)?'<em>'+c.k+'</em>':c.k).join('')+'</span></button>'}
     let rq='';
     if(!q){const np=Math.ceil(d.length/PER);
-      rq='<div class="rq"><button class="all" data-l="'+L.id+'" data-a="1" data-b="'+np+'">'+L.name+' 전체 시험'+(S.passed[rkey(L.id,1,np)]?'<small>✓</small>':'')+'</button>';
+      rq='<div class="rq"><button class="sndc" data-s="'+L.id+'">ㄱㄴㄷ 음별 모아보기</button><button class="all" data-l="'+L.id+'" data-a="1" data-b="'+np+'">'+L.name+' 전체 시험'+(S.passed[rkey(L.id,1,np)]?'<small>✓</small>':'')+'</button>';
       for(let a=1;a<=np;a+=10){const b=Math.min(a+9,np);if(b===a&&np>1&&a!==1)continue;rq+='<button data-l="'+L.id+'" data-a="'+a+'" data-b="'+b+'">Part '+a+'~'+b+(S.passed[rkey(L.id,a,b)]?'<small>✓</small>':'')+'</button>'}
       rq+='</div>'}
     if(cards)html+='<p class="lvh">'+L.name+' · '+d.length+'자</p>'+rq+'<div class="pgrid">'+cards+'</div>'});
   $('pbody').innerHTML=html||'<p class="loading">찾는 한자가 없어요.</p>';
   $('pbody').querySelectorAll('.pcard').forEach(b=>b.onclick=()=>{closeParts();go(b.dataset.l,+b.dataset.p,+b.dataset.i)});
-  $('pbody').querySelectorAll('.rq button').forEach(b=>b.onclick=()=>{closeParts();pickRange(b.dataset.l,+b.dataset.a,+b.dataset.b)});
+  $('pbody').querySelectorAll('.rq button[data-l]').forEach(b=>b.onclick=()=>{closeParts();pickRange(b.dataset.l,+b.dataset.a,+b.dataset.b)});
+  $('pbody').querySelectorAll('.rq button[data-s]').forEach(b=>b.onclick=()=>drawSnd(b.dataset.s,0));
 }
+/* ---------- 음별 모아보기 (ㄱ~ㅎ) ---------- */
+const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',CHB='ㄱㄱㄴㄷㄷㄹㅁㅂㅂㅅㅅㅇㅈㅈㅊㅋㅌㅍㅎ',CHL='ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ';
+const ksnd=c=>c.hun.trim().split(/\s+/).pop(),cho=w=>{const x=w.charCodeAt(0)-0xAC00;return x>=0&&x<11172?CHB[Math.floor(x/588)]:'?'};
+function sndGroups(l){const d=DATA[l]||[],G={};d.forEach((c,i)=>{const w=ksnd(c);(G[w]=G[w]||[]).push(i)});return Object.keys(G).sort((a,b)=>a.localeCompare(b,'ko')).map(w=>({w,ix:G[w]}))}
+function drawSnd(l,ci){const d=DATA[l]||[],gs=sndGroups(l),has=new Set(gs.map(g=>cho(g.w)));const C=CHL[ci];
+  let h='<div class="sndtop"><button class="next alt" id="sBack">← 파트 목록</button><b>'+lvName(l)+' 음별 모아보기</b></div><p class="sndhelp">한국 음이 같은 한자는 일본 음독도 비슷해요. 같이 묶어서 외워 보세요.</p><div class="rq sndch">'+
+    [...CHL].map((x,i)=>'<button data-c="'+i+'"'+(i===ci?' class="all"':'')+(has.has(x)?'':' disabled')+'>'+x+'</button>').join('')+'</div>';
+  gs.filter(g=>cho(g.w)===C).forEach(g=>{const ons=[...new Set(g.ix.flatMap(i=>(d[i].on||[]).slice(0,1).map(o=>o[0])))];
+    h+='<div class="sndg"><div class="sndh"><b>'+g.w+'</b><span class="jp">'+ons.join(' · ')+'</span>'+(g.ix.length>=2?'<button class="sndq" data-w="'+g.w+'">시험</button>':'')+'</div><div class="sndk">'+
+      g.ix.map(i=>'<button class="jp" data-i="'+i+'" title="'+d[i].hun+'">'+d[i].k+'<small>'+((d[i].on[0]||[''])[0]||'')+'</small></button>').join('')+'</div></div>'});
+  $('pbody').innerHTML=h;$('pbody').scrollTop=0;$('plist').scrollTop=0;
+  $('sBack').onclick=()=>{$('pbody').innerHTML='';drawParts('')};
+  $('pbody').querySelectorAll('.sndch button').forEach(b=>b.onclick=()=>drawSnd(l,+b.dataset.c));
+  $('pbody').querySelectorAll('.sndk button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;closeParts();go(l,Math.floor(i/PER)+1,i%PER)});
+  $('pbody').querySelectorAll('.sndq').forEach(b=>b.onclick=()=>{const g=gs.find(x=>x.w===b.dataset.w);closeParts();
+    const pick=g.ix.map(i=>d[i]);Q={type:'wrong',snd:1,queue0:pick,label:lvName(l)+' 음 「'+g.w+'」',pool:d,queue:shuffle(pick.slice()).map(c=>({c,miss:false})),total:pick.length,cleared:0,first:0,wrong:new Set(),answered:false};
+    $('ov').hidden=false;document.body.style.overflow='hidden';showQ()})}
 
 /* ---------- guide ---------- */
 function openGuide(){$('gov').hidden=false;$('gov').scrollTop=0;document.body.style.overflow='hidden'}
@@ -12995,10 +13023,10 @@ function showQ(){
     const R=Q,isW=R.type==='word',left=Object.keys(S.wrong).length;
     box.innerHTML=head()+'<div class="qcard done"><p class="ask">'+R.label+' 끝</p><h2>'+R.total+(isW?'개 단어를':'자를')+' 모두 맞혔어요!</h2>'+
     '<div class="sum"><div><b>'+R.first+'</b>한 번에 맞힘</div><div><b>'+R.wrong.size+'</b>다시 풀어서 맞힘</div></div>'+
-    (isW?'':'<p>'+(left?'한 번에 맞힌 한자는 오답 노트에서 빠졌어요. 남은 한자 '+left+'자':'오답 노트가 깨끗해졌어요! 🎉')+'</p>')+
+    (isW||R.snd?'':'<p>'+(left?'한 번에 맞힌 한자는 오답 노트에서 빠졌어요. 남은 한자 '+left+'자':'오답 노트가 깨끗해졌어요! 🎉')+'</p>')+
     (R.wrong.size?'<p>헷갈렸던 '+(isW?'단어':'한자')+': <span class="jp" style="font-size:20px">'+[...R.wrong].join(' ')+'</span></p>':'')+
-    '<div class="btns"><button class="next alt" id="qre">'+(isW?'새 단어로 다시':(left?'남은 한자 다시':'오답 노트 보기'))+'</button><button class="next" id="qgo">책으로 돌아가기</button></div></div>';
-    bindHead();$('qre').onclick=()=>isW?startWord(R.src,R.base,R.n):(left?startWrong():openWrong());$('qgo').onclick=closeQuiz;return}
+    '<div class="btns"><button class="next alt" id="qre">'+(R.snd?'다시 시험 보기':isW?'새 단어로 다시':(left?'남은 한자 다시':'오답 노트 보기'))+'</button><button class="next" id="qgo">책으로 돌아가기</button></div></div>';
+    bindHead();$('qre').onclick=()=>R.snd?(Q=Object.assign({},R,{queue:shuffle(R.queue0.slice()).map(c=>({c,miss:false})),cleared:0,first:0,wrong:new Set(),answered:false}),showQ()):isW?startWord(R.src,R.base,R.n):(left?startWrong():openWrong());$('qgo').onclick=closeQuiz;return}
   if(!Q.queue.length){
     S.passed[pkey(Q.lv,Q.part)]=today();save();const gs=growSt(growN());let up=null;if(gs>(S.mst||0))up=gs;drawMochi();
     const PW=partWords(Q.lv,Q.part);
