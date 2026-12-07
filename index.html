@@ -12524,11 +12524,14 @@ const ANIM={
   fadeOut(sun,4.3,.6);fadeOut(moon,4.3,.6);fadeIn(g1,4.4,.6);fadeIn(g2,4.5,.6);
   inkAll(g1,5.6);inkAll(g2,5.6);A(sky,[{fill:'#fff7d6'},{fill:'var(--paper)'}],5.6,.6);return 6.3},
  困(st,c){
-  const gr=ground(st),tr=emo(st,150,160,'🌳',70,.2);say(st,150,24,'울타리(囗)에 갇힌 나무(木)',.3,1.2,'#2e86de');
-  const fc=road(st,'M70 230 L70 80 L230 80 L230 230 Z',.6,.8,'#8b5a2b',6);grow(tr,150,160,1.4,1,1.6,.5);at2(1.9,thud);
-  A(tr,[{transform:'translate(150px,160px) scale(1.6)'},{transform:'translate(150px,160px) scale(1.4)'}],1.9,.2,{fill:'forwards'});
-  const sw=emo(st,250,100,'😩',30,2.0);const o=guy(st,270,230,.6);say(st,150,24,'자라지 못해 곤란하니',1.6,1.5,'#e67e22');
-  return fin(st,c,[gr,tr,fc,sw,o.g],3.5,'곤할, 곤!')},
+  const gr=ground(st);const fc=road(st,'M70 230 L70 70 L230 70 L230 230',.2,.7,'#8b5a2b',7);say(st,150,24,'울타리(囗) 안에',.3,1.0,'#8b5a2b');
+  const sp=emo(st,150,212,'🌱',36,.9);say(st,150,24,'나무(木)가 자라요',1.3,1.0,'#2e86de');fadeOut(sp,1.6,.3);
+  const tr=emo(st,150,204,'🌳',80,1.6,.3);const T=(s,y,sx)=>({transform:'translate(150px,'+y+'px) scale('+(sx||s)+','+s+')'});
+  A(tr,[T(.6,204),T(1.2,180,1.2),T(1.7,160,1.7),{...T(1.98,149,1.9),offset:.62},{...T(1.8,156,2.05),offset:.7},{...T(1.9,152,1.9),offset:.78},{...T(1.98,149,1.9),offset:.86},T(1.85,154,1.95)],1.6,2.2,{easing:'linear'});
+  const sh=[0,-3,3,-2,0].map(x=>({transform:'translate('+x+'px,'+(x?-2:0)+'px)'}));A(fc,sh,2.95,.3,{fill:'none'});A(fc,sh,3.5,.3,{fill:'none'});
+  const fa=emo(st,150,138,'😠',48,3.9,.3);const an=emo(st,206,96,'💢',30,4.0,.3);A(an,[{transform:'translate(206px,96px) scale(1)'},{transform:'translate(206px,96px) scale(1.3)'},{transform:'translate(206px,96px) scale(1)'}],4.3,.4,{iterations:3,fill:'none'});
+  say(st,150,24,'막혀서 못 자라니 곤란해!',3.9,1.6,'#e67e22');
+  return fin(st,c,[gr,fc,tr,fa,an],5.6,'곤할, 곤!')},
  林(st,c){
   const gr=ground(st);say(st,150,24,'나무(木) 두 그루가 나란히',.3,1.1,'#2e86de');
   const t2=[100,200].map((x,i)=>{const e=emo(st,x,170,'🌳',90,.5+i*.3);grow(e,x,190,.5+i*.3,.2,1,.5);at2(.5+i*.3,popSnd);return e});
@@ -12718,6 +12721,7 @@ const ANIMSND={
  男:()=>{for(let i=0;i<3;i++){at(1.6+i*.7,grunt)}at(1.4,()=>voice('영차! 영차!'))},
  鳴:()=>{for(let i=0;i<4;i++)at(1.3+i*.45,chirp)},
  聞:()=>{for(let i=0;i<6;i++)at(1+i*.2,stepSnd);at(3,()=>noiseSnd(1.2,1800,.12,'bandpass',.5))},
+ 困:()=>{at(1.7,popSnd);at(2.95,thud);at(3.5,thud);at(3.95,grunt)},
  岩:()=>{at(1.2,()=>noiseSnd(1.3,700,.18,'lowpass'));at(2.6,thud);at(2.7,()=>voice('쿵! 바위다!'))}
 };
 function openAnim(c){
@@ -12765,7 +12769,7 @@ function openGuide(){$('gov').hidden=false;$('gov').scrollTop=0;document.body.st
 function closeGuide(){$('gov').hidden=true;document.body.style.overflow='';S.guided=true;save()}
 function openVox(){$('vov').hidden=false;document.body.style.overflow='hidden';$('vov').querySelectorAll('.vpick button').forEach(b=>b.classList.toggle('on',b.dataset.g===S.vg))}
 $('vov').querySelectorAll('.vpick button').forEach(b=>b.onclick=()=>{S.vg=b.dataset.g;save();$('vov').hidden=true;document.body.style.overflow='';
-  playFile(VOXBASE+'ko-'+S.vg+'/'+vhex('休')+'.mp3?v=2',null,null);if(!S.guided)openGuide()});
+  if(!S.guided)openGuide()});
 $('gVox').onclick=()=>{$('gov').hidden=true;openVox()};
 const GROW=[
  {n:'아기',p:0,d:0,t:'응애! 이제 막 태어났어요'},
@@ -12911,7 +12915,11 @@ function makeQ(c){
   if(t==='read'&&!mainReading(c))t='hun';
   const others=shuffle(pool.filter(x=>x.k!==c.k&&x.hun!==c.hun)).slice(0,3);
   if(t==='hun')return{ask:'이 한자의 뜻과 음은?',q:c.k,qjp:true,ans:c.hun,opts:shuffle([c.hun,...others.map(o=>o.hun)])};
-  if(t==='read'){const r=mainReading(c);const rs=[...new Set(pool.filter(x=>x.k!==c.k).map(mainReading).filter(Boolean))].filter(x=>x!==r);return{ask:'이 한자를 일본어로 읽으면?',q:c.k,qjp:true,ans:r,opts:shuffle([r,...shuffle(rs).slice(0,3)]),cls:'jp'}}
+  if(t==='read'){const kind=c.kun.length&&c.on.length?(Math.random()<.5?'kun':'on'):(c.kun.length?'kun':'on');const r=c[kind][0][0];
+    const mine=new Set([...c.kun,...c.on].map(x=>x[0])),src=[pool,...Object.values(DATA)];const all=[...new Set(src.flatMap(L=>(L||[]).flatMap(x=>(x[kind]||[]).map(y=>y[0]))))].filter(x=>!mine.has(x));
+    let rs;if(kind==='on'){const sc=x=>(x.length===r.length?3:0)+(x[0]===r[0]?2:0)+(x.slice(-1)===r.slice(-1)?2:0)+(x.slice(1)===r.slice(1)?2:0)+Math.random()*1.5;rs=all.sort((p,q)=>sc(q)-sc(p)).slice(0,8)}
+    else{const len=r.replace(/[()（）]/g,'').length;rs=shuffle(pool.filter(x=>x.k!==c.k&&x.kun.length).map(x=>x.kun[0][0]).filter(x=>!mine.has(x)));if(rs.length<3)rs=rs.concat(shuffle(all));rs=[...new Set(rs)].sort((p,q)=>Math.abs(p.replace(/[()（）]/g,'').length-len)-Math.abs(q.replace(/[()（）]/g,'').length-len)).slice(0,6)}
+    return{ask:'이 한자의 '+(kind==='kun'?'<b>훈독</b>':'<b>음독</b>')+'은?',q:c.k,qjp:true,ans:r,opts:shuffle([r,...shuffle(rs).slice(0,3)]),cls:'jp'}}
   return{ask:'뜻과 음에 맞는 한자는?',q:c.hun,qjp:false,ans:c.k,opts:shuffle([c.k,...others.map(o=>o.k)]),cls:'jpo'};
 }
 const rkey=(l,a,b)=>l+'-r'+a+'-'+b;
@@ -12929,13 +12937,16 @@ function pickRange(l,a,b){
   $('ov').hidden=false;document.body.style.overflow='hidden';
   const ns=[20,50].filter(n=>n<K.length);
   $('quiz').innerHTML='<div class="qhead"><b>'+label+' 시험</b><div class="meter"></div><button id="qx">닫기</button></div><div class="qcard done"><p class="ask">'+label+' · '+K.length+'자</p><h2>몇 문제 풀까요?</h2><p>틀린 한자는 맞힐 때까지 조금 뒤에 다시 나와요.<br><b>전체 문제</b>를 통과하면 이 안의 파트를 모두 통과한 걸로 쳐요.'+(K.length>100?'<br>전체 시험은 시간이 꽤 걸려요. 처음엔 20문제부터 추천해요.':'')+'</p><div class="pick">'+
-    ns.map(n=>'<button class="next alt" data-n="'+n+'">랜덤 '+n+'문제</button>').join('')+'<button class="next" data-n="'+K.length+'">전체 '+K.length+'문제</button></div></div>';
+    ns.map(n=>'<button class="next alt" data-n="'+n+'">랜덤 '+n+'문제</button>').join('')+'<button class="next" data-n="'+K.length+'">전체 '+K.length+'문제</button></div>'+
+    (wholeLv(l,a,b)&&K.length>RPASSN?'<div class="skipb"><b>🚀 '+lvName(l)+' 월반 시험</b><p>이미 아는 레벨이면 공부 없이 넘어가요. '+RPASSN+'문제 중 '+RPASSOK+'개 이상 맞히면 이 레벨 파트를 모두 통과한 걸로 쳐요. 하루 한 번 도전할 수 있어요.</p>'+(S.skipTry['r'+l]===today()?'<button class="next alt" disabled>오늘은 도전했어요 · 내일 다시</button>':'<button class="next" data-n="'+RPASSN+'">월반 시험 보기</button>')+'</div>':'')+'</div>';
   $('qx').onclick=closeQuiz;
   $('quiz').querySelectorAll('.pick button').forEach(x=>x.onclick=()=>startRange(l,a,b,+x.dataset.n));
+  $('quiz').querySelectorAll('.skipb button[data-n]').forEach(x=>x.onclick=()=>startRange(l,a,b,+x.dataset.n,true));
 }
-function startRange(l,a,b,n){
-  const K=rangeKanji(l,a,b),pick=shuffle(K.slice()).slice(0,n);
-  Q={type:'range',lv:l,a,b,n,all:n>=K.length,label:rangeLabel(l,a,b),pool:K,queue:pick.map(c=>({c,miss:false})),total:pick.length,cleared:0,first:0,wrong:new Set(),answered:false};
+const RPASSN=20,RPASSOK=18,wholeLv=(l,a,b)=>a===1&&b===Math.ceil((DATA[l]||[]).length/PER);
+function startRange(l,a,b,n,pass){
+  const K=rangeKanji(l,a,b),pick=shuffle(K.slice()).slice(0,n);if(pass){S.skipTry['r'+l]=today();save()}
+  Q={type:'range',lv:l,a,b,n,pass,all:!pass&&n>=K.length,label:rangeLabel(l,a,b),pool:K,queue:pick.map(c=>({c,miss:false})),total:pick.length,cleared:0,first:0,wrong:new Set(),answered:false};
   $('ov').hidden=false;document.body.style.overflow='hidden';showQ();
 }
 /* sounds: ding-dong for right, short buzz for wrong */
@@ -12958,6 +12969,15 @@ function showQ(){
     if(ok){Q.need.forEach(l=>{const np=Math.ceil((DATA[l]||[]).length/PER);for(let p=1;p<=np;p++)if(!S.passed[pkey(l,p)])S.passed[pkey(l,p)]=today()});save();const gs=growSt(growN());if(gs>(S.mst||0))up=gs;drawMochi()}
     box.innerHTML=head()+'<div class="qcard done"><p class="ask">월반 시험 '+(ok?'통과':'결과')+'</p><h2>'+Q.total+'문제 중 '+sc+'개 맞혔어요'+(ok?'! 🎉':'')+'</h2>'+
     (ok?'<p>'+lvNm(Q.need)+' 파트를 모두 통과한 걸로 기록했어요.</p>':'<p>'+SKIPOK+'개 이상 맞혀야 통과예요. 월반 시험은 하루 한 번이라 <b>내일</b> 다시 도전할 수 있어요.<br>그동안 N1 공부는 그대로 이어서 하면 돼요.</p>')+
+    (Q.wrong.size?'<p>틀린 한자: <span class="jp" style="font-size:22px">'+[...Q.wrong].join(' ')+'</span></p>':'')+
+    '<div class="btns"><button class="next" id="qgo">책으로 돌아가기</button></div></div>';
+    if(up!=null){box.querySelector('.qcard.done').insertAdjacentHTML('afterbegin','<div class="lvup"><div class="gbig">'+mochiSVG(up)+'</div><b>'+ga(mname())+' '+GEV[up]+'</b><span>'+GROW[up].t+' · 눌러서 이야기 다시 보기</span></div>');const u=up;box.querySelector('.lvup').onclick=()=>showLvUp(u,true);growUp(up)}
+    bindHead();$('qgo').onclick=closeQuiz;return}
+  if(!Q.queue.length&&Q.type==='range'&&Q.pass){
+    const sc=Q.first,ok=sc>=RPASSOK;let up=null,cr=0;
+    if(ok){S.passed[rkey(Q.lv,Q.a,Q.b)]=today();for(let p=Q.a;p<=Q.b;p++)if(!S.passed[pkey(Q.lv,p)]){S.passed[pkey(Q.lv,p)]=today();cr++}save();const gs=growSt(growN());if(gs>(S.mst||0))up=gs;drawMochi()}
+    box.innerHTML=head()+'<div class="qcard done"><p class="ask">'+lvName(Q.lv)+' 월반 시험 '+(ok?'통과':'결과')+'</p><h2>'+Q.total+'문제 중 '+sc+'개 맞혔어요'+(ok?'! 🎉':'')+'</h2>'+
+    (ok?(cr?'<p>파트 '+cr+'개를 통과한 걸로 기록했어요 ✓</p>':'<p>이미 모두 통과한 범위예요 ✓</p>'):'<p>'+RPASSOK+'개 이상 맞혀야 통과예요. 월반 시험은 하루 한 번이라 <b>내일</b> 다시 도전할 수 있어요.</p>')+
     (Q.wrong.size?'<p>틀린 한자: <span class="jp" style="font-size:22px">'+[...Q.wrong].join(' ')+'</span></p>':'')+
     '<div class="btns"><button class="next" id="qgo">책으로 돌아가기</button></div></div>';
     if(up!=null){box.querySelector('.qcard.done').insertAdjacentHTML('afterbegin','<div class="lvup"><div class="gbig">'+mochiSVG(up)+'</div><b>'+ga(mname())+' '+GEV[up]+'</b><span>'+GROW[up].t+' · 눌러서 이야기 다시 보기</span></div>');const u=up;box.querySelector('.lvup').onclick=()=>showLvUp(u,true);growUp(up)}
@@ -13008,12 +13028,12 @@ function answer(b,q,item){
   if(!ok)b.classList.add('wrong');
   sfx(ok);
   Q.queue.shift();
-  if(Q.type==='skip'){Q.cleared++;if(ok)Q.first++;else Q.wrong.add(c.k)}
+  if(Q.type==='skip'||Q.pass){Q.cleared++;if(ok)Q.first++;else Q.wrong.add(c.k)}
   else if(ok){Q.cleared++;if(!item.miss)Q.first++}
   else{item.miss=true;item.q=null;Q.wrong.add(w?w.w:c.k);Q.queue.splice(Math.min(3,Q.queue.length),0,item)}
   if(c&&Q.type!=='skip'){if(!ok){S.wrong[c.k]=(S.wrong[c.k]||0)+1;save()}else if(Q.type==='wrong'&&!item.miss&&S.wrong[c.k]){delete S.wrong[c.k];save()}}
   const X=w?kidx():null;
-  $('fbx').innerHTML='<div class="fb">'+(ok?'<b style="color:var(--ok)">정답!</b>':(Q.type==='skip'?'<b>아쉬워요.</b>':'<b>아쉬워요.</b> 맞힐 때까지 조금 뒤에 다시 나와요.'))+
+  $('fbx').innerHTML='<div class="fb">'+(ok?'<b style="color:var(--ok)">정답!</b>':(Q.type==='skip'||Q.pass?'<b>아쉬워요.</b>':'<b>아쉬워요.</b> 맞힐 때까지 조금 뒤에 다시 나와요.'))+
     (w?'<br><span class="jp" style="font-size:22px">'+w.w+'</span> <span class="jp">'+w.y+'</span> · '+w.m+' <button class="say" id="qsay" aria-label="읽기 듣기">🔈</button><span class="brk">'+w.ks.map(k=>'<span class="jp">'+k+'</span> '+X[k].c.hun).join(' + ')+'</span>'
       :'<br><span class="jp" style="font-size:22px">'+c.k+'</span> '+c.hun+' · '+c.story)+'</div><button class="next" id="qn">다음</button>';
   if(w)$('qsay').onclick=e=>speakTTS(w.y,e.currentTarget);
