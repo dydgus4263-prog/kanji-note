@@ -13048,7 +13048,7 @@ function sfx(ok){
     else{tone(196,t,0.32,'square',0.09);tone(185,t,0.32,'sawtooth',0.05)}
   }catch(e){}
 }
-addEventListener('keydown',e=>{if($('ov').hidden||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA/.test(document.activeElement&&document.activeElement.tagName||''))return;const n='1234'.indexOf(e.key);if(n<0)return;const b=$('quiz').querySelectorAll('.opts button')[n];if(b&&!Q.answered){e.preventDefault();b.click()}});
+addEventListener('keydown',e=>{if($('ov').hidden||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA/.test(document.activeElement&&document.activeElement.tagName||''))return;if((e.key==='Enter'||e.key===' ')&&Q&&Q.answered&&$('qn')){e.preventDefault();$('qn').click();return}const n='1234'.indexOf(e.key);if(n<0)return;const b=$('quiz').querySelectorAll('.opts button')[n];if(b&&!Q.answered){e.preventDefault();b.click()}});
 function closeQuiz(){$('ov').hidden=true;document.body.style.overflow='';render()}
 function head(){return '<div class="qhead"><b>'+Q.label+'</b><div class="meter"><i style="width:'+(Q.cleared/Q.total*100)+'%"></i></div><span>'+Q.cleared+' / '+Q.total+'</span><button class="snd" id="qs" aria-label="효과음 켜기/끄기">'+(S.mute?'🔇':'🔊')+'</button><button id="qx">닫기</button></div>'}
 function bindHead(){$('qx').onclick=closeQuiz;$('qs').onclick=()=>{S.mute=!S.mute;save();$('qs').textContent=S.mute?'🔇':'🔊'}}
@@ -13128,7 +13128,6 @@ function answer(b,q,item){
       :'<br><span class="jp" style="font-size:22px">'+c.k+'</span> '+c.hun+' · '+c.story)+'</div><button class="next" id="qn">다음</button>';
   if(w)$('qsay').onclick=e=>speakTTS(w.y,e.currentTarget);
   const qn=$('qn');let gone=false;const nx=()=>{if(gone)return;gone=true;showQ()};qn.onclick=nx;qn.focus();
-  if(ok)setTimeout(()=>{if(document.body.contains(qn)&&!$('ov').hidden)nx()},900);
 }
 /* ---------- wrong-kanji notebook, word quiz, backup ---------- */
 let KIDX=null,WORDS=null;
