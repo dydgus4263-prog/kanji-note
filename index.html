@@ -121,6 +121,7 @@ main{display:grid;gap:24px;max-width:1240px;margin:0 auto;padding-block:16px 24p
 .opts button.jpo{font-family:"Noto Serif JP",serif;font-size:30px}
 .opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--paper))}
 .opts button.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--paper))}
+.fbx{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px;display:grid;gap:6px}.fbr{display:grid;grid-template-columns:34px 1fr;gap:8px;align-items:baseline;line-height:1.6}.fbr>b{font-size:12px;color:var(--mute)}.fbr .r{color:var(--ind);font-weight:700}.fbr small{color:var(--mute);margin:0 8px 0 3px;font-size:12px}.fbr ruby rt{font-size:9px;color:var(--red)}
 .fb{margin-top:16px;text-align:left;font-size:15px;background:var(--soft);border-radius:12px;padding:12px 14px}
 .fb mark{background:none;color:inherit}.fb b{color:var(--red)}
 .next{margin-top:14px;width:100%;border:0;background:var(--ink);color:var(--bg);border-radius:12px;min-height:50px;font-weight:700;font-size:17px}
@@ -13111,6 +13112,8 @@ function showQ(){
   bindHead();
   box.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>answer(b,q,item));
 }
+function qfbRd(c){const row=(lab,L)=>L&&L.length?'<div class="fbr"><b>'+lab+'</b><span>'+L.map(([r,ex])=>'<span class="jp r">'+r+'</span> '+(ex||[]).slice(0,2).map(([w,y,m])=>'<span class="jp">'+w+'</span><small>'+y+' '+m+'</small>').join(' ')).join('<br>')+'</span></div>':'';
+  return '<div class="fbx">'+row('음독',c.on)+row('훈독',c.kun)+(c.ex?'<div class="fbr"><b>예문</b><span><span class="jp">'+ruby(c.ex[0],c.k)+'</span><br><small>'+c.ex[1]+'</small></span></div>':'')+'</div>'}
 function answer(b,q,item){
   if(Q.answered)return;Q.answered=true;
   const ok=q.opts[+b.dataset.i]===q.ans,c=item.c,w=item.w;
@@ -13125,7 +13128,7 @@ function answer(b,q,item){
   const X=w?kidx():null;
   $('fbx').innerHTML='<div class="fb">'+(ok?'<b style="color:var(--ok)">정답!</b>':(Q.type==='skip'||Q.pass?'<b>아쉬워요.</b>':'<b>아쉬워요.</b> 맞힐 때까지 조금 뒤에 다시 나와요.'))+
     (w?'<br><span class="jp" style="font-size:22px">'+w.w+'</span> <span class="jp">'+w.y+'</span> · '+w.m+' <button class="say" id="qsay" aria-label="읽기 듣기">🔈</button><span class="brk">'+w.ks.map(k=>'<span class="jp">'+k+'</span> '+X[k].c.hun).join(' + ')+'</span>'
-      :'<br><span class="jp" style="font-size:22px">'+c.k+'</span> '+c.hun+' · '+c.story)+'</div><button class="next" id="qn">다음</button>';
+      :'<br><span class="jp" style="font-size:22px">'+c.k+'</span> '+c.hun+' · '+c.story+qfbRd(c))+'</div><button class="next" id="qn">다음</button>';
   if(w)$('qsay').onclick=e=>speakTTS(w.y,e.currentTarget);
   const qn=$('qn');let gone=false;const nx=()=>{if(gone)return;gone=true;showQ()};qn.onclick=nx;qn.focus();
 }
