@@ -98,6 +98,7 @@ main{display:grid;gap:24px;max-width:1240px;margin:0 auto;padding-block:16px 24p
 .gbig{width:150px;height:150px;margin:0 auto 6px;background:#d6ecff;border-radius:28px;overflow:hidden}.gbig svg{width:100%;height:100%;display:block}
 .gbar{height:12px;background:var(--soft);border-radius:99px;overflow:hidden;margin:10px 0 6px}.gbar i{display:block;height:100%;background:var(--red);border-radius:99px}
 .glist{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:14px}.glist div{font-size:11px;color:var(--mute);line-height:1.2}.glist .gi{aspect-ratio:1;background:#d6ecff;border-radius:12px;overflow:hidden;margin-bottom:3px}.glist .gi svg{width:100%;height:100%;display:block}.glist .lock .gi svg{filter:brightness(0) opacity(.2)}.glist .now{color:var(--ink);font-weight:900}
+.gprof{margin:2px auto 12px;max-width:420px;font-size:15px;line-height:1.6;color:var(--ink);background:var(--soft,#f6f3ee);border-radius:12px;padding:10px 14px;text-align:center}
 .lvup{background:#fff7d6;border-radius:16px;padding:10px;margin-bottom:12px;text-align:center}.lvup .gbig{width:110px;height:110px;animation:gpop .6s ease-out}.lvup b{display:block;font-size:18px}.lvov{position:fixed;inset:0;z-index:40;background:radial-gradient(circle at 50% 30%,#fff9e0,#ffe7ef 60%,#e6f2ff);overflow:auto;display:grid;place-items:center;padding:max(14px,env(safe-area-inset-top,0px)) 16px 20px}.lvov[hidden]{display:none}.lvbox{max-width:440px;width:100%;text-align:center;color:#3d2b20}.lvs1{margin:0;font-size:16px;line-height:1.6;word-break:keep-all}.lvs1 b{color:#e85d75}.lvstage{position:relative;width:min(150px,20vh);height:min(150px,20vh);margin:4px auto 0;perspective:500px;cursor:pointer}.lvstage>div{position:absolute;inset:0}.lvstage svg{width:100%;height:100%;display:block}.lvflash{background:radial-gradient(circle,#fff 0,#fff8 45%,#fff0 70%);border-radius:50%;opacity:0}.lvsp{position:absolute;left:50%;top:50%;font-size:22px;color:#ffb703;opacity:0;margin:-14px 0 0 -9px}.lvpop{position:absolute;right:-6px;top:6px;font-size:26px;font-weight:900;color:#e85d75;opacity:0;transform:rotate(12deg)}.lvbox h2{margin:2px 0 2px;font-size:21px}.lvbox .lvsub{margin:0 0 10px;color:#7a6457}.lvst{background:#fff;border-radius:18px;padding:12px 14px 8px;box-shadow:0 4px 18px rgba(0,0,0,.08);text-align:left}.lvq{margin:0 0 6px;font-size:13.5px;color:#7a6457;text-align:center;word-break:keep-all}.lvl{margin:0;padding:4px 4px;border-top:1px dashed #eee;cursor:pointer;border-radius:8px}.lvl:first-of-type{border-top:0}.lvl .jp{font-size:17px;line-height:1.75;display:block}.lvl rt{font-size:10px;color:#e85d75}.lvl small{display:block;color:#7a6457;font-size:13px;line-height:1.4}.lvl.on{background:#fff3c4}.lvbtns{display:flex;gap:10px;margin-top:12px}.lvbtns button{flex:1}.gname{display:flex;gap:8px;align-items:center;justify-content:center;margin:0 0 12px;font-size:14px}.gname input{font:inherit;width:130px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit;text-align:center}.glist .open{cursor:pointer}.glist .open .gi{outline:2px dashed #ffb703;outline-offset:-2px;border-radius:12px}.gtip{margin:6px 0 0;font-size:12.5px;color:var(--mute)}.skipb{display:flex;flex-direction:column;gap:6px;background:light-dark(#eef4ff,#1f2638);border:1px solid light-dark(#c9d8ff,#33405e);border-radius:14px;padding:12px;margin:10px 0;text-align:left;font-size:14px;line-height:1.5;word-break:keep-all}.skipb>b{font-size:16px}.skipb button{width:100%;margin:2px 0 0}.skipb button[disabled]{opacity:.55;cursor:default}@keyframes gpop{0%{transform:scale(.4) rotate(-10deg)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
 @media(max-width:760px){.mochi{width:40px;height:40px;border-radius:10px}}
 .ov{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;padding:max(16px,env(safe-area-inset-top,0px)) max(5vw,16px) 32px}
@@ -12872,8 +12873,28 @@ const growN=()=>Object.keys(S.passed).filter(k=>/^(n5|n4|n3|n2|n1)-\d+$/.test(k)
 const growSt=n=>{let i=0;GROW.forEach((g,j)=>{if(n>=g.p)i=j});return i};
 const josa=w=>{const c=w.charCodeAt(w.length-1)-44032;return c>=0&&c<11172&&c%28?'이':'가'};
 function drawMochi(){$('mochiBtn').innerHTML=mochiSVG(growSt(growN()))}
+/* 성장 단계별 랜덤 프로필(한 번 정하면 S.prof[단계]에 고정) */
+const PFP=['모리시타','사쿠라가오카','아오바','미나미야마','히가시노','카와구치','니시하라','키타모토','오오조라','하나미즈키','미도리가오카','아사히','후지미','시라토리','유메노'],
+ PFD=['내과','외과','소아과','피부과','성형외과','정형외과','안과','이비인후과','응급의학과','신경과','영상의학과','마취과'],
+ PFB=['체격이 좋다','날씬하다','통통하다','어깨가 넓다','다리가 길다','동글동글하다'],
+ PFK=['친구들에게 인기가 많다','수업 시간에 자주 존다','급식을 늘 두 번 먹는다','글씨를 예쁘게 쓴다','운동을 잘한다','한자 시험은 늘 만점이다','웃음소리가 크다','고양이를 좋아한다','지각을 자주 한다','반장을 맡고 있다','노래를 잘 부른다','농담을 잘한다'],
+ PFA=['환자들에게 인기가 많다','커피를 하루 다섯 잔 마신다','설명을 쉽고 재밌게 한다','당직 때도 늘 웃는다','손이 빠르기로 유명하다','후배들이 잘 따른다','점심은 늘 컵라면이다','한자 강의가 재밌기로 유명하다'],
+ PFBB=['울음소리가 우렁차다','잘 웃는다','잠이 많다','우유를 잘 먹는다','손을 꼭 쥐고 있다'],
+ PFH=[[48,54],[115,150],[145,180],[155,186],[158,188],[158,188],[158,188],[158,188],[158,188]];
+function prof(st){S.prof=S.prof||{};let r=S.prof[st];if(!r){r=Array.from({length:7},()=>Math.random());S.prof[st]=r;save()}
+  const pk=(a,i)=>a[Math.floor(r[i]*a.length)%a.length],ri=(a,b,i)=>a+Math.floor(r[i]*(b-a+1))%(b-a+1),pl=pk(PFP,0),nm=mname(),[h0,h1]=PFH[st],h=ri(h0,h1,1),rel=(h-h0)/(h1-h0);
+  const hs='키는 '+h+'cm로 '+(rel<.34?'작은 편이지만 ':rel>.66?'큰 편이고 ':'보통이고 ')+pk(PFB,2)+'.';
+  if(st===0)return '일본 '+pl+' 산부인과에서 태어난 '+nm+'. 몸무게 '+(2.7+r[3]*1.2).toFixed(1)+'kg, 키 '+h+'cm. '+pk(PFBB,4)+'.';
+  const sc=['','초등학교','중학교','고등학교'][st];
+  if(st<=3)return '일본 '+pl+' '+sc+' '+ri(1,st===1?6:3,3)+'학년 '+ri(1,st===1?4:8,5)+'반 '+nm+'.<br>'+hs+' '+pk(PFK,4)+'.';
+  const dp=pk(PFD,6),ka=pk(PFA,4);
+  if(st===4)return pl+'대학 의학부 '+ri(1,6,3)+'학년 '+nm+'.<br>'+hs+' '+pk(PFK,4)+'.';
+  if(st===5)return pl+'대학병원 인턴 '+nm+'.<br>'+hs+' '+ka+'.';
+  if(st===6)return pl+'대학병원 '+dp+' 레지던트 '+ri(1,4,3)+'년차 '+nm+'.<br>'+hs+' '+ka+'.';
+  if(st===7)return pl+'병원 '+dp+' 전문의 '+nm+'.<br>'+hs+' '+ka+'.';
+  return pl+'대학 의학부 '+dp+' 교수 '+nm+'.<br>'+hs+' '+ka+'.'}
 function openGrow(){const n=growN(),st=growSt(n),nx=GROW[st+1];
-  $('mcard').innerHTML='<div class="gbig">'+mochiSVG(st)+'</div><h2>'+GROW[st].n+' '+mname()+'</h2><p style="margin:0 0 10px">'+GROW[st].t+'</p><label class="gname">이름 <input id="gnick" maxlength="10" placeholder="모찌" value="'+(S.nick||'').replace(/"/g,'')+'"></label>'+
+  $('mcard').innerHTML='<div class="gbig">'+mochiSVG(st)+'</div><h2>'+GROW[st].n+' '+mname()+'</h2><p class="gprof">'+prof(st)+'</p><label class="gname">이름 <input id="gnick" maxlength="10" placeholder="모찌" value="'+(S.nick||'').replace(/"/g,'')+'"></label>'+
   (nx?'<div class="gbar"><i style="width:'+Math.round((n-GROW[st].p)/(nx.p-GROW[st].p)*100)+'%"></i></div><p style="margin:0;font-size:14px">파트 '+(nx.p-n)+'개 더 통과하면 <b>'+nx.n+'</b>'+josa(nx.n)+' 돼요 (지금 '+n+'개 통과)</p>':'<p style="margin:10px 0 0;font-weight:700">모든 파트 통과! 최고 단계예요 🎉</p>')+
   '<div class="glist">'+GROW.map((g,i)=>'<div data-i="'+i+'" class="'+(i>st?'lock':i===st?'now':'')+(i&&i<=st?' open':'')+'"><div class="gi">'+mochiSVG(i)+'</div>'+(i>st?'?':g.n)+'</div>').join('')+'</div>'+(st?'<p class="gtip">지나온 단계를 누르면 그때 이야기를 다시 볼 수 있어요</p>':'')+
   '<button class="next" id="gmClose" style="width:100%;margin-top:16px">닫기</button>';
@@ -12933,7 +12954,7 @@ function showLvUp(to,replay){const h=S.gh[to]||{from:to-1},from=h.from==null?to-
   $('lvbox').innerHTML=line+
   '<div class="lvstage" id="lvstg"><div id="lvold">'+mochiSVG(from)+'</div><div id="lvnew" style="opacity:0">'+mochiSVG(to)+'</div><div class="lvflash" id="lvfl"></div>'+
   Array.from({length:10},(_,i)=>'<span class="lvsp">'+(i%2?'✦':'★')+'</span>').join('')+'<span class="lvpop" id="lvpp">뿅!</span></div>'+
-  '<div id="lvmid" style="opacity:0"><h2>'+ga(mname())+' '+GEV[to]+'</h2><p class="lvsub">그동안 공부하느라 고생했어요 '+(to>=8?'👑':'🎉')+'</p></div>'+
+  '<div id="lvmid" style="opacity:0"><h2>'+ga(mname())+' '+GEV[to]+'</h2><p class="gprof">'+prof(to)+'</p><p class="lvsub">그동안 공부하느라 고생했어요 '+(to>=8?'👑':'🎉')+'</p></div>'+
   (st.length?'<div class="lvst" id="lvst" style="opacity:0"><p class="lvq">'+GROW[to].n+' '+mname()+' 수준이라면 이제 이런 일본어도 읽을 수 있어요 (누르면 읽어 줘요)</p>'+
    st.map((l,i)=>'<p class="lvl" data-i="'+i+'"><span class="jp">'+ruby(l[0])+'</span><small>'+l[1]+'</small></p>').join('')+'</div>':'')+
   '<div class="lvbtns" id="lvbt" style="opacity:0">'+(st.length?'<button class="next alt" id="lvall">🔊 전체 듣기</button>':'')+'<button class="next" id="lvok">'+(replay?'닫기':'계속 공부하기')+'</button></div>';
