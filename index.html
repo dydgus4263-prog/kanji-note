@@ -13000,7 +13000,7 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()
 const mainReading=c=>{const r=c.kun[0]||c.on[0];return r?r[0]:null};
 function makeQ(c){
   const pool=(Q&&Q.pool&&Q.pool.length>=4)?Q.pool:(list().length>=4?list():DATA[lv]);
-  let t=S.qmode==='r'?'read':['hun','kanji'][Math.floor(Math.random()*2)];
+  const qm=S.qmode||'k',tp=(qm.includes('k')?['hun','kanji']:[]).concat(qm.includes('r')?(qm.includes('k')?['read','read']:['read']):[]);let t=tp[Math.floor(Math.random()*tp.length)]||'hun';
   if(t==='read'&&!mainReading(c))t='hun';
   const others=shuffle(pool.filter(x=>x.k!==c.k&&x.hun!==c.hun)).slice(0,3);
   if(t==='hun')return{ask:'이 한자의 뜻과 음은?',q:c.k,qjp:true,ans:c.hun,opts:shuffle([c.hun,...others.map(o=>o.hun)])};
@@ -13027,7 +13027,7 @@ function pickRange(l,a,b){
   const ns=[20,50].filter(n=>n<K.length);
   $('quiz').innerHTML='<div class="qhead"><b>'+label+' 시험</b><div class="meter"></div><button id="qx">닫기</button></div><div class="qcard done"><p class="ask">'+label+' · '+K.length+'자</p><h2>몇 문제 풀까요?</h2><p>틀린 한자는 맞힐 때까지 조금 뒤에 다시 나와요.<br><b>전체 문제</b>를 통과하면 이 안의 파트를 모두 통과한 걸로 쳐요.'+(K.length>100?'<br>전체 시험은 시간이 꽤 걸려요. 처음엔 20문제부터 추천해요.':'')+'</p><div class="pick">'+
     ns.map(n=>'<button class="next alt" data-n="'+n+'">랜덤 '+n+'문제</button>').join('')+'<button class="next" data-n="'+K.length+'">전체 '+K.length+'문제</button></div>'+
-    (wholeLv(l,a,b)&&K.length>RPASSN?'<div class="skipb"><b>🚀 '+lvName(l)+' 월반 시험</b><p>이미 아는 레벨이면 공부 없이 넘어가요. '+RPASSN+'문제 중 '+RPASSOK+'개 이상 맞히면 이 레벨 파트를 모두 통과한 걸로 쳐요. 하루 한 번 도전할 수 있어요.</p>'+(S.skipTry['r'+l]===today()?'<button class="next alt" disabled>오늘은 도전했어요 · 내일 다시</button>':'<button class="next" data-n="'+RPASSN+'">월반 시험 보기</button>')+'</div>':'')+'</div>';
+    (wholeLv(l,a,b)&&K.length>RPASSN?'<div class="skipb"><b>🚀 '+lvName(l)+' 월반 시험</b><p>이미 아는 레벨이면 공부 없이 넘어가요. '+RPASSN+'문제 중 '+RPASSOK+'개 이상 맞히면 이 레벨 파트를 모두 통과한 걸로 쳐요.</p>'+(false?'<button class="next alt" disabled>오늘은 도전했어요 · 내일 다시</button>':'<button class="next" data-n="'+RPASSN+'">월반 시험 보기</button>')+'</div>':'')+'</div>';
   $('qx').onclick=closeQuiz;
   $('quiz').querySelectorAll('.pick button').forEach(x=>x.onclick=()=>startRange(l,a,b,+x.dataset.n));
   $('quiz').querySelectorAll('.skipb button[data-n]').forEach(x=>x.onclick=()=>startRange(l,a,b,+x.dataset.n,true));
@@ -13058,7 +13058,7 @@ function showQ(){
     const sc=Q.first,ok=sc>=SKIPOK;let up=null;
     if(ok){Q.need.forEach(l=>{const np=Math.ceil((DATA[l]||[]).length/PER);for(let p=1;p<=np;p++)if(!S.passed[pkey(l,p)])S.passed[pkey(l,p)]=today()});save();const gs=growSt(growN());if(gs>(S.mst||0))up=gs;drawMochi()}
     box.innerHTML=head()+'<div class="qcard done"><p class="ask">월반 시험 '+(ok?'통과':'결과')+'</p><h2>'+Q.total+'문제 중 '+sc+'개 맞혔어요'+(ok?'! 🎉':'')+'</h2>'+
-    (ok?'<p>'+lvNm(Q.need)+' 파트를 모두 통과한 걸로 기록했어요.</p>':'<p>'+SKIPOK+'개 이상 맞혀야 통과예요. 월반 시험은 하루 한 번이라 <b>내일</b> 다시 도전할 수 있어요.<br>그동안 N1 공부는 그대로 이어서 하면 돼요.</p>')+
+    (ok?'<p>'+lvNm(Q.need)+' 파트를 모두 통과한 걸로 기록했어요.</p>':'<p>'+SKIPOK+'개 이상 맞혀야 통과예요. 바로 다시 도전할 수 있어요.<br>그동안 N1 공부는 그대로 이어서 하면 돼요.</p>')+
     (Q.wrong.size?'<p>틀린 한자: <span class="jp" style="font-size:22px">'+[...Q.wrong].join(' ')+'</span></p>':'')+
     '<div class="btns"><button class="next" id="qgo">책으로 돌아가기</button></div></div>';
     if(up!=null){box.querySelector('.qcard.done').insertAdjacentHTML('afterbegin','<div class="lvup"><div class="gbig">'+mochiSVG(up)+'</div><b>'+ga(mname())+' '+GEV[up]+'</b><span>'+GROW[up].t+' · 눌러서 이야기 다시 보기</span></div>');const u=up;box.querySelector('.lvup').onclick=()=>showLvUp(u,true);growUp(up)}
@@ -13067,7 +13067,7 @@ function showQ(){
     const sc=Q.first,ok=sc>=RPASSOK;let up=null,cr=0;
     if(ok){S.passed[rkey(Q.lv,Q.a,Q.b)]=today();for(let p=Q.a;p<=Q.b;p++)if(!S.passed[pkey(Q.lv,p)]){S.passed[pkey(Q.lv,p)]=today();cr++}save();const gs=growSt(growN());if(gs>(S.mst||0))up=gs;drawMochi()}
     box.innerHTML=head()+'<div class="qcard done"><p class="ask">'+lvName(Q.lv)+' 월반 시험 '+(ok?'통과':'결과')+'</p><h2>'+Q.total+'문제 중 '+sc+'개 맞혔어요'+(ok?'! 🎉':'')+'</h2>'+
-    (ok?(cr?'<p>파트 '+cr+'개를 통과한 걸로 기록했어요 ✓</p>':'<p>이미 모두 통과한 범위예요 ✓</p>'):'<p>'+RPASSOK+'개 이상 맞혀야 통과예요. 월반 시험은 하루 한 번이라 <b>내일</b> 다시 도전할 수 있어요.</p>')+
+    (ok?(cr?'<p>파트 '+cr+'개를 통과한 걸로 기록했어요 ✓</p>':'<p>이미 모두 통과한 범위예요 ✓</p>'):'<p>'+RPASSOK+'개 이상 맞혀야 통과예요. 바로 다시 도전할 수 있어요.</p>')+
     (Q.wrong.size?'<p>틀린 한자: <span class="jp" style="font-size:22px">'+[...Q.wrong].join(' ')+'</span></p>':'')+
     '<div class="btns"><button class="next" id="qgo">책으로 돌아가기</button></div></div>';
     if(up!=null){box.querySelector('.qcard.done').insertAdjacentHTML('afterbegin','<div class="lvup"><div class="gbig">'+mochiSVG(up)+'</div><b>'+ga(mname())+' '+GEV[up]+'</b><span>'+GROW[up].t+' · 눌러서 이야기 다시 보기</span></div>');const u=up;box.querySelector('.lvup').onclick=()=>showLvUp(u,true);growUp(up)}
@@ -13197,11 +13197,11 @@ const skipNeed=x=>SKIPPRE[x].filter(l=>lvTodo(l).length);
 const skipOn=x=>!!SKIPPRE[x]&&Object.keys(S.passed).some(k=>k.startsWith(x+'-')&&/-\d+$/.test(k))&&skipNeed(x).length>0;
 const skipLv=()=>['n1','n2','n3','n4'].find(skipOn);
 if(typeof S.skipTry==='string')S.skipTry={n1:S.skipTry};if(!S.skipTry)S.skipTry={};
-const skipToday=x=>S.skipTry[x]===today();
+const skipToday=x=>false;
 const lvNm=ls=>ls.map(l=>LEVELS.find(L=>L.id===l).name).join('·');
 function skipBox(x){x=x||skipLv();if(!x||!skipOn(x))return '';const need=skipNeed(x),add=need.reduce((s,l)=>s+lvTodo(l).length,0),to=GROW[growSt(growN()+add)].n;
   return '<div class="skipb"><b>🎓 '+lvNm([x])+' 월반 시험</b><span>'+lvNm(need)+' 한자 '+SKIPN+'문제 중 '+SKIPOK+'개 이상 맞히면 '+lvNm(need)+'를 모두 통과한 걸로 치고 바로 <b>'+to+'</b>'+josa(to)+' 돼요.</span>'+
-  (skipToday(x)?'<button class="next alt" disabled>오늘은 이미 도전했어요 · 내일 다시</button>':'<button class="next" id="qskip" data-x="'+x+'">월반 시험 보기 (하루 한 번)</button>')+'</div>'}
+  (skipToday(x)?'<button class="next alt" disabled>오늘은 이미 도전했어요 · 내일 다시</button>':'<button class="next" id="qskip" data-x="'+x+'">월반 시험 보기</button>')+'</div>'}
 function bindSkip(){const b=$('qskip');if(b)b.onclick=()=>startSkip(b.dataset.x)}
 function startSkip(x){if(skipToday(x))return;const need=skipNeed(x);let pick=[];
   need.forEach((l,i)=>{const n=i<need.length-1?Math.floor(SKIPN/need.length):SKIPN-pick.length;pick=pick.concat(shuffle((DATA[l]||[]).slice()).slice(0,n))});
@@ -13210,17 +13210,17 @@ function startSkip(x){if(skipToday(x))return;const need=skipNeed(x);let pick=[];
 function chooseQuiz(){
   const L=list(),nw=wrongList().length,LW=learnedWords();
   $('ov').hidden=false;document.body.style.overflow='hidden';
-  let h='<div class="qhead"><b>시험</b><div class="meter"></div><button id="qx">닫기</button></div><div class="qcard done"><h2>어떤 시험을 볼까요?</h2><div class="qmode"><button data-m="k"'+(S.qmode!=='r'?' class="on"':'')+'>🀄 한자 시험<small>뜻·음 ↔ 한자</small></button><button data-m="r"'+(S.qmode==='r'?' class="on"':'')+'>🗣 일본어 발음 시험<small>훈독·음독</small></button></div><div class="pick">';
+  let h='<div class="qhead"><b>시험</b><div class="meter"></div><button id="qx">닫기</button></div><div class="qcard done"><h2>어떤 시험을 볼까요?</h2><p class="plab" style="text-align:center;margin:0 0 4px">둘 다 고르면 섞어서 나와요</p><div class="qmode"><button data-m="k"'+((S.qmode||'k').includes('k')?' class="on"':'')+'>'+((S.qmode||'k').includes('k')?'☑':'☐')+' 🀄 한자 시험<small>뜻·음 ↔ 한자</small></button><button data-m="r"'+((S.qmode||'k').includes('r')?' class="on"':'')+'>'+((S.qmode||'k').includes('r')?'☑':'☐')+' 🗣 일본어 발음 시험<small>훈독·음독</small></button></div><div class="pick">';
   if(L.length)h+='<button class="next" data-t="part">'+lvName(lv)+' Part '+part+' 시험 ('+L.length+'자)</button>';
   h+='<div class="g2"><button class="next alt" data-t="wrong">📕 오답 노트<small>틀린 한자 '+nw+'자</small></button><button class="next alt" data-t="word">📝 단어 퀴즈<small>'+(LW.length>=4?'배운 한자 단어 '+LW.length+'개':'파트 통과하면 열려요')+'</small></button></div>';
   h+=skipBox();
   {const n=(DATA[lv]||[]).length,np=Math.ceil(n/PER);let allP=true;for(let i=1;i<=np;i++)if(!S.passed[pkey(lv,i)]){allP=false;break}
-   if(n>RPASSN&&!allP)h+='<div class="skipb"><b>🚀 '+lvName(lv)+' 월반 시험</b><span>이미 아는 레벨이면 공부 없이 넘어가요. '+RPASSN+'문제 중 '+RPASSOK+'개 이상 맞히면 '+lvName(lv)+' 파트를 모두 통과한 걸로 쳐요.</span>'+(S.skipTry['r'+lv]===today()?'<button class="next alt" disabled>오늘은 도전했어요 · 내일 다시</button>':'<button class="next" id="qlvskip">월반 시험 보기 (하루 한 번)</button>')+'</div>'}
+   if(n>RPASSN&&!allP)h+='<div class="skipb"><b>🚀 '+lvName(lv)+' 월반 시험</b><span>이미 아는 레벨이면 공부 없이 넘어가요. '+RPASSN+'문제 중 '+RPASSOK+'개 이상 맞히면 '+lvName(lv)+' 파트를 모두 통과한 걸로 쳐요.</span>'+(false?'<button class="next alt" disabled>오늘은 도전했어요 · 내일 다시</button>':'<button class="next" id="qlvskip">월반 시험 보기</button>')+'</div>'}
   h+='<p class="plab">레벨 무작위 시험 · 문제 수를 고를 수 있어요</p><div class="g3">';
   LEVELS.forEach(X=>{const n=(DATA[X.id]||[]).length;if(!n)return;const np=Math.ceil(n/PER);h+='<button class="next alt" data-l="'+X.id+'" data-b="'+np+'">'+X.name+(S.passed[rkey(X.id,1,np)]?' ✓':'')+'<small>'+n+'자</small></button>'});
   $('quiz').innerHTML=h+'</div></div><button class="linkb" id="qbak">학습 기록 백업 · 불러오기</button></div>';$('qx').onclick=closeQuiz;$('qbak').onclick=openBackup;
   bindSkip();if($('qlvskip')){const n=(DATA[lv]||[]).length;$('qlvskip').onclick=()=>startRange(lv,1,Math.ceil(n/PER),RPASSN,true)}
-  $('quiz').querySelectorAll('.qmode button').forEach(b=>b.onclick=()=>{S.qmode=b.dataset.m;save();chooseQuiz()});
+  $('quiz').querySelectorAll('.qmode button').forEach(b=>b.onclick=()=>{const m=b.dataset.m,q=S.qmode||'k';let n=q.includes(m)?q.replace(m,''):q+m;if(!n)n=m==='k'?'r':'k';S.qmode=['k','r'].filter(x=>n.includes(x)).join('');save();chooseQuiz()});
   $('quiz').querySelectorAll('.pick button[data-t],.pick button[data-l]').forEach(x=>x.onclick=()=>{const t=x.dataset.t;
     if(t==='part')startQuiz();else if(t==='wrong')openWrong();else if(t==='word')LW.length>=4?pickWord(LW,'단어'):noWords();else pickRange(x.dataset.l,1,+x.dataset.b)});
 }
