@@ -283,9 +283,9 @@ header .tabs{background:var(--soft);border-radius:8px}header .tabs button{border
 <div class="scroll"><table>
 <tr><th></th><th>음독 (音読み)</th><th>훈독 (訓読み)</th></tr>
 <tr><td><b>정체</b></td><td>중국 발음을 일본식으로 받아들인 소리</td><td>원래 있던 일본말을 한자에 붙인 읽기</td></tr>
-<tr><td><b>예: 山</b></td><td><span class="r">さん</span> (한국어 '산'과 친척)</td><td><span class="r">やま</span> (일본 고유어 '산')</td></tr>
-<tr><td><b>예: 食</b></td><td><span class="r">しょく</span> (식)</td><td><span class="r">た</span>べる (먹다)</td></tr>
-<tr><td><b>이 앱 표시</b></td><td>파란 글씨 히라가나</td><td>파란 글씨, 괄호 안은 오쿠리가나</td></tr>
+<tr><td><b>예: 山</b></td><td><span class="r">さん</span> · 한국어 '산'과 친척</td><td><span class="r">やま</span> · 일본 고유어 '산'</td></tr>
+<tr><td><b>예: 食</b></td><td><span class="r">しょく</span> · 한국어 '식'</td><td><span class="r">た(べる)</span> = 食べる, 먹다</td></tr>
+<tr><td><b>이 앱 표시</b></td><td>파란 글씨 히라가나</td><td>파란 글씨. 괄호 안은 한자 뒤에 붙는 히라가나(오쿠리가나)<br>예: た(べる) → 食べる</td></tr>
 </table></div>
 <div class="box hl"><b>한국인의 큰 장점:</b> 음독은 한국 한자음과 뿌리가 같아서 규칙적으로 닮았어요. 받침만 봐도 짐작할 수 있어요.</div>
 <div class="scroll"><table>
@@ -12873,34 +12873,44 @@ const growN=()=>Object.keys(S.passed).filter(k=>/^(n5|n4|n3|n2|n1)-\d+$/.test(k)
 const growSt=n=>{let i=0;GROW.forEach((g,j)=>{if(n>=g.p)i=j});return i};
 const josa=w=>{const c=w.charCodeAt(w.length-1)-44032;return c>=0&&c<11172&&c%28?'이':'가'};
 function drawMochi(){$('mochiBtn').innerHTML=mochiSVG(growSt(growN()))}
-/* 성장 단계별 랜덤 프로필(한 번 정하면 S.prof[단계]에 고정) */
+/* 성장 단계별 프로필: 성격·체격·키 순위는 한 번 정해서 끝까지(S.pers), 학교·반 등은 단계마다(S.prof[단계]) */
 const PFP=['모리시타','사쿠라가오카','아오바','미나미야마','히가시노','카와구치','니시하라','키타모토','오오조라','하나미즈키','미도리가오카','아사히','후지미','시라토리','유메노'],
  PFD=['내과','외과','소아과','피부과','성형외과','정형외과','안과','이비인후과','응급의학과','신경과','영상의학과','마취과'],
- PFB=['체격이 좋다','날씬하다','통통하다','어깨가 넓다','다리가 길다','동글동글하다'],
- PFK=['친구들에게 인기가 많다','수업 시간에 자주 존다','급식을 늘 두 번 먹는다','글씨를 예쁘게 쓴다','운동을 잘한다','한자 시험은 늘 만점이다','웃음소리가 크다','고양이를 좋아한다','지각을 자주 한다','반장을 맡고 있다','노래를 잘 부른다','농담을 잘한다'],
- PFA=['환자들에게 인기가 많다','커피를 하루 다섯 잔 마신다','설명을 쉽고 재밌게 한다','당직 때도 늘 웃는다','손이 빠르기로 유명하다','후배들이 잘 따른다','점심은 늘 컵라면이다','한자 강의가 재밌기로 유명하다'],
- PFBB=['울음소리가 우렁차다','잘 웃는다','잠이 많다','우유를 잘 먹는다','손을 꼭 쥐고 있다'],
- PFH=[[48,54],[115,150],[145,180],[155,186],[158,188],[158,188],[158,188],[158,188],[158,188]];
-function prof(st){S.prof=S.prof||{};let r=S.prof[st];if(!r){r=Array.from({length:7},()=>Math.random());S.prof[st]=r;save()}
-  const pk=(a,i)=>a[Math.floor(r[i]*a.length)%a.length],ri=(a,b,i)=>a+Math.floor(r[i]*(b-a+1))%(b-a+1),pl=pk(PFP,0),nm=mname(),[h0,h1]=PFH[st],h=ri(h0,h1,1),rel=(h-h0)/(h1-h0);
-  const hs='키는 '+h+'cm로 '+(rel<.34?'작은 편이지만 ':rel>.66?'큰 편이고 ':'보통이고 ')+pk(PFB,2)+'.';
-  if(st===0)return '일본 '+pl+' 산부인과에서 태어난 '+nm+'. 몸무게 '+(2.7+r[3]*1.2).toFixed(1)+'kg, 키 '+h+'cm. '+pk(PFBB,4)+'.';
+ PFB=[['체격이 좋다','팔다리가 튼튼하다'],['날씬하다','길쭉길쭉하다'],['통통하다','포동포동하다'],['어깨가 넓다','등이 넓적하다'],['다리가 길다','다리가 길쭉하다']],
+ PFT=[['팔다리를 힘차게 버둥거린다','운동을 잘한다','운동을 잘해서 체력이 좋기로 유명하다'],
+  ['누구에게나 방긋 웃는다','친구들에게 인기가 많다','환자들에게 인기가 많다'],
+  ['그림책을 뚫어지게 본다','한자 시험은 늘 만점이다','한자 실력이 뛰어나다'],
+  ['울음소리가 우렁차다','웃음소리가 크다','웃음소리가 커서 병동이 환해진다'],
+  ['고양이 인형을 꼭 안고 잔다','고양이를 좋아한다','집에서 고양이를 두 마리 키운다'],
+  ['자장가를 들으면 따라 옹알거린다','노래를 잘 부른다','회식 때 노래 잘하기로 유명하다'],
+  ['우유를 남김없이 먹는다','급식을 늘 두 번 먹는다','밥을 늘 두 공기 먹는다'],
+  ['아침에 늦게 일어난다','아침잠이 많아 가끔 지각한다','아침잠이 많아 알람을 다섯 개 맞춘다'],
+  ['어른들 말에 귀를 쫑긋 세운다','반장을 맡고 있다','후배들이 잘 따른다'],
+  ['손가락을 꼼지락거린다','손재주가 좋다','손이 빠르고 꼼꼼하기로 유명하다']],
+ PFH=[[50,3],[138,8],[163,8],[172,7],[174,7],[174,7],[174,7],[174,7],[174,7]];
+function pers(){let r=S.pers;if(!r||r.length<4){r=S.pers=Array.from({length:4},()=>Math.random());save()}return r}
+function prof(st){const P=pers();S.prof=S.prof||{};let r=S.prof[st];if(!r){r=Array.from({length:5},()=>Math.random());S.prof[st]=r;save()}
+  const pk=(a,x)=>a[Math.floor(x*a.length)%a.length],ri=(a,b,x)=>a+Math.floor(x*(b-a+1))%(b-a+1),pl=pk(PFP,r[0]),nm=mname();
+  const z=(P[0]-.5)*2.4,[m,sd]=PFH[st],h=Math.round(m+z*sd),tr=pk(PFT,P[2]),bd=pk(PFB,P[1]);
+  const hs='키는 '+h+'cm로 '+(z<-.6?'작은 편이지만 ':z>.6?'큰 편이고 ':'보통이고 ')+bd[0]+'.';
+  if(st===0)return '일본 '+pl+' 산부인과에서 태어난 '+nm+'.<br>몸무게 '+(2.8+P[3]*1.0).toFixed(1)+'kg, 키 '+h+'cm. '+bd[1]+'. '+tr[0]+'.';
   const sc=['','초등학교','중학교','고등학교'][st];
-  if(st<=3)return '일본 '+pl+' '+sc+' '+ri(1,st===1?6:3,3)+'학년 '+ri(1,st===1?4:8,5)+'반 '+nm+'.<br>'+hs+' '+pk(PFK,4)+'.';
-  const dp=pk(PFD,6),ka=pk(PFA,4);
-  if(st===4)return pl+'대학 의학부 '+ri(1,6,3)+'학년 '+nm+'.<br>'+hs+' '+pk(PFK,4)+'.';
-  if(st===5)return pl+'대학병원 인턴 '+nm+'.<br>'+hs+' '+ka+'.';
-  if(st===6)return pl+'대학병원 '+dp+' 레지던트 '+ri(1,4,3)+'년차 '+nm+'.<br>'+hs+' '+ka+'.';
-  if(st===7)return pl+'병원 '+dp+' 전문의 '+nm+'.<br>'+hs+' '+ka+'.';
-  return pl+'대학 의학부 '+dp+' 교수 '+nm+'.<br>'+hs+' '+ka+'.'}
-function openGrow(){const n=growN(),st=growSt(n),nx=GROW[st+1];
-  $('mcard').innerHTML='<div class="gbig">'+mochiSVG(st)+'</div><h2>'+GROW[st].n+' '+mname()+'</h2><p class="gprof">'+prof(st)+'</p><label class="gname">이름 <input id="gnick" maxlength="10" placeholder="모찌" value="'+(S.nick||'').replace(/"/g,'')+'"></label>'+
+  if(st<=3)return '일본 '+pl+' '+sc+' '+ri(st===1?3:1,st===1?6:3,r[1])+'학년 '+ri(1,st===1?4:8,r[2])+'반 '+nm+'.<br>'+hs+' '+tr[1]+'.';
+  const dp=pk(PFD,P[3]);
+  if(st===4)return pl+'대학 의학부 '+ri(1,6,r[1])+'학년 '+nm+'.<br>'+hs+' '+tr[1]+'.';
+  if(st===5)return pl+'대학병원 인턴 '+nm+'.<br>'+hs+' '+tr[2]+'.';
+  if(st===6)return pl+'대학병원 '+dp+' 레지던트 '+ri(1,4,r[1])+'년차 '+nm+'.<br>'+hs+' '+tr[2]+'.';
+  if(st===7)return pl+'병원 '+dp+' 전문의 '+nm+'.<br>'+hs+' '+tr[2]+'.';
+  return pl+'대학 의학부 '+dp+' 교수 '+nm+'.<br>'+hs+' '+tr[2]+'.'}
+function openGrow(sel){const n=growN(),st=growSt(n),nx=GROW[st+1],v=typeof sel!=="number"||sel>st?st:sel;
+  $('mcard').innerHTML='<div class="gbig">'+mochiSVG(v)+'</div><h2>'+GROW[v].n+' '+mname()+'</h2><p class="gprof">'+prof(v)+'</p>'+(v&&S.gh&&(S.gh[v]||v<=st)?'<button class="linkb" id="gstory" style="margin:-4px 0 10px">'+GROW[v].n+' 이야기 다시 보기</button>':'')+'<label class="gname">이름 <input id="gnick" maxlength="10" placeholder="모찌" value="'+(S.nick||'').replace(/"/g,'')+'"></label>'+
   (nx?'<div class="gbar"><i style="width:'+Math.round((n-GROW[st].p)/(nx.p-GROW[st].p)*100)+'%"></i></div><p style="margin:0;font-size:14px">파트 '+(nx.p-n)+'개 더 통과하면 <b>'+nx.n+'</b>'+josa(nx.n)+' 돼요 (지금 '+n+'개 통과)</p>':'<p style="margin:10px 0 0;font-weight:700">모든 파트 통과! 최고 단계예요 🎉</p>')+
-  '<div class="glist">'+GROW.map((g,i)=>'<div data-i="'+i+'" class="'+(i>st?'lock':i===st?'now':'')+(i&&i<=st?' open':'')+'"><div class="gi">'+mochiSVG(i)+'</div>'+(i>st?'?':g.n)+'</div>').join('')+'</div>'+(st?'<p class="gtip">지나온 단계를 누르면 그때 이야기를 다시 볼 수 있어요</p>':'')+
+  '<div class="glist">'+GROW.map((g,i)=>'<div data-i="'+i+'" class="'+(i>st?'lock':i===v?'now':'')+(i<=st?' open':'')+'"><div class="gi">'+mochiSVG(i)+'</div>'+(i>st?'?':g.n)+'</div>').join('')+'</div>'+(st?'<p class="gtip">지나온 단계를 누르면 그때 프로필과 이야기를 볼 수 있어요</p>':'')+
   '<button class="next" id="gmClose" style="width:100%;margin-top:16px">닫기</button>';
   $('mov').hidden=false;$('gmClose').onclick=()=>{$('mov').hidden=true};
-  $('gnick').oninput=e=>{S.nick=e.target.value.trim().slice(0,10);save()};$('gnick').onchange=()=>openGrow();
-  $('mcard').querySelectorAll('.glist .open').forEach(x=>x.onclick=()=>{$('mov').hidden=true;showLvUp(+x.dataset.i,true)})}
+  $('gnick').oninput=e=>{S.nick=e.target.value.trim().slice(0,10);save()};$('gnick').onchange=()=>openGrow(v);
+  if($('gstory'))$('gstory').onclick=()=>{$('mov').hidden=true;showLvUp(v,true)};
+  $('mcard').querySelectorAll('.glist .open').forEach(x=>x.onclick=()=>openGrow(+x.dataset.i))}
 if(S.mst==null){S.mst=growSt(growN());save()}
 /* 레벨업 이야기: 공부 시간·날짜 기록, 변신 애니메이션, 단계별 일본어 이야기 */
 const LVN={n5:103,n4:181,n3:340,n2:399,n1:1113};
