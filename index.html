@@ -12801,13 +12801,13 @@ $('vov').querySelectorAll('.vpick button').forEach(b=>b.onclick=()=>{S.vg=b.data
 $('gVox').onclick=()=>{$('gov').hidden=true;openVox()};
 const GROW=[
  {n:'아기',p:0,d:0,t:'응애! 이제 막 태어났어요'},
- {n:'초등학생',p:5,d:2,t:'책가방 메고 등교!'},
- {n:'중학생',p:20,d:3,t:'교복이 조금 커요'},
- {n:'고등학생',p:40,d:4,t:'안경 쓰고 열공 중'},
- {n:'의대생',p:65,d:5,t:'드디어 의대 합격!'},
- {n:'인턴',p:95,d:6,t:'청진기를 처음 받았어요'},
- {n:'레지던트',p:130,d:7,t:'커피로 버티는 중…'},
- {n:'전문의',p:170,d:8,t:'한자 진료 척척!'},
+ {n:'초등학생',p:10,d:2,t:'책가방 메고 등교!'},
+ {n:'중학생',p:35,d:3,t:'교복이 조금 커요'},
+ {n:'고등학생',p:70,d:4,t:'안경 쓰고 열공 중'},
+ {n:'의대생',p:103,d:5,t:'드디어 의대 합격!'},
+ {n:'인턴',p:159,d:6,t:'청진기를 처음 받았어요'},
+ {n:'레지던트',p:178,d:7,t:'커피로 버티는 중…'},
+ {n:'전문의',p:197,d:8,t:'한자 진료 척척!'},
  {n:'교수',p:215,d:9,t:'상용한자 2136자 정복!'}];
 function mochiSVG(st){const g=GROW[st].d;
  const L='#5b3a29',sc=[.62,.7,.76,.82,.86,.9,.94,.96,.98,1][g],hr=26*sc,cx=50,cy=46-(1-sc)*4+(g<2?8:0);
@@ -12852,7 +12852,7 @@ function openGrow(){const n=growN(),st=growSt(n),nx=GROW[st+1];
   $('mcard').querySelectorAll('.glist .open').forEach(x=>x.onclick=()=>{$('mov').hidden=true;showLvUp(+x.dataset.i,true)})}
 if(S.mst==null){S.mst=growSt(growN());save()}
 /* 레벨업 이야기: 공부 시간·날짜 기록, 변신 애니메이션, 단계별 일본어 이야기 */
-const LVN={n5n3:632,n2:537,n1:967};
+const LVN={n5n3:1026,n2:555,n1:555};
 const kanjiN=()=>Object.keys(S.passed).reduce((s,k)=>{const m=k.match(/^(n5n3|n2|n1)-(\d+)$/);return m?s+Math.max(0,Math.min(PER,LVN[m[1]]-(m[2]-1)*PER)):s},0);
 if(!S.tm)S.tm=0;if(!S.gh)S.gh={};
 if(!S.gs){S.gs={d0:today(),tm:S.tm,k:(S.mst||0)>0?kanjiN():0};save()}
