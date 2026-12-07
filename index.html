@@ -420,7 +420,7 @@ function playFile(url,el,fail){stopAud();if('speechSynthesis' in window)speechSy
   let done=false;const au=new Audio(url);curAud=au;el&&el.classList.add('on');
   const end=()=>{el&&el.classList.remove('on')},bad=()=>{if(done)return;done=true;end();if(curAud===au)curAud=null;fail&&fail()};
   au.onended=()=>{done=true;end()};au.onerror=bad;au.play().catch(e=>{if(e&&e.name==='NotAllowedError'){done=true;end()}else bad()})}
-function sayHun(c,el){if(S.mute)return;playFile(VOXBASE+'ko-'+vg()+'/'+vhex(c.k)+'.mp3',el,()=>ttsKo(c.hun))}
+function sayHun(c,el){if(S.mute)return;playFile(VOXBASE+'ko-'+vg()+'/'+vhex(c.k)+'.mp3?v=3',el,()=>ttsKo(c.hun))}
 function ttsKo(t){if(!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';speechSynthesis.speak(u)}catch(e){}}
 function speak(t,el,c){
   if(c){playFile(VOXBASE+'ja-'+vg()+'/'+vhex(c.k)+'.mp3',el,()=>speakTTS(t,el));return}
@@ -12752,7 +12752,7 @@ const thud=()=>{sweep(140,40,.45,'sine',.6);noiseSnd(.25,300,.6,'lowpass')};
 const grunt=()=>noiseSnd(.12,500,.5,'lowpass');
 const VOXL=['휴우~ 시원하다!','나무가 둘이면 수풀!','나무가 셋이면 깊은 숲!','아이 좋아!','영차! 영차!','쿵! 바위다!']; /* -> vox/ko-f|m/a{i}.mp3 */
 let animAud=[];
-function voice(txt,lang,rate,pitch,k){if(S.mute)return;const li=VOXL.indexOf(txt),url=li>=0?VOXBASE+'ko-'+vg()+'/a'+li+'.mp3':k?VOXBASE+'ko-'+vg()+'/'+vhex(k)+'.mp3?v=2':null;if(url){const au=new Audio(url);animAud.push(au);let fb=0;const tts=()=>{if(!fb++)voiceTTS(txt,lang,rate,pitch)};au.onerror=tts;au.play().catch(e=>{if(!e||e.name!=='NotAllowedError')tts()});return}voiceTTS(txt,lang,rate,pitch)}
+function voice(txt,lang,rate,pitch,k){if(S.mute)return;const li=VOXL.indexOf(txt),url=li>=0?VOXBASE+'ko-'+vg()+'/a'+li+'.mp3':k?VOXBASE+'ko-'+vg()+'/'+vhex(k)+'.mp3?v=3':null;if(url){const au=new Audio(url);animAud.push(au);let fb=0;const tts=()=>{if(!fb++)voiceTTS(txt,lang,rate,pitch)};au.onerror=tts;au.play().catch(e=>{if(!e||e.name!=='NotAllowedError')tts()});return}voiceTTS(txt,lang,rate,pitch)}
 function voiceTTS(txt,lang,rate,pitch){if(!('speechSynthesis' in window))return;try{const u=new SpeechSynthesisUtterance(txt);u.lang=lang||'ko-KR';u.rate=rate||1;u.pitch=pitch||1;
   const vs=speechSynthesis.getVoices().filter(x=>x.lang&&x.lang.replace('_','-').toLowerCase().startsWith((lang||'ko-KR').slice(0,2).toLowerCase())),GOOD=/natural|neural|online|premium|enhanced|siri|google|yuna|sunhi|heami|injoon|seoyeon/i,v=vs.find(x=>GOOD.test(x.name)&&!/compact/i.test(x.name))||vs.find(x=>!/compact|espeak/i.test(x.name))||vs[0];if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
 const ANIMSND={
