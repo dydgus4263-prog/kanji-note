@@ -13741,7 +13741,7 @@ $('gBak').onclick=()=>{closeGuide();openBackup()};
 /* ---------- 일본어 회화: 레벨별(N3·N2·N1)·상황별 회화 (사용자 요청 2026-12-09) ----------
    data/conv-levels.json: S=[{id,sit,who,lv:[{l,ko,n,p:[문자열|[글자,읽기,대체어키,루비html]]}]}], ALT={키:{t,w:[[말,읽기,레벨,설명]]}}
    기록: S.cvl['id-N3']=1 (옛 1000문장 기록 S.conv는 점수용으로 그대로 둠) */
-let CONV=null;const CVLV='ba5b285e';const CVL=['N3','N2','N1'],CVSIT={'회사':'🏢','전화·메일':'📞','식당':'🍜','쇼핑':'🛍️','병원':'🏥','여행':'✈️','부탁·사과':'🙏','연인':'💕','친구':'🍻','해적 모험':'🏴‍☠️'};
+let CONV=null;const CVLV='40577f0e';const CVL=['N3','N2','N1'],CVSIT={'회사':'🏢','전화·메일':'📞','식당':'🍜','쇼핑':'🛍️','병원':'🏥','여행':'✈️','부탁·사과':'🙏','연인':'💕','친구':'🍻','해적 모험':'🏴‍☠️'};
 function convLoad(){return CONV?Promise.resolve(CONV):fetch('data/conv-levels.json?v='+CVLV).then(r=>r.json()).then(d=>{CONV=d;CONV.sits=[...new Set(d.S.map(f=>f.sit))];return d})}
 if(!S.conv)S.conv={};if(!S.cvl)S.cvl={};if(!S.cvlv)S.cvlv='N3';
 const cvKey=(f,l)=>f.id+'-'+l,cvLv=(f,l)=>f.lv.find(x=>x.l===l);
