@@ -349,6 +349,9 @@ header .tabs{background:var(--soft);border-radius:8px}header .tabs button{border
 .btintro p{margin:8px 0;font-size:clamp(15px,2.3vw,20px);line-height:1.55}
 .btintro .next{margin-top:10px;width:100%}
 .bt .hero{width:auto;height:min(34cqh,30cqw)}
+.btend .bye{margin:6px auto 8px;font-size:17px;font-weight:700;color:#ffe9a8;max-width:520px}
+.bt .hsay{position:absolute;left:4%;bottom:calc(8% + min(34cqh,30cqw));z-index:6;max-width:46%;font:900 14px/1.25 "Noto Sans KR",sans-serif;color:#17171a;background:#fff;border:2px solid #2f8fd6;border-radius:12px;padding:5px 9px;opacity:0;animation:btsay 1.8s ease-out forwards;pointer-events:none}
+.bt .hsay::after{content:"";position:absolute;left:18px;bottom:-8px;border:7px solid transparent;border-top-color:#2f8fd6;border-bottom:0}
 .btend .bvs{width:96px;margin:0 auto;transform:rotate(-8deg)}
 .btend .bvs svg{width:100%;display:block}
 </style>
@@ -13312,23 +13315,8 @@ const BTSTORY={
   ghost:['밤늦은 빈 강의실, 예전에 틀린 한자들이 귀신이 되어 돌아왔다.','이번에야말로 제대로 막아 내자.'],
   thief:['시험 전날 도서관, 족보 도둑이 내 단어장을 노린다.','단어 주문을 막고 단어장을 지켜 내자.'],
   judge:['월반 면접장, 면접관이 안경을 고쳐 쓰며 서류를 넘긴다.','"앞 레벨 한자, 정말 다 아는지 볼까요?"']};
-const BTLINE={
-  bully:['메롱~ 이것도 몰라?','내가 골목대장이야!','딱밤 맞을래?','크크, 받아라!','울면 지는 거다!'],
-  dict:['받아 적으세요!','틀리면 열 번 쓰기!','또박또박 써야죠!','나머지 공부예요!','다음 문제!'],
-  iljin:['야, 이것도 몰라?','매점 가서 빵 사 와.','쫄았냐?','질겅질겅…','어디서 눈을 깔아!'],
-  mom:['숙제는 했니?','게임 그만해라!','엄마 친구 아들은…','방 좀 치워라!','밥 먹고 공부해!'],
-  academy:['한 문제 틀리면 남는다!','숙제 두 배!','이게 다 너 잘되라고!','집에 못 간다!','보충 수업이다!'],
-  homeroom:['조는 사람 누구야!','쪽지 시험 본다!','교과서 펴!','떠든 사람 이름 적는다!','휴대폰 걷는다!'],
-  discipline:['복장 불량!','머리가 그게 뭐야!','교무실로 따라와!','벌점이다!','운동장 열 바퀴!'],
-  senpai:['후배님, 이것도 몰라?','여친 번호 좀 줘 봐~','내가 더 잘생겼지?','크크, 받아라!','오빠가 알려 줄까?'],
-  freerider:['나 이름만 넣어 줘~','발표는 네가 해.','어? 오늘 마감이야?','자료 조사 부탁해~','고마워, 친구야!'],
-  examprof:['수업에 안 한 것도 나온다!','부분 점수는 없다!','평균 30점이 목표다!','재수강하게!','시간 끝!'],
-  upper:['당직 바꿔 줄 거지?','콜 받아!','이것도 네가 해.','잠은 죽어서 자!','라운딩 준비해!'],
-  workprof:['이것도 오늘까지!','논문 하나 더!','주말에 나오게.','학회 준비하게!','데이터 다시 뽑아!'],
-  dean:['교수가 되고 싶나?','이것이 병원장의 힘이다!','어림없다!','경영 평가 꼴찌다!','크하하하!'],
-  ghost:['또 틀릴 거지…?','기억 안 나지…?','으흐흐…','다시 왔다…','같이 놀자…'],
-  thief:['족보는 내 거야!','단어장 내놔!','쉿, 조용히!','후다닥!','이건 못 막지?'],
-  judge:['자기소개는 됐고요.','이건 아시죠?','다음 질문입니다.','흠, 과연?','긴장하셨나요?']};
+const BTLINE={"bully": ["메롱~ 이것도 몰라?", "내가 골목대장이야!", "딱밤 맞을래?", "크크, 받아라!", "울면 지는 거다!", "그네는 내 거야!", "엄마한테 이를 거야?", "미끄럼틀 사용료 내!", "너 몇 살이야? 반말하지 마!", "형이 봐줄 때 잘해라~", "딱지 다 내놔!", "이거 못 읽으면 바보!"], "dict": ["받아 적으세요!", "틀리면 열 번 쓰기!", "또박또박 써야죠!", "나머지 공부예요!", "다음 문제!", "글씨가 이게 뭐예요?", "짝꿍 거 보면 안 돼요!", "받침 빠졌잖아요!", "지우개 쓰지 마세요!", "이번엔 백 점 맞아 볼까요?", "부모님 사인 받아 와요!", "칠판 보고 따라 써요!"], "iljin": ["야, 이것도 몰라?", "매점 가서 빵 사 와.", "쫄았냐?", "질겅질겅…", "어디서 눈을 깔아!", "돈 있냐? 뛰어 봐.", "내가 이 학교 짱이야.", "점심시간에 옥상으로 와.", "니 가방 좀 들어 줄래?", "선생님한테 이르면 죽는다.", "이거 읽으면 봐준다.", "우리 반 애들 다 불러?"], "mom": ["숙제는 했니?", "게임 그만해라!", "엄마 친구 아들은…", "방 좀 치워라!", "밥 먹고 공부해!", "휴대폰 내놔!", "몇 시에 잘 거야!", "학원 빠졌지?", "너 성적표 봤어!", "양말 뒤집어 벗지 마!", "엄마가 몇 번 말했어!", "이따 아빠 오면 보자!"], "academy": ["한 문제 틀리면 남는다!", "숙제 두 배!", "이게 다 너 잘되라고!", "집에 못 간다!", "보충 수업이다!", "단어 300개 외웠어?", "주말 특강 신청했지?", "다음 달 원비 올린다!", "옆 반은 다 외웠다!", "SKY 가고 싶지 않아?", "모의고사 오답 열 번!", "오늘 퇴원 상담이다!"], "homeroom": ["조는 사람 누구야!", "쪽지 시험 본다!", "교과서 펴!", "떠든 사람 이름 적는다!", "휴대폰 걷는다!", "야자 도망가면 알지?", "엎드린 사람 일어나!", "반장, 출석 불러!", "오늘 청소 당번 누구야!", "수능이 몇 일 남았지?", "네 꿈이 뭐냐!", "교무실로 따라와!"], "discipline": ["복장 불량!", "머리가 그게 뭐야!", "교무실로 따라와!", "벌점이다!", "운동장 열 바퀴!", "교복 치마 길이 재 본다!", "지각이 몇 번째야!", "실내화 신고 나갔지!", "명찰 어디 갔어!", "두발 검사한다!", "반성문 열 장!", "부모님 모셔 와!"], "senpai": ["후배님, 이것도 몰라?", "여친 번호 좀 줘 봐~", "내가 더 잘생겼지?", "크크, 받아라!", "오빠가 알려 줄까?", "MT 때 옆자리 앉아도 되지?", "선배가 밥 사 줄게~", "족보 필요하면 연락해~", "이번 축제 같이 갈래?", "후배님 인스타 뭐야?", "술 한 잔만 더~", "선배 말 잘 들어야지~"], "freerider": ["나 이름만 넣어 줘~", "발표는 네가 해.", "어? 오늘 마감이야?", "자료 조사 부탁해~", "고마워, 친구야!", "나 알바 있어서…", "단톡방 확인을 못 했네~", "피피티는 네가 잘하잖아.", "난 마지막에 검토할게.", "교수님한테는 비밀이다?", "내가 밥 살게, 나중에.", "다음 과제는 내가 할게(안 함)."], "examprof": ["수업에 안 한 것도 나온다!", "부분 점수는 없다!", "평균 30점이 목표다!", "재수강하게!", "시간 끝!", "교과서 각주에서 낸다!", "서술형 열 문제다!", "계산기 금지!", "족보는 안 통한다!", "질문은 시험 끝나고!", "이번엔 쉽게 냈다(거짓말).", "답안지 뒷면도 써라!"], "upper": ["당직 바꿔 줄 거지?", "콜 받아!", "이것도 네가 해.", "잠은 죽어서 자!", "라운딩 준비해!", "나 때는 더 했어.", "오늘 내 당직도 부탁해~", "차트 정리 다 했어?", "환자 보호자 전화 왔다!", "응급실에서 콜이다!", "밥은 먹었냐? 그럼 일해.", "교수님 오시기 전에 끝내!"], "workprof": ["이것도 오늘까지!", "논문 하나 더!", "주말에 나오게.", "학회 준비하게!", "데이터 다시 뽑아!", "리비전 왔네, 오늘 밤에!", "내 강의 자료도 부탁하네.", "연구비 보고서 알지?", "이메일은 새벽에 보낼게.", "휴가? 그게 뭔가?", "통계 다시 돌려 보게!", "이건 자네 공부를 위한 걸세."], "dean": ["교수가 되고 싶나?", "이것이 병원장의 힘이다!", "어림없다!", "경영 평가 꼴찌다!", "크하하하!", "병상 가동률을 높여라!", "외래 환자 두 배다!", "이 병원은 내 것이다!", "인사 고과를 기대하게.", "JCI 인증 준비하게!", "예산은 반으로 줄인다!", "내 주문을 막아 보게!"], "ghost": ["또 틀릴 거지…?", "기억 안 나지…?", "으흐흐…", "다시 왔다…", "같이 놀자…", "저번에도 틀렸잖아…", "이번엔 맞힐 수 있을까…", "어디서 봤더라…?", "외운 줄 알았지…?", "오답 노트는 거짓말 안 해…", "한 번 더 틀려 줘…", "헷갈리지…?"], "thief": ["족보는 내 거야!", "단어장 내놔!", "쉿, 조용히!", "후다닥!", "이건 못 막지?", "필기 노트도 가져간다!", "도서관 자리도 내 거!", "형광펜도 빌려 갈게~", "시험 범위 알려 줄까? 안 알려 줌.", "이 단어 뜻 알아?", "훔친 건 아니고 빌린 거야.", "잡아 봐라~"], "judge": ["자기소개는 됐고요.", "이건 아시죠?", "다음 질문입니다.", "흠, 과연?", "긴장하셨나요?", "왜 월반하려고 하시죠?", "이 한자, 정말 아세요?", "앞 레벨은 다 보셨나요?", "대답이 짧네요.", "압박 질문 들어갑니다.", "이건 기본인데요?", "마지막 질문입니다."]};
+const BTBYE={"bully": ["형이라고 부를게… 아니, 형님이라고 부를게요…", "그네 너 다 타… 엄마한테 이르지 마…", "내 딱지 다 줄게… 한 번만 봐줘…"], "dict": ["이번엔… 백 점이네요… 칭찬 도장 찍어 줄게요…", "나머지 공부는… 없던 걸로 해요…", "글씨도… 예쁘네요…"], "iljin": ["내가 빵 사 올게… 몇 반이랬지…요?", "가방… 제가 들어 드릴게요…", "옥상은 없던 걸로… 해 주세요…"], "mom": ["그래… 오늘은 게임 한 시간 해도 돼…", "엄마 친구 아들보다… 네가 낫다…", "치킨 시켜 줄게… 잔소리 안 할게…"], "academy": ["오늘은… 일찍 집에 가도 좋다…", "숙제 반으로… 줄여 주마…", "원비는… 그대로 받을게…"], "homeroom": ["오늘 야자는… 빼 주마…", "휴대폰… 돌려줄게…", "너는 꼭… 의대 가겠구나…"], "discipline": ["벌점은… 취소다…", "머리 길러도… 된다…", "교문… 지나가도 좋다…"], "senpai": ["여친분께… 죄송하다고 전해 줘…", "선배가… 밥 살게… 진짜로…", "앞으로 후배님이라고 안 부를게요…"], "freerider": ["이번엔 내가… 발표할게…", "피피티… 내가 만들어 올게…", "내 이름… 빼도 돼…"], "examprof": ["이번 학기는… A+ 주겠네…", "재수강은… 없던 걸로 하지…", "다음 시험은… 쉽게 내겠네…"], "upper": ["이번 주 당직… 내가 다 설게…", "들어가서 자… 콜은 내가 받을게…", "커피는… 내가 살게…"], "workprof": ["논문 1저자는… 자네일세…", "이번 주말은… 쉬게나…", "리비전은… 내가 하지…"], "dean": ["자네를… 교수로 임명하겠네…", "이 병원의 미래는… 자네일세…", "병원장 자리도… 탐나나…?"], "ghost": ["이제야… 성불할 수 있겠어…", "다시는… 안 틀릴 거지…?", "오답 노트에서… 지워 줘…"], "thief": ["단어장… 돌려줄게…", "족보는… 다 네 거야…", "도서관 자리도… 양보할게…"], "judge": ["월반을… 허락합니다…", "질문은… 이걸로 끝입니다…", "합격입니다… 축하드려요…"]};
 const BTLOOK={
   bully:{skin:'#f6cfae',hair:'#222',coat:'#eeeeee',shirt:'#eeeeee',style:'kidcap',kid:1},
   dict:{skin:'#f7d2b4',hair:'#3b2a20',coat:'#f6c453',shirt:'#fff',style:'bob',glasses:1,lady:1,book:'받아쓰기'},
@@ -13498,7 +13486,7 @@ function btStage(q){
   const [id,vn]=btVil(),hero=mochiSVG(growSt(growN())),left=Q.total-Q.cleared,txt=!q.qjp||[...q.q].length>2,ln=BTLINE[id]||BTLINE.senpai;
   return '<div class="bt v-'+id+'" id="bt" style="--lv:'+btLv(id)+'">'+btBg(id)+'<div class="shade"></div><div class="bar"><span>Lv.'+btLv(id)+' '+vn+'</span><div class="bhp"><i id="bhp" style="width:'+(left/Q.total*100)+'%"></i></div><span>'+left+'</span></div>'+
     '<div class="vil" id="bvil" data-m="idle">'+btVilSVG(id,'idle')+'</div><div class="hero" id="bhero">'+hero+'</div><div class="hearts" id="bhearts">'+btHearts()+'</div>'+
-    '<div class="spell" id="bspell"><b class="'+(txt?'txt':'')+'">'+q.q+'</b></div><div class="cast">'+ln[Q.cleared%ln.length]+'</div>'+
+    '<div class="spell" id="bspell"><b class="'+(txt?'txt':'')+'">'+q.q+'</b></div><div class="cast">'+ln[(Q.lnq&&Q.lnq.length?Q.lnq:(Q.lnq=shuffle([...ln.keys()]))).pop()]+'</div>'+
     '<div class="fl" id="bfl"></div><div class="tm"><i id="btm"></i></div></div>'}
 let btAnim=null,btTm=null;
 function btGeo(){const bt=$('bt'),sp=$('bspell');if(!bt||!sp)return null;const W=bt.clientWidth,H=bt.clientHeight,s=sp.offsetWidth;
@@ -13511,6 +13499,7 @@ function btStart(){
   btTm=$('btm').animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:BTTIME*1000,fill:'forwards'});
   if(reduce){btAnim.pause();btAnim.currentTime=BTTIME*1000*.1;btTm.pause()}
   sweep(180,520,.35,'sawtooth',.05);
+  if(!Q.cleared&&!Q.misses)btHeroSay('start',.3);
   if(!Q.cleared&&!Q.misses){btMsg('⚔️ '+btVil()[1]+' 등장!');sweep(80,160,1.2,'sawtooth',.07)}
   btAnim.onfinish=()=>{if(Q&&!Q.answered&&$('bspell')===sp)answer(null,Q.queue[0].q,Q.queue[0])};
 }
@@ -13518,6 +13507,11 @@ function btPos(){const sp=$('bspell'),bt=$('bt');if(!sp||!bt)return[0,0];const a
 function btBoom(x,y,cols,n){const bt=$('bt');if(!bt)return;for(let i=0;i<n;i++){const d=document.createElement('i');d.className='boom';d.style.background=cols[i%cols.length];d.style.left=x+'px';d.style.top=y+'px';bt.appendChild(d);
   const a=Math.random()*Math.PI*2,r=40+Math.random()*90;d.animate([{transform:'translate(-50%,-50%) scale(1.4)',opacity:1},{transform:'translate('+(Math.cos(a)*r-4)+'px,'+(Math.sin(a)*r-4)+'px) scale(.2)',opacity:0}],{duration:600+Math.random()*400,easing:'cubic-bezier(.2,.8,.4,1)',fill:'forwards'})}}
 function btFlash(col){const f=$('bfl');if(f)f.animate([{opacity:.75,background:col},{opacity:0,background:col}],{duration:450,easing:'ease-out'})}
+const HSAY={start:['덤벼라!','오늘은 안 진다!','한자 주문은 자신 있어!','다 막아 줄게!','준비됐어!','어디 한번 해 보자!'],
+  ok:['이 정도쯤이야!','공부한 보람이 있네!','받아치기!','외운 대로다!','틀릴 줄 알았지?','한자는 내 친구!','바로 그거야!','어림없지!','연상 문장 덕분이야!','한 방 더!','기억났다!','이번엔 내 차례!'],
+  hurt:['으악!','헷갈렸어…','분명 외웠는데…','아야야…','다음엔 꼭 맞힌다!','오답 노트에 적어 둘게…','잠깐, 그거였어?','아깝다!'],
+  win:['해냈다!','공부는 배신하지 않아!','다음 상대 나와라!','휴, 이겼다!','이 기세로 다음 파트!']};
+function btHeroSay(k,d){const bt=$('bt');if(!bt)return;const L=HSAY[k],o=bt.querySelector('.hsay');if(o)o.remove();const e=document.createElement('div');e.className='hsay';e.textContent=L[Math.floor(Math.random()*L.length)];if(d)e.style.animationDelay=d+'s';bt.appendChild(e)}
 function btMsg(t){const bt=$('bt');if(!bt)return;const m=document.createElement('div');m.className='msg';m.textContent=t;bt.appendChild(m)}
 /* 정답: 내 캐릭터가 정답(예: 다스릴 치!)을 외쳐 주문을 되받아쳐요 */
 function btHit(ok,q){
@@ -13527,13 +13521,13 @@ function btHit(ok,q){
     const bm=document.createElement('div');bm.className='beam'+(q.cls&&q.cls.includes('jp')?' jp':'');bm.textContent=String(q.ans).replace(/<[^>]+>/g,'')+'!';bt.appendChild(bm);
     const hx=hero.offsetLeft+hero.offsetWidth*.8,hy=hero.offsetTop+hero.offsetHeight*.3,bw=bm.offsetWidth,bh=bm.offsetHeight;
     bm.animate([{transform:'translate('+(hx-bw/2)+'px,'+(hy-bh/2)+'px) scale(.4)',opacity:0},{transform:'translate('+(hx-bw/2)+'px,'+(hy-bh/2-10)+'px) scale(1.15)',opacity:1,offset:.3},{transform:'translate('+(sx-bw/2)+'px,'+(sy-bh/2)+'px) scale(1)',opacity:1}],{duration:520,easing:'ease-in',fill:'forwards'});
-    hero.classList.add('win');sweep(600,1800,.35,'triangle',.12);
+    hero.classList.add('win');btHeroSay('ok');sweep(600,1800,.35,'triangle',.12);
     setTimeout(()=>{sp.animate([{opacity:1,transform:getComputedStyle(sp).transform},{opacity:0,transform:getComputedStyle(sp).transform+' scale(2.2)'}],{duration:350,fill:'forwards'});
       bm.animate([{opacity:1},{opacity:0}],{duration:400,fill:'forwards'});btBoom(sx,sy,['#fff7c2','#ffd60a','#ff9e00','#ffffff'],22);btFlash('#fff7c2');noiseSnd(.5,1400,.25,'bandpass',.6);
       /* 부서진 주문 조각이 악당에게 날아가 체력을 깎아요 */
       setTimeout(()=>{vil.classList.remove('hit');void vil.offsetWidth;vil.classList.add('hit');if(Q.total-Q.cleared){btMood('hit');setTimeout(()=>btMood('idle'),900)}else btMood('dead');const r=vil.getBoundingClientRect(),b=bt.getBoundingClientRect();btBoom(r.left-b.left+r.width/2,r.top-b.top+r.height/2,['#ff2d55','#ffb340','#fff'],14);thud();
         const left=Q.total-Q.cleared;$('bhp').style.width=(left/Q.total*100)+'%';bt.querySelector('.bar span:last-child').textContent=left;
-        if(!left){vil.classList.add('dead');btMsg('격파!');chime()}},260)},500);
+        if(!left){vil.classList.add('dead');btMsg('격파!');chime();btHeroSay('win',.9)}},260)},500);
   }else{
     const g=btGeo();if(btAnim){btAnim.cancel()}
     const from=getComputedStyle(sp).transform;
@@ -13541,12 +13535,12 @@ function btHit(ok,q){
     sweep(900,200,.3,'sawtooth',.08);
     setTimeout(()=>{sp.animate([{opacity:1},{opacity:0}],{duration:250,fill:'forwards'});const hx=hero.offsetLeft+hero.offsetWidth/2,hy=hero.offsetTop+hero.offsetHeight/2;
       btBoom(hx,hy,['#ff2d55','#ff7b00','#3a0010'],18);btFlash('#ff2d55');bt.classList.remove('shake');void bt.offsetWidth;bt.classList.add('shake');
-      hero.classList.remove('hurt');void hero.offsetWidth;hero.classList.add('hurt');thud();btMood('laugh');if(!Q.dead)setTimeout(()=>{if($('bvil')===vil)btMood('idle')},1400);
+      hero.classList.remove('hurt');void hero.offsetWidth;hero.classList.add('hurt');thud();btHeroSay('hurt');btMood('laugh');if(!Q.dead)setTimeout(()=>{if($('bvil')===vil)btMood('idle')},1400);
       $('bhearts').innerHTML=btHearts(true);if(Q.dead){btMsg('쓰러졌다…');sweep(400,60,1.2,'sawtooth',.08)}},260);
   }
 }
 function btEnd(win){const [ve,vn]=btVil(),hero=mochiSVG(growSt(growN()));
-  return win?'<div class="btend"><div class="big bvs">'+btVilSVG(ve,'dead')+'</div><b>'+vn+' 격파!</b><span>남은 목숨 '+'❤️'.repeat(Q.hp)+'🖤'.repeat(Q.max-Q.hp)+'</span></div>'
+  return win?'<div class="btend"><div class="big bvs">'+btVilSVG(ve,'dead')+'</div><b>'+vn+' 격파!</b><p class="bye">“'+(BTBYE[ve]||[''])[Math.floor(Math.random()*(BTBYE[ve]||['']).length)]+'”</p><span>남은 목숨 '+'❤️'.repeat(Q.hp)+'🖤'.repeat(Q.max-Q.hp)+'</span></div>'
     :'<div class="btend lose"><div class="big" style="width:90px;margin:0 auto;filter:grayscale(.7)">'+hero+'</div><b>'+ga(mname())+' 쓰러졌어요…</b><span>'+vn+'의 주문을 '+Q.max+'번 맞았어요. 틀린 한자를 보고 다시 도전해요!</span></div>'}
 function btDeadScreen(){
   const box=$('quiz'),R=Q,ws=[...R.wrong];
