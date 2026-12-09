@@ -310,6 +310,23 @@ header .tabs{background:var(--soft);border-radius:8px}header .tabs button{border
 .sim .ks button.me{border-color:var(--ink);font-weight:700;cursor:default}
 .sim .ks .jp{font-size:24px;line-height:1.2}
 .sim p{margin:0;font-size:14px;line-height:1.6}
+.cvtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0}
+.cvtabs button{border:2px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 4px;font-weight:700;line-height:1.3}
+.cvtabs button small{display:block;font-weight:500;color:var(--mute);font-size:12px}
+.cvtabs button.on{border-color:var(--ind);background:color-mix(in srgb,var(--ind) 10%,var(--paper))}
+.cvlist{text-align:left;margin-top:6px}.cvlist h4{margin:14px 0 4px;font-size:13px;color:var(--red)}
+.cvrow{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:8px 4px}
+.cvrow.ok .cvko{color:var(--ok)}.cvrow .cvjp{display:block;margin-top:4px}.cvrow .cvjp[hidden]{display:none}
+.cvj{font-size:18px;display:block;line-height:1.5}.cvk{display:block;font-size:13px;color:var(--ind)}
+.cvq{font-size:clamp(22px,6vw,30px);font-weight:900;margin:14px 0 10px;line-height:1.35}
+.cvans{display:block;width:100%;border:2px solid var(--ind);background:color-mix(in srgb,var(--ind) 8%,var(--paper));border-radius:12px;padding:12px;margin:10px 0 4px;text-align:center}
+.cvans .cvj{font-size:clamp(20px,5.6vw,26px)}.cvans.sm .cvj{font-size:18px}.cvans .spk{font-size:14px;opacity:.6}
+.cvopts{grid-template-columns:1fr}.cvopts button{font-size:17px;text-align:left;padding:10px 12px 10px 26px}
+.rkme{display:flex;align-items:center;gap:14px;justify-content:center;margin-bottom:10px}.rkme .gi{width:80px;height:80px;background:#d6ecff;border-radius:16px;overflow:hidden}.rkme .gi svg{width:100%;height:100%}
+.rkme b{display:block;font-size:18px;text-align:left}.rkme span{display:block;font-size:13px;color:var(--mute);text-align:left}.rkme strong{display:block;font-size:30px;color:var(--red);text-align:left}
+.rkt{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}.rkt td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}.rkt td:first-child{text-align:left}.rkt td:nth-child(3){color:var(--mute)}
+.rkbox{background:var(--soft);border-radius:12px;padding:12px;margin:12px 0;text-align:left;font-size:14px}.rkbox p{margin:4px 0 0}
+.rknick{display:flex;align-items:center;gap:8px;justify-content:center;font-size:14px}.rknick input{border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit;width:140px;background:var(--paper);color:var(--ink)}
 </style>
 
 <header>
@@ -318,6 +335,8 @@ header .tabs{background:var(--soft);border-radius:8px}header .tabs button{border
   <div class="tabs" id="tabs"></div>
   <button class="mochi" id="mochiBtn" aria-label="내 모찌 성장"></button>
   <button class="ghost" id="guideBtn"><span class="lg">읽기 </span>안내</button>
+  <button class="ghost" id="convBtn" aria-label="일본어 회화">💬<span class="lg"> 회화</span></button>
+  <button class="ghost" id="rankBtn" aria-label="랭킹">🏆</button>
   <button class="quizbtn" id="quizBtn"><span class="lg" id="qLbl">시험</span><span class="sm">시험</span></button>
 </header>
 
@@ -335,10 +354,11 @@ header .tabs{background:var(--soft);border-radius:8px}header .tabs button{border
 
 <div class="ov" id="ov" hidden><div class="qwrap" id="quiz"></div></div>
 <div class="ov" id="aov" hidden><div class="awrap"><div class="ahead"><b id="aTitle"></b><button class="close" id="aRe">↻ 다시 보기</button><button class="close" id="aClose">닫기</button></div><svg id="stage" viewBox="0 0 300 300" role="img" aria-label="연상 영상"></svg><p class="acap story" id="acap"></p></div></div>
+<div class="ov" id="cov" hidden><div class="qwrap" id="cbox"></div></div>
 <div class="ov" id="pov" hidden><div class="pwrap" id="plist"></div></div>
 <div class="ov vov" id="mov" hidden><div class="vcard" id="mcard"></div></div>
 <div class="lvov" id="lvov" hidden><div class="lvbox" id="lvbox"></div></div>
-<div class="ov vov" id="vov" hidden><div class="vcard"><h2>목소리를 골라 주세요</h2><p>같은 성별의 목소리로 예문과 뜻을 읽어 드려요.<br>나중에 안내 화면에서 바꿀 수 있어요.</p><div class="vpick"><button data-g="f"><span>👩</span>여자예요</button><button data-g="m"><span>👨</span>남자예요</button></div></div></div>
+<div class="ov vov" id="vov" hidden><div class="vcard"><h2>목소리를 골라 주세요</h2><p>같은 성별의 목소리로 일본어 예문을 읽어 드려요.<br>나중에 안내 화면에서 바꿀 수 있어요.</p><div class="vpick"><button data-g="f"><span>👩</span>여자예요</button><button data-g="m"><span>👨</span>남자예요</button></div></div></div>
 <div class="ov" id="gov" hidden>
 <div class="guide">
 <div class="gtop"><b>공부를 시작하기 전에</b><span><button class="close" id="gBak">기록 백업</button> <button class="close" id="gVox">목소리 바꾸기</button> <button class="close" id="gClose">닫기</button></span></div>
@@ -13295,6 +13315,7 @@ function qfbRd(c,q){const E=q&&q.kind==='kun'&&c.kx?c.kx:c.ex;const row=(lab,L)=
 function answer(b,q,item){
   if(Q.answered)return;Q.answered=true;
   const ok=b?q.opts[+b.dataset.i]===q.ans:false,c=item.c,w=item.w;
+  if(ok){S.ok=(S.ok||0)+1}
   if(Q.battle){if(!ok){Q.misses=(Q.misses||0)+1;Q.hp--;if(Q.hp<=0)Q.dead=true}btHit(ok,q)}
   $('quiz').querySelectorAll('.opts button').forEach(x=>{if(q.opts[+x.dataset.i]===q.ans)x.classList.add('right')});
   if(!ok&&b)b.classList.add('wrong');
@@ -13439,7 +13460,71 @@ function importRec(txt){
     save();render();openBackup();bmsg('불러왔어요! 지금 기록: '+bstat(S))}
 }
 $('gBak').onclick=()=>{closeGuide();openBackup()};
-$('quizBtn').onclick=chooseQuiz;
+/* ---------- 일본어 회화: 일상에서 가장 많이 쓰는 문장 100 → 500 → 1000 (사용자 요청 2026-12-09) ---------- */
+let CONV=null;const CVN=[100,500,1000];
+function convLoad(){return CONV?Promise.resolve(CONV):fetch('data/conv.json').then(r=>r.json()).then(d=>CONV=d)}
+if(!S.conv)S.conv={};if(!S.cvn)S.cvn=100;
+const cvKnown=n=>{let k=0;for(let i=0;i<n;i++)if(S.conv[i])k++;return k};
+const cvRuby=(jp,kana)=>'<span class="jp cvj">'+jp+'</span>'+(kana&&kana!==jp?'<span class="cvk">'+kana+'</span>':'');
+function openConv(){$('cov').hidden=false;document.body.style.overflow='hidden';$('cbox').innerHTML='<p class="loading">문장을 불러오는 중…</p>';convLoad().then(convHome).catch(()=>{$('cbox').innerHTML='<p class="loading">문장을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p>'})}
+function closeConv(){$('cov').hidden=true;document.body.style.overflow='';if('speechSynthesis' in window)speechSynthesis.cancel()}
+function cvHead(t){return '<div class="qhead"><b>'+t+'</b><div class="meter"><i style="width:'+(cvKnown(S.cvn)/S.cvn*100)+'%"></i></div><span>'+cvKnown(S.cvn)+' / '+S.cvn+'</span><button id="cvx">닫기</button></div>'}
+function convHome(){
+  const n=S.cvn,k=cvKnown(n),cats=[];let last=null;CONV.slice(0,n).forEach((r,i)=>{if(r[3]!==last){cats.push([r[3],i]);last=r[3]}});
+  $('cbox').innerHTML=cvHead('일본어 회화')+'<div class="qcard done"><h2>매일 쓰는 일본어 문장</h2><p>일본에서 일상생활에 가장 많이 쓰는 문장부터 외워요.<br>한국어를 보고 일본어로 떠올린 다음 정답을 확인해요.</p>'+
+    '<div class="cvtabs">'+CVN.map(x=>'<button data-n="'+x+'" class="'+(x===n?'on':'')+'">'+(x===100?'기초':x===500?'필수':'전체')+' '+x+'<small>'+cvKnown(x)+'개 외움</small></button>').join('')+'</div>'+
+    '<div class="pick"><button class="next" id="cvcard">📖 카드로 외우기 ('+(n-k)+'개 남음)</button><button class="next alt" id="cvquiz">✍️ 문장 퀴즈 10문제</button></div>'+
+    '<p class="plab">상황별 문장 · 누르면 일본어가 보여요</p><div class="cvlist">'+
+    cats.map(([c,s],ci)=>{const e=ci+1<cats.length?cats[ci+1][1]:n;let h='<h4>'+c+'</h4>';for(let i=s;i<e;i++){const r=CONV[i];h+='<button class="cvrow'+(S.conv[i]?' ok':'')+'" data-i="'+i+'"><span class="cvko">'+(S.conv[i]?'✓ ':'')+r[2]+'</span><span class="cvjp" hidden>'+cvRuby(r[0],r[1])+'</span></button>'}return h}).join('')+'</div></div>';
+  $('cvx').onclick=closeConv;
+  $('cbox').querySelectorAll('.cvtabs button').forEach(b=>b.onclick=()=>{S.cvn=+b.dataset.n;save();convHome()});
+  $('cvcard').onclick=()=>convCard();$('cvquiz').onclick=convQuiz;
+  $('cbox').querySelectorAll('.cvrow').forEach(b=>b.onclick=()=>{const j=b.querySelector('.cvjp');j.hidden=!j.hidden;if(!j.hidden)speakTTS(CONV[+b.dataset.i][0],b)});
+}
+let CVQ=null;
+function convCard(fresh){
+  const n=S.cvn;if(fresh!==false||!CVQ||CVQ.n!==n){const t=[];for(let i=0;i<n;i++)if(!S.conv[i])t.push(i);CVQ={n,q:t}}
+  CVQ.q=CVQ.q.filter(i=>!S.conv[i]);
+  if(!CVQ.q.length){$('cbox').innerHTML=cvHead('카드로 외우기')+'<div class="qcard done"><h2>'+n+'문장을 모두 외웠어요! 🎉</h2><p>'+(n<1000?'다음 단계로 넘어가 볼까요?':'1000문장 완주! 정말 대단해요.')+'</p><div class="btns"><button class="next alt" id="cvbk">돌아가기</button>'+(n<1000?'<button class="next" id="cvnx">'+(n===100?'필수 500':'전체 1000')+' 시작</button>':'<button class="next" id="cvre">처음부터 복습</button>')+'</div></div>';
+    $('cvx').onclick=closeConv;$('cvbk').onclick=convHome;if($('cvnx'))$('cvnx').onclick=()=>{S.cvn=n===100?500:1000;save();convCard()};if($('cvre'))$('cvre').onclick=()=>{S.conv={};save();convCard()};return}
+  const i=CVQ.q[0],r=CONV[i];
+  $('cbox').innerHTML=cvHead('카드로 외우기')+'<div class="qcard cvcard"><p class="ask">'+r[3]+' · '+(i+1)+'번째 문장</p><div class="cvq">'+r[2]+'</div><p class="ask">일본어로 뭐라고 할까요? 소리 내어 말해 보고 확인해요.</p>'+
+    '<div id="cva"><button class="next" id="cvshow">정답 보기</button></div></div>';
+  $('cvx').onclick=closeConv;
+  $('cvshow').onclick=()=>{$('cva').innerHTML='<button class="cvans" id="cvsay">'+cvRuby(r[0],r[1])+' <span class="spk">🔈</span></button><div class="btns"><button class="next alt" id="cvagain">다시 볼래요</button><button class="next" id="cvok">외웠어요 ✓</button></div>';
+    const sb=$('cvsay');sb.onclick=()=>speakTTS(r[0],sb);speakTTS(r[0],sb);
+    /* 다시 볼래요: 다섯 문장 뒤에 다시 나와요 */
+    $('cvagain').onclick=()=>{CVQ.q.shift();CVQ.q.splice(Math.min(5,CVQ.q.length),0,i);convCard(false)};
+    $('cvok').onclick=()=>{S.conv[i]=1;save();convCard(false)}}
+}
+function convQuiz(){
+  const n=S.cvn,pool=CONV.slice(0,n),idx=shuffle([...Array(n).keys()]).slice(0,10);let qi=0,ok=0;
+  const show=()=>{if(qi>=idx.length){$('cbox').innerHTML=cvHead('문장 퀴즈')+'<div class="qcard done"><h2>10문제 중 '+ok+'개 맞혔어요'+(ok>=8?'! 🎉':'')+'</h2><p>맞힌 문장은 ‘외움’으로 표시했어요.</p><div class="btns"><button class="next alt" id="cvbk">돌아가기</button><button class="next" id="cvre">다시 풀기</button></div></div>';$('cvx').onclick=closeConv;$('cvbk').onclick=convHome;$('cvre').onclick=convQuiz;return}
+    const i=idx[qi],r=CONV[i],near=pool.filter((x,j)=>j!==i&&x[3]===r[3]),far=pool.filter((x,j)=>j!==i);
+    const opts=shuffle([r,...shuffle(near.length>=3?near:far).slice(0,3)]);
+    $('cbox').innerHTML=cvHead('문장 퀴즈 '+(qi+1)+' / 10')+'<div class="qcard"><p class="ask">이 말을 일본어로 하면?</p><div class="cvq">'+r[2]+'</div><div class="opts cvopts">'+opts.map((o,j)=>'<button data-j="'+j+'"><span class="kn">'+(j+1)+'</span><span class="jp">'+o[0]+'</span></button>').join('')+'</div><div id="cvfb"></div></div>';
+    $('cvx').onclick=closeConv;
+    $('cbox').querySelectorAll('.cvopts button').forEach(b=>b.onclick=()=>{if($('cvfb').innerHTML)return;const good=opts[+b.dataset.j]===r;
+      $('cbox').querySelectorAll('.cvopts button').forEach(x=>{if(opts[+x.dataset.j]===r)x.classList.add('right')});if(!good)b.classList.add('wrong');sfx(good);
+      if(good){ok++;S.conv[i]=1;S.ok=(S.ok||0)+1;save()}
+      $('cvfb').innerHTML='<div class="fb">'+(good?'<b style="color:var(--ok)">정답!</b>':'<b>아쉬워요.</b>')+'<br><button class="cvans sm" id="cvsay">'+cvRuby(r[0],r[1])+' <span class="spk">🔈</span></button></div><button class="next" id="cvn">다음</button>';
+      const sb=$('cvsay');sb.onclick=()=>speakTTS(r[0],sb);$('cvn').onclick=()=>{qi++;show()}})};
+  show();
+}
+/* ---------- 점수·랭킹: 많이 맞히고, 오래, 많이 공부할수록 점수가 올라가요 ---------- */
+function myScore(){const pass=Object.keys(S.passed).filter(k=>/^(n5|n4|n3|n2|n1)-\d+$/.test(k)).length,seen=Object.keys(S.seen).length,conv=Object.values(S.conv||{}).filter(Boolean).length,ok=S.ok||0,min=Math.floor((S.tm||0)/60);
+  const rows=[['🎯 맞힌 문제',ok,10],['⏱ 공부 시간(분)',min,2],['📚 공부한 한자',seen,5],['✅ 통과한 파트',pass,50],['💬 외운 회화 문장',conv,5]];
+  return{rows,total:rows.reduce((s,[,v,w])=>s+v*w,0)}}
+function openRank(){
+  const sc=myScore();$('cov').hidden=false;document.body.style.overflow='hidden';
+  $('cbox').innerHTML='<div class="qhead"><b>🏆 랭킹</b><div class="meter"></div><button id="cvx">닫기</button></div><div class="qcard done"><div class="rkme"><div class="gi">'+mochiSVG(growSt(growN()))+'</div><div><b>'+mname()+'</b><span>내 점수</span><strong>'+sc.total.toLocaleString()+'점</strong></div></div>'+
+    '<table class="rkt">'+sc.rows.map(([l,v,w])=>'<tr><td>'+l+'</td><td>'+v.toLocaleString()+'</td><td>× '+w+'</td><td><b>'+(v*w).toLocaleString()+'</b></td></tr>').join('')+'</table>'+
+    '<p class="tip">많이 맞힐수록, 오래 공부할수록, 많이 공부할수록 점수가 올라가요.</p>'+
+    '<div class="rkbox"><b>친구들과 함께 보는 랭킹</b><p>모두의 점수를 모아 순위를 보여 주는 공용 랭킹은 곧 열려요. 지금까지 쌓은 점수는 그대로 반영돼요.</p></div>'+
+    '<label class="rknick">랭킹에 쓸 이름 <input id="rknick" maxlength="12" value="'+(S.nick||'').replace(/"/g,'&quot;')+'" placeholder="모찌"></label></div>';
+  $('cvx').onclick=closeConv;$('rknick').onchange=e=>{S.nick=e.target.value.trim().slice(0,12);save();drawMochi()};
+}
+$('quizBtn').onclick=chooseQuiz;$('convBtn').onclick=openConv;$('rankBtn').onclick=openRank;
 $('aClose').onclick=closeAnim;
 
 /* ---------- level tips: hover (or long-press) a tab, then tap the ! ---------- */
