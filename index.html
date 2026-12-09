@@ -311,18 +311,43 @@ header .tabs{background:var(--soft);border-radius:8px}header .tabs button{border
 .sim .ks button.me{border-color:var(--ink);font-weight:700;cursor:default}
 .sim .ks .jp{font-size:24px;line-height:1.2}
 .sim p{margin:0;font-size:14px;line-height:1.6}
-.cvtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0}
-.cvtabs button{border:2px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 4px;font-weight:700;line-height:1.3}
+.cvtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0 8px}
+.cvtabs button{border:2px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 4px;font-weight:800;line-height:1.3;font-size:16px}
 .cvtabs button small{display:block;font-weight:500;color:var(--mute);font-size:12px}
-.cvtabs button.on{border-color:var(--ind);background:color-mix(in srgb,var(--ind) 10%,var(--paper))}
-.cvlist{text-align:left;margin-top:6px}.cvlist h4{margin:14px 0 4px;font-size:13px;color:var(--red)}
-.cvrow{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:8px 4px}
-.cvrow.ok .cvko{color:var(--ok)}.cvrow .cvjp{display:block;margin-top:4px}.cvrow .cvjp[hidden]{display:none}
-.cvj{font-size:18px;display:block;line-height:1.5}.cvk{display:block;font-size:13px;color:var(--ind)}
-.cvq{font-size:clamp(22px,6vw,30px);font-weight:900;margin:14px 0 10px;line-height:1.35}
-.cvans{display:block;width:100%;border:2px solid var(--ind);background:color-mix(in srgb,var(--ind) 8%,var(--paper));border-radius:12px;padding:12px;margin:10px 0 4px;text-align:center}
-.cvans .cvj{font-size:clamp(20px,5.6vw,26px)}.cvans.sm .cvj{font-size:18px}.cvans .spk{font-size:14px;opacity:.6}
-.cvopts{grid-template-columns:1fr}.cvopts button{font-size:17px;text-align:left;padding:10px 12px 10px 26px}
+.cvtabs button.on.bN3{border-color:#2e9e6b;background:color-mix(in srgb,#2e9e6b 10%,var(--paper))}.cvtabs button.on.bN2{border-color:#2f8fd6;background:color-mix(in srgb,#2f8fd6 10%,var(--paper))}.cvtabs button.on.bN1{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--paper))}
+.cvsits{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0 10px}
+.cvsits button{border:1.5px solid var(--line);background:var(--paper);border-radius:99px;padding:5px 11px;font-size:14px}
+.cvsits button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.cvu{border-bottom:2px solid var(--red)}
+.cvlist{text-align:left;margin-top:6px}
+.cvrow{border-bottom:1px solid var(--line);padding:2px 0}
+.cvrow .cvko{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 4px;font-size:16px;font-weight:600}
+.cvrow .cvko small{display:block;font-size:12px;color:var(--mute);font-weight:500}
+.cvrow.ok .cvko{color:var(--ok)}.cvrow .cvjp{padding:0 4px 10px}.cvrow .cvjp[hidden]{display:none}
+.cvsb{display:flex;gap:8px;align-items:flex-start;border-left:4px solid #2e9e6b;padding:2px 0 2px 10px;margin:4px 0}
+.cvsb.bN2{border-color:#2f8fd6}.cvsb.bN1{border-color:var(--red)}
+.cvs{font-size:20px;line-height:2.15;text-align:left}.cvs rt{font-size:10px;color:var(--mute);font-family:sans-serif}
+.cvw{border-bottom:2.5px solid currentColor;cursor:pointer;border-radius:2px}
+.bN3 .cvw{color:#2e9e6b}.bN2 .cvw{color:#2f8fd6}.bN1 .cvw{color:var(--red)}
+.cvsay{border:0;background:color-mix(in srgb,var(--ind) 8%,var(--paper));border-radius:99px;min-width:36px;height:36px;font-size:16px;flex:none;margin-top:6px}
+.cvsay.on{background:var(--hl)}
+.cvn{font-size:13px;color:var(--mute);margin:2px 0 4px;line-height:1.5;text-align:left}
+.cvb{display:inline-block;font-size:11px;font-weight:800;color:#fff;border-radius:6px;padding:1px 6px;vertical-align:middle;background:#2e9e6b}.cvb.bN2{background:#2f8fd6}.cvb.bN1{background:var(--red)}
+.cvcmp{margin-top:4px;text-align:left}.cvcmp summary{font-size:13px;color:var(--ind);cursor:pointer;padding:4px 0}
+.cvcr{display:flex;gap:8px;align-items:flex-start;padding:4px 0;border-top:1px dashed var(--line)}.cvcr .cvb{margin-top:10px}.cvcr>div{flex:1;min-width:0}
+.cvcr .cvs{font-size:17px;line-height:2}.cvcr small{display:block;font-size:12px;color:var(--mute)}
+.cvq{font-size:clamp(20px,5.4vw,26px);font-weight:900;margin:12px 0 10px;line-height:1.4}
+.cvans{border:2px solid var(--line);border-radius:12px;padding:8px 10px;margin:10px 0 4px;text-align:left}.cvans.sm .cvs{font-size:18px}
+.cvopts{grid-template-columns:1fr}.cvopts button{font-size:16px;text-align:left;padding:10px 12px 10px 26px;line-height:1.5}
+.cvsh{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--paper);border-radius:18px 18px 0 0;box-shadow:0 -6px 30px #0003;padding:16px 18px 24px;max-width:560px;margin:0 auto;transform:translateY(110%);transition:transform .22s;text-align:left}
+.cvsh.open{transform:none}.cvsh h4{margin:0;font-size:16px}.cvshp{margin:2px 0 8px;font-size:12px;color:var(--mute)}
+.cvshx{position:absolute;right:10px;top:8px;border:0;background:none;font-size:20px;min-width:40px;min-height:40px}
+.cvalt{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-bottom:1px solid var(--line);border-radius:8px}.cvalt .cvb{margin-top:5px}
+.cvalt b{font-size:19px}.cvalt small{color:var(--mute)}.cvalt p{margin:2px 0 0;font-size:13px;color:var(--mute)}
+.cvalt.cur{background:color-mix(in srgb,var(--hl) 35%,var(--paper))}
+@media (prefers-reduced-motion:reduce){.cvsh{transition:none}}
+.cvfbx{margin-top:10px;text-align:left}
+.cvfbx>b{display:block;margin-bottom:4px}.cvfbb{border-top:1px dashed var(--line);padding-top:6px;margin-top:6px}
 .rkme{display:flex;align-items:center;gap:14px;justify-content:center;margin-bottom:10px}.rkme .gi{width:80px;height:80px;background:#d6ecff;border-radius:16px;overflow:hidden}.rkme .gi svg{width:100%;height:100%}
 .rkme b{display:block;font-size:18px;text-align:left}.rkme span{display:block;font-size:13px;color:var(--mute);text-align:left}.rkme strong{display:block;font-size:30px;color:var(--red);text-align:left}
 .rkt{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}.rkt td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}.rkt td:first-child{text-align:left}.rkt td:nth-child(3){color:var(--mute)}
@@ -13713,59 +13738,78 @@ function importRec(txt){
     save();render();openBackup();bmsg('불러왔어요! 지금 기록: '+bstat(S))}
 }
 $('gBak').onclick=()=>{closeGuide();openBackup()};
-/* ---------- 일본어 회화: 일상에서 가장 많이 쓰는 문장 100 → 500 → 1000 (사용자 요청 2026-12-09) ---------- */
-let CONV=null;const CVN=[100,500,1000];
-function convLoad(){return CONV?Promise.resolve(CONV):fetch('data/conv.json').then(r=>r.json()).then(d=>CONV=d)}
-if(!S.conv)S.conv={};if(!S.cvn)S.cvn=100;
-const cvKnown=n=>{let k=0;for(let i=0;i<n;i++)if(S.conv[i])k++;return k};
-const cvRuby=(jp,kana)=>'<span class="jp cvj">'+jp+'</span>'+(kana&&kana!==jp?'<span class="cvk">'+kana+'</span>':'');
-function openConv(){$('cov').hidden=false;document.body.style.overflow='hidden';$('cbox').innerHTML='<p class="loading">문장을 불러오는 중…</p>';convLoad().then(convHome).catch(()=>{$('cbox').innerHTML='<p class="loading">문장을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p>'})}
-function closeConv(){$('cov').hidden=true;document.body.style.overflow='';if('speechSynthesis' in window)speechSynthesis.cancel()}
-function cvHead(t){return '<div class="qhead"><b>'+t+'</b><div class="meter"><i style="width:'+(cvKnown(S.cvn)/S.cvn*100)+'%"></i></div><span>'+cvKnown(S.cvn)+' / '+S.cvn+'</span><button id="cvx">닫기</button></div>'}
+/* ---------- 일본어 회화: 레벨별(N3·N2·N1)·상황별 회화 (사용자 요청 2026-12-09) ----------
+   data/conv-levels.json: S=[{id,sit,who,lv:[{l,ko,n,p:[문자열|[글자,읽기,대체어키,루비html]]}]}], ALT={키:{t,w:[[말,읽기,레벨,설명]]}}
+   기록: S.cvl['id-N3']=1 (옛 1000문장 기록 S.conv는 점수용으로 그대로 둠) */
+let CONV=null;const CVLV='40577f0e';const CVL=['N3','N2','N1'],CVSIT={'회사':'🏢','전화·메일':'📞','식당':'🍜','쇼핑':'🛍️','병원':'🏥','여행':'✈️','부탁·사과':'🙏','연인':'💕','친구':'🍻','해적 모험':'🏴‍☠️'};
+function convLoad(){return CONV?Promise.resolve(CONV):fetch('data/conv-levels.json?v='+CVLV).then(r=>r.json()).then(d=>{CONV=d;CONV.sits=[...new Set(d.S.map(f=>f.sit))];return d})}
+if(!S.conv)S.conv={};if(!S.cvl)S.cvl={};if(!S.cvlv)S.cvlv='N3';
+const cvKey=(f,l)=>f.id+'-'+l,cvLv=(f,l)=>f.lv.find(x=>x.l===l);
+const cvKnown=l=>CONV.S.filter(f=>S.cvl[cvKey(f,l)]).length;
+const cvJp=x=>x.p.map(c=>typeof c==='string'?c:c[3]).join('');
+const cvPlain=x=>x.p.map(c=>typeof c==='string'?c:c[0]).join('');
+function cvSent(x){return '<span class="jp cvs">'+x.p.map(c=>{if(typeof c==='string')return c;return c[2]?'<span class="cvw" data-a="'+c[2]+'" data-w="'+c[0]+'|'+c[1]+'">'+c[3]+'</span>':c[3]}).join('')+'</span>'}
+function cvSay(f,l,el){playFile(VOXBASE+'cvl-'+vg()+'/'+f.id+'-'+l+'.mp3?h='+(cvLv(f,l).h||''),el,()=>speakTTS(cvPlain(cvLv(f,l)),el))}
+function openConv(){$('cov').hidden=false;document.body.style.overflow='hidden';$('cbox').innerHTML='<p class="loading">문장을 불러오는 중…</p>';convLoad().then(()=>{if(!CONV.sits.includes(S.cvsit))S.cvsit=CONV.sits[0];convHome()}).catch(()=>{$('cbox').innerHTML='<p class="loading">문장을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p><div class="btns"><button class="next alt" id="cvx">닫기</button></div>';$('cvx').onclick=closeConv})}
+function closeConv(){$('cov').hidden=true;document.body.style.overflow='';stopAud();if('speechSynthesis' in window)speechSynthesis.cancel();cvSheet()}
+function cvHead(t){const l=S.cvlv,k=cvKnown(l),n=CONV.S.length;return '<div class="qhead"><b>'+t+'</b><div class="meter"><i style="width:'+(k/n*100)+'%"></i></div><span>'+l+' '+k+' / '+n+'</span><button id="cvx">닫기</button></div>'}
+/* 밑줄 단어를 누르면 쉬운 말 ↔ 어려운 말 */
+function cvSheet(a,w){let sh=$('cvsh');if(!a){if(sh)sh.classList.remove('open');return}
+  if(!sh){sh=document.createElement('div');sh.id='cvsh';sh.className='cvsh';$('cov').appendChild(sh)}
+  const g=CONV.ALT[a];sh.innerHTML='<button class="cvshx" aria-label="닫기">✕</button><h4>'+g.t+'</h4><p class="cvshp">아래로 갈수록 어려운 말 · 정중한 말이에요</p>'+g.w.map(x=>'<div class="cvalt'+(x[0]+'|'+x[1]===w?' cur':'')+'"><span class="cvb b'+x[2]+'">'+x[2]+'</span><div><b class="jp">'+x[0]+'</b>'+(x[1]?' <small>'+x[1]+'</small>':'')+'<p>'+x[3]+'</p></div></div>').join('');
+  requestAnimationFrame(()=>sh.classList.add('open'));sh.querySelector('.cvshx').onclick=()=>cvSheet()}
+function cvBind(root){root.querySelectorAll('.cvw').forEach(b=>b.onclick=e=>{e.stopPropagation();cvSheet(b.dataset.a,b.dataset.w)})}
+function cvBlock(f,l,cmp){const x=cvLv(f,l);return '<div class="cvsb b'+l+'"><button class="cvsay" data-id="'+f.id+'" data-l="'+l+'" aria-label="듣기">🔈</button>'+cvSent(x)+'</div><p class="cvn">💡 '+x.n+'</p>'+
+  (cmp?'<details class="cvcmp"><summary>N3 · N2 · N1 비교</summary>'+f.lv.map(y=>'<div class="cvcr"><span class="cvb b'+y.l+'">'+y.l+'</span><div>'+cvSent(y)+'<small>'+y.ko+'</small></div><button class="cvsay" data-id="'+f.id+'" data-l="'+y.l+'" aria-label="듣기">🔈</button></div>').join('')+'</details>':'')}
+function cvBindSay(root){root.querySelectorAll('.cvsay').forEach(b=>b.onclick=e=>{e.stopPropagation();cvSay(CONV.S.find(f=>f.id==b.dataset.id),b.dataset.l,b)});cvBind(root)}
 function convHome(){
-  const n=S.cvn,k=cvKnown(n),cats=[];let last=null;CONV.slice(0,n).forEach((r,i)=>{if(r[3]!==last){cats.push([r[3],i]);last=r[3]}});
-  $('cbox').innerHTML=cvHead('일본어 회화')+'<div class="qcard done"><h2>매일 쓰는 일본어 문장</h2><p>일본에서 일상생활에 가장 많이 쓰는 문장부터 외워요.<br>한국어를 보고 일본어로 떠올린 다음 정답을 확인해요.</p>'+
-    '<div class="cvtabs">'+CVN.map(x=>'<button data-n="'+x+'" class="'+(x===n?'on':'')+'">'+(x===100?'기초':x===500?'필수':'전체')+' '+x+'<small>'+cvKnown(x)+'개 외움</small></button>').join('')+'</div>'+
-    '<div class="pick"><button class="next" id="cvcard">📖 카드로 외우기 ('+(n-k)+'개 남음)</button><button class="next alt" id="cvquiz">✍️ 문장 퀴즈 10문제</button></div>'+
-    '<p class="plab">상황별 문장 · 누르면 일본어가 보여요</p><div class="cvlist">'+
-    cats.map(([c,s],ci)=>{const e=ci+1<cats.length?cats[ci+1][1]:n;let h='<h4>'+c+'</h4>';for(let i=s;i<e;i++){const r=CONV[i];h+='<button class="cvrow'+(S.conv[i]?' ok':'')+'" data-i="'+i+'"><span class="cvko">'+(S.conv[i]?'✓ ':'')+r[2]+'</span><span class="cvjp" hidden>'+cvRuby(r[0],r[1])+'</span></button>'}return h}).join('')+'</div></div>';
+  const l=S.cvlv,sit=S.cvsit,fs=CONV.S.filter(f=>f.sit===sit);
+  $('cbox').innerHTML=cvHead('레벨별 회화')+'<div class="qcard done cvhome"><h2>같은 말, 레벨별로 다르게</h2><p>N3 → N2 → N1로 올라갈수록 끝맺음(존경어)과 단어가 바뀌어요.<br><b class="cvu">밑줄 친 말</b>을 누르면 쉬운 말 ↔ 어려운 말을 비교해요.</p>'+
+    '<div class="cvtabs">'+CVL.map(x=>'<button data-l="'+x+'" class="b'+x+(x===l?' on':'')+'">'+x+'<small>'+cvKnown(x)+' / '+CONV.S.length+' 외움</small></button>').join('')+'</div>'+
+    '<div class="cvsits">'+CONV.sits.map(s=>'<button data-s="'+s+'" class="'+(s===sit?'on':'')+'">'+(CVSIT[s]||'')+' '+s+'</button>').join('')+'</div>'+
+    '<div class="pick"><button class="next" id="cvcard">📖 카드로 외우기</button><button class="next alt" id="cvquiz">✍️ 문장 퀴즈 10문제</button></div>'+
+    '<p class="plab">'+sit+' · '+l+' · 누르면 일본어가 보여요</p><div class="cvlist">'+
+    fs.map(f=>{const x=cvLv(f,l),k=cvKey(f,l);return '<div class="cvrow'+(S.cvl[k]?' ok':'')+'" data-id="'+f.id+'"><button class="cvko"><small>'+f.who+'</small>'+(S.cvl[k]?'✓ ':'')+x.ko+'</button><div class="cvjp" hidden>'+cvBlock(f,l,true)+'</div></div>'}).join('')+'</div></div>';
   $('cvx').onclick=closeConv;
-  $('cbox').querySelectorAll('.cvtabs button').forEach(b=>b.onclick=()=>{S.cvn=+b.dataset.n;save();convHome()});
+  $('cbox').querySelectorAll('.cvtabs button').forEach(b=>b.onclick=()=>{S.cvlv=b.dataset.l;save();convHome()});
+  $('cbox').querySelectorAll('.cvsits button').forEach(b=>b.onclick=()=>{S.cvsit=b.dataset.s;save();convHome()});
   $('cvcard').onclick=()=>convCard();$('cvquiz').onclick=convQuiz;
-  $('cbox').querySelectorAll('.cvrow').forEach(b=>b.onclick=()=>{const j=b.querySelector('.cvjp');j.hidden=!j.hidden;if(!j.hidden)speakTTS(CONV[+b.dataset.i][0],b)});
+  $('cbox').querySelectorAll('.cvrow').forEach(r=>{const j=r.querySelector('.cvjp'),f=CONV.S.find(x=>x.id==r.dataset.id);r.querySelector('.cvko').onclick=()=>{j.hidden=!j.hidden;if(!j.hidden)cvSay(f,l,j.querySelector('.cvsay'))}});
+  cvBindSay($('cbox'));
 }
 let CVQ=null;
 function convCard(fresh){
-  const n=S.cvn;if(fresh!==false||!CVQ||CVQ.n!==n){const t=[];for(let i=0;i<n;i++)if(!S.conv[i])t.push(i);CVQ={n,q:t}}
-  CVQ.q=CVQ.q.filter(i=>!S.conv[i]);
-  if(!CVQ.q.length){$('cbox').innerHTML=cvHead('카드로 외우기')+'<div class="qcard done"><h2>'+n+'문장을 모두 외웠어요! 🎉</h2><p>'+(n<1000?'다음 단계로 넘어가 볼까요?':'1000문장 완주! 정말 대단해요.')+'</p><div class="btns"><button class="next alt" id="cvbk">돌아가기</button>'+(n<1000?'<button class="next" id="cvnx">'+(n===100?'필수 500':'전체 1000')+' 시작</button>':'<button class="next" id="cvre">처음부터 복습</button>')+'</div></div>';
-    $('cvx').onclick=closeConv;$('cvbk').onclick=convHome;if($('cvnx'))$('cvnx').onclick=()=>{S.cvn=n===100?500:1000;save();convCard()};if($('cvre'))$('cvre').onclick=()=>{S.conv={};save();convCard()};return}
-  const i=CVQ.q[0],r=CONV[i];
-  $('cbox').innerHTML=cvHead('카드로 외우기')+'<div class="qcard cvcard"><p class="ask">'+r[3]+' · '+(i+1)+'번째 문장</p><div class="cvq">'+r[2]+'</div><p class="ask">일본어로 뭐라고 할까요? 소리 내어 말해 보고 확인해요.</p>'+
+  const l=S.cvlv,sit=S.cvsit;
+  if(fresh!==false||!CVQ||CVQ.l!==l||CVQ.sit!==sit)CVQ={l,sit,q:CONV.S.filter(f=>f.sit===sit&&!S.cvl[cvKey(f,l)])};
+  CVQ.q=CVQ.q.filter(f=>!S.cvl[cvKey(f,l)]);
+  if(!CVQ.q.length){const nx=CONV.sits[(CONV.sits.indexOf(sit)+1)%CONV.sits.length];
+    $('cbox').innerHTML=cvHead('카드로 외우기')+'<div class="qcard done"><h2>'+sit+' '+l+' 문장을 모두 외웠어요! 🎉</h2><p>다른 상황이나 다음 레벨도 해 볼까요?</p><div class="btns"><button class="next alt" id="cvbk">돌아가기</button><button class="next" id="cvnx">'+(CVSIT[nx]||'')+' '+nx+' 하기</button></div></div>';
+    $('cvx').onclick=closeConv;$('cvbk').onclick=convHome;$('cvnx').onclick=()=>{S.cvsit=nx;save();convCard()};return}
+  const f=CVQ.q[0],x=cvLv(f,l);
+  $('cbox').innerHTML=cvHead('카드로 외우기')+'<div class="qcard cvcard"><p class="ask"><span class="cvb b'+l+'">'+l+'</span> '+sit+' · '+f.who+'</p><div class="cvq">'+x.ko+'</div><p class="ask">일본어로 뭐라고 할까요? 소리 내어 말해 보고 확인해요.</p>'+
     '<div id="cva"><button class="next" id="cvshow">정답 보기</button></div></div>';
   $('cvx').onclick=closeConv;
-  $('cvshow').onclick=()=>{$('cva').innerHTML='<button class="cvans" id="cvsay">'+cvRuby(r[0],r[1])+' <span class="spk">🔈</span></button><div class="btns"><button class="next alt" id="cvagain">다시 볼래요</button><button class="next" id="cvok">외웠어요 ✓</button></div>';
-    const sb=$('cvsay');sb.onclick=()=>speakTTS(r[0],sb);speakTTS(r[0],sb);
-    /* 다시 볼래요: 다섯 문장 뒤에 다시 나와요 */
-    $('cvagain').onclick=()=>{CVQ.q.shift();CVQ.q.splice(Math.min(5,CVQ.q.length),0,i);convCard(false)};
-    $('cvok').onclick=()=>{S.conv[i]=1;save();convCard(false)}}
+  $('cvshow').onclick=()=>{$('cva').innerHTML='<div class="cvans">'+cvBlock(f,l,true)+'</div><div class="btns"><button class="next alt" id="cvagain">다시 볼래요</button><button class="next" id="cvok">외웠어요 ✓</button></div>';
+    cvBindSay($('cva'));cvSay(f,l,$('cva').querySelector('.cvsay'));
+    $('cvagain').onclick=()=>{CVQ.q.shift();CVQ.q.splice(Math.min(3,CVQ.q.length),0,f);convCard(false)};
+    $('cvok').onclick=()=>{S.cvl[cvKey(f,l)]=1;save();convCard(false)}}
 }
+/* 퀴즈: 한국어를 보고 이 레벨에 맞는 일본어 고르기. 보기에 같은 문장의 다른 레벨이 섞여 있어요 */
 function convQuiz(){
-  const n=S.cvn,pool=CONV.slice(0,n),idx=shuffle([...Array(n).keys()]).slice(0,10);let qi=0,ok=0;
-  const show=()=>{if(qi>=idx.length){$('cbox').innerHTML=cvHead('문장 퀴즈')+'<div class="qcard done"><h2>10문제 중 '+ok+'개 맞혔어요'+(ok>=8?'! 🎉':'')+'</h2><p>맞힌 문장은 ‘외움’으로 표시했어요.</p><div class="btns"><button class="next alt" id="cvbk">돌아가기</button><button class="next" id="cvre">다시 풀기</button></div></div>';$('cvx').onclick=closeConv;$('cvbk').onclick=convHome;$('cvre').onclick=convQuiz;return}
-    const i=idx[qi],r=CONV[i],near=pool.filter((x,j)=>j!==i&&x[3]===r[3]),far=pool.filter((x,j)=>j!==i);
-    const opts=shuffle([r,...shuffle(near.length>=3?near:far).slice(0,3)]);
-    $('cbox').innerHTML=cvHead('문장 퀴즈 '+(qi+1)+' / 10')+'<div class="qcard"><p class="ask">이 말을 일본어로 하면?</p><div class="cvq">'+r[2]+'</div><div class="opts cvopts">'+opts.map((o,j)=>'<button data-j="'+j+'"><span class="kn">'+(j+1)+'</span><span class="jp">'+o[0]+'</span></button>').join('')+'</div><div id="cvfb"></div></div>';
+  const l=S.cvlv,sit=S.cvsit,pool=CONV.S.filter(f=>f.sit===sit),idx=shuffle([...pool]).slice(0,10);let qi=0,ok=0;
+  const show=()=>{if(qi>=idx.length){$('cbox').innerHTML=cvHead('문장 퀴즈')+'<div class="qcard done"><h2>'+idx.length+'문제 중 '+ok+'개 맞혔어요'+(ok>=idx.length*.8?'! 🎉':'')+'</h2><p>맞힌 문장은 ‘외움’으로 표시했어요.</p><div class="btns"><button class="next alt" id="cvbk">돌아가기</button><button class="next" id="cvre">다시 풀기</button></div></div>';$('cvx').onclick=closeConv;$('cvbk').onclick=convHome;$('cvre').onclick=convQuiz;return}
+    const f=idx[qi],x=cvLv(f,l),others=f.lv.filter(y=>y.l!==l).map(y=>({f,y})),far=shuffle(CONV.S.filter(g=>g!==f&&g.sit===sit)).slice(0,1).map(g=>({f:g,y:cvLv(g,l)}));
+    const opts=shuffle([{f,y:x},...others,...far]);
+    $('cbox').innerHTML=cvHead('문장 퀴즈 '+(qi+1)+' / '+idx.length)+'<div class="qcard"><p class="ask"><span class="cvb b'+l+'">'+l+'</span> '+f.who+' · 이 레벨에 맞는 말은?</p><div class="cvq">'+x.ko+'</div><div class="opts cvopts">'+opts.map((o,j)=>'<button data-j="'+j+'"><span class="kn">'+(j+1)+'</span><span class="jp">'+cvPlain(o.y)+'</span></button>').join('')+'</div><div id="cvfb"></div></div>';
     $('cvx').onclick=closeConv;
-    $('cbox').querySelectorAll('.cvopts button').forEach(b=>b.onclick=()=>{if($('cvfb').innerHTML)return;const good=opts[+b.dataset.j]===r;
-      $('cbox').querySelectorAll('.cvopts button').forEach(x=>{if(opts[+x.dataset.j]===r)x.classList.add('right')});if(!good)b.classList.add('wrong');sfx(good);
-      if(good){ok++;S.conv[i]=1;S.ok=(S.ok||0)+1;save()}
-      $('cvfb').innerHTML='<div class="fb">'+(good?'<b style="color:var(--ok)">정답!</b>':'<b>아쉬워요.</b>')+'<br><button class="cvans sm" id="cvsay">'+cvRuby(r[0],r[1])+' <span class="spk">🔈</span></button></div><button class="next" id="cvn">다음</button>';
-      const sb=$('cvsay');sb.onclick=()=>speakTTS(r[0],sb);$('cvn').onclick=()=>{qi++;show()}})};
+    $('cbox').querySelectorAll('.cvopts button').forEach(b=>b.onclick=()=>{if($('cvfb').innerHTML)return;const o=opts[+b.dataset.j],good=o.y===x;
+      $('cbox').querySelectorAll('.cvopts button').forEach(z=>{const p=opts[+z.dataset.j];if(p.y===x)z.classList.add('right');if(p.f===f)z.insertAdjacentHTML('beforeend',' <span class="cvb b'+p.y.l+'">'+p.y.l+'</span>')});if(!good)b.classList.add('wrong');sfx(good);
+      if(good){ok++;S.cvl[cvKey(f,l)]=1;S.ok=(S.ok||0)+1;save()}
+      $('cvfb').innerHTML='<div class="cvfbx">'+(good?'<b style="color:var(--ok)">정답!</b>':'<b>아쉬워요.</b>'+(o.f===f?' 그건 '+o.y.l+' 말투예요.':''))+'<div class="cvfbb">'+cvBlock(f,l,false)+'</div></div><button class="next" id="cvn">다음</button>';
+      cvBindSay($('cvfb'));cvSay(f,l,$('cvfb').querySelector('.cvsay'));$('cvn').onclick=()=>{qi++;show()}})};
   show();
 }
-/* ---------- 점수·랭킹: 많이 맞히고, 오래, 많이 공부할수록 점수가 올라가요 ---------- */
-function myScore(){const pass=Object.keys(S.passed).filter(k=>/^(n5|n4|n3|n2|n1)-\d+$/.test(k)).length,seen=Object.keys(S.seen).length,conv=Object.values(S.conv||{}).filter(Boolean).length,ok=S.ok||0,min=Math.floor((S.tm||0)/60);
+function myScore(){const pass=Object.keys(S.passed).filter(k=>/^(n5|n4|n3|n2|n1)-\d+$/.test(k)).length,seen=Object.keys(S.seen).length,conv=Object.values(S.conv||{}).filter(Boolean).length+Object.values(S.cvl||{}).filter(Boolean).length,ok=S.ok||0,min=Math.floor((S.tm||0)/60);
   const rows=[['🎯 맞힌 문제',ok,10],['⏱ 공부 시간(분)',min,2],['📚 공부한 한자',seen,5],['✅ 통과한 파트',pass,50],['💬 외운 회화 문장',conv,5]];
   return{rows,total:rows.reduce((s,[,v,w])=>s+v*w,0)}}
 function openRank(){
