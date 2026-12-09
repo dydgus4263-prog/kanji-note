@@ -328,6 +328,7 @@ header .tabs{background:var(--soft);border-radius:8px}header .tabs button{border
 .rkt{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}.rkt td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}.rkt td:first-child{text-align:left}.rkt td:nth-child(3){color:var(--mute)}
 .rkbox{background:var(--soft);border-radius:12px;padding:12px;margin:12px 0;text-align:left;font-size:14px}.rkbox p{margin:4px 0 0}
 .rknick{display:flex;align-items:center;gap:8px;justify-content:center;font-size:14px}.rknick input{border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit;width:140px;background:var(--paper);color:var(--ink)}
+.btfb{position:absolute;inset:0;z-index:7;overflow:auto;overscroll-behavior:contain;background:var(--paper);color:var(--ink);padding:12px 14px 0;opacity:0;animation:btfbin .3s ease-out .9s forwards}.btfb .fb{margin:0;padding:0;background:none}.btfb .next{position:sticky;bottom:0;width:100%;margin:10px 0 12px;box-shadow:0 -10px 12px var(--paper)}@keyframes btfbin{to{opacity:1}}@media (prefers-reduced-motion:reduce){.btfb{opacity:1;animation:none}}
 </style>
 
 <header>
@@ -13348,6 +13349,8 @@ function answer(b,q,item){
     (w?'<br><span class="jp" style="font-size:22px">'+w.w+'</span> <span class="jp">'+w.y+'</span> · '+w.m+' <button class="say" id="qsay" aria-label="읽기 듣기">🔈</button><span class="brk">'+w.ks.map(k=>'<span class="jp">'+k+'</span> '+X[k].c.hun).join(' + ')+'</span>'
       :'<br><span class="jp" style="font-size:22px">'+c.k+'</span> '+c.hun+' · '+c.story+qfbRd(c,q)+qfbOth(q))+'</div><button class="next" id="qn">'+(Q.dead?'결과 보기':'다음')+'</button>';
   if(w)$('qsay').onclick=e=>speakTTS(w.y,e.currentTarget);
+  /* 전투 시험: 풀이를 아래에 붙이면 화면이 밀려 내려가니, 싸우는 무대 위를 덮어서 보여 줘요 */
+  if(Q.battle&&$('bt')){const fx=$('fbx'),ov=document.createElement('div');ov.className='btfb';while(fx.firstChild)ov.appendChild(fx.firstChild);$('bt').appendChild(ov)}
   const qn=$('qn');let gone=false;const nx=()=>{if(gone)return;gone=true;showQ()};qn.onclick=nx;qn.focus();
 }
 /* ---------- wrong-kanji notebook, word quiz, backup ---------- */
