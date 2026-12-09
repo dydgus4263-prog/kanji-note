@@ -83,7 +83,7 @@ button.plink{background:var(--paper);color:inherit;cursor:pointer;font:inherit;f
 .exs{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:8px 12px;border:1px solid var(--line);border-radius:12px}
 .exs .lab{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--mute);margin-top:9px}
 .exj{margin:0;font-size:18px;line-height:1.9;cursor:pointer;border-radius:8px}
-.exj:hover{background:var(--soft)}
+.exs.two .exj{font-size:16px;line-height:1.75}.exs.two .exk{font-size:13px;margin-bottom:2px}.exj:hover{background:var(--soft)}
 .exj .spk{font-size:14px;margin-left:6px;opacity:.6}
 .exj.on .spk{opacity:1}
 .exj.on{background:color-mix(in srgb,var(--hl) 30%,var(--paper))}
@@ -513,8 +513,8 @@ function playFile(url,el,fail){stopAud();if('speechSynthesis' in window)speechSy
 const HUNV='総係客制際常設曜裁旅漢世池付備認';/* 훈음을 다시 녹음한 한자: 캐시를 피하려고 v를 올림 */
 function sayHun(c,el){if(S.mute)return;playFile(VOXBASE+'ko-'+vg()+'/'+vhex(c.k)+'.mp3?v='+(HUNV.includes(c.k)?4:3),el,()=>ttsKo(c.hun))}
 function ttsKo(t){if(!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';speechSynthesis.speak(u)}catch(e){}}
-function speak(t,el,c){
-  if(c){playFile(VOXBASE+'ja-'+vg()+'/'+vhex(c.k)+'.mp3',el,()=>speakTTS(t,el));return}
+function speak(t,el,c,n){
+  if(c){playFile(VOXBASE+'ja-'+vg()+'/'+vhex(c.k)+(n?'-2':'')+'.mp3'+(c.exh?'?e='+c.exh:''),el,()=>speakTTS(t,el));return}
   speakTTS(t,el)}
 function speakTTS(t,el){
   if(!('speechSynthesis' in window)){alertTip(el,'이 기기에서는 소리 듣기를 지원하지 않아요.');return}
@@ -544,15 +544,15 @@ function renderPage(){
   '<p class="story">'+c.story+(hasAnim(c)?' <button class="vbtn" id="vbtn">▶ 연상 영상</button>':'')+'</p>'+
   (sp?'<p class="sndp">🔊 <b>소리 부품</b> 음 ‘'+sp[1].trim().split(/\s+/).pop()+'’ ← <span class="jp">'+sp[0]+'</span>('+sp[1]+')에서 빌려 온 소리예요. 뜻보다 소리를 담당해요.</p>':'')+
   '<div class="rd"><div><h4>음독</h4>'+(c.on.length?readRows(c.on):'<span class="none">자주 쓰는 음독 없음</span>')+'</div><div><h4>훈독</h4>'+(c.kun.length?readRows(c.kun):'<span class="none">상용 훈독 없음</span>')+'</div></div>'+
-  (c.ex?'<div class="exs"><span class="lab">예문</span><div><p class="exj jp" id="exj" role="button" tabindex="0" title="눌러서 듣기">'+ruby(c.ex[0],c.k)+'<span class="spk" aria-hidden="true">🔈</span></p><p class="exk">'+c.ex[1]+'</p></div></div>':'')+
-  (c.kx?'<div class="exs"><span class="lab kun">훈독<br>예문</span><div><p class="exj jp" id="exk" role="button" tabindex="0" title="눌러서 듣기">'+ruby(c.kx[0],c.k)+'<span class="spk" aria-hidden="true">🔈</span></p><p class="exk">'+c.kx[1]+'</p></div></div>':'')+
+  (c.ex?'<div class="exs'+(c.ex2?' two':'')+'"><span class="lab">예문</span><div>'+[c.ex,c.ex2].filter(Boolean).map((e,i)=>'<p class="exj jp" id="exj'+(i||'')+'" role="button" tabindex="0" title="눌러서 듣기">'+ruby(e[0],c.k)+'<span class="spk" aria-hidden="true">🔈</span></p><p class="exk">'+e[1]+'</p>').join('')+'</div></div>':'')+
+  (c.kx&&!c.ex2?'<div class="exs"><span class="lab kun">훈독<br>예문</span><div><p class="exj jp" id="exk" role="button" tabindex="0" title="눌러서 듣기">'+ruby(c.kx[0],c.k)+'<span class="spk" aria-hidden="true">🔈</span></p><p class="exk">'+c.kx[1]+'</p></div></div>':'')+
   (c.note?'<div class="note"><b>잠깐!</b> '+c.note+'</div>':'')+simHtml(c);
   $('kbox').onclick=()=>drawStrokes(c);
   if(hasAnim(c))$('vbtn').onclick=()=>openAnim(c);
   if(c.kx){const ek=$('exk');ek.onclick=()=>speakTTS(c.kx[0],ek);ek.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();speakTTS(c.kx[0],ek)}}}
   $('page').querySelectorAll('.sim button[data-k]').forEach(b=>{if(b.dataset.k===c.k)return;b.onclick=()=>{const h=kidx()[b.dataset.k];if(h)go(h.l,Math.floor(h.i/PER)+1,h.i%PER)}});
   document.querySelectorAll('.plink').forEach(b=>b.onclick=()=>jumpK(b.dataset.k));
-  if(c.ex){const ej=$('exj');ej.onclick=()=>speak(c.ex[0],ej,c);ej.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();speak(c.ex[0],ej,c)}}}
+  [c.ex,c.ex2].forEach((x,i)=>{if(!x)return;const ej=$('exj'+(i||''));const f=()=>speak(x[0],ej,c,i);ej.onclick=f;ej.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
   const last=cur>=L.length-1;
   $('prev').disabled=cur===0&&part===1;
   $('prev').textContent=cur===0?'← 이전 파트':'← 이전 한자';
@@ -13326,8 +13326,8 @@ function btDeadScreen(){
     '<div class="btns"><button class="next alt" id="qgo">책으로 돌아가기</button><button class="next" id="qre">⚔️ 다시 도전</button></div></div>';
   bindHead();$('qgo').onclick=closeQuiz;
   $('qre').onclick=()=>{if(R.type==='part')startQuiz();else if(R.type==='range')startRange(R.lv,R.a,R.b,R.n,R.pass);else if(R.type==='word')startWord(R.src,R.base,R.n);else if(R.type==='wrong'){if(R.snd){Q=Object.assign({},R,{queue:shuffle(R.queue0.slice()).map(c=>({c,miss:false})),btInit:0,misses:0,cleared:0,first:0,wrong:new Set(),answered:false});showQ()}else startWrong()}else if(R.type==='skip')startSkip(R.x);else closeQuiz()}}
-function qfbRd(c,q){const E=q&&q.kind==='kun'&&c.kx?c.kx:c.ex;const row=(lab,L)=>L&&L.length?'<div class="fbr"><b>'+lab+'</b><span>'+L.map(([r,ex])=>'<span class="jp r">'+r+'</span> '+(ex||[]).slice(0,2).map(([w,y,m])=>'<span class="jp">'+w+'</span><small>'+y+' '+m+'</small>').join(' ')).join('<br>')+'</span></div>':'';
-  return '<div class="fbx">'+row('음독',c.on)+row('훈독',c.kun)+(E?'<div class="fbr"><b>예문</b><span><span class="jp">'+ruby(E[0],c.k)+'</span><br><small>'+E[1]+'</small></span></div>':'')+'</div>'}
+function qfbRd(c,q){const E=q&&q.kind==='kun'&&c.kx?[c.kx]:[c.ex,c.ex2].filter(Boolean);const row=(lab,L)=>L&&L.length?'<div class="fbr"><b>'+lab+'</b><span>'+L.map(([r,ex])=>'<span class="jp r">'+r+'</span> '+(ex||[]).slice(0,2).map(([w,y,m])=>'<span class="jp">'+w+'</span><small>'+y+' '+m+'</small>').join(' ')).join('<br>')+'</span></div>':'';
+  return '<div class="fbx">'+row('음독',c.on)+row('훈독',c.kun)+(E.length?'<div class="fbr"><b>예문</b><span>'+E.map(e=>'<span class="jp">'+ruby(e[0],c.k)+'</span><br><small>'+e[1]+'</small>').join('<br>')+'</span></div>':'')+'</div>'}
 function qfbOth(q){if(!q.oc||!q.oc.length)return '';const rd=L=>(L||[]).slice(0,2).map(x=>x[0]).join('·');
   return '<div class="fbo"><b>다른 보기</b>'+q.oc.map(o=>'<span><span class="jp">'+o.k+'</span> '+o.hun+(o.on.length?' · 음 <span class="jp">'+rd(o.on)+'</span>':'')+(o.kun.length?' · 훈 <span class="jp">'+rd(o.kun)+'</span>':'')+'</span>').join('')+'</div>'}
 function answer(b,q,item){
