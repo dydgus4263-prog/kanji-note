@@ -244,6 +244,72 @@ header .tabs{background:var(--soft);border-radius:8px}header .tabs button{border
 .opts button{border-radius:10px!important}.next{border-radius:10px}.next:not(.alt){background:var(--ind)}
 
 @media(min-width:900px) and (min-height:640px){main{min-height:calc(100dvh - 72px);align-content:center;padding-block:24px 48px}}
+/* ---------- 전투 시험 (악당이 한자 주문을 던지면 뜻·음을 골라 막아요) ---------- */
+.bt{position:relative;height:clamp(240px,40vh,300px);border-radius:16px;overflow:hidden;margin:2px 0 6px;color:#fff;isolation:isolate;text-align:left;
+  background:radial-gradient(ellipse 80% 60% at 78% 18%,#7b2cbf 0,#3c1361 38%,#12091f 78%),#12091f}
+.bt::before{content:"";position:absolute;inset:auto 0 0 0;height:34%;background:linear-gradient(#0000,#000a),repeating-linear-gradient(90deg,#ffffff10 0 2px,#0000 2px 38px);transform:perspective(200px) rotateX(38deg);transform-origin:bottom;z-index:-1}
+.bt::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 80%,#36d1dc22 0,#0000 40%);z-index:-1}
+.bt .star{position:absolute;width:2px;height:2px;border-radius:2px;background:#fff;opacity:.6;animation:btw 2.6s ease-in-out infinite}
+@keyframes btw{50%{opacity:.1}}
+.bt .vil{position:absolute;right:7%;top:16%;font-size:clamp(58px,15vw,84px);line-height:1;filter:drop-shadow(0 0 16px #ff2d55aa);animation:btbob 2.2s ease-in-out infinite}
+.bt .vil.hit{animation:bthit .5s ease-out}
+.bt .vil.dead{animation:btdie 1.1s ease-in forwards}
+@keyframes btbob{50%{transform:translateY(-8px) scale(1.03)}}
+@keyframes bthit{0%{filter:drop-shadow(0 0 0 #fff) brightness(3)}30%{transform:translateX(12px) rotate(8deg)}60%{transform:translateX(-8px) rotate(-6deg)}100%{transform:none}}
+@keyframes btdie{30%{transform:scale(1.2) rotate(-10deg);filter:brightness(3)}100%{transform:scale(.1) rotate(40deg) translateY(-40px);opacity:0}}
+.bt .bar{position:absolute;left:12px;top:10px;right:12px;display:flex;align-items:center;gap:8px;font:700 12px/1 "Noto Sans KR",sans-serif;text-shadow:0 1px 2px #000}
+.bt .bar span{white-space:nowrap}
+.bt .bhp{flex:1;height:10px;border-radius:9px;background:#0008;box-shadow:inset 0 0 0 1px #ffffff30;overflow:hidden}
+.bt .bhp i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff2d55,#ffb340);border-radius:9px;transition:width .5s ease-out}
+.bt .hero::before{content:"";position:absolute;inset:-14%;border-radius:50%;background:radial-gradient(circle,#6cf6ff40 0,#6cf6ff00 70%);z-index:-1}
+.bt .hero{position:absolute;left:5%;bottom:6%;width:clamp(78px,20vw,104px);aspect-ratio:1;filter:drop-shadow(0 0 12px #6cf6ffaa);animation:btbob 2.6s ease-in-out infinite reverse}
+.bt .hero svg{width:100%;height:100%;display:block}
+.bt .hero.hurt{animation:bthurt .6s ease-out}
+.bt .hero.win{animation:btwin .8s ease-out 2}
+@keyframes bthurt{0%,100%{transform:none}20%{transform:translateX(-14px) rotate(-12deg);filter:drop-shadow(0 0 14px #ff2d55) brightness(1.6) sepia(1) hue-rotate(-50deg) saturate(5)}50%{transform:translateX(6px)}}
+@keyframes btwin{40%{transform:translateY(-22px)}}
+.bt .hearts{position:absolute;left:10px;bottom:6px;font-size:15px;letter-spacing:1px;text-shadow:0 1px 3px #000}
+.bt .hearts .lost{filter:grayscale(1);opacity:.35}
+.bt .hearts .pop{display:inline-block;animation:btpop .6s ease-out}
+@keyframes btpop{40%{transform:scale(2) rotate(20deg)}}
+.bt .spell{position:absolute;left:0;top:0;width:clamp(84px,23vw,112px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;z-index:2;
+  background:radial-gradient(circle,#fff 0,#ffe0e6 26%,#ff2d55 55%,#ff2d5500 71%);box-shadow:0 0 30px #ff2d55aa}
+.bt .spell b{font:900 clamp(46px,13vw,64px)/1 "Noto Serif JP",serif;color:#3a0010;text-shadow:0 0 6px #fff,0 0 2px #fff;white-space:nowrap}
+.bt .spell b.txt{font:900 clamp(15px,4.4vw,20px)/1.15 "Noto Sans KR",sans-serif;white-space:normal;text-align:center;max-width:90%}
+.bt .spell::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:2px dashed #ff9fb3aa;animation:btspin 3s linear infinite}
+@keyframes btspin{to{transform:rotate(360deg)}}
+.bt .cast{position:absolute;right:6%;top:55%;font:900 14px/1.2 "Noto Sans KR",sans-serif;background:#000a;border:1px solid #ff2d5588;border-radius:10px;padding:4px 8px;opacity:0;animation:btsay 1.6s ease-out forwards}
+@keyframes btsay{10%,75%{opacity:1;transform:translateY(-4px)}100%{opacity:0}}
+.bt .beam{position:absolute;z-index:3;font:900 clamp(20px,6vw,28px)/1.1 "Noto Sans KR",sans-serif;color:#fff7c2;white-space:nowrap;
+  text-shadow:0 0 6px #ffd60a,0 0 18px #ffb703,0 0 30px #fb8500;pointer-events:none}
+.bt .beam.jp{font-family:"Noto Serif JP",serif}
+.bt .boom{position:absolute;z-index:4;width:8px;height:8px;border-radius:50%;pointer-events:none}
+.bt .fl{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0}
+.bt.shake{animation:btshake .45s ease-out}
+@keyframes btshake{20%{transform:translate(-8px,4px)}40%{transform:translate(7px,-5px)}60%{transform:translate(-5px,3px)}80%{transform:translate(3px,-2px)}}
+.bt .tm{position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffffff18}
+.bt .tm i{display:block;height:100%;width:100%;background:#ff2d55;transform-origin:left}
+.bt .msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 10px;z-index:6;font:900 clamp(24px,7.5vw,40px)/1.2 "Noto Sans KR",sans-serif;text-shadow:0 0 12px #000,0 0 24px #ff2d55;pointer-events:none;animation:btmsg 1.4s ease-out forwards}
+@keyframes btmsg{0%{transform:scale(2.4);opacity:0}25%{transform:scale(1);opacity:1}80%{opacity:1}100%{opacity:0}}
+.btmode{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0 10px;font-size:14px}
+.btmode button{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px;font-weight:700}
+.btmode button.on{border-color:#7b2cbf;background:color-mix(in srgb,#7b2cbf 14%,var(--paper))}
+.btend{border-radius:16px;padding:16px;margin-bottom:12px;color:#fff;background:radial-gradient(ellipse at 50% 0,#7b2cbf,#12091f);text-align:center}
+.btend .big{font-size:56px;line-height:1.1}
+.btend b{display:block;font-size:22px;margin-top:4px}
+.btend span{font-size:14px;opacity:.85}
+.btend.lose{background:radial-gradient(ellipse at 50% 0,#8d1b2f,#12090c)}
+@media (prefers-reduced-motion: reduce){.bt *,.bt{animation:none!important}}
+.part.sp{border-color:var(--ind)}.part.sp i{font-style:normal;font-size:11px;font-weight:700;color:#fff;background:var(--ind);border-radius:6px;padding:0 5px}
+.sndp{margin:8px 0 0;font-size:14px;color:var(--mute);line-height:1.6}.sndp b{color:var(--ind)}.sndp .jp{font-size:18px;color:var(--ink)}
+.exs .lab.kun{color:var(--ind)}
+.sim{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.sim h5{margin:0 0 6px;font-size:13px;color:var(--red)}
+.sim .ks{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.sim .ks button{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:2px 10px 2px 6px;font-size:14px}
+.sim .ks button.me{border-color:var(--ink);font-weight:700;cursor:default}
+.sim .ks .jp{font-size:24px;line-height:1.2}
+.sim p{margin:0;font-size:14px;line-height:1.6}
 </style>
 
 <header>
@@ -436,20 +502,31 @@ function speakTTS(t,el){
   if(!jaVoice)setTimeout(()=>{pickVoice();if(!jaVoice&&!speechSynthesis.speaking)alertTip(el,'일본어 음성이 없어요. 휴대폰 설정에서 일본어 음성(TTS)을 설치하면 들을 수 있어요.')},1200);
 }
 function alertTip(el,msg){const n=document.createElement('p');n.className='exk';n.style.color='var(--red)';n.textContent=msg;el.parentNode.appendChild(n);setTimeout(()=>n.remove(),4000)}
+/* 비슷한 한자 묶음과 구별법 (사용자 요청 2026-12-09) */
+const SIM=[["侯候","候(기후 후)는 亻 옆에 세로 막대(丨)가 하나 더 있어요. 막대를 세워 그림자로 날씨를 살핀다고 기억! 侯(제후 후)는 막대 없이 亻 바로 옆에 과녁(矦)이에요."],["末未","가로줄 길이로 구별해요. 末(끝 말)은 위 줄이 길어 나무 끝까지 다 자랐고, 未(아닐 미)는 위 줄이 짧아 아직 다 자라지 않았어요."],["土士","아래 줄이 길면 땅이 넓은 土(흙 토), 위 줄이 길면 어깨가 넓은 선비 士(선비 사)예요."],["千干","千(일천 천)은 맨 위가 삐침(丿)이고, 干(방패 간)은 맨 위가 반듯한 가로줄(一)이에요."],["人入八","人(사람 인)은 왼쪽 획이 길고, 入(들 입)은 오른쪽 획이 길어 쏙 들어가요. 八(여덟 팔)은 두 획이 떨어져 있어요."],["大犬太","大(큰 대)에 점이 오른쪽 위에 붙으면 犬(개 견), 아래 가운데에 붙으면 太(클 태)예요."],["刀力","刀(칼 도)는 첫 획이 위로 안 튀어나오고, 力(힘 력)은 삐침이 위로 쑥 튀어나와 힘이 넘쳐요."],["王玉主","王(임금 왕)에 오른쪽 아래 점이 붙으면 玉(구슬 옥), 위에 점이 붙으면 主(주인 주)예요."],["白百","白(흰 백) 위에 가로줄(一)을 하나 얹으면 百(일백 백)이에요."],["天夫","天(하늘 천)은 위 줄이 짧고 사람 머리 위에 있어요. 夫(지아비 부)는 세로획이 위로 뚫고 나와 갓을 쓴 어른이에요."],["午牛","牛(소 우)는 세로획이 위로 뿔처럼 튀어나오고, 午(낮 오)는 튀어나오지 않아요."],["失矢","失(잃을 실)은 세로획이 위로 튀어나오고, 矢(화살 시)는 튀어나오지 않아요."],["鳥島","鳥(새 조) 아래 네 점(灬) 대신 山(산)이 있으면 새가 쉬는 산, 島(섬 도)예요."],["微徴","가운데 아래가 다르게 생겼어요. 微(작을 미)는 가운데 아래가 几 모양, 徴(부를 징)은 王 모양이에요."],["待持特侍","오른쪽은 모두 寺. 왼쪽으로 구별해요. 彳(걸음) 待 기다릴 대, 扌(손) 持 가질 지, 牛(소) 特 특별할 특, 亻(사람) 侍 모실 시."],["績積責","責(꾸짖을 책)에 糸(실)을 붙이면 실을 잣는 績(길쌈할 적, 成績 성적), 禾(벼)를 붙이면 볏단을 쌓는 積(쌓을 적)이에요."],["復複腹履","오른쪽은 모두 复. 彳(걸음) 復 회복할 복, 衤(옷) 複 겹칠 복, 月(몸) 腹 배 복이에요. 履(밟을 리)는 尸(지붕) 아래에 있어요."],["険検験剣","오른쪽은 모두 㑒. 阝(언덕) 険 험할 험, 木(나무) 検 검사할 검, 馬(말) 験 시험 험, 刂(칼) 剣 칼 검이에요."],["銭浅残","오른쪽은 모두 戋. 金(쇠) 銭 돈 전, 氵(물) 浅 얕을 천, 歹(죽음) 残 남을 잔이에요."],["衛衝術街","모두 行(갈 행) 사이에 끼워요. 韋 넣으면 衛 지킬 위, 重 넣으면 衝 찌를 충, 朮 넣으면 術 재주 술, 圭 넣으면 街 거리 가예요."],["識織職","오른쪽은 모두 戠. 言(말) 識 알 식, 糸(실) 織 짤 직, 耳(귀) 職 직분 직이에요."],["綱網鋼","綱(벼리 강)·網(그물 망)은 糸(실)이고, 鋼(강철 강)은 金(쇠)예요. 綱·鋼은 오른쪽이 岡, 網은 오른쪽이 罔이에요."],["微徹","微(작을 미)는 가운데 아래가 几, 徹(통할 철)은 가운데가 育이에요."],["壊懐","오른쪽은 같아요. 土(흙)가 무너지면 壊(무너질 괴), 忄(마음)에 품으면 懐(품을 회)예요."],["輪論倫","오른쪽은 모두 侖. 車(수레) 輪 바퀴 륜, 言(말) 論 논할 론, 亻(사람) 倫 인륜 륜이에요."],["環還","王(구슬)로 만든 고리 環(고리 환), 辶(길)로 돌아오면 還(돌아올 환)이에요."],["祖組租粗","오른쪽은 모두 且. 示(제사) 祖 조상 조, 糸(실) 組 짤 조, 禾(벼) 租 구실 조, 米(쌀) 粗 거칠 조예요."],["官管館棺","官(벼슬 관)에 竹(대나무)을 얹으면 管 대롱 관, 食(밥)을 붙이면 館 집 관, 木(나무)를 붙이면 棺 널 관이에요."],["往住注柱駐","往(갈 왕)은 彳(걸음)+主. 나머지는 모두 主. 亻 住 살 주, 氵 注 부을 주, 木 柱 기둥 주, 馬 駐 머무를 주예요."],["貨貸賃資","아래는 모두 貝(돈). 위가 化 貨 재물 화, 代 貸 빌릴 대, 任 賃 품삯 임, 次 資 재물 자예요."],["間問聞閉開関閑","모두 門(문) 안에 무엇이 있는지 봐요. 日 間 사이, 口 問 물을, 耳 聞 들을, 才 閉 닫을, 开 開 열, 关 関 관계할, 木 閑 한가할."],["晴清精情請静","오른쪽은 모두 青. 日(해) 晴 갤 청, 氵(물) 清 맑을 청, 米(쌀) 精 정할 정, 忄(마음) 情 뜻 정, 言(말) 請 청할 청, 争(다툼) 静 고요할 정이에요."],["抄妙砂秒","오른쪽은 모두 少. 扌 抄 뽑을 초, 女 妙 묘할 묘, 石 砂 모래 사, 禾 秒 초 초예요."],["析折","斤(도끼) 왼쪽이 木(나무)면 나무를 쪼개는 析(쪼갤 석), 扌(손)이면 손으로 꺾는 折(꺾을 절)이에요."],["拾捨","拾(주울 습)은 扌+合(모으다), 捨(버릴 사)는 扌+舎(집)이에요. 주워서 모으고, 집 밖으로 버려요."],["季委","위는 같은 禾(벼). 아래가 子(아이)면 季 계절 계, 女(여자)면 委 맡길 위예요."],["旅族","왼쪽 方+𠂉는 같아요. 아래가 사람 둘이면 旅 나그네 려, 矢(화살)면 族 겨레 족이에요."],["線緑縁","왼쪽은 모두 糸(실). 泉(샘) 線 줄 선, 录 緑 푸를 록, 彖 縁 인연 연이에요."],["測側則","오른쪽은 모두 則(법칙 칙). 氵(물) 測 헤아릴 측, 亻(사람) 側 곁 측이에요."],["埋理里","오른쪽은 모두 里(마을 리). 土 埋 묻을 매, 王(구슬) 理 다스릴 리예요."],["境鏡","오른쪽은 모두 竟. 土(땅) 境 지경 경, 金(쇠) 鏡 거울 경이에요."],["低底抵","오른쪽은 모두 氐. 亻 低 낮을 저, 广(집) 底 밑 저, 扌 抵 막을 저예요."],["宣宜","宀 아래가 亘이면 宣 베풀 선, 且이면 宜 마땅할 의예요."],["陪培倍賠","오른쪽은 모두 咅. 阝 陪 모실 배, 土 培 북돋을 배, 亻 倍 곱 배, 貝 賠 물어 줄 배예요."],["授援","둘 다 扌. 오른쪽이 受(받다)면 授 줄 수, 爰이면 援 도울 원이에요."],["徒従","둘 다 彳(걸음). 오른쪽이 走(달릴 주)면 徒 무리 도, 그렇지 않으면 従 좇을 종이에요."],["象像","象(코끼리 상)에 亻(사람)을 붙이면 사람 모양을 본뜬 像(모양 상)이에요."],["標票","票(표 표)에 木(나무)를 붙이면 나무에 단 표지판 標(표 표, 目標 목표)예요."],["祭際察","祭(제사 제)에 阝를 붙이면 際 사이 제, 宀(지붕)을 얹으면 察 살필 찰이에요."],["遣遺","辶 안의 맨 아래가 貝(돈)면 귀한 것을 남기는 遺(남길 유), 貝 대신 㠯 모양이면 遣(보낼 견)이에요."],["歴暦","厂 안의 林은 같아요. 아래가 止(발)면 걸어온 歴 지날 력, 日(해)면 날짜를 적은 暦 책력 력이에요."],["幣弊","위 敝는 같아요. 아래가 巾(천)면 천으로 된 돈 幣 화폐 폐, 廾(두 손)면 弊 폐단 폐예요."],["偶遇隅","오른쪽은 모두 禺. 亻 偶 짝 우, 辶 遇 만날 우, 阝 隅 모퉁이 우예요."],["墓暮募幕慕","위 莫는 같아요. 아래가 土 墓 무덤 묘, 日 暮 저물 모, 力 募 모을 모, 巾 幕 장막 막, 忄(小 모양) 慕 그리워할 모예요."],["伐代","둘 다 亻. 戈(창)면 伐 칠 벌, 弋(주살, 점 하나 적음)이면 代 대신할 대예요."],["胃胸","胃(밥통 위)는 田 아래 月, 胸(가슴 흉)은 月 옆에 匈이에요."],["牧枚","오른쪽은 모두 攵. 牛(소)를 치면 牧 칠 목, 木(나무)면 枚 낱 매예요."],["治冶","오른쪽 台는 같아요. 氵(물)면 治 다스릴 치, 冫(얼음, 점 둘)이면 冶 쇠 불릴 야예요."],["栽裁載","위 𢦏는 같아요. 木 栽 심을 재, 衣 裁 마를 재, 車 載 실을 재예요."],["準唯推","오른쪽 隹는 같아요. 氵+十 準 준할 준, 口 唯 오직 유, 扌 推 밀 추예요."],["獲穫護","오른쪽 蒦는 같아요. 犭(짐승) 獲 얻을 획, 禾(벼) 穫 거둘 확, 言(말) 護 도울 호예요."],["粉紛","오른쪽 分은 같아요. 米(쌀) 粉 가루 분, 糸(실) 紛 어지러울 분이에요."],["輸輪","둘 다 車. 오른쪽이 兪면 輸 보낼 수, 侖이면 輪 바퀴 륜이에요."],["狭峡挟","오른쪽 夾은 같아요. 犭 狭 좁을 협, 山 峡 골짜기 협, 扌 挟 낄 협이에요."],["練錬","오른쪽 柬은 같아요. 糸(실) 練 익힐 련, 金(쇠) 錬 불릴 련이에요."],["堤提","오른쪽 是는 같아요. 土(흙)로 쌓으면 堤 둑 제, 扌(손)로 들면 提 끌 제예요."],["綿錦","綿(솜 면)은 糸+帛, 錦(비단 금)은 金+帛이에요."],["雇顧","雇(품 팔 고)는 戸+隹, 여기에 頁(머리)를 붙이면 顧 돌아볼 고예요."],["歓勧観権","왼쪽 雚 모양은 같아요. 欠 歓 기쁠 환, 力 勧 권할 권, 見 観 볼 관, 木 権 권세 권이에요."],["妹姉","妹(손아래 누이 매)는 女+未(아직 덜 자람), 姉(손위 누이 자)는 女+市예요."],["弟第","弟(아우 제)에 竹(대나무)을 얹으면 차례로 엮은 第(차례 제)예요."],["刑形型","刑(형벌 형)은 开+刂(칼), 形(모양 형)은 开+彡(무늬), 型(모형 형)은 刑 아래 土예요."],["侵浸","오른쪽은 같아요. 亻 侵 침노할 침, 氵 浸 잠길 침이에요."],["億憶臆","오른쪽 意는 같아요. 亻 億 억 억, 忄 憶 생각할 억, 月 臆 가슴 억이에요."],["蓄畜","畜(짐승 축)에 艹를 얹으면 蓄(쌓을 축)이에요."],["帳張","오른쪽 長은 같아요. 巾(천) 帳 장막 장, 弓(활) 張 베풀 장이에요."],["逐遂","辶 안이 豕(돼지)면 逐 쫓을 축, 㒸(八+豕)면 遂 이룰 수예요."],["拘句","句(글귀 구)에 扌(손)을 붙이면 拘 잡을 구예요."],["捕補浦舗","오른쪽 甫는 같아요. 扌 捕 잡을 포, 衤 補 기울 보, 氵 浦 물가 포, 舎 舗 펼 포예요."],["墳噴憤","오른쪽 賁는 같아요. 土 墳 무덤 분, 口 噴 뿜을 분, 忄 憤 분할 분이에요."],["坊防妨肪紡房","오른쪽 方은 같아요. 土 坊, 阝 防 막을, 女 妨 방해할, 月 肪 기름, 糸 紡 길쌈, 戸 아래 房 방이에요."],["晩勉","오른쪽 免은 같아요. 日 晩 늦을 만, 力 勉 힘쓸 면이에요."],["斤斥","斤(도끼 근)에 점 하나를 더하면 斥(물리칠 척)이에요."],["衷哀衰喪","衣를 벌린 사이에 中 衷 속마음 충, 口 哀 슬플 애, 一 모양 衰 쇠할 쇠예요. 喪(잃을 상)은 口 두 개가 위에 있어요."],["熊態","能 아래가 灬(불)면 熊 곰 웅, 心(마음)이면 態 모습 태예요."],["撤徹","오른쪽은 같아요. 扌 撤 거둘 철, 彳 徹 통할 철이에요."],["洪供恭","共은 같아요. 氵 洪 큰물 홍, 亻 供 이바지할 공, 아래 㣺 恭 공손할 공이에요."],["遵尊","尊(높을 존)에 辶을 붙이면 遵(좇을 준)이에요."],["措借錯惜籍","오른쪽 昔는 같아요. 扌 措 둘 조, 亻 借 빌릴 차, 金 錯 섞일 착, 忄 惜 아낄 석, 竹+耒 籍 문서 적이에요."],["粋酔砕","오른쪽 卒은 같아요. 米 粋 순수할 수, 酉(술) 酔 취할 취, 石 砕 부술 쇄예요."],["弧孤","오른쪽 瓜는 같아요. 弓(활) 弧 활 호, 子(아이) 孤 외로울 고예요."],["塊魂","塊(덩어리 괴)는 土+鬼, 魂(넋 혼)은 云+鬼예요."],["恩思","恩(은혜 은)은 因+心, 思(생각 사)는 田+心이에요."],["苦若","艹 아래가 古면 苦 쓸 고, 右면 若 같을 약이에요."],["嫡適摘滴敵","오른쪽 啇는 같아요. 女 嫡, 辶 適 맞을, 扌 摘 딸, 氵 滴 물방울, 攵 敵 원수예요."],["衡衝","行 사이에 角+大 衡 저울대 형, 重 衝 찌를 충이에요."],["刃丸","刃(칼날 인)은 刀 위에 점, 丸(둥글 환)은 九 안에 점이에요."],["宇字","宀 아래가 于면 宇 집 우, 子면 字 글자 자예요."],["抗航坑","오른쪽 亢은 같아요. 扌 抗 겨룰 항, 舟(배) 航 배 항, 土 坑 구덩이 갱이에요."],["般盤搬","般(일반 반) 아래에 皿(그릇)이면 盤 소반 반, 扌를 붙이면 搬 옮길 반이에요."],["板販坂阪飯版","오른쪽 反은 같아요. 木 板, 貝 販 팔, 土 坂, 阝 阪 비탈, 食 飯 밥, 片 版 판목이에요."],["旗棋期基欺","모두 其. 方+𠂉 旗 기, 木 棋 바둑, 月 期 기약할, 아래 土 基 터, 欠 欺 속일이에요."],["恨根限眼銀","오른쪽 艮은 같아요. 忄 恨 한, 木 根 뿌리, 阝 限 한할, 目 眼 눈, 金 銀 은이에요."],["竜滝","竜(용 룡)에 氵(물)을 붙이면 용처럼 쏟아지는 滝(폭포)예요."],["汗汁","둘 다 氵. 干이면 汗 땀 한, 十이면 汁 즙 즙이에요."],["撲僕","오른쪽은 같아요. 扌 撲 칠 박, 亻 僕 종 복이에요."],["鍵健建","建(세울 건)에 亻 健 굳셀 건, 金 鍵 열쇠 건이에요."],["徐除叙余途","모두 余(남을 여). 彳 徐 천천히 서, 阝 除 덜 제, 又 叙 베풀 서, 辶 途 길 도예요."],["犠儀議義","모두 義(옳을 의). 牛 犠 희생 희, 亻 儀 거동 의, 言 議 의논할 의예요."],["稿穂","둘 다 禾. 高면 稿 볏짚 고, 恵면 穂 이삭 수예요."],["隊墜","隊(무리 대) 아래에 土를 붙이면 떨어지는 墜(떨어질 추)예요."],["賊賦","둘 다 貝. 戎 모양이면 賊 도둑 적, 武면 賦 구실 부예요."],["酢昨作詐","오른쪽 乍는 같아요. 酉 酢 초, 日 昨 어제, 亻 作 지을, 言 詐 속일이에요."],["奮奪","大 아래 隹는 같아요. 맨 아래가 田이면 奮 떨칠 분, 寸(손)이면 奪 빼앗을 탈이에요."],["陣陳","둘 다 阝. 車면 陣 진 칠 진, 東이면 陳 베풀 진이에요."],["壁璧癖避","모두 辟. 土 壁 벽, 玉 璧 구슬, 疒 癖 버릇, 辶 避 피할이에요."],["祝視","둘 다 示(礻). 兄이면 祝 빌 축, 見이면 視 볼 시예요."],["吉告","吉(길할 길)은 士+口, 告(알릴 고)는 牛 모양+口예요."],["古占","古(옛 고)는 十+口, 占(점칠 점)은 卜+口예요."],["夫失","夫(지아비 부)는 가로줄 둘, 失(잃을 실)은 삐침이 하나 더 있어요."],["給拾","給(줄 급)은 糸+合, 拾(주울 습)은 扌+合이에요."]];
+let SIMX=null;const simOf=k=>{if(!SIMX){SIMX={};SIM.forEach(g=>[...g[0]].forEach(x=>(SIMX[x]=SIMX[x]||[]).push(g)))}return SIMX[k]||[]};
+/* 소리 부품: 부품의 음이 이 한자의 음과 같으면, 그 부품이 소리를 빌려 준 거예요 (예: 適 ← 啇 밑동 적) */
+function sndPart(c){if(c.parts.length<2)return null;const w=c.hun.trim().split(/\s+/).pop();
+  return c.parts.find(([p,m])=>{const t=m.trim().split(/\s+/);return t.length>=2&&t[t.length-1]===w&&p!==c.k&&m.trim()!==c.hun.trim()})||null}
+function simHtml(c){const gs=simOf(c.k);if(!gs.length)return '';const X=kidx();
+  return '<div class="sim"><h5>헷갈리는 비슷한 한자</h5>'+gs.map(g=>'<div class="ks">'+[...g[0]].filter(k=>X[k]).map(k=>'<button class="'+(k===c.k?'me':'')+'" data-k="'+k+'"><span class="jp">'+k+'</span>'+X[k].c.hun+'</button>').join('')+'</div><p>'+g[1]+'</p>').join('<hr style="border:0;border-top:1px dashed var(--line);margin:8px 0">')+'</div>'}
 function renderPage(){
-  const L=list(),c=L[cur];
+  const L=list(),c=L[cur],sp=c&&sndPart(c);
   if(!c){$('page').innerHTML='<p class="loading">이 레벨은 아직 준비 중이에요.</p>';return}
   if(!S.seen[c.k]){S.seen[c.k]=1;save()}
   $('page').innerHTML='<div class="top"><div><button class="kbox" id="kbox" aria-label="획순 보기"><span class="no">'+String(c.n).padStart(4,'0')+'</span><span class="big jp">'+c.k+'</span><span class="play">획순 ▶</span></button><p class="kmeta">'+c.st+'획 · '+GRADE(c.grade)+' · '+LVNAME[c.lv]+'</p></div>'+
-  '<div><p class="hun" id="hunp" role="button" tabindex="0" title="눌러서 듣기">'+c.hun+'<span class="spk" aria-hidden="true">🔈</span>'+(c.sub?'<small>'+c.sub+'</small>':'')+'</p>'+
-  '<div class="parts">'+c.parts.map(([p,m])=>'<span class="part"><span class="jp">'+p+'</span>'+m+'</span>').join('<span class="plus">+</span>')+'</div></div></div>'+
+  '<div><p class="hun" id="hunp">'+c.hun+(c.sub?'<small>'+c.sub+'</small>':'')+'</p>'+
+  '<div class="parts">'+c.parts.map(pm=>'<span class="part'+(pm===sp?' sp':'')+'"><span class="jp">'+pm[0]+'</span>'+pm[1]+(pm===sp?'<i>소리</i>':'')+'</span>').join('<span class="plus">+</span>')+'</div></div></div>'+
   '<p class="story">'+c.story+(hasAnim(c)?' <button class="vbtn" id="vbtn">▶ 연상 영상</button>':'')+'</p>'+
+  (sp?'<p class="sndp">🔊 <b>소리 부품</b> 음 ‘'+sp[1].trim().split(/\s+/).pop()+'’ ← <span class="jp">'+sp[0]+'</span>('+sp[1]+')에서 빌려 온 소리예요. 뜻보다 소리를 담당해요.</p>':'')+
   '<div class="rd"><div><h4>음독</h4>'+(c.on.length?readRows(c.on):'<span class="none">자주 쓰는 음독 없음</span>')+'</div><div><h4>훈독</h4>'+(c.kun.length?readRows(c.kun):'<span class="none">상용 훈독 없음</span>')+'</div></div>'+
   (c.ex?'<div class="exs"><span class="lab">예문</span><div><p class="exj jp" id="exj" role="button" tabindex="0" title="눌러서 듣기">'+ruby(c.ex[0],c.k)+'<span class="spk" aria-hidden="true">🔈</span></p><p class="exk">'+c.ex[1]+'</p></div></div>':'')+
-  (c.note?'<div class="note"><b>잠깐!</b> '+c.note+'</div>':'');
+  (c.kx?'<div class="exs"><span class="lab kun">훈독<br>예문</span><div><p class="exj jp" id="exk" role="button" tabindex="0" title="눌러서 듣기">'+ruby(c.kx[0],c.k)+'<span class="spk" aria-hidden="true">🔈</span></p><p class="exk">'+c.kx[1]+'</p></div></div>':'')+
+  (c.note?'<div class="note"><b>잠깐!</b> '+c.note+'</div>':'')+simHtml(c);
   $('kbox').onclick=()=>drawStrokes(c);
   if(hasAnim(c))$('vbtn').onclick=()=>openAnim(c);
-  {const hp=$('hunp');const f=()=>sayHun(c,hp);hp.onclick=f;hp.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}}
+  if(c.kx){const ek=$('exk');ek.onclick=()=>speakTTS(c.kx[0],ek);ek.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();speakTTS(c.kx[0],ek)}}}
+  $('page').querySelectorAll('.sim button[data-k]').forEach(b=>{if(b.dataset.k===c.k)return;b.onclick=()=>{const h=kidx()[b.dataset.k];if(h)go(h.l,Math.floor(h.i/PER)+1,h.i%PER)}});
   if(c.ex){const ej=$('exj');ej.onclick=()=>speak(c.ex[0],ej,c);ej.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();speak(c.ex[0],ej,c)}}}
   const last=cur>=L.length-1;
   $('prev').disabled=cur===0&&part===1;
@@ -2047,11 +2124,6 @@ const ANIM={
   const ey=emo(st,110,130,'🧐',30,.8);const ln=mk('path',{d:'M110 140 L180 170',stroke:'#e67e22','stroke-width':3,'stroke-dasharray':'6 4',opacity:0},st);fadeIn(ln,.9,.3);
   say(st,150,24,'똑바로(直) 보고',.9,1.0,'#e67e22');const tg=emo(st,230,120,'🏷️',36,1.9);at2(1.9,chime);say(st,150,24,'매기는 값',2.0,1.1,'#8e44ad');
   return fin(st,c,[it,o.g,ey,ln,tg],3.4,'값, 치!')},
- 他(st,c){
-  const gr=ground(st),a=guy(st,80,230,.9),b=guy(st,220,230,.9,'#7f8c8d');say(st,150,24,'나 말고',.3,.8,'#2e86de');
-  const me=emo(st,80,120,'🙋',30,.5);const pt=emo(st,150,150,'👉',30,1.0);arm(a,'r',-90,1.0,.3);say(st,150,24,'저 사람(亻)',1.0,1.1,'#e67e22');
-  const q=emo(st,220,120,'❔',30,1.6);say(st,150,24,'다른 사람',2.1,1.0,'#8e44ad');
-  return fin(st,c,[gr,a.g,b.g,me,pt,q],3.3,'다를, 타!')},
  便(st,c){
   const ch=emo(st,180,190,'🪑',70,.2);wob(ch,180,190,.5);at2(.5,()=>sweep(300,250,.3,'square',.04));const sd=emo(st,180,120,'😣',30,.5);
   say(st,150,24,'삐걱대는 불편한 것을',.3,1.2,'#2e86de');const o=guy(st,80,230,.9),hm=emo(st,120,170,'🔧',30,1.3);arm(o,'r',-60,1.3,.3);
@@ -2063,10 +2135,14 @@ const ANIM={
   lean(o,90,1.7,.4);at2(2.0,thud);const sw=emo(st,240,200,'💫',30,2.0);say(st,150,24,'힘이 쭉 빠져 털썩',1.9,1.3,'#e67e22');
   return fin(st,c,[gr,fl,o.g,sw],3.5,'넘어질, 도!')},
  似(st,c){
-  const a=guy(st,90,230,1.0),b=guy(st,210,230,1.0,'#16a085');b.g.style.opacity=0;say(st,150,24,'저것으로써(以) 본을 떠',.3,1.3,'#2e86de');
-  const cp=emo(st,150,100,'🖨️',40,.6);A(b.g,[{opacity:0},{opacity:1}],1.1,.5);at2(1.1,()=>sweep(300,700,.5,'sine',.04));
-  arm(a,'r',-120,1.6,.2);arm(b,'r',-120,1.6,.2);say(st,150,24,'만든 듯 똑같은 사람(亻)',1.4,1.5,'#e67e22');const eq=emo(st,150,170,'🟰',30,2.2);
-  return fin(st,c,[a.g,b.g,cp,eq],3.5,'닮을, 사!')},
+  const a=guy(st,80,230,1.0);say(st,150,24,'사람(亻) 옆에',.3,1.0,'#2e86de');
+  const fr=mk('rect',{x:160,y:105,width:92,height:135,rx:10,fill:'#d6eaf8',stroke:'#7f8c8d','stroke-width':5,opacity:0},st);fadeIn(fr,1.0,.4);
+  const sh=mk('path',{d:'M172 122 L198 122 M172 132 L186 132',stroke:'#fff','stroke-width':5,'stroke-linecap':'round',opacity:0},st);fadeIn(sh,1.2,.3);
+  say(st,150,24,'거울을 두니',1.1,1.0,'#8e44ad');at2(1.1,()=>sweep(1200,1800,.3,'sine',.05));
+  const b=guy(st,206,232,.85,'#5dade2');b.g.style.opacity=0;A(b.g,[{opacity:0},{opacity:.9}],2.0,.5);at2(2.0,chime);
+  arm(a,'r',-120,2.5,.25);arm(b,'l',120,2.5,.25);
+  say(st,150,24,'사람(人)처럼 생긴 모습이 똑같이!',2.1,1.6,'#e67e22');const eq=emo(st,128,90,'🟰',30,2.7);
+  return fin(st,c,[a.g,b.g,fr,sh,eq],3.9,'닮을, 사!')},
  偶(st,c){
   const gr=ground(st),o=guy(st,-20,230,.9);walk(o,110,.3,1.0);const mk2=emo(st,330,200,'🐒',60,.3);mv(mk2,330,200,200,200,.4,1.0,'ease-out');
   say(st,150,24,'길 가던 사람(亻)이',.3,1.1,'#2e86de');const ex=emo(st,155,110,'❗',36,1.5);at2(1.5,()=>sweep(500,1000,.2,'square',.05));hop(o,1.5,14);
@@ -2087,7 +2163,7 @@ const ANIM={
   const ps=[40,90,140,190,240].map((x,i)=>guy(st,x,230,.55,'#7f8c8d'));say(st,150,24,'길(辶)에 늘어선 사람들 중',.3,1.3,'#2e86de');
   const hd=emo(st,190,60,'🫳',40,1.2);mv(hd,190,60,190,120,1.2,.4);A(ps[3].g,[{transform:'translate(190px,230px) scale(.55)'},{transform:'translate(190px,170px) scale(.55)'}],1.7,.4);at2(1.8,chime);
   const st2=emo(st,190,90,'⭐',30,1.9);say(st,150,24,'두 손(巽)으로 골라 뽑으니',1.4,1.6,'#e67e22');
-  return fin(st,c,[rd,hd,st2,...ps.map(o=>o.g)],3.6,'가릴, 선!')},
+  return fin(st,c,[rd,hd,st2,...ps.map(o=>o.g)],3.6,'선택할, 선!')},
  進(st,c){
   const rd=mk('rect',{x:0,y:200,width:300,height:40,fill:'#d5d8dc',opacity:0},st);fadeIn(rd,.2,.3);
   const b=emo(st,40,190,'🐤',50,.3);A(b,[{transform:'translate(40px,190px)'},{transform:'translate(260px,190px)'}],.5,2.0,{easing:'linear'});for(let i=0;i<5;i++)at2(.5+i*.4,chirp);
@@ -2095,10 +2171,16 @@ const ANIM={
   say(st,150,24,'길(辶) 앞으로만 나아가니',1.6,1.4,'#e67e22');
   return fin(st,c,[rd,b,ar,no],3.6,'나아갈, 진!')},
  過(st,c){
-  const rd=mk('rect',{x:0,y:200,width:300,height:40,fill:'#d5d8dc',opacity:0},st);fadeIn(rd,.2,.3);const o=guy(st,-20,230,.85);walk(o,320,.3,2.4);
-  const cal=[0,1,2,3].map(i=>{const e=emo(st,40+i*70,120,'📅',28,.6+i*.4);fadeOut(e,1.0+i*.4,.3);return e});say(st,150,24,'오랜 세월 길(辶)을',.3,1.3,'#2e86de');
-  const bn=emo(st,150,220,'🦴',36,1.8);say(st,150,24,'뼈(咼)만 남도록 지나니',1.6,1.5,'#e67e22');
-  return fin(st,c,[rd,o.g,bn],3.6,'지날, 과!')},
+  const rd=lane(st),o=guy(st,-20,230,.85);say(st,150,24,'길(辶)을 오래오래 지나가다 보니',.3,1.6,'#2e86de');
+  for(let i=0;i<10;i++)at2(.4+i*.25,stepSnd);
+  A(o.g,[{transform:gT(o,-20,230)},{transform:gT(o,170,230)}],.3,2.6,{easing:'linear'});
+  A(o.M,[{transform:'scaleX(1)'},{transform:'scaleX(.4)'}],.8,2.0);
+  const sw=[0,1,2].map(i=>emo(st,50+i*55,140,'💦',22,.8+i*.5,.3));sw.forEach((e,i)=>fadeOut(e,1.2+i*.5,.3));
+  say(st,150,24,'점점 말라서…',1.9,1.0,'#7f8c8d');
+  fadeOut(o.g,2.9,.3);const sk=emo(st,170,186,'💀',44,2.9),bn=emo(st,170,226,'🦴',30,2.95);
+  A(sk,[{transform:'translate(170px,186px)'},{transform:'translate(262px,186px)'}],3.3,1.1);A(bn,[{transform:'translate(170px,226px)'},{transform:'translate(262px,226px)'}],3.3,1.1);
+  at2(2.9,()=>noiseSnd(.3,1500,.2,'bandpass'));say(st,150,24,'뼈(咼)만 남아 지나가니',3.0,1.5,'#e67e22');
+  return fin(st,c,[rd,o.g,sk,bn,...sw],4.7,'지날, 과!')},
  違(st,c){
   const rd=lane(st),a=guy(st,-20,230,.8),b=guy(st,320,230,.8,'#e67e22');walk(a,320,.3,2.0);walk(b,-20,.3,2.0);
   say(st,150,24,'길(辶)에서 두 사람이',.3,1.2,'#2e86de');const x=emo(st,150,120,'❌',40,1.3);at2(1.3,()=>sweep(500,300,.3,'square',.04));
@@ -2288,11 +2370,17 @@ const ANIM={
   [1.2,1.5,1.8,2.1].forEach(t=>at2(t,popSnd));const ok=emo(st,260,90,'✅',36,2.5);at2(2.5,chime);say(st,150,24,'건너서 일을 다 마치니',1.8,1.4,'#e67e22');
   return fin(st,c,[rv,o.g,ok,...st2],3.6,'건널·마칠, 제!')},
  活(st,c){
-  const pl=emo(st,150,190,'🥀',80,.2);say(st,150,24,'시들시들한 꽃에',.3,1.0,'#7f8c8d');
-  const wc=emo(st,240,90,'🚿',44,.9);const dr=[0,1,2].map(i=>{const e=emo(st,220-i*15,110,'💧',20,1.1+i*.15);mv(e,220-i*15,110,170-i*15,170,1.1+i*.15,.4,'ease-in');return e});
-  at2(1.1,()=>noiseSnd(.6,2000,.04,'highpass',1));fadeOut(pl,1.8,.2);const fl=emo(st,150,190,'🌷',80,1.8);grow(fl,150,190,1.8,.6,1,.4);
-  say(st,150,24,'물(氵)로 혀(舌)를 적시니 생생',1.2,1.6,'#2e86de');
-  return fin(st,c,[pl,wc,fl,...dr],3.5,'살, 활!')},
+  const rv=mk('rect',{x:0,y:218,width:300,height:82,fill:'#5dade2',opacity:0},st);fadeIn(rv,.2,.3);
+  const wv=[emo(st,50,258,'🌊',28,.3),emo(st,250,262,'🌊',28,.4)],sun=emo(st,252,58,'☀️',44,.2);
+  say(st,150,24,'목말라 죽을 것 같던 사람이',.3,1.4,'#7f8c8d');
+  const p=emo(st,118,176,'🥵',56,.5);A(p,[{transform:'translate(118px,176px) rotate(0)'},{transform:'translate(124px,186px) rotate(60deg)'}],1.0,.5);at2(1.0,thud0);
+  const tg=emo(st,150,206,'👅',30,1.8);A(tg,[{transform:'translate(150px,200px)'},{transform:'translate(150px,220px)'}],1.9,.18,{iterations:8,direction:'alternate',fill:'none'});
+  for(let i=0;i<4;i++)at2(1.9+i*.36,()=>sweep(900,500,.12,'sine',.12));
+  say(st,150,24,'강물(氵)을 혀(舌)로 할짝할짝',1.8,1.4,'#2e86de');
+  fadeOut(p,3.4,.2);fadeOut(tg,3.4,.2);const ok=emo(st,130,160,'😆',62,3.4);
+  A(ok,[{transform:'translate(130px,160px)'},{transform:'translate(130px,120px)'},{transform:'translate(130px,160px)'}],3.8,.5,{iterations:2,fill:'none'});
+  const sp=[emo(st,80,120,'✨',26,3.6),emo(st,185,110,'✨',26,3.75)];at2(3.5,chime);say(st,150,24,'다시 살아나니!',3.5,1.3,'#e67e22');
+  return fin(st,c,[rv,sun,p,tg,ok,...wv,...sp],5.0,'살, 활!')},
  求(st,c){
   const sn=[0,1,2,3,4].map(i=>{const e=emo(st,30+i*60,20,'❄️',22,.2);mv(e,30+i*60,20,30+i*60,240,.2+i*.1,2.0,'linear');return e});
   const o=guy(st,110,230,.9);A(o.M,[{transform:'translateX(-2px)'},{transform:'translateX(2px)'}],.3,.08,{iterations:10,direction:'alternate',fill:'none'});
@@ -2300,12 +2388,16 @@ const ANIM={
   const ht=emo(st,180,100,'🥺',30,1.3);say(st,150,24,'털옷(求)을 애타게 구하니',1.3,1.6,'#e67e22');
   return fin(st,c,[o.g,ct,ht,...sn],3.4,'구할, 구!')},
  演(st,c){
-  const sg=mk('rect',{x:30,y:200,width:240,height:20,fill:'#8e44ad',opacity:0},st);fadeIn(sg,.2,.3);
-  const cl=mk('rect',{x:30,y:40,width:240,height:160,fill:'#c0392b',opacity:0},st);A(cl,[{opacity:1},{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-160px)'}],.2,1.0);
-  const tg=emo(st,150,160,'🐯',70,.9);say(st,150,24,'막이 오르고',.3,1.0,'#2e86de');
-  A(tg,[{transform:'translate(100px,160px)'},{transform:'translate(200px,150px)'}],1.3,.4,{iterations:3,direction:'alternate'});at2(1.4,()=>sweep(200,120,.6,'sawtooth',.06));
-  say(st,150,24,'범(寅)처럼 힘차게 펼쳐 보이니',1.3,1.6,'#e67e22');const cp=[60,240].map(x=>emo(st,x,250,'👏',30,2.3));
-  return fin(st,c,[sg,cl,tg,...cp],3.6,'펼·연기, 연!')},
+  const h=hut(st,80,110,140,120,.2);say(st,150,24,'지붕(宀)에서 물(氵)이 새어',.3,1.3,'#2e86de');
+  const jar=emo(st,150,200,'🏺',50,.4);
+  const dr=[0,1,2,3].map(i=>{const e=emo(st,150,118,'💧',20,.6+i*.35);mv(e,150,118,150,178,.6+i*.35,.3,'ease-in');fadeOut(e,.9+i*.35,.1);return e});
+  for(let i=0;i<4;i++)at2(.9+i*.35,()=>sweep(1400,900,.08,'sine',.1));
+  say(st,150,24,'항아리(由)가 넘쳐',1.8,1.0,'#8e44ad');wob(jar,150,200,2.0);
+  const pd=mk('ellipse',{cx:150,cy:236,rx:10,ry:5,fill:'#5dade2',opacity:0},st);pd.style.transformBox='fill-box';pd.style.transformOrigin='center';
+  A(pd,[{opacity:.9,transform:'scaleX(1)'},{opacity:.9,transform:'scaleX(13)'}],2.5,1.0);at2(2.5,()=>noiseSnd(1.0,900,.15,'lowpass'));
+  const wl=emo(st,60,236,'🌊',24,3.0),wr=emo(st,240,236,'🌊',24,3.0);
+  say(st,150,24,'바닥에 쫙 퍼지며(八) 펼쳐지니',2.8,1.5,'#e67e22');
+  return fin(st,c,[h,jar,pd,wl,wr,...dr],4.5,'펼, 연!')},
  流(st,c){
   const rv=mk('rect',{x:0,y:140,width:300,height:100,fill:'#5dade2',opacity:0},st);fadeIn(rv,.2,.3);say(st,150,24,'물(氵) 위에',.3,.8,'#2e86de');
   const bt=emo(st,-30,170,'🛟',50,.4);A(bt,[{transform:'translate(-30px,175px) rotate(0)'},{transform:'translate(330px,175px) rotate(360deg)'}],.5,2.3,{easing:'linear'});
@@ -3355,11 +3447,16 @@ const ANIM={
   say(st,150,24,'빛이 보이며(見) 나타나니',1.3,1.6,'#e67e22');
   return fin(st,c,[gr,gm,o.g,sp,ey],3.5,'나타날, 현!')},
  球(st,c){
-  const gr=ground(st),gm=emo(st,60,120,'🔵',30,.2);say(st,150,24,'구슬(王)처럼 둥글게',.3,1.0,'#2e86de');
-  const o=guy(st,90,230,.8);const bl=emo(st,130,215,'⚽',34,.8);arm(o,'r',-40,1.1,.2);lean(o,-15,1.1,.2);at2(1.3,thud);
-  A(bl,[{transform:'translate(130px,215px) rotate(0)'},{transform:'translate(200px,120px) rotate(300deg)'},{transform:'translate(270px,215px) rotate(600deg)'}],1.3,1.0);
-  const gl=emo(st,270,180,'🥅',40,1.0);say(st,150,24,'구한(求) 둥근 것, 공이니',1.3,1.6,'#e67e22');
-  return fin(st,c,[gr,gm,o.g,bl,gl],3.5,'공, 구!')},
+  const gm=mk('g',{opacity:0},st);gm.style.transform='translate(110px,150px)';const ball=mk('circle',{r:34,fill:'#9b59b6',stroke:'#6c3483','stroke-width':3},gm);mk('circle',{cx:-11,cy:-12,r:8,fill:'#fff',opacity:.7},gm);
+  fadeIn(gm,.2,.4);say(st,150,24,'구슬(王)에',.3,1.0,'#2e86de');
+  const fur=emo(st,235,150,'🧶',48,.9);say(st,150,24,'털북숭이 구(求)가 막 달라붙으면',1.0,1.5,'#e67e22');
+  mv(fur,235,150,140,150,1.6,.45,'ease-in');fadeOut(fur,2.05,.15);at2(2.05,popSnd);
+  const hairs=mk('g',{},gm);for(let i=0;i<36;i++){const a=i*Math.PI*2/36,r0=30,r1=44+(i%3)*5,w=(i%2?.18:-.18);
+    const h=mk('path',{d:'M'+(Math.cos(a)*r0).toFixed(1)+' '+(Math.sin(a)*r0).toFixed(1)+' Q'+(Math.cos(a+w)*(r1-6)).toFixed(1)+' '+(Math.sin(a+w)*(r1-6)).toFixed(1)+' '+(Math.cos(a+w*1.6)*r1).toFixed(1)+' '+(Math.sin(a+w*1.6)*r1).toFixed(1),stroke:i%2?'#c0392b':'#e67e22','stroke-width':3,'stroke-linecap':'round',fill:'none',opacity:0},hairs);
+    A(h,[{opacity:0},{opacity:1}],2.05+i*.02,.2)}
+  A(ball,[{fill:'#9b59b6'},{fill:'#e67e22'}],2.1,.5);say(st,150,24,'털 붙은 둥근 공!',2.6,1.1,'#8e44ad');
+  A(gm,[{transform:'translate(110px,150px) rotate(0)'},{transform:'translate(180px,80px) rotate(200deg)'},{transform:'translate(240px,200px) rotate(400deg)'}],3.0,.9);at2(3.0,thud0);
+  return fin(st,c,[gm,fur],4.1,'공, 구!')},
  王(st,c){
   const gr=ground(st);say(st,150,24,'하늘·사람·땅(三)을',.3,1.0,'#2e86de');
   const ls_e=[];const ls=[['M70 70 L230 70','☁️',50],['M90 150 L210 150','🧑',130],['M60 225 L240 225','⛰️',210]].map(([d,e,y],i)=>{const r=road(st,d,.4+i*.25,.3,'#2e86de',8);ls_e.push(emo(st,40,y,e,26,.4+i*.25));return r});
@@ -13005,6 +13102,7 @@ function makeQ(c){
   const pool=(Q&&Q.pool&&Q.pool.length>=4)?Q.pool:(list().length>=4?list():DATA[lv]);
   const qm=S.qmode||'k',tp=(qm.includes('k')?['hun','kanji']:[]).concat(qm.includes('r')?(qm.includes('k')?['read','read']:['read']):[]);let t=tp[Math.floor(Math.random()*tp.length)]||'hun';
   if(Q&&(Q.type==='skip'||Q.pass))t='hun';/* 월반 시험: 한자 보고 뜻·음 고르기만(사용자 요청 2026-12-08) */
+  if(t==='kanji'&&btOn())t='hun';/* 전투 시험: 악당은 한자만 보여 줘요 */
   if(t==='read'&&!mainReading(c))t='hun';
   const others=shuffle(pool.filter(x=>x.k!==c.k&&x.hun!==c.hun)).slice(0,3);
   if(t==='hun')return{ask:'이 한자의 뜻과 음은?',q:c.k,qjp:true,ans:c.hun,opts:shuffle([c.hun,...others.map(o=>o.hun)])};
@@ -13012,7 +13110,7 @@ function makeQ(c){
     const mine=new Set([...c.kun,...c.on].map(x=>x[0])),src=[pool,...Object.values(DATA)];const all=[...new Set(src.flatMap(L=>(L||[]).flatMap(x=>(x[kind]||[]).map(y=>y[0]))))].filter(x=>!mine.has(x));
     let rs;if(kind==='on'){const sc=x=>(x.length===r.length?3:0)+(x[0]===r[0]?2:0)+(x.slice(-1)===r.slice(-1)?2:0)+(x.slice(1)===r.slice(1)?2:0)+Math.random()*1.5;rs=all.sort((p,q)=>sc(q)-sc(p)).slice(0,8)}
     else{const len=r.replace(/[()（）]/g,'').length;rs=shuffle(pool.filter(x=>x.k!==c.k&&x.kun.length).map(x=>x.kun[0][0]).filter(x=>!mine.has(x)));if(rs.length<3)rs=rs.concat(shuffle(all));rs=[...new Set(rs)].sort((p,q)=>Math.abs(p.replace(/[()（）]/g,'').length-len)-Math.abs(q.replace(/[()（）]/g,'').length-len)).slice(0,6)}
-    return{ask:'이 한자의 '+(kind==='kun'?'<b>훈독</b>':'<b>음독</b>')+'은?',q:c.k,qjp:true,ans:r,opts:shuffle([r,...shuffle(rs).slice(0,3)]),cls:'jp'}}
+    return{kind,ask:'이 한자의 '+(kind==='kun'?'<b>훈독</b>':'<b>음독</b>')+'은?',q:c.k,qjp:true,ans:r,opts:shuffle([r,...shuffle(rs).slice(0,3)]),cls:'jp'}}
   return{ask:'뜻과 음에 맞는 한자는?',q:c.hun,qjp:false,ans:c.k,opts:shuffle([c.k,...others.map(o=>o.k)]),cls:'jpo'};
 }
 const rkey=(l,a,b)=>l+'-r'+a+'-'+b;
@@ -13053,10 +13151,17 @@ function sfx(ok){
   }catch(e){}
 }
 addEventListener('keydown',e=>{if($('ov').hidden||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA/.test(document.activeElement&&document.activeElement.tagName||''))return;if((e.key==='Enter'||e.key===' ')&&Q&&Q.answered&&$('qn')){e.preventDefault();$('qn').click();return}const n='1234'.indexOf(e.key);if(n<0)return;const b=$('quiz').querySelectorAll('.opts button')[n];if(b&&!Q.answered){e.preventDefault();b.click()}});
-function closeQuiz(){$('ov').hidden=true;document.body.style.overflow='';render()}
+function closeQuiz(){if(btAnim){btAnim.onfinish=null;btAnim.cancel();btAnim=null}$('ov').hidden=true;document.body.style.overflow='';render()}
 function head(){return '<div class="qhead"><b>'+Q.label+'</b><div class="meter"><i style="width:'+(Q.cleared/Q.total*100)+'%"></i></div><span>'+Q.cleared+' / '+Q.total+'</span><button class="snd" id="qs" aria-label="효과음 켜기/끄기">'+(S.mute?'🔇':'🔊')+'</button><button id="qx">닫기</button></div>'}
 function bindHead(){$('qx').onclick=closeQuiz;$('qs').onclick=()=>{S.mute=!S.mute;save();$('qs').textContent=S.mute?'🔇':'🔊'}}
 function showQ(){
+  if(btAnim){btAnim.onfinish=null;btAnim.cancel();btAnim=null}
+  btInit();if(Q.dead)return btDeadScreen();
+  showQ0();
+  if(Q.battle&&!Q.queue.length){const d=$('quiz').querySelector('.qcard.done');if(d)d.insertAdjacentHTML('afterbegin',btEnd(true))}
+  else if(Q.battle)btStart();
+}
+function showQ0(){
   const box=$('quiz');
   if(!Q.queue.length&&Q.type==='skip'){
     const sc=Q.first,ok=sc>=SKIPOK;let up=null;
@@ -13092,7 +13197,7 @@ function showQ(){
     (isW||R.snd?'':'<p>'+(left?'한 번에 맞힌 한자는 오답 노트에서 빠졌어요. 남은 한자 '+left+'자':'오답 노트가 깨끗해졌어요! 🎉')+'</p>')+
     (R.wrong.size?'<p>헷갈렸던 '+(isW?'단어':'한자')+': <span class="jp" style="font-size:20px">'+[...R.wrong].join(' ')+'</span></p>':'')+
     '<div class="btns"><button class="next alt" id="qre">'+(R.snd?'다시 시험 보기':isW?'새 단어로 다시':(left?'남은 한자 다시':'오답 노트 보기'))+'</button><button class="next" id="qgo">책으로 돌아가기</button></div></div>';
-    bindHead();$('qre').onclick=()=>R.snd?(Q=Object.assign({},R,{queue:shuffle(R.queue0.slice()).map(c=>({c,miss:false})),cleared:0,first:0,wrong:new Set(),answered:false}),showQ()):isW?startWord(R.src,R.base,R.n):(left?startWrong():openWrong());$('qgo').onclick=closeQuiz;return}
+    bindHead();$('qre').onclick=()=>R.snd?(Q=Object.assign({},R,{queue:shuffle(R.queue0.slice()).map(c=>({c,miss:false})),btInit:0,misses:0,cleared:0,first:0,wrong:new Set(),answered:false}),showQ()):isW?startWord(R.src,R.base,R.n):(left?startWrong():openWrong());$('qgo').onclick=closeQuiz;return}
   if(!Q.queue.length){
     S.passed[pkey(Q.lv,Q.part)]=today();save();const gs=growSt(growN());let up=null;if(gs>(S.mst||0))up=gs;drawMochi();
     const PW=partWords(Q.lv,Q.part);
@@ -13110,18 +13215,89 @@ function showQ(){
     if(up!=null){box.querySelector('.qcard.done').insertAdjacentHTML('afterbegin','<div class="lvup"><div class="gbig">'+mochiSVG(up)+'</div><b>'+ga(mname())+' '+GEV[up]+'</b><span>'+GROW[up].t+' · 눌러서 이야기 다시 보기</span></div>');const u=up;box.querySelector('.lvup').onclick=()=>showLvUp(u,true);growUp(up)}
     $('qgo').onclick=()=>{closeQuiz();if(hasNext)go(Q.lv,Q.part+1)};return}
   const item=Q.queue[0];const q=item.q||(item.q=item.w?makeWQ(item.w):makeQ(item.c));Q.answered=false;
-  box.innerHTML=head()+'<div class="qcard"><p class="ask">'+q.ask+(item.miss?' · 다시 도전':'')+'</p><div class="q '+(q.qjp?'jp':'txt')+(q.wq?' wq" style="--wq:min(84px,calc((min(100vw,560px) - 110px) / '+q.wq+'))':'')+'">'+q.q+'</div>'+
+  box.innerHTML=head()+'<div class="qcard"><p class="ask">'+q.ask+(item.miss?' · 다시 도전':'')+'</p>'+(Q.battle?btStage(q):'<div class="q '+(q.qjp?'jp':'txt')+(q.wq?' wq" style="--wq:min(84px,calc((min(100vw,560px) - 110px) / '+q.wq+'))':'')+'">'+q.q+'</div>')+
     '<div class="opts">'+q.opts.map((o,i)=>'<button class="'+(q.cls||'')+'" data-i="'+i+'"><span class="kn">'+(i+1)+'</span>'+o+'</button>').join('')+'</div><div id="fbx"></div></div>';
   bindHead();
   box.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>answer(b,q,item));
 }
-function qfbRd(c){const row=(lab,L)=>L&&L.length?'<div class="fbr"><b>'+lab+'</b><span>'+L.map(([r,ex])=>'<span class="jp r">'+r+'</span> '+(ex||[]).slice(0,2).map(([w,y,m])=>'<span class="jp">'+w+'</span><small>'+y+' '+m+'</small>').join(' ')).join('<br>')+'</span></div>':'';
-  return '<div class="fbx">'+row('음독',c.on)+row('훈독',c.kun)+(c.ex?'<div class="fbr"><b>예문</b><span><span class="jp">'+ruby(c.ex[0],c.k)+'</span><br><small>'+c.ex[1]+'</small></span></div>':'')+'</div>'}
+/* ---------- 전투 시험: 악당이 한자 주문을 던지면, 뜻·음(또는 읽기)을 골라 막아요 ----------
+   문제 수의 4분의 1만큼 목숨(20문제면 5개). 다 잃으면 쓰러져요. 악당 체력은 맞힐 때마다 줄어요. */
+const BTVIL={n5:['👺','장난꾸러기 도깨비'],n4:['🧟','잠꾸러기 강시'],n3:['👹','한자 먹는 오니'],n2:['🐉','먹구름 흑룡'],n1:['💀','한자 마왕'],wrong:['😈','오답 마귀'],word:['🦹','단어 도둑'],skip:['🐲','월반 문지기']};
+const BTTIME=15;/* 주문이 날아와 닿기까지 걸리는 초 */
+const btOn=()=>S.battle!==false;
+function btVil(){return BTVIL[Q.type==='wrong'?'wrong':Q.type==='word'?'word':Q.type==='skip'?'skip':Q.lv]||BTVIL.n3}
+function btInit(){
+  if(Q.btInit)return;Q.btInit=1;Q.battle=btOn();Q.max=Math.max(2,Math.ceil(Q.total/4));Q.hp=Q.max;Q.dead=false}
+function btHearts(pop){let h='';for(let i=0;i<Q.max;i++)h+='<span class="'+(i>=Q.hp?'lost':'')+(pop&&i===Q.hp?' pop':'')+'">'+(i>=Q.hp?'🖤':'❤️')+'</span>';return h}
+function btStage(q){
+  const [ve,vn]=btVil(),hero=mochiSVG(growSt(growN())),left=Q.total-Q.cleared,txt=!q.qjp||[...q.q].length>2;
+  let stars='';for(let i=0;i<14;i++)stars+='<i class="star" style="left:'+((i*37)%100)+'%;top:'+((i*53)%60)+'%;animation-delay:'+(i%5)*.4+'s"></i>';
+  return '<div class="bt" id="bt">'+stars+'<div class="bar"><span>'+ve+' '+vn+'</span><div class="bhp"><i id="bhp" style="width:'+(left/Q.total*100)+'%"></i></div><span>'+left+'</span></div>'+
+    '<div class="vil" id="bvil">'+ve+'</div><div class="hero" id="bhero">'+hero+'</div><div class="hearts" id="bhearts">'+btHearts()+'</div>'+
+    '<div class="spell" id="bspell"><b class="'+(txt?'txt':'')+'">'+q.q+'</b></div><div class="cast">'+(Q.cleared===0&&!Q.misses?'덤벼라! 이 주문을 막아 봐라!':['받아라!','이건 못 막겠지!','크하하!','이번엔 어떠냐!','으르렁…!'][Q.cleared%5])+'</div>'+
+    '<div class="fl" id="bfl"></div><div class="tm"><i id="btm"></i></div></div>'}
+let btAnim=null,btTm=null;
+function btGeo(){const bt=$('bt'),sp=$('bspell');if(!bt||!sp)return null;const W=bt.clientWidth,H=bt.clientHeight,s=sp.offsetWidth;
+  return{W,H,s,x0:W*.58-s/2,y0:H*.28-s/2,x1:W*.05+s*.15,y1:H*.94-s}}
+function btStart(){
+  const sp=$('bspell'),g=btGeo();if(!g)return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  btAnim=sp.animate([{transform:'translate('+g.x0+'px,'+g.y0+'px) scale(.3)',opacity:0},{transform:'translate('+g.x0+'px,'+g.y0+'px) scale(1.1)',opacity:1,offset:.06},{transform:'translate('+g.x0+'px,'+g.y0+'px) scale(1)',opacity:1,offset:.1},{transform:'translate('+g.x1+'px,'+g.y1+'px) scale(1)',opacity:1}],{duration:BTTIME*1000,fill:'forwards',easing:'cubic-bezier(.4,0,.9,.6)'});
+  btTm=$('btm').animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:BTTIME*1000,fill:'forwards'});
+  if(reduce){btAnim.pause();btAnim.currentTime=BTTIME*1000*.1;btTm.pause()}
+  sweep(180,520,.35,'sawtooth',.05);
+  if(!Q.cleared&&!Q.misses){btMsg('⚔️ '+btVil()[1]+' 등장!');sweep(80,160,1.2,'sawtooth',.07)}
+  btAnim.onfinish=()=>{if(Q&&!Q.answered&&$('bspell')===sp)answer(null,Q.queue[0].q,Q.queue[0])};
+}
+function btPos(){const sp=$('bspell'),bt=$('bt');if(!sp||!bt)return[0,0];const a=sp.getBoundingClientRect(),b=bt.getBoundingClientRect();return[a.left-b.left+a.width/2,a.top-b.top+a.height/2]}
+function btBoom(x,y,cols,n){const bt=$('bt');if(!bt)return;for(let i=0;i<n;i++){const d=document.createElement('i');d.className='boom';d.style.background=cols[i%cols.length];d.style.left=x+'px';d.style.top=y+'px';bt.appendChild(d);
+  const a=Math.random()*Math.PI*2,r=40+Math.random()*90;d.animate([{transform:'translate(-50%,-50%) scale(1.4)',opacity:1},{transform:'translate('+(Math.cos(a)*r-4)+'px,'+(Math.sin(a)*r-4)+'px) scale(.2)',opacity:0}],{duration:600+Math.random()*400,easing:'cubic-bezier(.2,.8,.4,1)',fill:'forwards'})}}
+function btFlash(col){const f=$('bfl');if(f)f.animate([{opacity:.75,background:col},{opacity:0,background:col}],{duration:450,easing:'ease-out'})}
+function btMsg(t){const bt=$('bt');if(!bt)return;const m=document.createElement('div');m.className='msg';m.textContent=t;bt.appendChild(m)}
+/* 정답: 내 캐릭터가 정답(예: 다스릴 치!)을 외쳐 주문을 되받아쳐요 */
+function btHit(ok,q){
+  if(btTm)btTm.pause();const sp=$('bspell'),bt=$('bt');if(!sp||!bt)return;
+  if(btAnim)btAnim.pause();const [sx,sy]=btPos(),hero=$('bhero'),vil=$('bvil');
+  if(ok){
+    const bm=document.createElement('div');bm.className='beam'+(q.cls&&q.cls.includes('jp')?' jp':'');bm.textContent=String(q.ans).replace(/<[^>]+>/g,'')+'!';bt.appendChild(bm);
+    const hx=hero.offsetLeft+hero.offsetWidth*.8,hy=hero.offsetTop+hero.offsetHeight*.3,bw=bm.offsetWidth,bh=bm.offsetHeight;
+    bm.animate([{transform:'translate('+(hx-bw/2)+'px,'+(hy-bh/2)+'px) scale(.4)',opacity:0},{transform:'translate('+(hx-bw/2)+'px,'+(hy-bh/2-10)+'px) scale(1.15)',opacity:1,offset:.3},{transform:'translate('+(sx-bw/2)+'px,'+(sy-bh/2)+'px) scale(1)',opacity:1}],{duration:520,easing:'ease-in',fill:'forwards'});
+    hero.classList.add('win');sweep(600,1800,.35,'triangle',.12);
+    setTimeout(()=>{sp.animate([{opacity:1,transform:getComputedStyle(sp).transform},{opacity:0,transform:getComputedStyle(sp).transform+' scale(2.2)'}],{duration:350,fill:'forwards'});
+      bm.animate([{opacity:1},{opacity:0}],{duration:400,fill:'forwards'});btBoom(sx,sy,['#fff7c2','#ffd60a','#ff9e00','#ffffff'],22);btFlash('#fff7c2');noiseSnd(.5,1400,.25,'bandpass',.6);
+      /* 부서진 주문 조각이 악당에게 날아가 체력을 깎아요 */
+      setTimeout(()=>{vil.classList.remove('hit');void vil.offsetWidth;vil.classList.add('hit');const r=vil.getBoundingClientRect(),b=bt.getBoundingClientRect();btBoom(r.left-b.left+r.width/2,r.top-b.top+r.height/2,['#ff2d55','#ffb340','#fff'],14);thud();
+        const left=Q.total-Q.cleared;$('bhp').style.width=(left/Q.total*100)+'%';bt.querySelector('.bar span:last-child').textContent=left;
+        if(!left){vil.classList.add('dead');btMsg('격파!');chime()}},260)},500);
+  }else{
+    const g=btGeo();if(btAnim){btAnim.cancel()}
+    const from=getComputedStyle(sp).transform;
+    sp.animate([{transform:'translate('+(sx-g.s/2)+'px,'+(sy-g.s/2)+'px)'},{transform:'translate('+(hero.offsetLeft+hero.offsetWidth/2-g.s/2)+'px,'+(hero.offsetTop+hero.offsetHeight/2-g.s/2)+'px) scale(1.2)'}],{duration:260,easing:'ease-in',fill:'forwards'});
+    sweep(900,200,.3,'sawtooth',.08);
+    setTimeout(()=>{sp.animate([{opacity:1},{opacity:0}],{duration:250,fill:'forwards'});const hx=hero.offsetLeft+hero.offsetWidth/2,hy=hero.offsetTop+hero.offsetHeight/2;
+      btBoom(hx,hy,['#ff2d55','#ff7b00','#3a0010'],18);btFlash('#ff2d55');bt.classList.remove('shake');void bt.offsetWidth;bt.classList.add('shake');
+      hero.classList.remove('hurt');void hero.offsetWidth;hero.classList.add('hurt');thud();
+      $('bhearts').innerHTML=btHearts(true);if(Q.dead){btMsg('쓰러졌다…');sweep(400,60,1.2,'sawtooth',.08)}},260);
+  }
+}
+function btEnd(win){const [ve,vn]=btVil(),hero=mochiSVG(growSt(growN()));
+  return win?'<div class="btend"><div class="big">'+ve+'💥</div><b>'+vn+' 격파!</b><span>남은 목숨 '+'❤️'.repeat(Q.hp)+'🖤'.repeat(Q.max-Q.hp)+'</span></div>'
+    :'<div class="btend lose"><div class="big" style="width:90px;margin:0 auto;filter:grayscale(.7)">'+hero+'</div><b>'+ga(mname())+' 쓰러졌어요…</b><span>'+vn+'의 주문을 '+Q.max+'번 맞았어요. 틀린 한자를 보고 다시 도전해요!</span></div>'}
+function btDeadScreen(){
+  const box=$('quiz'),R=Q,ws=[...R.wrong];
+  box.innerHTML=head()+'<div class="qcard done">'+btEnd(false)+'<h2>'+R.cleared+' / '+R.total+' 문제까지 버텼어요</h2>'+
+    (ws.length?'<p>막지 못한 '+(R.type==='word'?'단어':'한자')+': <span class="jp" style="font-size:22px">'+ws.join(' ')+'</span></p>':'')+
+    '<div class="btns"><button class="next alt" id="qgo">책으로 돌아가기</button><button class="next" id="qre">⚔️ 다시 도전</button></div></div>';
+  bindHead();$('qgo').onclick=closeQuiz;
+  $('qre').onclick=()=>{if(R.type==='part')startQuiz();else if(R.type==='range')startRange(R.lv,R.a,R.b,R.n,R.pass);else if(R.type==='word')startWord(R.src,R.base,R.n);else if(R.type==='wrong'){if(R.snd){Q=Object.assign({},R,{queue:shuffle(R.queue0.slice()).map(c=>({c,miss:false})),btInit:0,misses:0,cleared:0,first:0,wrong:new Set(),answered:false});showQ()}else startWrong()}else if(R.type==='skip')startSkip(R.x);else closeQuiz()}}
+function qfbRd(c,q){const E=q&&q.kind==='kun'&&c.kx?c.kx:c.ex;const row=(lab,L)=>L&&L.length?'<div class="fbr"><b>'+lab+'</b><span>'+L.map(([r,ex])=>'<span class="jp r">'+r+'</span> '+(ex||[]).slice(0,2).map(([w,y,m])=>'<span class="jp">'+w+'</span><small>'+y+' '+m+'</small>').join(' ')).join('<br>')+'</span></div>':'';
+  return '<div class="fbx">'+row('음독',c.on)+row('훈독',c.kun)+(E?'<div class="fbr"><b>예문</b><span><span class="jp">'+ruby(E[0],c.k)+'</span><br><small>'+E[1]+'</small></span></div>':'')+'</div>'}
 function answer(b,q,item){
   if(Q.answered)return;Q.answered=true;
-  const ok=q.opts[+b.dataset.i]===q.ans,c=item.c,w=item.w;
+  const ok=b?q.opts[+b.dataset.i]===q.ans:false,c=item.c,w=item.w;
+  if(Q.battle){if(!ok){Q.misses=(Q.misses||0)+1;Q.hp--;if(Q.hp<=0)Q.dead=true}btHit(ok,q)}
   $('quiz').querySelectorAll('.opts button').forEach(x=>{if(q.opts[+x.dataset.i]===q.ans)x.classList.add('right')});
-  if(!ok)b.classList.add('wrong');
+  if(!ok&&b)b.classList.add('wrong');
   sfx(ok);
   Q.queue.shift();
   if(Q.type==='skip'||Q.pass){Q.cleared++;if(ok)Q.first++;else Q.wrong.add(c.k)}
@@ -13129,9 +13305,9 @@ function answer(b,q,item){
   else{item.miss=true;item.q=null;Q.wrong.add(w?w.w:c.k);Q.queue.splice(Math.min(3,Q.queue.length),0,item)}
   if(c&&Q.type!=='skip'){if(!ok){S.wrong[c.k]=(S.wrong[c.k]||0)+1;save()}else if(Q.type==='wrong'&&!item.miss&&S.wrong[c.k]){delete S.wrong[c.k];save()}}
   const X=w?kidx():null;
-  $('fbx').innerHTML='<div class="fb">'+(ok?'<b style="color:var(--ok)">정답!</b>':(Q.type==='skip'||Q.pass?'<b>아쉬워요.</b>':'<b>아쉬워요.</b> 맞힐 때까지 조금 뒤에 다시 나와요.'))+
+  $('fbx').innerHTML='<div class="fb">'+(ok?'<b style="color:var(--ok)">정답!</b>':(Q.type==='skip'||Q.pass?'<b>아쉬워요.</b>':'<b>'+(b?'아쉬워요.':'시간 초과!')+'</b> 맞힐 때까지 조금 뒤에 다시 나와요.')+(Q.battle?(ok?' <b style="color:var(--ok)">주문을 막았어요!</b>':' <b>주문에 맞았어요! ❤️ -1</b>'):''))+
     (w?'<br><span class="jp" style="font-size:22px">'+w.w+'</span> <span class="jp">'+w.y+'</span> · '+w.m+' <button class="say" id="qsay" aria-label="읽기 듣기">🔈</button><span class="brk">'+w.ks.map(k=>'<span class="jp">'+k+'</span> '+X[k].c.hun).join(' + ')+'</span>'
-      :'<br><span class="jp" style="font-size:22px">'+c.k+'</span> '+c.hun+' · '+c.story+qfbRd(c))+'</div><button class="next" id="qn">다음</button>';
+      :'<br><span class="jp" style="font-size:22px">'+c.k+'</span> '+c.hun+' · '+c.story+qfbRd(c,q))+'</div><button class="next" id="qn">'+(Q.dead?'결과 보기':'다음')+'</button>';
   if(w)$('qsay').onclick=e=>speakTTS(w.y,e.currentTarget);
   const qn=$('qn');let gone=false;const nx=()=>{if(gone)return;gone=true;showQ()};qn.onclick=nx;qn.focus();
 }
@@ -13215,7 +13391,7 @@ function startSkip(x){if(skipToday(x))return;const need=skipNeed(x);let pick=[];
 function chooseQuiz(){
   const L=list(),nw=wrongList().length,LW=learnedWords();
   $('ov').hidden=false;document.body.style.overflow='hidden';
-  let h='<div class="qhead"><b>시험</b><div class="meter"></div><button id="qx">닫기</button></div><div class="qcard done"><h2>어떤 시험을 볼까요?</h2><p class="plab" style="text-align:center;margin:0 0 4px">둘 다 고르면 섞어서 나와요</p><div class="qmode"><button data-m="k"'+((S.qmode||'k').includes('k')?' class="on"':'')+'>'+((S.qmode||'k').includes('k')?'☑':'☐')+' 🀄 한자 시험<small>뜻·음 ↔ 한자</small></button><button data-m="r"'+((S.qmode||'k').includes('r')?' class="on"':'')+'>'+((S.qmode||'k').includes('r')?'☑':'☐')+' 🗣 일본어 발음 시험<small>훈독·음독</small></button></div><div class="pick">';
+  let h='<div class="qhead"><b>시험</b><div class="meter"></div><button id="qx">닫기</button></div><div class="qcard done"><h2>어떤 시험을 볼까요?</h2><div class="btmode"><button id="qbt" class="'+(btOn()?'on':'')+'">'+(btOn()?'☑':'☐')+' ⚔️ 전투 모드</button><span style="color:var(--mute)">악당의 한자 주문을 막아요 · 4분의 1 틀리면 쓰러져요</span></div><p class="plab" style="text-align:center;margin:0 0 4px">둘 다 고르면 섞어서 나와요</p><div class="qmode"><button data-m="k"'+((S.qmode||'k').includes('k')?' class="on"':'')+'>'+((S.qmode||'k').includes('k')?'☑':'☐')+' 🀄 한자 시험<small>뜻·음 ↔ 한자</small></button><button data-m="r"'+((S.qmode||'k').includes('r')?' class="on"':'')+'>'+((S.qmode||'k').includes('r')?'☑':'☐')+' 🗣 일본어 발음 시험<small>훈독·음독</small></button></div><div class="pick">';
   if(L.length)h+='<button class="next" data-t="part">'+lvName(lv)+' Part '+part+' 시험 ('+L.length+'자)</button>';
   h+='<div class="g2"><button class="next alt" data-t="wrong">📕 오답 노트<small>틀린 한자 '+nw+'자</small></button><button class="next alt" data-t="word">📝 단어 퀴즈<small>'+(LW.length>=4?'배운 한자 단어 '+LW.length+'개':'파트 통과하면 열려요')+'</small></button></div>';
   h+=skipBox();
@@ -13224,6 +13400,7 @@ function chooseQuiz(){
   h+='<p class="plab">레벨 무작위 시험 · 문제 수를 고를 수 있어요</p><div class="g3">';
   LEVELS.forEach(X=>{const n=(DATA[X.id]||[]).length;if(!n)return;const np=Math.ceil(n/PER);h+='<button class="next alt" data-l="'+X.id+'" data-b="'+np+'">'+X.name+(S.passed[rkey(X.id,1,np)]?' ✓':'')+'<small>'+n+'자</small></button>'});
   $('quiz').innerHTML=h+'</div></div><button class="linkb" id="qbak">학습 기록 백업 · 불러오기</button></div>';$('qx').onclick=closeQuiz;$('qbak').onclick=openBackup;
+  $('qbt').onclick=()=>{S.battle=!btOn();save();chooseQuiz()};
   bindSkip();if($('qlvskip')){const n=(DATA[lv]||[]).length;$('qlvskip').onclick=()=>startRange(lv,1,Math.ceil(n/PER),RPASSN,true)}
   $('quiz').querySelectorAll('.qmode button').forEach(b=>b.onclick=()=>{const m=b.dataset.m,q=S.qmode||'k';let n=q.includes(m)?q.replace(m,''):q+m;if(!n)n=m==='k'?'r':'k';S.qmode=['k','r'].filter(x=>n.includes(x)).join('');save();chooseQuiz()});
   $('quiz').querySelectorAll('.pick button[data-t],.pick button[data-l]').forEach(x=>x.onclick=()=>{const t=x.dataset.t;
