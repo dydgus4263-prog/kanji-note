@@ -352,7 +352,7 @@ header .tabs{background:var(--soft);border-radius:8px}header .tabs button{border
 .rkme b{display:block;font-size:18px;text-align:left}.rkme span{display:block;font-size:13px;color:var(--mute);text-align:left}.rkme strong{display:block;font-size:30px;color:var(--red);text-align:left}
 .rkt{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}.rkt td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}.rkt td:first-child{text-align:left}.rkt td:nth-child(3){color:var(--mute)}
 .rkbox{background:var(--soft);border-radius:12px;padding:12px;margin:12px 0;text-align:left;font-size:14px}.rkbox p{margin:4px 0 0}
-.rknick{display:flex;align-items:center;gap:8px;justify-content:center;font-size:14px}.rknick input{border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit;width:140px;background:var(--paper);color:var(--ink)}
+.rknick{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;justify-content:center;font-size:14px;margin:8px 0}.rknick input{border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit;width:130px;background:var(--paper);color:var(--ink)}.rknick button{border:1px solid var(--ind);background:var(--ind);color:#fff;border-radius:8px;padding:6px 12px;font:inherit;font-weight:700;cursor:pointer}.rknick .nkm{flex-basis:100%;text-align:center;font-size:12.5px;color:var(--mute);min-height:1em}.rknick.ask{background:#fff7d6;border:1px solid #ffd96a;border-radius:12px;padding:10px}.rknick.ask>b{flex-basis:100%;text-align:center}.rkme b.nk{cursor:pointer}.rkl li.me{cursor:pointer}#rankBtn{position:relative}#rankBtn.nkdot::after{content:'';position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--red)}
 .rkl{list-style:none;margin:8px 0 0;padding:0;max-height:46vh;overflow:auto}.rkl li{display:flex;align-items:center;gap:10px;padding:6px 4px;border-bottom:1px solid var(--line)}.rkl li span{width:28px;text-align:center;font-weight:700}.rkl li b{flex:1;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rkl li em{font-style:normal;font-weight:700;color:var(--red);white-space:nowrap}.rkl li.me{background:color-mix(in srgb,var(--ind) 10%,transparent);border-radius:8px}
 .rkd{text-align:left;margin:10px 0}.rkd summary{font-size:13px;color:var(--ind);cursor:pointer}
 .fbbox{border:1.5px solid var(--line);border-radius:12px;padding:12px;margin:12px 0 0;text-align:left;font-size:14px}.fbbox p{margin:4px 0 8px;line-height:1.5}.fbbox .pick{margin:0}.fbm{font-size:13px;margin:6px 0 0!important}
@@ -13054,7 +13054,7 @@ function mochiSVG(st){const g=GROW[st].d;
 const growN=()=>Object.keys(S.passed).filter(k=>/^(n5|n4|n3|n2|n1)-\d+$/.test(k)).length+(S.pbonus||0);
 const growSt=n=>{let i=0;GROW.forEach((g,j)=>{if(n>=g.p)i=j});return i};
 const josa=w=>{const c=w.charCodeAt(w.length-1)-44032;return c>=0&&c<11172&&c%28?'이':'가'};
-function drawMochi(){$('mochiBtn').innerHTML=mochiSVG(growSt(growN()))}
+function drawMochi(){$('mochiBtn').innerHTML=mochiSVG(growSt(growN()));if(typeof nkDot==='function')nkDot()}
 /* 성장 단계별 프로필: 성격·체격·키 순위는 한 번 정해서 끝까지(S.pers), 학교·반 등은 단계마다(S.prof[단계]) */
 const PFP=['모리시타','사쿠라가오카','아오바','미나미야마','히가시노','카와구치','니시하라','키타모토','오오조라','하나미즈키','미도리가오카','아사히','후지미','시라토리','유메노'],
  PFD=['내과','외과','소아과','피부과','성형외과','정형외과','안과','이비인후과','응급의학과','신경과','영상의학과','마취과'],
@@ -13091,7 +13091,7 @@ function openGrow(sel){const n=growN(),st=growSt(n),nx=GROW[st+1],v=typeof sel!=
   '<div class="glist">'+GROW.map((g,i)=>'<div data-i="'+i+'" class="'+(i>st?'lock':i===v?'now':'')+(i<=st?' open':'')+'"><div class="gi">'+mochiSVG(i)+'</div>'+(i>st?'?':g.n)+'</div>').join('')+'</div>'+(st?'<p class="gtip">지나온 단계를 누르면 그때 프로필과 이야기를 볼 수 있어요</p>':'')+
   '<button class="next" id="gmClose" style="width:100%;margin-top:16px">닫기</button>';
   $('mov').hidden=false;$('gmClose').onclick=()=>{$('mov').hidden=true};
-  $('gnick').oninput=e=>{S.nick=e.target.value.trim().slice(0,10);save()};$('gnick').onchange=()=>openGrow(v);
+  $('gnick').onchange=e=>{const r=nkCheck(e.target.value);if(r.e){e.target.value=S.nick||'';e.target.placeholder=r.e.split('.')[0];e.target.style.borderColor='var(--red)';return}S.nick=r.v;save();if(typeof nkDot==='function')nkDot();openGrow(v)};
   if($('gstory'))$('gstory').onclick=()=>{$('mov').hidden=true;showLvUp(v,true)};
   $('mcard').querySelectorAll('.glist .open').forEach(x=>x.onclick=()=>openGrow(+x.dataset.i))}
 if(S.mst==null){S.mst=growSt(growN());save()}
@@ -13836,12 +13836,20 @@ function fs(path,opt){return fbTok().then(t=>fetch(FSB+path,Object.assign({},opt
 const fsI=n=>({integerValue:String(Math.max(0,Math.floor(+n||0)))});
 /* 랭킹 */
 let rkSent=-1;
+/* 닉네임: 안 정하면 모찌#1234처럼 사람마다 다른 번호, 욕설·길이 막기 */
+const nkTag=id=>{let h=0;for(const c of String(id||''))h=(h*31+c.charCodeAt(0))>>>0;return String(1000+h%9000)};
+const rkName=(n,id)=>!n||n==='모찌'?'모찌'+(id?'#'+nkTag(id):''):n;
+const NKBAD=['시발','씨발','씨빨','시빨','씨팔','ㅅㅂ','ㅆㅂ','병신','븅신','ㅂㅅ','좆','존나','ㅈㄴ','지랄','ㅈㄹ','개새','새끼','섹스','sex','fuck','shit','bitch','니애미','니미','느금','엠창','애미','애비','보지','자지','창녀','걸레','미친놈','미친년','ㅁㅊ','또라이','등신','일베','관리자','운영자','admin'];
+function nkCheck(t){t=String(t||'').replace(/[\u0000-\u001f]/g,'').replace(/\s+/g,' ').trim();const n=[...t].length;
+  if(!n)return{v:''};if(n<2)return{e:'두 글자 이상으로 지어 주세요.'};if(n>10)return{e:'열 글자까지만 쓸 수 있어요.'};
+  const z=t.toLowerCase().replace(/[^0-9a-z가-힣ㄱ-ㅎㅏ-ㅣ]/g,'');if(NKBAD.some(w=>z.includes(w)))return{e:'그 이름은 쓸 수 없어요. 다른 이름으로 지어 주세요.'};return{v:t}}
+function nkDot(){const b=$('rankBtn');if(b)b.classList.toggle('nkdot',!S.nick&&(S.ok||0)>0)}
 function rankPush(force){const sc=myScore();if(!sc.total||(!force&&sc.total===rkSent))return Promise.resolve();
   const v={};sc.rows.forEach(([l,n],i)=>v[['ok','min','kanji','parts','conv'][i]]=n);
-  const f={name:{stringValue:(S.nick||'모찌').slice(0,12)},score:fsI(sc.total),st:fsI(growSt(growN())),at:{timestampValue:new Date().toISOString()}};for(const k in v)f[k]=fsI(v[k]);
+  const f={name:{stringValue:(S.nick||'모찌').slice(0,10)},score:fsI(sc.total),st:fsI(growSt(growN())),at:{timestampValue:new Date().toISOString()}};for(const k in v)f[k]=fsI(v[k]);
   return fbTok().then(()=>fs('/scores/'+FA.uid,{method:'PATCH',body:JSON.stringify({fields:f})})).then(()=>{rkSent=sc.total})}
 function rankTop(){return fetch(FSB+':runQuery',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'scores'}],orderBy:[{field:{fieldPath:'score'},direction:'DESCENDING'}],limit:50}})})
-  .then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(a=>a.filter(x=>x.document).map(x=>{const f=x.document.fields;return{id:x.document.name.split('/').pop(),name:(f.name||{}).stringValue||'모찌',score:+((f.score||{}).integerValue||0),st:+((f.st||{}).integerValue||0)}}))}
+  .then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(a=>a.filter(x=>x.document).map(x=>{const f=x.document.fields;return{id:x.document.name.split('/').pop(),name:rkName((f.name||{}).stringValue,x.document.name.split('/').pop()),score:+((f.score||{}).integerValue||0),st:+((f.st||{}).integerValue||0)}}))}
 /* 기록 합치기: 통과·공부한 한자·외운 문장 같은 기록은 양쪽을 모두 살려요 */
 const MAXK=['ok','tm','mst','pbonus','gs'];
 function mergeIn(a,b,top){for(const k in b){const x=a[k],y=b[k];
@@ -13880,18 +13888,26 @@ const escH=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;
 /* 앱을 열 때·다시 볼 때 한 번 맞추기 */
 setTimeout(fbSync,3000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')fbSync();else if(fbTm){clearTimeout(fbTm);fbTm=0;fbG()?userPush().catch(()=>{}):0}});
 try{if(localStorage.getItem('kanji-note-fbr')){localStorage.removeItem('kanji-note-fbr');fbLoad().then(A=>A.getRedirectResult()).then(r=>r&&r.user?fbAfterGoogle(r.user):0).catch(()=>{})}}catch(e){}
+const NKH=()=>'<div class="rknick'+(S.nick?'':' ask')+'">'+(S.nick?'':'<b>✏️ 랭킹에 보일 닉네임을 정해 주세요</b>')+'<span>닉네임</span><input id="rknick" maxlength="10" value="'+escH(S.nick||'')+'" placeholder="2~10글자" enterkeyhint="done"><button id="rknok">'+(S.nick?'바꾸기':'정하기')+'</button><span class="nkm" id="rknm">'+(S.nick?'':'안 정하면 모찌#번호로 보여요')+'</span></div>';
 function openRank(){
   const sc=myScore();$('cov').hidden=false;document.body.style.overflow='hidden';
-  $('cbox').innerHTML='<div class="qhead"><b>🏆 랭킹</b><div class="meter"></div><button id="cvx">닫기</button></div><div class="qcard done"><div class="rkme"><div class="gi">'+mochiSVG(growSt(growN()))+'</div><div><b>'+escH(mname())+'</b><span>내 점수</span><strong>'+sc.total.toLocaleString()+'점</strong></div></div>'+
-    '<div class="rkbox" id="rkall"><b>전체 순위</b><p>불러오는 중…</p></div>'+
-    '<label class="rknick">랭킹에 쓸 이름 <input id="rknick" maxlength="12" value="'+escH(S.nick||'')+'" placeholder="모찌"></label>'+
+  $('cbox').innerHTML='<div class="qhead"><b>🏆 랭킹</b><div class="meter"></div><button id="cvx">닫기</button></div><div class="qcard done"><div class="rkme"><div class="gi">'+mochiSVG(growSt(growN()))+'</div><div><b class="nk" id="rkmyn" title="닉네임 바꾸기">'+escH(rkName(S.nick,FA&&FA.uid))+' ✏️</b><span>내 점수</span><strong>'+sc.total.toLocaleString()+'점</strong></div></div>'+
+    (S.nick?'':NKH())+'<div class="rkbox" id="rkall"><b>전체 순위</b><p>불러오는 중…</p></div>'+
+    (S.nick?NKH():'')+
     '<details class="rkd"><summary>내 점수 계산 보기</summary><table class="rkt">'+sc.rows.map(([l,v,w])=>'<tr><td>'+l+'</td><td>'+v.toLocaleString()+'</td><td>× '+w+'</td><td><b>'+(v*w).toLocaleString()+'</b></td></tr>').join('')+'</table><p class="tip">많이 맞힐수록, 오래 공부할수록, 많이 공부할수록 점수가 올라가요.</p></details>'+
     fbBox('fbr')+'</div>';
   $('cvx').onclick=closeConv;fbBind('fbr',openRank);
   const drawTop=()=>rankTop().then(L=>{const me=FA&&FA.uid,i=L.findIndex(x=>x.id===me);const e=$('rkall');if(!e)return;
-    e.innerHTML='<b>전체 순위'+(i>=0?' · 나는 '+(i+1)+'등':'')+'</b>'+(L.length?'<ol class="rkl">'+L.map((x,j)=>'<li class="'+(x.id===me?'me':'')+'"><span>'+(j<3?['🥇','🥈','🥉'][j]:(j+1))+'</span><b>'+escH(x.name)+'</b><em>'+x.score.toLocaleString()+'점</em></li>').join('')+'</ol>':'<p>아직 아무도 없어요. 첫 번째로 이름을 올려 보세요!</p>')})
+    e.innerHTML='<b>전체 순위'+(i>=0?' · 나는 '+(i+1)+'등':'')+'</b>'+(L.length?'<ol class="rkl">'+L.map((x,j)=>'<li class="'+(x.id===me?'me':'')+'"><span>'+(j<3?['🥇','🥈','🥉'][j]:(j+1))+'</span><b>'+escH(x.name)+'</b><em>'+x.score.toLocaleString()+'점</em></li>').join('')+'</ol>':'<p>아직 아무도 없어요. 첫 번째로 이름을 올려 보세요!</p>');if(!S.nick&&me&&$('rkmyn'))$('rkmyn').textContent=rkName('',me)+' ✏️'})
     .catch(()=>{const e=$('rkall');if(e)e.innerHTML='<b>전체 순위</b><p>순위를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p>'});
-  $('rknick').onchange=e=>{S.nick=e.target.value.trim().slice(0,12);save(true);drawMochi();rankPush(true).then(drawTop).catch(()=>{})};
+  const nkm=(t,bad)=>{const e=$('rknm');if(e){e.textContent=t;e.style.color=bad?'var(--red)':'var(--ok)'}};
+  const nkSave=()=>{const r=nkCheck($('rknick').value);if(r.e){nkm(r.e,1);$('rknick').focus();return}
+    if(!r.v){nkm('닉네임을 입력해 주세요.',1);return}if(r.v===S.nick){nkm('지금 쓰는 닉네임이에요.');return}
+    S.nick=r.v;save(true);drawMochi();nkDot();$('rkmyn').textContent=r.v+' ✏️';$('rknok').textContent='바꾸기';{const bx=$('rknick').parentNode,hb=bx.querySelector('b');bx.classList.remove('ask');if(hb)hb.remove()}nkm('저장했어요! 순위에 반영하는 중…');
+    rankPush(true).then(drawTop).then(()=>nkm('랭킹에 반영했어요.')).catch(()=>nkm('인터넷이 연결되면 반영돼요.',1))};
+  $('rknok').onclick=nkSave;$('rknick').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();nkSave()}};
+  const nkFocus=()=>{const i=$('rknick');i.scrollIntoView({block:'center',behavior:'smooth'});i.focus();i.select()};$('rkmyn').onclick=nkFocus;
+  $('rkall').onclick=e=>{if(e.target.closest('li.me'))nkFocus()};
   rankPush(true).catch(()=>{}).then(drawTop);
 }
 $('quizBtn').onclick=chooseQuiz;$('convBtn').onclick=openConv;$('rankBtn').onclick=openRank;
