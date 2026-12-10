@@ -354,6 +354,7 @@ header .tabs{background:var(--soft);border-radius:8px}header .tabs button{border
 .rkbox{background:var(--soft);border-radius:12px;padding:12px;margin:12px 0;text-align:left;font-size:14px}.rkbox p{margin:4px 0 0}
 .rknick{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;justify-content:center;font-size:14px;margin:8px 0}.rknick input{border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit;width:130px;background:var(--paper);color:var(--ink)}.rknick button{border:1px solid var(--ind);background:var(--ind);color:#fff;border-radius:8px;padding:6px 12px;font:inherit;font-weight:700;cursor:pointer}.rknick .nkm{flex-basis:100%;text-align:center;font-size:12.5px;color:var(--mute);min-height:1em}.rknick.ask{background:#fff7d6;border:1px solid #ffd96a;border-radius:12px;padding:10px}.rknick.ask>b{flex-basis:100%;text-align:center}.rkme b.nk{cursor:pointer}.rkl li.me{cursor:pointer}#rankBtn{position:relative}#rankBtn.nkdot::after{content:'';position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--red)}
 .rkl{list-style:none;margin:8px 0 0;padding:0;max-height:46vh;overflow:auto}.rkl li{display:flex;align-items:center;gap:10px;padding:6px 4px;border-bottom:1px solid var(--line)}.rkl li span{width:28px;text-align:center;font-weight:700}.rkl li b{flex:1;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rkl li em{font-style:normal;font-weight:700;color:var(--red);white-space:nowrap}.rkl li.me{background:color-mix(in srgb,var(--ind) 10%,transparent);border-radius:8px}
+.rkrule{background:#fff7d6;border:1px solid #ffe08a;border-radius:12px;padding:8px 12px;margin:0 0 10px;text-align:left;font-size:13px;line-height:1.5;color:#5a4630}.rkrule>b{display:block;font-size:13.5px;color:#b45309}.rkrule summary{cursor:pointer;font-weight:700;color:#3d2b20}.rkrule ul{margin:4px 0 0;padding-left:18px}.rkrule li{margin:1px 0}.rktoday{font-size:12.5px;color:var(--mute);margin-top:2px;text-align:left}.rkhof{font-size:12.5px;margin:6px 0 0;padding-top:6px;border-top:1px dashed var(--line);color:var(--mute)}.rkhof b{color:var(--ink);font-weight:700}.mptoast{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top,0px));transform:translate(-50%,-140%);z-index:90;background:#3d2b20;color:#fff;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700;pointer-events:none;transition:transform .35s;white-space:nowrap}.mptoast.on{transform:translate(-50%,0)}
 .rkd{text-align:left;margin:10px 0}.rkd summary{font-size:13px;color:var(--ind);cursor:pointer}
 .fbbox{border:1.5px solid var(--line);border-radius:12px;padding:12px;margin:12px 0 0;text-align:left;font-size:14px}.fbbox p{margin:4px 0 8px;line-height:1.5}.fbbox .pick{margin:0}.fbm{font-size:13px;margin:6px 0 0!important}
 .btfb{position:absolute;inset:0;z-index:7;overflow:auto;overscroll-behavior:contain;background:var(--paper);color:var(--ink);padding:12px 14px 0;opacity:0;animation:btfbin .3s ease-out .9s forwards}.btfb .fb{margin:0;padding:0;background:none}.btfb .next{position:sticky;bottom:0;width:100%;margin:10px 0 12px;box-shadow:0 -10px 12px var(--paper)}@keyframes btfbin{to{opacity:1}}@media (prefers-reduced-motion:reduce){.btfb{opacity:1;animation:none}}
@@ -13289,7 +13290,7 @@ function showQ0(){
     '<div class="btns"><button class="next alt" id="qre">'+(R.snd?'다시 시험 보기':isW?'새 단어로 다시':(left?'남은 한자 다시':'오답 노트 보기'))+'</button><button class="next" id="qgo">책으로 돌아가기</button></div></div>';
     bindHead();$('qre').onclick=()=>R.snd?(Q=Object.assign({},R,{queue:shuffle(R.queue0.slice()).map(c=>({c,miss:false})),btInit:0,misses:0,cleared:0,first:0,wrong:new Set(),answered:false}),showQ()):isW?startWord(R.src,R.base,R.n):(left?startWrong():openWrong());$('qgo').onclick=closeQuiz;return}
   if(!Q.queue.length){
-    S.passed[pkey(Q.lv,Q.part)]=today();save();const gs=growSt(growN());let up=null;if(gs>(S.mst||0))up=gs;drawMochi();
+    if(!S.passed[pkey(Q.lv,Q.part)])mpAdd(MP_PART,'p:'+pkey(Q.lv,Q.part));S.passed[pkey(Q.lv,Q.part)]=today();save();const gs=growSt(growN());let up=null;if(gs>(S.mst||0))up=gs;drawMochi();
     const PW=partWords(Q.lv,Q.part);
     const hasNext=Q.part<parts().length;
     box.innerHTML=head()+'<div class="qcard done"><p class="ask">Part '+Q.part+' 통과</p><h2>'+Q.total+'자 모두 맞혔어요!</h2>'+
@@ -13584,7 +13585,7 @@ function qfbOth(q){if(!q.oc||!q.oc.length)return '';const rd=L=>(L||[]).slice(0,
 function answer(b,q,item){
   if(Q.answered)return;Q.answered=true;
   const ok=b?q.opts[+b.dataset.i]===q.ans:false,c=item.c,w=item.w;
-  if(ok){S.ok=(S.ok||0)+1}
+  if(ok){S.ok=(S.ok||0)+1;mpAdd(MP_OK,(w?'w:'+w.w:'k:'+c.k))}
   if(Q.battle){if(!ok){Q.misses=(Q.misses||0)+1;Q.hp--;if(Q.hp<=0)Q.dead=true}btHit(ok,q)}
   $('quiz').querySelectorAll('.opts button').forEach(x=>{if(q.opts[+x.dataset.i]===q.ans)x.classList.add('right')});
   if(!ok&&b)b.classList.add('wrong');
@@ -13807,14 +13808,31 @@ function convQuiz(){
     $('cvx').onclick=closeConv;
     $('cbox').querySelectorAll('.cvopts button').forEach(b=>b.onclick=()=>{if($('cvfb').innerHTML)return;const o=opts[+b.dataset.j],good=o.y===x;
       $('cbox').querySelectorAll('.cvopts button').forEach(z=>{const p=opts[+z.dataset.j];if(p.y===x)z.classList.add('right');if(p.f===f)z.insertAdjacentHTML('beforeend',' <span class="cvb b'+p.y.l+'">'+p.y.l+'</span>')});if(!good)b.classList.add('wrong');sfx(good);
-      if(good){ok++;S.cvl[cvKey(f,l)]=1;S.ok=(S.ok||0)+1;save()}
+      if(good){ok++;S.cvl[cvKey(f,l)]=1;S.ok=(S.ok||0)+1;mpAdd(MP_OK,'c:'+cvKey(f,l));save()}
       $('cvfb').innerHTML='<div class="cvfbx">'+(good?'<b style="color:var(--ok)">정답!</b>':'<b>아쉬워요.</b>'+(o.f===f?' 그건 '+o.y.l+' 말투예요.':''))+'<div class="cvfbb">'+cvBlock(f,l,false)+'</div></div><button class="next" id="cvn">다음</button>';
       cvBindSay($('cvfb'));cvSay(f,l,$('cvfb').querySelector('.cvsay'));$('cvn').onclick=()=>{qi++;show()}})};
   show();
 }
-function myScore(){const pass=Object.keys(S.passed).filter(k=>/^(n5|n4|n3|n2|n1)-\d+$/.test(k)).length,seen=Object.keys(S.seen).length,conv=Object.values(S.conv||{}).filter(Boolean).length+Object.values(S.cvl||{}).filter(Boolean).length,ok=S.ok||0,min=Math.floor((S.tm||0)/60);
-  const rows=[['🎯 맞힌 문제',ok,10],['⏱ 공부 시간(분)',min,2],['📚 공부한 한자',seen,5],['✅ 통과한 파트',pass,50],['💬 외운 회화 문장',conv,5]];
-  return{rows,total:rows.reduce((s,[,v,w])=>s+v*w,0)}}
+/* ---------- 월간 점수 (사용자 결정 2026-12-10) ----------
+   매달 1일 0시(한국 시간) 초기화. 맞힌 문제 2점(같은 한자·단어·문장은 하루 한 번), 파트를 직접 시험 봐서 처음 통과 30점(월반 0점),
+   출석 20점 + 연속 보너스(둘째 날 +5, 하루마다 +5, 최대 +30, 하루 빠지면 처음부터). 하루 최대 200점(출석 포함).
+   기기끼리 합칠 때(mergeIn) 날짜를 숫자로 둬야 큰 값이 남아요. 누적 기록(S.ok·S.passed·성장 단계)은 그대로 둬요. */
+const MP_CAP=200,MP_OK=2,MP_PART=30,MP_ATT=20,MP_STEP=5,MP_MAXB=30;
+const kstD=()=>new Date(Date.now()+9*3600e3),dayN=()=>Math.floor((Date.now()+9*3600e3)/864e5);
+const monN=()=>{const d=kstD();return d.getUTCFullYear()*100+d.getUTCMonth()+1},prevMon=m=>m%100===1?m-89:m-1;
+function mpS(){if(!S.mp||typeof S.mp!=='object')S.mp={};const P=S.mp,d=dayN(),m=monN();P.p=P.p||{};P.dd=P.dd||{};P.k=P.k||{};
+  for(const x in P.dd)if(+x<d-1)delete P.dd[x];for(const x in P.k)if(+x<d)delete P.k[x];for(const x in P.p)if(+x<prevMon(prevMon(m)))delete P.p[x];return P}
+const attB=n=>Math.min(MP_MAXB,MP_STEP*Math.max(0,n-1));
+function mpAdd(n,key){const P=mpS(),d=dayN(),m=monN();
+  if(key){const K=P.k[d]||(P.k[d]={});if(K[key])return 0;K[key]=1}
+  let got=0;const add=v=>{const g=Math.max(0,Math.min(v,MP_CAP-(P.dd[d]||0)));P.dd[d]=(P.dd[d]||0)+g;P.p[m]=(P.p[m]||0)+g;got+=g;return g};
+  if((P.la||0)<d){P.st=P.la===d-1?(P.st||0)+1:1;P.la=d;const b=attB(P.st),g=add(MP_ATT+b);mpToast('📅 출석 +'+g+'점'+(P.st>1?' · '+P.st+'일 연속!':''))}
+  add(n);return got}
+const monPts=()=>((S.mp&&S.mp.p)||{})[monN()]||0,dayPts=()=>((S.mp&&S.mp.dd)||{})[dayN()]||0;
+const streakNow=()=>{const P=S.mp||{},d=dayN();return P.la===d||P.la===d-1?(P.st||0):0};
+let mpTm=0;function mpToast(t){let e=document.getElementById('mptoast');if(!e){e=document.createElement('div');e.id='mptoast';e.className='mptoast';document.body.appendChild(e)}
+  e.textContent=t;requestAnimationFrame(()=>e.classList.add('on'));clearTimeout(mpTm);mpTm=setTimeout(()=>e.classList.remove('on'),2600)}
+function myScore(){return{total:monPts()}}
 /* ---------- Firebase: 공용 랭킹 + 구글 로그인 기록 연동 (사용자 요청 2026-12-10) ----------
    로그인 안 하면 익명 계정(REST)으로 랭킹에만 점수를 올려요. 구글로 로그인하면 users/{uid}에 기록 전체를 올리고,
    다른 기기에서 같은 계정으로 로그인하면 기록을 합쳐요(지우지 않고 합치기). 규칙: scores/{uid} 읽기 공개·쓰기 본인, users/{uid} 본인만. */
@@ -13844,12 +13862,12 @@ function nkCheck(t){t=String(t||'').replace(/[\u0000-\u001f]/g,'').replace(/\s+/
   if(!n)return{v:''};if(n<2)return{e:'두 글자 이상으로 지어 주세요.'};if(n>10)return{e:'열 글자까지만 쓸 수 있어요.'};
   const z=t.toLowerCase().replace(/[^0-9a-z가-힣ㄱ-ㅎㅏ-ㅣ]/g,'');if(NKBAD.some(w=>z.includes(w)))return{e:'그 이름은 쓸 수 없어요. 다른 이름으로 지어 주세요.'};return{v:t}}
 function nkDot(){const b=$('rankBtn');if(b)b.classList.toggle('nkdot',!S.nick&&(S.ok||0)>0)}
-function rankPush(force){const sc=myScore();if(!sc.total||(!force&&sc.total===rkSent))return Promise.resolve();
-  const v={};sc.rows.forEach(([l,n],i)=>v[['ok','min','kanji','parts','conv'][i]]=n);
-  const f={name:{stringValue:(S.nick||'모찌').slice(0,10)},score:fsI(sc.total),st:fsI(growSt(growN())),at:{timestampValue:new Date().toISOString()}};for(const k in v)f[k]=fsI(v[k]);
-  return fbTok().then(()=>fs('/scores/'+FA.uid,{method:'PATCH',body:JSON.stringify({fields:f})})).then(()=>{rkSent=sc.total})}
-function rankTop(){return fetch(FSB+':runQuery',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'scores'}],orderBy:[{field:{fieldPath:'score'},direction:'DESCENDING'}],limit:50}})})
-  .then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(a=>a.filter(x=>x.document).map(x=>{const f=x.document.fields;return{id:x.document.name.split('/').pop(),name:rkName((f.name||{}).stringValue,x.document.name.split('/').pop()),score:+((f.score||{}).integerValue||0),st:+((f.st||{}).integerValue||0)}}))}
+function rankPush(force){const sc=myScore(),mk='m'+monN();if(!sc.total||(!force&&sc.total===rkSent))return Promise.resolve();
+  const f={name:{stringValue:(S.nick||'모찌').slice(0,10)},score:fsI(sc.total),st:fsI(growSt(growN())),at:{timestampValue:new Date().toISOString()}};f[mk]=fsI(sc.total);
+  const q=Object.keys(f).map(k=>'updateMask.fieldPaths='+k).join('&');
+  return fbTok().then(()=>fs('/scores/'+FA.uid+'?'+q,{method:'PATCH',body:JSON.stringify({fields:f})})).then(()=>{rkSent=sc.total})}
+function rankTop(m,lim){const mk='m'+(m||monN());return fetch(FSB+':runQuery',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'scores'}],orderBy:[{field:{fieldPath:mk},direction:'DESCENDING'}],limit:lim||50}})})
+  .then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(a=>a.filter(x=>x.document).map(x=>{const f=x.document.fields;return{id:x.document.name.split('/').pop(),name:rkName((f.name||{}).stringValue,x.document.name.split('/').pop()),score:+((f[mk]||{}).integerValue||0),st:+((f.st||{}).integerValue||0)}}))}
 /* 기록 합치기: 통과·공부한 한자·외운 문장 같은 기록은 양쪽을 모두 살려요 */
 const MAXK=['ok','tm','mst','pbonus','gs'];
 function mergeIn(a,b,top){for(const k in b){const x=a[k],y=b[k];
@@ -13891,14 +13909,16 @@ try{if(localStorage.getItem('kanji-note-fbr')){localStorage.removeItem('kanji-no
 const NKH=()=>'<div class="rknick'+(S.nick?'':' ask')+'">'+(S.nick?'':'<b>✏️ 랭킹에 보일 닉네임을 정해 주세요</b>')+'<span>닉네임</span><input id="rknick" maxlength="10" value="'+escH(S.nick||'')+'" placeholder="2~10글자" enterkeyhint="done"><button id="rknok">'+(S.nick?'바꾸기':'정하기')+'</button><span class="nkm" id="rknm">'+(S.nick?'':'안 정하면 모찌#번호로 보여요')+'</span></div>';
 function openRank(){
   const sc=myScore();$('cov').hidden=false;document.body.style.overflow='hidden';
-  $('cbox').innerHTML='<div class="qhead"><b>🏆 랭킹</b><div class="meter"></div><button id="cvx">닫기</button></div><div class="qcard done"><div class="rkme"><div class="gi">'+mochiSVG(growSt(growN()))+'</div><div><b class="nk" id="rkmyn" title="닉네임 바꾸기">'+escH(rkName(S.nick,FA&&FA.uid))+' ✏️</b><span>내 점수</span><strong>'+sc.total.toLocaleString()+'점</strong></div></div>'+
+  $('cbox').innerHTML='<div class="qhead"><b>🏆 '+(monN()%100)+'월 랭킹</b><div class="meter"></div><button id="cvx">닫기</button></div><div class="qcard done"><div class="rkme"><div class="gi">'+mochiSVG(growSt(growN()))+'</div><div><b class="nk" id="rkmyn" title="닉네임 바꾸기">'+escH(rkName(S.nick,FA&&FA.uid))+' ✏️</b><span>이번 달 내 점수</span><strong>'+sc.total.toLocaleString()+'점</strong><div class="rktoday">오늘 '+dayPts()+' / '+MP_CAP+'점'+(streakNow()>1?' · 🔥 '+streakNow()+'일 연속':'')+'</div></div></div>'+
+    '<div class="rkrule"><b>🎁 1월 앱 출시 이후부터 매달 1등에게 스타벅스 쿠폰!</b><details><summary>점수 얻는 방법 · 매달 1일 0시 초기화</summary><ul><li>🎯 문제 맞히기 '+MP_OK+'점 (같은 한자·단어·문장은 하루 한 번)</li><li>✅ 파트 시험 처음 통과 '+MP_PART+'점 (월반 통과는 0점)</li><li>📅 출석 '+MP_ATT+'점: 그날 첫 문제를 맞히면 출석</li><li>🔥 연속 출석 보너스: 둘째 날 +'+MP_STEP+'점, 하루마다 +'+MP_STEP+'점씩, 최대 +'+MP_MAXB+'점 (하루 빠지면 처음부터)</li><li>⏳ 하루 최대 '+MP_CAP+'점 (출석 점수 포함)</li></ul></details></div>'+
     (S.nick?'':NKH())+'<div class="rkbox" id="rkall"><b>전체 순위</b><p>불러오는 중…</p></div>'+
     (S.nick?NKH():'')+
-    '<details class="rkd"><summary>내 점수 계산 보기</summary><table class="rkt">'+sc.rows.map(([l,v,w])=>'<tr><td>'+l+'</td><td>'+v.toLocaleString()+'</td><td>× '+w+'</td><td><b>'+(v*w).toLocaleString()+'</b></td></tr>').join('')+'</table><p class="tip">많이 맞힐수록, 오래 공부할수록, 많이 공부할수록 점수가 올라가요.</p></details>'+
+
     fbBox('fbr')+'</div>';
   $('cvx').onclick=closeConv;fbBind('fbr',openRank);
   const drawTop=()=>rankTop().then(L=>{const me=FA&&FA.uid,i=L.findIndex(x=>x.id===me);const e=$('rkall');if(!e)return;
-    e.innerHTML='<b>전체 순위'+(i>=0?' · 나는 '+(i+1)+'등':'')+'</b>'+(L.length?'<ol class="rkl">'+L.map((x,j)=>'<li class="'+(x.id===me?'me':'')+'"><span>'+(j<3?['🥇','🥈','🥉'][j]:(j+1))+'</span><b>'+escH(x.name)+'</b><em>'+x.score.toLocaleString()+'점</em></li>').join('')+'</ol>':'<p>아직 아무도 없어요. 첫 번째로 이름을 올려 보세요!</p>');if(!S.nick&&me&&$('rkmyn'))$('rkmyn').textContent=rkName('',me)+' ✏️'})
+    e.innerHTML='<b>전체 순위'+(i>=0?' · 나는 '+(i+1)+'등':'')+'</b>'+(L.length?'<ol class="rkl">'+L.map((x,j)=>'<li class="'+(x.id===me?'me':'')+'"><span>'+(j<3?['🥇','🥈','🥉'][j]:(j+1))+'</span><b>'+escH(x.name)+'</b><em>'+x.score.toLocaleString()+'점</em></li>').join('')+'</ol>':'<p>이번 달은 아직 아무도 없어요. 문제를 맞혀서 첫 번째로 올라가 보세요!</p>');if(!S.nick&&me&&$('rkmyn'))$('rkmyn').textContent=rkName('',me)+' ✏️';
+    const pm=prevMon(monN());rankTop(pm,3).then(H=>{H=H.filter(x=>x.score>0);const e=$('rkall');if(!H.length||!e)return;e.insertAdjacentHTML('beforeend','<div class="rkhof">🏅 '+(pm%100)+'월 명예의 전당 '+H.map((x,j)=>['🥇','🥈','🥉'][j]+' <b>'+escH(x.name)+'</b> '+x.score.toLocaleString()+'점').join(' · ')+'</div>')}).catch(()=>{})})
     .catch(()=>{const e=$('rkall');if(e)e.innerHTML='<b>전체 순위</b><p>순위를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p>'});
   const nkm=(t,bad)=>{const e=$('rknm');if(e){e.textContent=t;e.style.color=bad?'var(--red)':'var(--ok)'}};
   const nkSave=()=>{const r=nkCheck($('rknick').value);if(r.e){nkm(r.e,1);$('rknick').focus();return}
