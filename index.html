@@ -13910,7 +13910,7 @@ const NKH=()=>'<div class="rknick'+(S.nick?'':' ask')+'">'+(S.nick?'':'<b>✏️
 function openRank(){
   const sc=myScore();$('cov').hidden=false;document.body.style.overflow='hidden';
   $('cbox').innerHTML='<div class="qhead"><b>🏆 '+(monN()%100)+'월 랭킹</b><div class="meter"></div><button id="cvx">닫기</button></div><div class="qcard done"><div class="rkme"><div class="gi">'+mochiSVG(growSt(growN()))+'</div><div><b class="nk" id="rkmyn" title="닉네임 바꾸기">'+escH(rkName(S.nick,FA&&FA.uid))+' ✏️</b><span>이번 달 내 점수</span><strong>'+sc.total.toLocaleString()+'점</strong><div class="rktoday">오늘 '+dayPts()+' / '+MP_CAP+'점'+(streakNow()>1?' · 🔥 '+streakNow()+'일 연속':'')+'</div></div></div>'+
-    '<div class="rkrule"><b>🎁 1월 앱 출시 이후부터 매달 1등에게 스타벅스 쿠폰!</b><details><summary>점수 얻는 방법 · 매달 1일 0시 초기화</summary><ul><li>🎯 문제 맞히기 '+MP_OK+'점 (같은 한자·단어·문장은 하루 한 번)</li><li>✅ 파트 시험 처음 통과 '+MP_PART+'점 (월반 통과는 0점)</li><li>📅 출석 '+MP_ATT+'점: 그날 첫 문제를 맞히면 출석</li><li>🔥 연속 출석 보너스: 둘째 날 +'+MP_STEP+'점, 하루마다 +'+MP_STEP+'점씩, 최대 +'+MP_MAXB+'점 (하루 빠지면 처음부터)</li><li>⏳ 하루 최대 '+MP_CAP+'점 (출석 점수 포함)</li></ul></details></div>'+
+    '<div class="rkrule"><b>🎁 1월 앱 출시 이후부터 매달 1등에게 스타벅스 쿠폰!</b><small style="display:block;margin-top:1px">구글 로그인한 분만 받을 수 있어요 (연락드릴 수 있도록)</small><details><summary>점수 얻는 방법 · 매달 1일 0시 초기화</summary><ul><li>🎯 문제 맞히기 '+MP_OK+'점 (같은 한자·단어·문장은 하루 한 번)</li><li>✅ 파트 시험 처음 통과 '+MP_PART+'점 (월반 통과는 0점)</li><li>📅 출석 '+MP_ATT+'점: 그날 첫 문제를 맞히면 출석</li><li>🔥 연속 출석 보너스: 둘째 날 +'+MP_STEP+'점, 하루마다 +'+MP_STEP+'점씩, 최대 +'+MP_MAXB+'점 (하루 빠지면 처음부터)</li><li>⏳ 하루 최대 '+MP_CAP+'점 (출석 점수 포함)</li></ul></details></div>'+
     (S.nick?'':NKH())+'<div class="rkbox" id="rkall"><b>전체 순위</b><p>불러오는 중…</p></div>'+
     (S.nick?NKH():'')+
 
