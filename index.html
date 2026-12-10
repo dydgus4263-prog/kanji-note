@@ -382,6 +382,8 @@ header .tabs{background:var(--soft);border-radius:8px}header .tabs button{border
 .bt .hsay::after{content:"";position:absolute;left:18px;bottom:-8px;border:7px solid transparent;border-top-color:#2f8fd6;border-bottom:0}
 .btend .bvs{width:96px;margin:0 auto;transform:rotate(-8deg)}
 .btend .bvs svg{width:100%;display:block}
+/* 2026-12-10 폰: 이전·다음 한자 버튼을 화면 아래에 붙여 위 파트·목록과 한 화면에 */
+@media(max-width:760px){section>.nav{position:sticky;bottom:0;z-index:4;margin:8px calc(-1*max(5vw,16px)) 0;padding:8px max(5vw,16px) calc(8px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}section>.nav button{flex:1}}
 </style>
 
 <header>
