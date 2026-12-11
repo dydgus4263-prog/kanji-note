@@ -716,6 +716,65 @@ body[data-v=my] #kaeV .v2stats,body[data-v=my] #kaeV .v2week{display:none}
 </div>
 </div>
 
+<style id="kc-css">
+/* 한자 카드(2026-12-11): 위 연상 장면 그림, 아래 한자·훈음·연상 문장, 더보기 시트 */
+.kc{display:flex;flex-direction:column;gap:0}
+.page:has(.kc){padding:0;overflow:hidden}
+.kcs{position:relative;aspect-ratio:4/3;max-height:36vh;width:100%;background:#f3ede4;overflow:hidden}
+.kcs svg{width:100%;height:100%;display:block}
+.kcs .bdg.hot{animation:kcp .7s ease 2}@keyframes kcp{50%{transform:scale(1.35)}}
+.kcs.none{display:grid;place-items:center;background:var(--soft)}
+.kcs.none .big{font-family:"Noto Serif JP",serif;font-size:min(30vh,150px);line-height:1;color:#cdbfa9}
+.kcs.none small{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:12px;color:var(--mute)}
+.kcs .kcb{position:absolute;right:8px;bottom:8px;display:flex;gap:6px}
+.kcs .kcb button{border:0;border-radius:99px;padding:6px 11px;font:700 13px "Noto Sans KR",sans-serif;cursor:pointer;background:rgba(255,255,255,.92);color:#1f6fae;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.kcs .kcb button.v{background:var(--red);color:#fff}
+.kcs .bkbtn{top:8px;right:8px}
+.kcs .kno{position:absolute;top:8px;left:8px;background:rgba(255,255,255,.92);color:#1f6fae;font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px}
+.kcm{padding:12px 16px 14px}
+.kch{display:flex;align-items:center;gap:12px;padding-bottom:10px;border-bottom:1.5px dashed var(--line)}
+.kch .kbox{width:72px;flex:none;background:transparent;border-radius:12px}
+.kch .kbox .big{font-size:60px}.kch .kbox .no,.kch .kbox .play{display:none}
+.kch .kbox{border:1.5px solid var(--line);background:#fff}.kch .kbox:after{content:'▶';position:absolute;right:4px;bottom:2px;font-size:9px;color:var(--mute)}
+.kch .hun{margin:0;cursor:pointer}.kch .hun:after{content:' 🔈';font-size:14px;opacity:.6}
+.kch .kmeta{text-align:left;margin:2px 0 0}
+.kc .story{margin:10px 0 0;padding:0;background:none;border:0;font-size:16.5px;line-height:1.75}
+.kc .story b{color:#1f6fae;text-decoration:underline dotted 2px;text-underline-offset:4px;cursor:pointer}
+.kc .story mark b{color:var(--red);text-decoration:none;font-weight:900;cursor:auto}
+.kcy{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;color:var(--mute);margin-top:6px}
+.kcy b{font-family:"Noto Sans JP","Noto Serif JP",sans-serif;font-size:15px;margin-left:5px}.kcy .o b{color:var(--red)}.kcy .k b{color:#1f6fae}
+.kcf{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.kcf .lb{font-size:12px;color:var(--mute);font-weight:700}
+.kcf .simk{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:2px 8px;font:inherit;font-size:13px;cursor:pointer}.kcf .simk .jp{font-size:17px;margin-right:3px}
+.kcf .more{margin-left:auto;border:0;background:var(--soft);color:var(--mute);font:700 13px "Noto Sans KR",sans-serif;padding:8px 13px;border-radius:99px;cursor:pointer}
+#kcDim{position:fixed;inset:0;background:rgba(30,25,20,.38);opacity:0;pointer-events:none;transition:.25s;z-index:60}
+#kcDim.on{opacity:1;pointer-events:auto}
+#kcSh{position:fixed;left:50%;bottom:0;width:100%;max-width:560px;max-height:86vh;overflow:auto;overscroll-behavior:contain;background:var(--paper,#fff);border-radius:22px 22px 0 0;transform:translate(-50%,105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);padding:8px 18px calc(24px + env(safe-area-inset-bottom));z-index:61;visibility:hidden}
+#kcSh.on{transform:translate(-50%,0);visibility:visible}
+#kcSh .grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 8px}
+#kcSh .shh{display:flex;align-items:center;gap:10px;position:sticky;top:-8px;background:var(--paper,#fff);padding:6px 0;z-index:1}
+#kcSh .shh .jp{font-size:30px}#kcSh .shh b{font-size:17px}#kcSh .shh button{margin-left:auto;border:0;background:none;font-size:22px;color:var(--mute);cursor:pointer;width:40px;height:40px}
+#kcSh>h4{margin:16px 0 8px;font-size:13px;color:var(--mute);font-weight:700}
+#kcSh .box{background:var(--bg,#fbf8f3);border:1.5px solid var(--line);border-radius:16px;padding:12px}
+#kcSh .rd{margin-top:0}#kcSh .exs{background:#fff}#kcSh .note{margin-top:0;background:transparent;padding:0;font-size:14.5px;line-height:1.7}
+#kcSh .sim{margin:0;border:0;padding:0;background:none}#kcSh .sim h5{display:none}
+.ktree{display:flex;flex-direction:column;align-items:center}
+.ktree .nd{background:#fff;border:2px solid var(--line);border-radius:14px;padding:7px 10px;text-align:center;min-width:76px;font:inherit;color:inherit;position:relative}
+.ktree .nd .jp{display:block;font-size:32px;line-height:1.15;color:var(--ink)}.ktree .nd span{font-size:12.5px;color:var(--mute)}
+.ktree .nd.rt{border-color:#2f8fd6;padding:9px 22px}.ktree .nd.rt .jp{font-size:44px}.ktree .nd.rt span{color:#1f6fae;font-weight:700;font-size:14px}
+.ktree button.nd{cursor:pointer}.ktree button.nd span:last-child:after{content:' ›';color:#2f8fd6;font-weight:700}
+.ktree .nd i{position:absolute;top:-9px;right:-8px;background:var(--red);color:#fff;font-style:normal;font-size:10.5px;font-weight:800;border-radius:99px;padding:1px 6px}
+.ktree .vl{width:2px;height:14px;background:#cdbfa9}
+.ktree .ks{display:flex;gap:12px;position:relative;padding-top:14px;flex-wrap:nowrap;max-width:100%;overflow-x:auto}
+.ktree .ks:before{content:'';position:absolute;top:0;left:var(--l,50%);right:var(--r,50%);height:2px;background:#cdbfa9}
+.ktree .kd{display:flex;flex-direction:column;align-items:center;position:relative;flex:none}
+.ktree .kd:before{content:'';position:absolute;top:-14px;width:2px;height:14px;background:#cdbfa9}
+.ktree .kd .m{margin-top:5px;font-size:12.5px;font-weight:700;color:#1f6fae}
+.ktip{font-size:12px;color:var(--mute);text-align:center;margin:8px 0 0}
+@media (min-width:900px){.kc{flex-direction:row;align-items:stretch}.kcs{width:54%;flex:none;max-height:none;aspect-ratio:4/3;align-self:flex-start}.kcm{flex:1;min-width:0;padding:18px 20px}}
+@media (prefers-reduced-motion:reduce){#kcSh,#kcDim{transition:none}.kcs .bdg.hot{animation:none}}
+</style>
+<script src="scenes.js?v=kc1"></script>
 <script>
 {
 const LEVELS=['n5','n4','n3','n2','n1'].map(id=>({id,name:id.toUpperCase(),file:'data/'+id+'.json?v=e792ffc9'}));
@@ -820,27 +879,55 @@ function renderPage(){
   const L=list(),c=L[cur],sp=c&&sndPart(c);
   if(!c){$('page').innerHTML='<p class="loading">이 레벨은 아직 준비 중이에요.</p>';return}
   if(!S.seen[c.k]){S.seen[c.k]=1;save()}
-  $('page').innerHTML='<div class="top"><div><button class="kbox" id="kbox" aria-label="획순 보기"><span class="no">'+String(c.n).padStart(4,'0')+'</span><span class="big jp">'+c.k+'</span><span class="play">획순 ▶</span></button><p class="kmeta">'+c.st+'획 · '+GRADE(c.grade)+' · '+LVNAME[c.lv]+'</p>'+bkHtml()+'</div>'+
-  '<div><p class="hun" id="hunp">'+c.hun+(c.sub?'<small>'+c.sub+'</small>':'')+'</p>'+
-  '<div class="parts">'+c.parts.map(([p,m])=>{const x=p!==c.k&&kidx()[p];const so=sp&&sp[0]===p?'<i>소리</i>':'';if(!x)return '<span class="part'+(so?' sp':'')+'"><span class="jp">'+p+'</span>'+m+so+'</span>';const h=x.c.hun,mw=h.replace(/\s+\S+$/,'');return '<button class="part plink'+(so?' sp':'')+'" data-k="'+p+'"><span class="jp">'+p+'</span>'+(m===h||m===mw||h.includes(m)?h:h+'('+m+')')+so+' ›</button>'}).join('<span class="plus">+</span>')+'</div></div></div>'+
-  '<p class="story">'+c.story+(hasAnim(c)?' <button class="vbtn" id="vbtn">▶ 연상 영상</button>':'')+'</p>'+
+  /* 한자 카드(2026-12-11): 위 카에룽 연상 장면, 아래 한자·훈음·연상 문장, 나머지는 더보기 시트 */
+  const SCN=window.KSC&&window.KSC[c.k],X=kidx(),sims=simOf(c.k),simK=[];
+  sims.forEach(g=>[...g[0]].forEach(k=>{if(k!==c.k&&X[k]&&!simK.includes(k))simK.push(k)}));
+  const btns='<div class="kcb">'+(hasAnim(c)?'<button class="v" id="vbtn">▶ 연상 영상</button>':'')+'</div>';
+  $('page').innerHTML='<div class="kc"><div class="kcs'+(SCN?'':' none')+'" id="kcs">'+(SCN?SCN():'<span class="big jp">'+c.k+'</span><small>카에룽 그림 준비 중</small>')+'<span class="kno">'+String(c.n).padStart(4,'0')+'</span>'+bkHtml()+btns+'</div>'+
+  '<div class="kcm"><div class="kch"><button class="kbox" id="kbox" aria-label="획순 보기"><span class="no"></span><span class="big jp">'+c.k+'</span><span class="play"></span></button>'+
+  '<div><p class="hun" id="hunp" role="button" tabindex="0" title="눌러서 듣기">'+c.hun+(c.sub?'<small>'+c.sub+'</small>':'')+'</p><p class="kmeta">'+c.st+'획 · '+GRADE(c.grade)+' · '+LVNAME[c.lv]+' · '+c.parts.map(p=>'<span class="jp">'+p[0]+'</span>').join(' + ')+'</p></div></div>'+
+  '<p class="story">'+c.story+'</p>'+
+  '<div class="kcy">'+(c.on.length?'<span class="o">음<b>'+c.on.map(r=>r[0]).join('・')+'</b></span>':'')+(c.kun.length?'<span class="k">훈<b>'+c.kun.map(r=>r[0]).join('・')+'</b></span>':'')+'</div>'+
+  '<div class="kcf">'+(simK.length?'<span class="lb">헷갈리는 한자</span>'+simK.slice(0,3).map(k=>'<button class="simk" data-k="'+k+'"><span class="jp">'+k+'</span>'+X[k].c.hun+'</button>').join(''):'')+'<button class="more" id="kcMore">더보기 ›</button></div></div></div>';
+  /* 더보기 시트: 부품 구조도·소리 부품·음독/훈독·예문·잠깐 메모·비슷한 한자 비교 */
+  let sh=$('kcSh');if(!sh){sh=document.createElement('div');sh.id='kcSh';sh.setAttribute('role','dialog');sh.setAttribute('aria-label','한자 더보기');document.body.appendChild(sh);const d=document.createElement('div');d.id='kcDim';document.body.appendChild(d);d.onclick=kcClose}
+  const kids=c.parts.map(([p,m])=>{const x=p!==c.k&&X[p],so=sp&&sp[0]===p?'<i>소리</i>':'';return '<div class="kd">'+(x?'<button class="nd pl" data-k="'+p+'">':'<div class="nd">')+so+'<span class="jp">'+p+'</span><span>'+(x?x.c.hun:'부수')+'</span>'+(x?'</button>':'</div>')+'<div class="m">'+m+'</div></div>'}).join('');
+  sh.innerHTML='<div class="grab"></div><div class="shh"><span class="jp">'+c.k+'</span><b>'+c.hun+'</b><button id="kcX" aria-label="닫기">✕</button></div>'+
+  '<h4>부품 구조</h4><div class="box"><div class="ktree"><div class="nd rt"><span class="jp">'+c.k+'</span><span>'+c.hun+'</span></div><div class="vl"></div><div class="ks" id="kcKs">'+kids+'</div></div>'+(c.parts.some(([p])=>p!==c.k&&X[p])?'<p class="ktip">부품 한자를 누르면 그 한자로 가요. 돌아오기 버튼으로 다시 올 수 있어요.</p>':'')+'</div>'+
   (sp?'<p class="sndp">🔊 <b>소리 부품</b> 음 ‘'+sp[1].trim().split(/\s+/).pop()+'’ ← <span class="jp">'+sp[0]+'</span>('+sp[1]+')에서 빌려 온 소리예요. 뜻보다 소리를 담당해요.</p>':'')+
   '<div class="rd"><div><h4>음독</h4>'+(c.on.length?readRows(c.on):'<span class="none">자주 쓰는 음독 없음</span>')+'</div><div><h4>훈독</h4>'+(c.kun.length?readRows(c.kun):'<span class="none">상용 훈독 없음</span>')+'</div></div>'+
   (c.ex?'<div class="exs'+(c.ex2?' two':'')+'"><span class="lab">예문</span><div>'+[c.ex,c.ex2].filter(Boolean).map((e,i)=>'<p class="exj jp" id="exj'+(i||'')+'" role="button" tabindex="0" title="눌러서 듣기">'+ruby(e[0],c.k)+'<span class="spk" aria-hidden="true">🔈</span></p><p class="exk">'+e[1]+'</p>').join('')+'</div></div>':'')+
   (c.kx&&!c.ex2?'<div class="exs"><span class="lab kun">훈독<br>예문</span><div><p class="exj jp" id="exk" role="button" tabindex="0" title="눌러서 듣기">'+ruby(c.kx[0],c.k)+'<span class="spk" aria-hidden="true">🔈</span></p><p class="exk">'+c.kx[1]+'</p></div></div>':'')+
-  (c.note?'<div class="note"><b>잠깐!</b> '+c.note+'</div>':'')+simHtml(c);
+  (c.note?'<h4>잠깐!</h4><div class="box note">'+c.note+'</div>':'')+
+  (sims.length?'<h4>헷갈리는 비슷한 한자</h4><div class="box">'+simHtml(c)+'</div>':'');
+  $('kcX').onclick=kcClose;$('kcMore').onclick=kcOpen;
+  const ks=$('kcKs');
   $('kbox').onclick=()=>drawStrokes(c);
+  $('hunp').onclick=()=>sayHun(c,$('hunp'));
   if($('bkBtn'))$('bkBtn').onclick=()=>history.back();
   if(hasAnim(c))$('vbtn').onclick=()=>openAnim(c);
+  /* 장면 속 부품 배지: 연상 문장의 부품을 누르면 깜빡임 */
+  const kcs=$('kcs');kcs.querySelectorAll('svg g').forEach(g=>{const t=g.querySelector(':scope>text');if(t&&g.children.length===2&&g.firstElementChild.tagName==='circle'){g.classList.add('bdg');g.dataset.c=t.textContent;g.style.transformBox='fill-box';g.style.transformOrigin='center'}});
+  const flash=ch=>kcs.querySelectorAll('.bdg').forEach(g=>{if(!ch||g.dataset.c===ch){g.classList.remove('hot');void g.getBBox();g.classList.add('hot')}});
+  $('page').querySelectorAll('.story b').forEach(b=>{if(b.closest('mark'))return;b.onclick=()=>{const m=b.textContent.match(/\(([^)]+)\)/);flash(m?m[1]:null)}});
+  if(SCN)kcs.querySelector('svg').onclick=()=>flash();
   if(c.kx&&!c.ex2){const ek=$('exk');ek.onclick=()=>speakTTS(c.kx[0],ek);ek.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();speakTTS(c.kx[0],ek)}}}
-  $('page').querySelectorAll('.sim button[data-k]').forEach(b=>{if(b.dataset.k===c.k)return;b.onclick=()=>jumpK(b.dataset.k)});
-  document.querySelectorAll('.plink').forEach(b=>b.onclick=()=>jumpK(b.dataset.k));
+  /* 부품·비슷한 한자로 건너가기: 지금 기록에 시트 열림을 적어 두면, 돌아올 때 시트가 다시 열림 */
+  const go2=(k,fromSh)=>{if(fromSh){try{history.replaceState(Object.assign({},history.state||{},{sh:1}),'')}catch(e){}}kcClose(1);jumpK(k)};
+  sh.querySelectorAll('.sim button[data-k]').forEach(b=>{if(b.dataset.k===c.k)return;b.onclick=()=>go2(b.dataset.k,1)});
+  sh.querySelectorAll('.nd.pl').forEach(b=>b.onclick=()=>go2(b.dataset.k,1));
+  $('page').querySelectorAll('.simk').forEach(b=>b.onclick=()=>go2(b.dataset.k,0));
   [c.ex,c.ex2].forEach((x,i)=>{if(!x)return;const ej=$('exj'+(i||''));const f=()=>speak(x[0],ej,c,i);ej.onclick=f;ej.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
   const last=cur>=L.length-1;
   $('prev').disabled=cur===0&&part===1;
   $('prev').textContent=cur===0?'← 이전 파트':'← 이전 한자';
   $('nextK').textContent=last?'Part '+part+' 시험 보기 →':'다음 한자 →';
+  if(history.state&&history.state.sh){try{const st=Object.assign({},history.state);delete st.sh;history.replaceState(st,'')}catch(e){}kcOpen()}else kcClose(1);
 }
+function kcOpen(){const sh=$('kcSh');if(!sh)return;sh.scrollTop=0;sh.classList.add('on');$('kcDim').classList.add('on');
+  const K=$('kcKs');if(K){const a=K.firstElementChild,b=K.lastElementChild;if(a&&a!==b){K.style.setProperty('--l',(a.offsetLeft+a.offsetWidth/2)+'px');K.style.setProperty('--r',(K.scrollWidth-b.offsetLeft-b.offsetWidth/2)+'px')}}}
+function kcClose(q){const sh=$('kcSh');if(!sh)return;if(q===1){sh.style.transition='none';$('kcDim').style.transition='none';requestAnimationFrame(()=>{sh.style.transition='';$('kcDim').style.transition=''})}sh.classList.remove('on');$('kcDim').classList.remove('on')}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('kcSh')&&$('kcSh').classList.contains('on'))kcClose()});
 function render(){renderTabs();renderSide();renderPage();$('qLbl').textContent='시험'}
 $('prev').onclick=()=>{if(cur>0){cur--;render();scrollTo(0,0)}else if(part>1)go(lv,part-1,PER-1)};
 $('nextK').onclick=()=>{if(cur<list().length-1){cur++;render();scrollTo(0,0)}else startQuiz()};

@@ -1,0 +1,413 @@
+/* 카에룽 연상 장면(한자 카드 그림). 원본 /mnt/project-files/app/kanji-card/ — tools/mkscenes.py로 생성 */
+(function(){
+const KF='#58c46e',KO='#2c8a45',KI='#1d2b1f';
+function kaeStar(cx,cy,r,ir){let p='';for(let i=0;i<10;i++){const rr=i%2?ir:r,a=(-90+i*36)*Math.PI/180;p+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+' '+(cy+rr*Math.sin(a)).toFixed(1)}return p+'Z'}
+function kaeSpk(x,y,r,c){const q=r*.18;return `<path d="M${x} ${y-r}Q${x+q} ${y-q} ${x+r} ${y}Q${x+q} ${y+q} ${x} ${y+r}Q${x-q} ${y+q} ${x-r} ${y}Q${x-q} ${y-q} ${x} ${y-r}Z" fill="${c}"/>`}
+function kaeFace(cx,ey,dx,my,s,scl,ex,bdy,bdx){let g='';const L=cx-dx,R=cx+dx,w=(a)=>(a*s).toFixed(1),I=KI,sc=x=>scl?`<ellipse cx="${x}" cy="${ey}" rx="${w(15)}" ry="${w(16)}" fill="#fff"/>`:'';
+ const eye=(x,k=1)=>{const px=x+(scl?1.5*s:0),py=ey+(scl?2*s:0);return sc(x)+`<ellipse cx="${px}" cy="${py}" rx="${w((scl?9:8.5)*k)}" ry="${w((scl?10.5:11)*k)}" fill="${I}"/><circle cx="${px+2.8*s}" cy="${py-4*s}" r="${w(3.6*k)}" fill="#fff"/><circle cx="${px-3*s}" cy="${py+4.2*s}" r="${w(1.7)}" fill="#fff"/>`};
+ const ln=`fill="none" stroke="${I}" stroke-width="${w(3.4)}" stroke-linecap="round"`;
+ if(ex==='joy'||ex==='zz'){g+=sc(L)+sc(R)+[L,R].map(x=>`<path d="M${x-9*s} ${ey+3*s}Q${x} ${ey-10*s} ${x+9*s} ${ey+3*s}" fill="none" stroke="${I}" stroke-width="${w(4.6)}" stroke-linecap="round"/>`).join('')}
+ else if(ex==='wow')g+=[L,R].map(x=>sc(x)+`<path d="${kaeStar(x+(scl?1.5*s:0),ey+(scl?1.5*s:0),12.5*s,5.6*s)}" fill="${I}" stroke="${I}" stroke-width="${w(2.4)}" stroke-linejoin="round"/><circle cx="${x+3*s}" cy="${ey-3*s}" r="${w(2.4)}" fill="#fff"/>`).join('');
+ else g+=eye(L,ex==='sad'?.92:1)+eye(R,ex==='sad'?.92:1);
+ if(ex==='sad'){g+=`<path d="M${L-10*s} ${ey-15*s}L${L+6*s} ${ey-21*s}M${R+10*s} ${ey-15*s}L${R-6*s} ${ey-21*s}" ${ln}/><path d="M${cx-8*s} ${my+5*s}Q${cx} ${my-3*s} ${cx+8*s} ${my+5*s}" ${ln}/>`;const tx=L-4*s,ty=ey+14*s;g+=`<path d="M${tx} ${ty}Q${tx+5*s} ${ty+8*s} ${tx} ${ty+11*s}Q${tx-5*s} ${ty+8*s} ${tx} ${ty}Z" fill="#7cc8ff" stroke="#3d9be0" stroke-width="1.2"/>`}
+ else if(ex==='joy'||ex==='wow'){const k=ex==='wow'?1.25:1;g+=`<path d="M${cx-11*k*s} ${my-2*s}Q${cx} ${my-4*s} ${cx+11*k*s} ${my-2*s}Q${cx+10*k*s} ${my+15*k*s} ${cx} ${my+15*k*s}Q${cx-10*k*s} ${my+15*k*s} ${cx-11*k*s} ${my-2*s}Z" fill="#7a2836"/><ellipse cx="${cx}" cy="${my+(ex==='wow'?13:10)*s}" rx="${w(6*k)}" ry="${w(3.6*k)}" fill="#ff8a9a"/>`}
+ else if(ex!=='zz')g+=`<path d="M${cx-7*s} ${my}Q${cx-3.5*s} ${my+5*s} ${cx} ${my}Q${cx+3.5*s} ${my+5*s} ${cx+7*s} ${my}" ${ln} stroke-linejoin="round"/>`;
+ g+=[cx-bdx*s,cx+bdx*s].map(x=>`<ellipse cx="${x}" cy="${ey+bdy*s}" rx="${w(8)}" ry="${w(5)}" fill="#ff8fb0" opacity="${ex==='sad'?.35:.75}"/>`).join('');return g}
+function kaeArm(x,y,a){return `<ellipse cx="${x}" cy="${y}" rx="7.5" ry="11" transform="rotate(${a} ${x} ${y})" fill="${KF}" stroke="${KO}" stroke-width="4"/>`}
+function kaeArms(ex,lx,ly,rx,ry){const A={base:[[0,0,35],[0,0,-35]],joy:[[0,0,35],[8,-34,30]],sad:[[4,6,12],[-4,6,-12]],wow:[[-8,-34,-30],[8,-34,30]]}[ex]||[[0,0,35],[0,0,-35]];return kaeArm(lx+A[0][0],ly+A[0][1],A[0][2])+kaeArm(rx+A[1][0],ry+A[1][1],A[1][2])}
+function kaeFrog(ex,st){let s='';
+ if(st===6)s+=`<ellipse cx="100" cy="178" rx="86" ry="14" fill="#7fcf8a" stroke="${KO}" stroke-width="3"/><path d="M100 178 L150 168" stroke="${KO}" stroke-width="3"/>`;
+ if(st===4)s+=`<path d="M150 160 Q172 156 176 142 Q164 160 146 150Z" fill="${KF}" stroke="${KO}" stroke-width="3.5" stroke-linejoin="round"/>`;
+ s+=`<ellipse cx="62" cy="172" rx="20" ry="9" fill="${KF}" stroke="${KO}" stroke-width="4"/><ellipse cx="138" cy="172" rx="20" ry="9" fill="${KF}" stroke="${KO}" stroke-width="4"/>`;
+ s+=`<path d="M64 74A28 28 0 0 1 100 70A28 28 0 0 1 136 74C168 82 176 112 172 138C168 166 140 176 100 176C60 176 32 166 28 138C24 112 32 82 64 74Z" fill="${KF}" stroke="${KO}" stroke-width="5" stroke-linejoin="round"/>`;
+ s+=`<circle cx="64" cy="80" r="27" fill="${KF}" stroke="${KO}" stroke-width="5"/><circle cx="136" cy="80" r="27" fill="${KF}" stroke="${KO}" stroke-width="5"/><path d="M40 100C40 120 160 120 160 100L160 112C150 130 50 130 40 112Z" fill="${KF}"/>`;
+ s+=`<ellipse cx="100" cy="152" rx="46" ry="22" fill="#e9f8d9"/>`;
+ if(st===7)s+=`<path d="M34 138 L166 160 L164 176 L30 154Z" fill="#e5383b" stroke="#a4161a" stroke-width="2.5" stroke-linejoin="round"/><text x="99" y="164" font-size="15" font-weight="900" fill="#fff" text-anchor="middle" transform="rotate(9.5 99 158)" font-family="sans-serif">合格</text>`;
+ s+=kaeArms(ex,32,140,168,140);
+ s+=kaeFace(100,82,36,122,1,true,ex,34,52);
+ if(st===8)s+=`<path d="M78 48 L84 22 L94 38 L100 16 L106 38 L116 22 L122 48Z" fill="#ffc83d" stroke="#c98a00" stroke-width="3.5" stroke-linejoin="round"/><circle cx="100" cy="40" r="4" fill="#e5383b"/>`;
+ return s}
+function kaeTad(ex,legs){let s=`<path d="M128 128C150 112 168 140 186 118C182 150 156 150 130 150Z" fill="${KF}" stroke="${KO}" stroke-width="4.5" stroke-linejoin="round"/>`;
+ if(legs)s+=`<ellipse cx="122" cy="172" rx="18" ry="9" transform="rotate(20 122 172)" fill="${KF}" stroke="${KO}" stroke-width="4"/><ellipse cx="66" cy="172" rx="18" ry="9" transform="rotate(-15 66 172)" fill="${KF}" stroke="${KO}" stroke-width="4"/>`;
+ s+=`<ellipse cx="94" cy="128" rx="56" ry="46" fill="${KF}" stroke="${KO}" stroke-width="5"/><path d="M64 100Q74 88 90 85" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/>`;
+ if(legs>1)s+=kaeArms(ex,46,150,142,150);
+ return s+kaeFace(94,122,22,142,.9,false,ex,14,40)}
+/* 한자 카드 연상 장면(카에룽 출연) — 2026-12-11 샘플. kae.js(kaeFace, KF/KO) 필요. viewBox 0 0 400 300 */
+const SC_BG='#fbf8f3';
+/* 카에룽 몸(팔 없이) + 팔 직접 지정. x,y=발 가운데, s=크기, o={ex,rot,arms:[[x,y,각],[x,y,각]],hat,bow,flip} */
+function fr(x,y,s,o){o=o||{};const ex=o.ex||'base';let b='';
+ b+=`<ellipse cx="100" cy="182" rx="62" ry="8" fill="#000" opacity=".1"/>`;
+ b+=`<ellipse cx="62" cy="172" rx="20" ry="9" fill="${KF}" stroke="${KO}" stroke-width="4"/><ellipse cx="138" cy="172" rx="20" ry="9" fill="${KF}" stroke="${KO}" stroke-width="4"/>`;
+ b+=`<path d="M64 74A28 28 0 0 1 100 70A28 28 0 0 1 136 74C168 82 176 112 172 138C168 166 140 176 100 176C60 176 32 166 28 138C24 112 32 82 64 74Z" fill="${KF}" stroke="${KO}" stroke-width="5" stroke-linejoin="round"/>`;
+ b+=`<circle cx="64" cy="80" r="27" fill="${KF}" stroke="${KO}" stroke-width="5"/><circle cx="136" cy="80" r="27" fill="${KF}" stroke="${KO}" stroke-width="5"/><path d="M40 100C40 120 160 120 160 100L160 112C150 130 50 130 40 112Z" fill="${KF}"/>`;
+ b+=`<ellipse cx="100" cy="152" rx="46" ry="22" fill="#e9f8d9"/>`;
+ if(o.under)b+=o.under;
+ const A=o.arms||[[32,140,35],[168,140,-35]];
+ b+=A.map(a=>`<ellipse cx="${a[0]}" cy="${a[1]}" rx="${a[3]||7.5}" ry="${a[4]||11}" transform="rotate(${a[2]} ${a[0]} ${a[1]})" fill="${KF}" stroke="${KO}" stroke-width="4"/>`).join('');
+ b+=kaeFace(100,82,36,122,1,true,ex,34,52);
+ if(o.hat)b+=`<ellipse cx="100" cy="52" rx="78" ry="14" fill="#f2c45a" stroke="#b8862a" stroke-width="4"/><path d="M62 52Q64 14 100 12Q136 14 138 52Z" fill="#f2c45a" stroke="#b8862a" stroke-width="4"/><path d="M63 44Q100 52 137 44" stroke="#d9302c" stroke-width="7" fill="none"/>`;
+ if(o.bow)b+=`<g transform="translate(100 50)"><path d="M0 0L-26 -14Q-32 0 -26 14Z" fill="#ff7aa8" stroke="#d64f80" stroke-width="3.5" stroke-linejoin="round"/><path d="M0 0L26 -14Q32 0 26 14Z" fill="#ff7aa8" stroke="#d64f80" stroke-width="3.5" stroke-linejoin="round"/><circle r="7" fill="#ff7aa8" stroke="#d64f80" stroke-width="3.5"/></g>`;
+ if(o.over)b+=o.over;
+ return `<g transform="translate(${x} ${y}) rotate(${o.rot||0}) scale(${(o.flip?-s:s)} ${s}) translate(-100 -176)">${b}</g>`}
+/* 올챙이 카에룽(아기) */
+function tad(x,y,s,ex,rot){return `<g transform="translate(${x} ${y}) rotate(${rot||0}) scale(${s}) translate(-100 -150)">${kaeTad(ex||'base',0)}</g>`}
+/* 부품 배지: 장면 속 사물에 붙는 작은 한자 표시 */
+function bd(x,y,ch,c){c=c||'#2f8fd6';return `<g transform="translate(${x} ${y})"><circle r="15" fill="#fff" stroke="${c}" stroke-width="3"/><text y="6.5" font-size="18" font-weight="700" text-anchor="middle" fill="${c}" font-family="'Noto Serif JP',serif">${ch}</text></g>`}
+function sun(x,y,r){let g='';for(let i=0;i<12;i++){const a=i*30*Math.PI/180;g+=`<line x1="${x+Math.cos(a)*(r+6)}" y1="${y+Math.sin(a)*(r+6)}" x2="${x+Math.cos(a)*(r+16)}" y2="${y+Math.sin(a)*(r+16)}" stroke="#ffb020" stroke-width="5" stroke-linecap="round"/>`}
+ return g+`<circle cx="${x}" cy="${y}" r="${r}" fill="#ffd34d" stroke="#f0a020" stroke-width="4"/><circle cx="${x-r*.3}" cy="${y-r*.3}" r="${r*.25}" fill="#fff3b8"/>`}
+function heart(x,y,s,c){return `<path transform="translate(${x} ${y}) scale(${s})" d="M0 6C-12 -6 -22 4 -14 14L0 26L14 14C22 4 12 -6 0 6Z" fill="${c||'#ff6f91'}"/>`}
+function note(x,y,s,c,t){return `<text x="${x}" y="${y}" font-size="${s}" font-weight="700" fill="${c}" font-family="sans-serif">${t||'♪'}</text>`}
+function zz(x,y){return `<text x="${x}" y="${y}" font-size="22" font-weight="800" fill="#6aa9d8" font-family="sans-serif">z</text><text x="${x+18}" y="${y-18}" font-size="16" font-weight="800" fill="#8fc0e4" font-family="sans-serif">z</text><text x="${x+31}" y="${y-32}" font-size="12" font-weight="800" fill="#b3d5ee" font-family="sans-serif">z</text>`}
+const svg=(inner,bg)=>`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="${bg||SC_BG}"/>${inner}</svg>`;
+
+/* ---- 공용 소품 (2026-12-11 추가) ---- */
+let _gid=0;
+function sky(a,b,h){const id='g'+(++_gid);return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="${h||300}" fill="url(#${id})"/>`}
+function hill(y,c,c2){return `<path d="M0 ${y}Q200 ${y-24} 400 ${y-4}L400 300L0 300Z" fill="${c||'#a8dc8c'}"/>`+(c2!==0?`<path d="M0 ${y+28}Q200 ${y+14} 400 ${y+30}L400 300L0 300Z" fill="${c2||'#93cf78'}"/>`:'')}
+function plank(x,y,w,h,c,o){h=h||16;c=c||'#c98b4f';o=o||'#8a5a2c';return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h/2.5}" fill="${c}" stroke="${o}" stroke-width="4"/><path d="M${x+10} ${y+h/2}h${w*.3}M${x+w*.55} ${y+h/2+2}h${w*.3}" stroke="${o}" stroke-width="2" opacity=".45" stroke-linecap="round"/>`}
+function tree(x,y,s){s=s||1;return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-14 0L-10 -90Q-8 -100 0 -100Q8 -100 10 -90L14 0Z" fill="#a8723e" stroke="#7a4f28" stroke-width="5" stroke-linejoin="round"/><circle cx="-38" cy="-112" r="40" fill="#3f9a52"/><circle cx="0" cy="-140" r="46" fill="#3f9a52"/><circle cx="40" cy="-112" r="40" fill="#3f9a52"/><circle cx="-34" cy="-122" r="24" fill="#55b366"/><circle cx="4" cy="-152" r="26" fill="#55b366"/><circle cx="36" cy="-124" r="20" fill="#55b366"/></g>`}
+function cloud(x,y,s,c,o){s=s||1;return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-50 10Q-62 -14 -36 -18Q-30 -42 -4 -36Q14 -52 34 -34Q60 -36 56 -10Q72 6 50 14Z" fill="${c||'#fff'}" stroke="${o||'none'}" stroke-width="4" stroke-linejoin="round"/></g>`}
+function drop(x,y,s,c){s=s||1;return `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -12Q8 0 6 6Q4 12 0 12Q-4 12 -6 6Q-8 0 0 -12Z" fill="${c||'#7cc8ff'}" stroke="#3d9be0" stroke-width="2"/>`}
+function coin(x,y,r){r=r||12;return `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.42}" fill="#ffc83d" stroke="#c98a00" stroke-width="3"/>`}
+function coinF(x,y,r){r=r||14;return `<circle cx="${x}" cy="${y}" r="${r}" fill="#ffc83d" stroke="#c98a00" stroke-width="3"/><circle cx="${x}" cy="${y}" r="${r*.55}" fill="none" stroke="#e0a400" stroke-width="2"/>`}
+function flame(x,y,s){s=s||1;return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0Q-34 -4 -30 -40Q-26 -62 -8 -76Q-12 -54 2 -48Q6 -80 26 -96Q20 -64 34 -46Q44 -28 30 -8Q20 2 0 0Z" fill="#ff7a2e" stroke="#d4471a" stroke-width="4" stroke-linejoin="round"/><path d="M2 -4Q-16 -8 -12 -28Q-8 -40 2 -46Q2 -32 12 -28Q20 -20 14 -8Q10 -2 2 -4Z" fill="#ffd34d"/></g>`}
+function star(x,y,r,c){return `<path d="${kaeStar(x,y,r,r*.45)}" fill="${c||'#ffd34d'}" stroke="#e0a400" stroke-width="2" stroke-linejoin="round"/>`}
+function spark(x,y,r,c){return kaeSpk(x,y,r,c||'#fff6b0')}
+function moon(x,y,r){return `<path d="M${x} ${y-r}a${r} ${r} 0 1 0 ${r*.64} ${r*1.76}a${r*.82} ${r*.82} 0 1 1 ${-r*.64} ${-r*1.76}z" fill="#ffe680" stroke="#e6c24a" stroke-width="4"/>`}
+function bolt(x,y,s){s=s||1;return `<path transform="translate(${x} ${y}) scale(${s})" d="M0 0L-22 44L-4 44L-18 90L28 30L8 30L22 0Z" fill="#ffd400" stroke="#d49a00" stroke-width="4" stroke-linejoin="round"/>`}
+function sprout(x,y,s){s=s||1;return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0V-34" stroke="#3f9a52" stroke-width="6" stroke-linecap="round"/><path d="M0 -28Q-30 -40 -28 -58Q-6 -54 0 -30Z" fill="#6cc070" stroke="#3f9a52" stroke-width="3"/><path d="M0 -30Q26 -50 32 -36Q22 -22 0 -26Z" fill="#6cc070" stroke="#3f9a52" stroke-width="3"/></g>`}
+function txt(x,y,t,sz,c,w){return `<text x="${x}" y="${y}" font-size="${sz||18}" font-weight="${w||800}" fill="${c||'#1d1d1f'}" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans JP',sans-serif">${t}</text>`}
+function bubble(x,y,t,sz){sz=sz||16;const w=t.length*sz*.95+22;return `<g><rect x="${x-w/2}" y="${y-sz-8}" width="${w}" height="${sz+18}" rx="${(sz+18)/2}" fill="#fff" stroke="#c9b48e" stroke-width="2.5"/>${txt(x,y+2,t,sz,'#6b4a36')}</g>`}
+const SC={};
+/* N5 Part 1 (一~十) — 2026-12-11 */
+Object.assign(SC,{
+/* 一: 막대 한 줄 */
+一:()=>svg(sky('#d8f0ff','#f7fcff')+hill(236)+`
+${cloud(300,70,.8)}${cloud(80,50,.6)}
+${fr(200,252,.66,{ex:'joy',arms:[[18,66,165,9,14],[182,66,-165,9,14]]})}
+${plank(60,146,280,18)}
+${bd(332,128,'一')}${txt(200,118,'하나!',20,'#d9302c')}`),
+
+/* 二: 짧은 막대 위, 긴 막대 아래 */
+二:()=>svg(sky('#fff3d6','#fffaf0')+`<rect y="250" width="400" height="50" fill="#e6d2b0"/>
+<path d="M90 250V96M310 250V96" stroke="#a8723e" stroke-width="8" stroke-linecap="round"/>
+${plank(130,104,140,16)}${plank(60,184,280,18)}
+${fr(196,186,.5,{ex:'joy',arms:[[30,140,35],[184,96,-150]],over:'<text x="192" y="76" font-size="34" font-weight="900" fill="#d9302c" font-family="sans-serif">2</text>'})}
+${bd(280,92,'一')}${bd(350,176,'一')}`),
+
+/* 三: 막대를 세 번 쌓아 올림 */
+三:()=>svg(sky('#e3f4ff','#f9fdff')+hill(250)+`
+${plank(130,206,150,18)}${plank(150,150,110,16)}
+${fr(205,152,.46,{ex:'wow',arms:[[14,96,160],[186,96,-160]]})}
+${plank(110,60,190,16,'#d9a160')}
+<path d="M120 54l-8-10M290 54l8-10" stroke="#8a5a2c" stroke-width="3" stroke-linecap="round"/>
+${fr(92,262,.34,{ex:'joy',arms:[[30,140,35],[180,110,-120]]})}
+${bd(316,52,'一')}${bd(290,198,'二')}${txt(330,140,'셋!',20,'#d9302c')}`),
+
+/* 四: 네모난 방(囗) 안에서 다리(儿)를 뻗고 네 벽을 둘러봄 */
+四:()=>svg(`<rect width="400" height="300" fill="#f6efe4"/>
+<path d="M70 36H330V264H70Z" fill="#fffaf0" stroke="#8a5a2c" stroke-width="10" stroke-linejoin="round"/>
+<path d="M70 36L110 70H290L330 36M70 264L110 226H290L330 264M110 70V226M290 70V226" stroke="#c9a77a" stroke-width="3" fill="none"/>
+<rect x="166" y="86" width="68" height="44" rx="4" fill="#bfe4ff" stroke="#8a5a2c" stroke-width="4"/><path d="M200 86V130M166 108H234" stroke="#8a5a2c" stroke-width="3"/>
+${fr(200,232,.5,{ex:'wow',under:'<ellipse cx="40" cy="176" rx="30" ry="11" fill="#58c46e" stroke="#2c8a45" stroke-width="4" transform="rotate(-20 40 176)"/><ellipse cx="160" cy="176" rx="30" ry="11" fill="#58c46e" stroke="#2c8a45" stroke-width="4" transform="rotate(20 160 176)"/>',arms:[[18,120,70],[182,120,-70]]})}
+${[[96,150,'←'],[304,150,'→'],[200,58,'↑'],[200,252,'↓']].map(p=>txt(p[0],p[1],p[2],22,'#2f8fd6',900)).join('')}
+${bd(330,36,'囗','#8a5a2c')}${bd(270,240,'儿')}`),
+
+/* 五: 위아래 두 줄 사이를 꺾인 선이 오가며 한 손 손가락을 모두 꼽음 */
+五:()=>svg(sky('#e8f7e4','#fbfff8')+`
+<path d="M70 70H330M50 236H350" stroke="#8a5a2c" stroke-width="12" stroke-linecap="round"/>
+<path d="M150 70L130 150H280V236" stroke="#2f8fd6" stroke-width="7" fill="none" stroke-dasharray="14 10" stroke-linecap="round" stroke-linejoin="round"/>
+${fr(206,232,.56,{ex:'joy',arms:[[30,140,35],[190,84,-160]],over:'<g transform="translate(196 18) rotate(10)"><path d="M-26 40Q-30 6 -20 -6L-16 -36Q-14 -44 -8 -40L-6 -10L-2 -46Q0 -54 6 -50L8 -12L12 -44Q14 -52 20 -48L20 -10L26 -36Q28 -42 32 -38L30 0Q34 30 20 44Z" fill="#ffd34d" stroke="#d49a00" stroke-width="4" stroke-linejoin="round"/></g>'})}
+${txt(318,170,'다섯!',20,'#d9302c')}
+${bd(330,70,'二','#8a5a2c')}${bd(120,150,'コ')}`),
+
+/* 六: 뚜껑(亠) 밑에 여덟(八)이 숨었는데 둘은 가려져 여섯 */
+六:()=>svg(`<rect width="400" height="300" fill="#eaf6ff"/><rect y="232" width="400" height="68" fill="#bfe0c4"/>
+${[0,1,2,3,4,5].map(i=>tad(112+i*38,236,.28,i%2?'joy':'base')).join('')}
+<g transform="translate(354 214) rotate(-8)"><ellipse cx="0" cy="10" rx="58" ry="14" fill="#9aa6b2" stroke="#5f6b76" stroke-width="4"/><path d="M-56 8Q-50 -40 0 -42Q50 -40 56 8Z" fill="#c3ccd4" stroke="#5f6b76" stroke-width="4"/><rect x="-10" y="-58" width="20" height="18" rx="6" fill="#5f6b76"/></g>
+<path d="M328 230q-14 2-18 -8M382 230q14 2 16 -8" stroke="#2c8a45" stroke-width="5" fill="none" stroke-linecap="round"/>
+${fr(56,256,.36,{ex:'joy',arms:[[30,140,35],[186,104,-150]]})}
+${txt(200,120,'하나, 둘, … 여섯!',18,'#d9302c')}
+${bd(354,146,'亠','#5f6b76')}${bd(236,184,'八')}`),
+
+/* 七: 가로선을 꺾인 꼬리(乚)가 꿰뚫고 아래로 휘어짐, 행운의 일곱 */
+七:()=>svg(sky('#e9f3ff','#fbfdff')+hill(256)+`
+<path d="M60 92H300" stroke="#8a5a2c" stroke-width="14" stroke-linecap="round"/>
+<path d="M150 40V196Q150 236 196 236H330" stroke="#ff9a3c" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M150 40V196Q150 236 196 236H330" stroke="#ffd34d" stroke-width="8" fill="none" stroke-linecap="round"/>
+${fr(304,236,.46,{ex:'joy',arms:[[14,100,150],[186,100,-150]]})}
+${[[60,50],[96,140],[240,60],[350,100],[372,170],[220,150],[110,200]].map((p,i)=>star(p[0],p[1],i%2?9:12)).join('')}
+${bd(80,92,'一','#8a5a2c')}${bd(176,140,'乚','#d4471a')}`),
+
+/* 八: 두 선이 양쪽으로 갈라지며 넓게 퍼짐, 번창 */
+八:()=>svg(sky('#fff1d6','#fffaf0')+`<rect y="120" width="400" height="180" fill="#bfe0a0"/>
+<path d="M188 120L40 300H120L196 120ZM212 120L360 300H280L204 120Z" fill="#e8d3ad" stroke="#b38f5a" stroke-width="4" stroke-linejoin="round"/>
+${[[110,240],[300,250],[150,180],[262,186]].map(p=>coinF(p[0],p[1],10)).join('')}
+<path d="M60 150q-4-18 10-20q6 14-10 20zM340 150q4-18-10-20q-6 14 10 20z" fill="#ff8fb0"/>
+${fr(200,250,.5,{ex:'joy',arms:[[14,100,150],[186,100,-150]]})}
+${sun(200,56,22)}
+${bd(76,212,'八','#b38f5a')}`),
+
+/* 九: 삐침(丿)에 굽은 팔(乙)을 걸쳐 끝까지 손을 뻗음 */
+九:()=>svg(sky('#dff2ff','#f7fcff')+hill(250)+`
+<path d="M190 30L70 252" stroke="#a8723e" stroke-width="14" stroke-linecap="round"/>
+${fr(170,200,.5,{rot:-8,ex:'wow',arms:[[16,92,150,9,14],[184,112,-112,10,24]]})}
+${star(326,96,20)}${txt(326,140,'끝까지!',16,'#d9302c')}
+${bd(100,170,'丿','#8a5a2c')}${bd(270,170,'乙')}`),
+
+/* 十: 가로선과 세로선이 열십자로 맞물림, 손가락 열 개 꽉 */
+十:()=>svg(`<rect width="400" height="300" fill="#cfe8c0"/>
+<path d="M0 132H400V172H0ZM180 0H220V300H180Z" fill="#e8d3ad"/>
+<path d="M0 152H400M200 0V300" stroke="#fff" stroke-width="4" stroke-dasharray="14 12"/>
+${fr(200,196,.5,{ex:'joy',arms:[[6,128,90,9,14],[194,128,-90,9,14]]})}
+${txt(318,96,'열!',22,'#d9302c')}
+${[[60,60],[340,240],[70,240],[330,40]].map(p=>tree(p[0],p[1]+40,.32)).join('')}
+${bd(260,152,'一','#8a5a2c')}${bd(200,262,'丨','#8a5a2c')}`),
+});
+/* N5 Part 2 (百千万円日月火水木金) — 2026-12-11 */
+Object.assign(SC,{
+/* 百: 하얀(白) 종이 맨 위에 한 줄(一) 긋고 正 자를 채워 가니 백 */
+百:()=>svg(`<rect width="400" height="300" fill="#f6efe4"/><rect y="244" width="400" height="56" fill="#d9c6a6"/>
+<g transform="rotate(-3 200 140)"><rect x="96" y="30" width="200" height="214" rx="6" fill="#fff" stroke="#c9b48e" stroke-width="4"/>
+<path d="M114 56H278" stroke="#d9302c" stroke-width="7" stroke-linecap="round"/>
+${[0,1,2,3].map(r=>[0,1,2,3].map(c=>r*4+c<14?`<text x="${136+c*42}" y="${104+r*40}" font-size="30" font-weight="700" fill="#3b352d" text-anchor="middle" font-family="'Noto Serif JP',serif">正</text>`:'').join('')).join('')}</g>
+${fr(330,262,.44,{ex:'joy',arms:[[30,140,35],[16,110,120]],under:'<g transform="translate(10 112) rotate(-40)"><rect x="-6" y="-70" width="12" height="80" rx="5" fill="#8a5a2c"/><path d="M-6 -70Q0 -96 6 -70Z" fill="#1d1d1f"/></g>'})}
+${txt(330,120,'…98, 99, 100!',15,'#d9302c')}
+${bd(96,56,'一','#d9302c')}${bd(90,232,'白','#8a7a60')}`),
+
+/* 千: 열(十) 위에 삐침(丿)을 얹어 천 표시 */
+千:()=>svg(sky('#e3f4ff','#f9fdff')+hill(248)+`
+<path d="M200 252V84M110 150H290" stroke="#a8723e" stroke-width="16" stroke-linecap="round"/>
+<path d="M200 86L250 50L254 92Z" fill="#d9302c" stroke="#a4161a" stroke-width="3" stroke-linejoin="round"/>
+<path d="M200 90L246 46" stroke="#8a5a2c" stroke-width="6" stroke-linecap="round"/>
+${txt(258,128,'1000',22,'#d9302c',900)}
+${fr(140,260,.46,{ex:'wow',arms:[[30,140,35],[186,100,-130]]})}
+${bd(110,150,'十','#8a5a2c')}${bd(268,40,'丿','#d9302c')}`),
+
+/* 万: 한 줄(一)로 묶은 돈 꾸러미를 굽은 팔(勹)로 끌어안음 */
+万:()=>svg(`<rect width="400" height="300" fill="#fff6dc"/><circle cx="200" cy="160" r="120" fill="#ffefb8"/><rect y="254" width="400" height="46" fill="#f0dca8"/>
+${[[110,214],[150,214],[190,214],[130,190],[170,190],[150,166]].map(p=>`<g transform="translate(${p[0]} ${p[1]})"><rect x="-24" y="-14" width="48" height="28" rx="3" fill="#8fd17f" stroke="#3f8a3a" stroke-width="3"/><rect x="-6" y="-14" width="10" height="28" fill="#fff6c8" stroke="#c9a400" stroke-width="2"/></g>`).join('')}
+<path d="M84 230H216" stroke="#d9302c" stroke-width="5"/>
+${fr(250,262,.7,{ex:'joy',arms:[[34,128,-70,10,20],[170,140,-35]]})}
+${spark(70,90,12,'#ffc83d')}${spark(330,80,14,'#ffc83d')}${spark(360,150,8,'#ffc83d')}
+${bd(80,232,'一','#d9302c')}${bd(176,96,'勹')}`),
+
+/* 円: 은행 창구(冂) 안에 동전이 동그랗게 쌓임, 둥글다·엔 */
+円:()=>svg(`<rect width="400" height="300" fill="#f3f0ea"/>
+<path d="M80 270V60H320V270" fill="#fffaf0" stroke="#2f8fd6" stroke-width="14" stroke-linejoin="round"/>
+<rect x="80" y="40" width="240" height="30" fill="#2f8fd6"/>${txt(200,63,'BANK',18,'#fff',900)}
+<path d="M100 196H300" stroke="#8a5a2c" stroke-width="8"/>
+${[0,1,2,3,4].map(i=>coin(150,190-i*9,22)).join('')}${[0,1,2].map(i=>coin(200,190-i*9,22)).join('')}${[0,1,2,3].map(i=>coin(250,190-i*9,22)).join('')}
+${coinF(150,120,20)}${txt(150,127,'¥',20,'#8a5a00',900)}
+${fr(250,276,.42,{ex:'wow',arms:[[30,140,35],[180,110,-130]]})}
+${bd(320,96,'冂')}${bd(316,196,'一','#8a5a2c')}`),
+
+/* 日: 네모난 창문 한가운데 빗장, 창 너머 해 */
+日:()=>svg(`<rect width="400" height="300" fill="#f6efe4"/>
+<rect x="120" y="30" width="160" height="200" fill="#bfe4ff"/>${sun(200,110,46)}
+<rect x="120" y="30" width="160" height="200" fill="none" stroke="#8a5a2c" stroke-width="12"/><path d="M120 130H280" stroke="#8a5a2c" stroke-width="10"/>
+<rect x="100" y="230" width="200" height="14" rx="4" fill="#a8723e"/>
+${fr(200,292,.44,{ex:'joy',arms:[[40,120,120],[160,120,-120]]})}
+${bd(296,40,'日','#e68a00')}`),
+
+/* 月: 기울어진 초승달 안에 그림자 두 줄 */
+月:()=>svg(`<rect width="400" height="300" fill="#26346e"/>
+${[[40,40],[90,120],[340,40],[360,170],[60,200],[250,30]].map((p,i)=>spark(p[0],p[1],i%2?6:9)).join('')}
+<g transform="rotate(-12 200 110)">${moon(200,110,78)}<path d="M168 92q16 6 30 2M170 128q16 6 30 2" stroke="#e6c24a" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+<path d="M0 250L120 230L200 246L280 226L400 250V300H0Z" fill="#3e4c86"/>
+${fr(300,250,.4,{ex:'wow',arms:[[30,140,35],[186,100,-140]]})}
+${bd(290,70,'月','#9a7d10')}`),
+
+/* 火: 가운데 큰 불꽃, 양옆 불똥 둘 */
+火:()=>svg(`<rect width="400" height="300" fill="#2b2246"/>${[[40,40],[340,50],[300,120],[70,140]].map(p=>spark(p[0],p[1],6)).join('')}
+<ellipse cx="200" cy="262" rx="180" ry="26" fill="#3b3060"/>
+<path d="M150 250L250 236M150 236L250 250" stroke="#8a5a2c" stroke-width="14" stroke-linecap="round"/>
+${flame(200,244,1.5)}
+<circle cx="128" cy="150" r="9" fill="#ffb020"/><circle cx="272" cy="140" r="9" fill="#ffb020"/><circle cx="118" cy="120" r="5" fill="#ffd34d"/><circle cx="288" cy="112" r="5" fill="#ffd34d"/>
+${fr(330,272,.42,{ex:'joy',arms:[[14,110,120],[170,140,-35]],under:'<path d="M14 110L-80 40" stroke="#a8723e" stroke-width="6" stroke-linecap="round"/><ellipse cx="-86" cy="34" rx="12" ry="9" fill="#fff" stroke="#c9b48e" stroke-width="3"/>'})}
+${bd(200,40,'火','#d4471a')}`),
+
+/* 水: 가운데 굵은 물줄기, 양옆 물방울 */
+水:()=>svg(sky('#d8f0ff','#f2faff')+`<rect y="238" width="400" height="62" fill="#7cc8ea"/>
+<path d="M170 0H230V250H170Z" fill="#7cc8ff" stroke="#3d9be0" stroke-width="4"/><path d="M186 10V230M212 30V240" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+${drop(130,120,1.3)}${drop(110,170,1)}${drop(270,110,1.3)}${drop(296,160,1)}${drop(150,210,.9)}${drop(254,206,.9)}
+<ellipse cx="200" cy="246" rx="90" ry="12" fill="#fff" opacity=".6"/>
+${fr(320,262,.42,{ex:'joy',arms:[[14,100,150],[186,100,-150]]})}
+${bd(232,50,'水','#3d9be0')}`),
+
+/* 木: 곧은 줄기, 가지 하나, 땅 아래 두 갈래 뿌리 */
+木:()=>svg(sky('#e3f4ff','#f9fdff',190)+`<rect y="190" width="400" height="110" fill="#b98a5a"/><path d="M0 190H400" stroke="#7fc26a" stroke-width="10"/>
+<path d="M200 192Q180 230 140 262M200 192Q220 230 260 262M200 192V250" stroke="#7a4f28" stroke-width="8" fill="none" stroke-linecap="round"/>
+${tree(200,192,.9)}
+${fr(306,198,.4,{ex:'joy',arms:[[30,140,35],[14,110,130]],under:'<g transform="translate(-20 110)"><path d="M0 0L-40 10L-30 30L10 20Z" fill="#7cc8ff" stroke="#3d9be0" stroke-width="3"/></g>'})}
+${drop(258,176,.7)}${drop(270,190,.6)}
+${bd(80,120,'木','#3f9a52')}`),
+
+/* 金: 지붕(人) 아래 깊은 땅(土) 속 반짝이는 알갱이(丷) */
+金:()=>svg(sky('#e3f4ff','#f9fdff',110)+`<rect y="100" width="400" height="200" fill="#a0764e"/><path d="M0 100H400" stroke="#7fc26a" stroke-width="10"/>
+<path d="M120 100L200 26L280 100" fill="none" stroke="#d9302c" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M150 100V70M250 100V70" stroke="#8a5a2c" stroke-width="8"/>
+<path d="M60 170Q200 150 340 176" stroke="#7a5236" stroke-width="4" fill="none" opacity=".5"/>
+${[[150,226],[250,236],[200,268]].map(p=>`<path d="M${p[0]-14} ${p[1]}L${p[0]} ${p[1]-14}L${p[0]+16} ${p[1]-2}L${p[0]+4} ${p[1]+12}Z" fill="#ffc83d" stroke="#c98a00" stroke-width="3" stroke-linejoin="round"/>`).join('')}
+${spark(176,210,10,'#fff6b0')}${spark(276,222,8,'#fff6b0')}
+${fr(90,262,.42,{ex:'wow',hat:true,arms:[[30,140,35],[186,110,-130]],under:'<g transform="translate(190 100) rotate(30)"><rect x="-5" y="-70" width="10" height="100" rx="5" fill="#c9924f" stroke="#8a5a2c" stroke-width="3"/><path d="M-40 -70Q0 -90 40 -70L36 -62Q0 -78 -36 -62Z" fill="#9aa6b2" stroke="#5f6b76" stroke-width="3"/></g>'})}
+${bd(296,40,'人','#d9302c')}${bd(352,140,'土','#7a4f28')}${bd(310,262,'丷','#c98a00')}`),
+});
+/* N5 Part 3 (土本休山川雨天気電白) — 休는 sc-sample.js */
+Object.assign(SC,{
+/* 土: 땅(一) 위로 새싹(十)이 돋음, 흙 */
+土:()=>svg(sky('#e3f4ff','#f9fdff',200)+`<rect y="196" width="400" height="104" fill="#a0764e"/><path d="M0 198H400" stroke="#6d4626" stroke-width="10"/>
+${[[60,240],[140,270],[300,250],[350,280],[220,286]].map(p=>`<ellipse cx="${p[0]}" cy="${p[1]}" rx="8" ry="5" fill="#8a6040"/>`).join('')}
+${sprout(200,196,2.2)}
+${fr(316,200,.42,{ex:'joy',arms:[[14,110,130],[170,140,-35]],under:'<g transform="translate(-6 112)"><path d="M0 0L-44 8L-36 30L6 22Z" fill="#7cc8ff" stroke="#3d9be0" stroke-width="3"/></g>'})}
+${drop(258,180,.7)}
+${bd(150,104,'十','#3f9a52')}${bd(80,198,'一','#6d4626')}`),
+
+/* 本: 나무(木) 밑동에 금(一)을 그어 뿌리·시작 표시, 근본 */
+本:()=>svg(sky('#e3f4ff','#f9fdff')+hill(232)+`
+${tree(200,240,1)}
+<path d="M176 218H224" stroke="#d9302c" stroke-width="8" stroke-linecap="round"/>
+${bubble(300,140,'여기가 뿌리!',15)}
+${fr(300,262,.42,{ex:'joy',arms:[[14,120,110],[170,140,-35]],under:'<rect x="-30" y="104" width="34" height="10" rx="4" fill="#fff" stroke="#c9b48e" stroke-width="3" transform="rotate(-20 -10 110)"/>'})}
+${bd(110,150,'木','#3f9a52')}${bd(160,218,'一','#d9302c')}`),
+
+/* 山: 봉우리 세 개 */
+山:()=>svg(sky('#cfeaff','#f4fbff')+`
+<path d="M20 260L110 110L170 200L200 60L230 200L290 110L380 260Z" fill="#6fae6a" stroke="#3f7a3c" stroke-width="5" stroke-linejoin="round"/>
+<path d="M200 60L186 92L200 86L214 96Z M110 110L98 132L112 128L122 136ZM290 110L278 132L292 128L302 136Z" fill="#fff"/>
+<rect y="256" width="400" height="44" fill="#93cf78"/>
+${fr(200,70,.26,{ex:'joy',arms:[[14,100,150],[186,100,-150]]})}
+<path d="M226 52V18" stroke="#8a5a2c" stroke-width="3"/><path d="M226 18L250 26L226 34Z" fill="#d9302c"/>
+${cloud(330,60,.6)}${cloud(70,50,.5)}
+${bd(330,180,'山','#3f7a3c')}`),
+
+/* 川: 세 줄기 물이 나란히 흘러감, 내 */
+川:()=>svg(`<rect width="400" height="300" fill="#a8dc8c"/>
+<path d="M90 0Q70 150 110 300H170Q130 150 150 0Z" fill="#7cc8ea"/><path d="M180 0Q170 150 200 300H250Q220 150 230 0Z" fill="#7cc8ea"/><path d="M270 0Q280 150 300 300H350Q330 150 320 0Z" fill="#7cc8ea"/>
+${[[120,60],[204,120],[300,80],[130,220],[300,230]].map(p=>`<path d="M${p[0]} ${p[1]}q8 -6 16 0" stroke="#fff" stroke-width="3" fill="none"/>`).join('')}
+<ellipse cx="216" cy="200" rx="34" ry="12" fill="#5cb85c" stroke="#2c8a45" stroke-width="3"/>
+${fr(216,200,.3,{ex:'joy',arms:[[14,100,150],[186,100,-150]]})}
+${bd(60,40,'川','#3d9be0')}`),
+
+/* 雨: 하늘(一) 아래 구름(冂) 속에서 빗방울 네 개 */
+雨:()=>svg(sky('#c9d6e3','#eef3f8')+`<path d="M20 30H380" stroke="#6b7c8f" stroke-width="8" stroke-linecap="round"/>
+<path d="M70 44V150M330 44V150M70 44H330" stroke="#6b7c8f" stroke-width="0"/>
+${cloud(200,104,1.8,'#e9eef4','#8d9aa8')}
+${[[140,140],[180,170],[230,140],[270,170]].map(p=>drop(p[0],p[1],1.4)).join('')}
+${hill(250,'#9ccc8a','#8cbf7a')}
+${fr(200,276,.46,{ex:'joy',arms:[[30,140,35],[186,100,-160]],over:'<path d="M190 100L194 -6" stroke="#2c8a45" stroke-width="6"/><path d="M110 0Q190 -70 270 -6Q240 -20 230 -4Q210 -24 194 -6Q176 -24 160 -4Q140 -20 110 0Z" fill="#5cb85c" stroke="#2c8a45" stroke-width="4" stroke-linejoin="round"/>'})}
+${bd(376,30,'一','#6b7c8f')}${bd(320,96,'冂','#6b7c8f')}${bd(306,170,'丶','#3d9be0')}`),
+
+/* 天: 팔 벌린 큰(大) 사람 머리 위 끝없는 한 줄(一), 그 위가 하늘 */
+天:()=>svg(sky('#9fd2ff','#e8f6ff')+`
+<path d="M0 64H400" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+${spark(60,30,9)}${spark(200,24,11)}${spark(330,34,8)}
+${hill(244)}
+${fr(200,256,.72,{ex:'wow',arms:[[16,128,100,10,20],[184,128,-100,10,20]],under:'<path d="M36 176L10 200M164 176L190 200" stroke="#2c8a45" stroke-width="0"/>'})}
+${bd(372,64,'一','#2f8fd6')}${bd(330,170,'大')}`),
+
+/* 気: 솥에서 김(气)이 피어오르고 쌀(メ)이 익어 감, 기운 */
+気:()=>svg(`<rect width="400" height="300" fill="#fff4e6"/><rect y="236" width="400" height="64" fill="#e6d2b0"/>
+<path d="M120 150H280L268 236H132Z" fill="#3b3b3f" stroke="#1d1d1f" stroke-width="4" stroke-linejoin="round"/><ellipse cx="200" cy="150" rx="84" ry="16" fill="#fff" stroke="#1d1d1f" stroke-width="4"/>
+${[[176,148],[196,152],[216,146],[188,144],[226,152]].map(p=>`<ellipse cx="${p[0]}" cy="${p[1]}" rx="5" ry="3" fill="#f2efe6" stroke="#c9c2b0" stroke-width="1.5"/>`).join('')}
+<path d="M170 128Q150 100 176 80Q196 60 172 34M206 128Q190 96 214 78Q236 58 214 26M240 128Q228 104 248 86" stroke="#c9d6e3" stroke-width="10" fill="none" stroke-linecap="round" opacity=".9"/>
+${fr(320,252,.44,{ex:'joy',arms:[[14,120,110],[170,140,-35]]})}
+${txt(330,140,'음~',18,'#d9302c')}
+${bd(110,60,'气','#8d9aa8')}${bd(110,160,'メ','#8a7a60')}`),
+
+/* 電: 비(雨) 구름 아래로 번개(电)가 꼬리를 치며 내리꽂힘, 전기 */
+電:()=>svg(sky('#5a6478','#9aa4b6')+`
+${cloud(200,70,2.3,'#7c8698','#4e5868')}
+${[[100,120],[150,140],[260,130],[310,120]].map(p=>drop(p[0],p[1],1)).join('')}
+${bolt(196,96,1.4)}
+${hill(248,'#6f9a62','#5f8a54')}
+${fr(300,264,.46,{ex:'wow',arms:[[14,96,160],[170,140,-35]],over:'<g transform="translate(14 40)"><circle cx="0" cy="0" r="24" fill="#fff59a" stroke="#d4a400" stroke-width="4"/><rect x="-10" y="20" width="20" height="16" rx="3" fill="#9aa6b2" stroke="#5f6b76" stroke-width="3"/></g>'})}
+${spark(250,190,12,'#fff59a')}${spark(300,170,8,'#fff59a')}
+${bd(60,60,'雨','#4e5868')}${bd(160,200,'电','#d49a00')}`),
+
+/* 白: 해(日) 꼭대기에서 빛줄기(丿) 하나가 튀어나와 눈부시게 하얌 */
+白:()=>svg(`<rect width="400" height="300" fill="#fffdf2"/><circle cx="160" cy="130" r="120" fill="#fff6c8"/>
+<path d="M150 64L176 8" stroke="#ffb020" stroke-width="12" stroke-linecap="round"/>
+${sun(160,130,56)}
+${hill(250,'#d8efc8','#cfe8bc')}
+${fr(310,262,.5,{ex:'joy',arms:[[30,140,35],[180,96,-150]],over:'<rect x="40" y="68" width="50" height="26" rx="10" fill="#1d1d1f"/><rect x="110" y="68" width="50" height="26" rx="10" fill="#1d1d1f"/><path d="M90 78H110" stroke="#1d1d1f" stroke-width="5"/>'})}
+${bd(200,24,'丿','#e68a00')}${bd(90,200,'日','#e68a00')}`),
+});
+/* 샘플 6자(2026-12-11) */
+Object.assign(SC,{
+/* 休: 사람이 나무에 기대어 그늘에서 쉼 */
+休:()=>svg(`<defs><linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfeaff"/><stop offset="1" stop-color="#f4fbff"/></linearGradient></defs>
+<rect width="400" height="300" fill="url(#s1)"/>${sun(62,58,24)}
+<path d="M120 50q10-14 26-6q8-12 22-2q14 0 12 14q-30 4-60-6z" fill="#fff" opacity=".9"/>
+<path d="M0 222Q200 196 400 216L400 300L0 300Z" fill="#a8dc8c"/><path d="M0 250Q200 236 400 252L400 300L0 300Z" fill="#93cf78"/>
+<ellipse cx="262" cy="242" rx="128" ry="18" fill="#2e6b38" opacity=".2"/>
+<path d="M286 240L290 120Q292 104 302 98L318 98Q328 104 328 120L334 240Z" fill="#a8723e" stroke="#7a4f28" stroke-width="5" stroke-linejoin="round"/>
+<path d="M300 150q6 10 2 24M318 190q-6 10 0 22" stroke="#7a4f28" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<circle cx="250" cy="96" r="48" fill="#3f9a52"/><circle cx="310" cy="62" r="56" fill="#3f9a52"/><circle cx="366" cy="104" r="46" fill="#3f9a52"/><circle cx="318" cy="120" r="46" fill="#3f9a52"/>
+<circle cx="244" cy="86" r="30" fill="#55b366"/><circle cx="300" cy="48" r="34" fill="#55b366"/><circle cx="360" cy="92" r="26" fill="#55b366"/>
+${fr(250,246,.62,{ex:'zz',rot:14,arms:[[30,128,70],[172,128,-110]],over:'<path d="M58 40Q70 22 84 36" stroke="#2c8a45" stroke-width="0" fill="none"/>'})}
+${zz(214,150)}
+${bd(176,196,'亻')}${bd(352,166,'木')}`,'#eaf6ff'),
+
+/* 聞: 문에 귀를 바짝 대고 안의 이야기를 들음 */
+聞:()=>svg(`<rect width="400" height="300" fill="#f6efe4"/>
+<path d="M0 252L400 252L400 300L0 300Z" fill="#d9c6a6"/><path d="M0 252L400 252" stroke="#b89d74" stroke-width="3"/>
+<path d="M108 52L292 52L312 40L88 40Z" fill="#6b4a36"/><path d="M78 40L322 40L300 22L100 22Z" fill="#8a5d40" stroke="#5a3b2a" stroke-width="4" stroke-linejoin="round"/>
+<rect x="112" y="52" width="16" height="200" fill="#b0453a" stroke="#7c2b24" stroke-width="4"/><rect x="272" y="52" width="16" height="200" fill="#b0453a" stroke="#7c2b24" stroke-width="4"/>
+<rect x="128" y="66" width="70" height="186" fill="#c98b4f" stroke="#8a5a2c" stroke-width="4"/><rect x="204" y="66" width="68" height="186" fill="#c98b4f" stroke="#8a5a2c" stroke-width="4"/>
+<rect x="198" y="66" width="6" height="186" fill="#fff6c8"/>
+${[0,1,2].map(r=>[0,1].map(c=>`<circle cx="${150+c*28}" cy="${100+r*55}" r="4" fill="#8a5a2c"/><circle cx="${226+c*26}" cy="${100+r*55}" r="4" fill="#8a5a2c"/>`).join('')).join('')}
+<path d="M140 80h46M140 236h46M216 80h44M216 236h44" stroke="#a8713c" stroke-width="3"/>
+<g font-family="'Noto Sans JP',sans-serif" font-weight="700"><path d="M222 104q-4-26 26-28q44-2 44 20q0 22-40 22l-12 12l2-12q-18-2-20-14z" fill="#fff" stroke="#c9b48e" stroke-width="2.5"/><text x="256" y="104" font-size="15" fill="#6b4a36" text-anchor="middle">ひそひそ…</text></g>
+${fr(150,250,.62,{rot:12,ex:'wow',arms:[[34,140,40],[164,92,-150]]})}
+<path d="M210 150q10 12 0 24M220 144q16 18 0 36" stroke="#2f8fd6" stroke-width="4" fill="none" stroke-linecap="round"/>
+${bd(166,64,'門','#b0453a')}${bd(186,150,'耳')}`),
+
+/* 鳴: 새가 입을 벌려 욺 */
+鳴:()=>svg(`<defs><linearGradient id="s3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8f0ff"/><stop offset="1" stop-color="#f7fcff"/></linearGradient></defs>
+<rect width="400" height="300" fill="url(#s3)"/>
+<path d="M0 246Q200 226 400 244L400 300L0 300Z" fill="#a8dc8c"/>
+<path d="M400 96Q330 100 250 120Q220 128 196 122" stroke="#8a5a2c" stroke-width="12" fill="none" stroke-linecap="round"/>
+<path d="M330 100q-10-26 14-34q6 26-14 34zM290 112q14 22 36 14q-14-24-36-14zM372 92q-4-26 20-30q2 26-20 30z" fill="#55b366"/>
+<g transform="translate(262 104)"><path d="M-36 6q-2-38 30-40q34 0 38 30q4 22-20 30q-34 8-48-20z" fill="#5aa9e6" stroke="#2f78b8" stroke-width="4"/><path d="M-30 4q14 22 40 10" fill="#cfe8fa" stroke="none"/><path d="M-8 -6q26 2 22 20" fill="none" stroke="#2f78b8" stroke-width="4" stroke-linecap="round"/>
+<path d="M30 -18q24 -18 36 -10l-30 8z" fill="#ffb020" stroke="#d67f00" stroke-width="3" stroke-linejoin="round"/><path d="M30 -10q22 10 34 2l-32 -2z" fill="#ff9a00" stroke="#d67f00" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="14" cy="-16" r="5" fill="#1d2b1f"/><circle cx="16" cy="-18" r="1.8" fill="#fff"/><path d="M-14 24l-4 18M0 24l2 18" stroke="#d67f00" stroke-width="3.5" stroke-linecap="round"/><path d="M-36 4l-22 -6l8 16z" fill="#3d8fd0" stroke="#2f78b8" stroke-width="3" stroke-linejoin="round"/></g>
+${note(332,64,30,'#2f8fd6')}${note(358,40,22,'#d9302c','♫')}${note(300,40,20,'#55b366')}
+${fr(148,262,.66,{ex:'joy',arms:[[34,138,40],[186,100,-150]]})}
+${note(70,140,22,'#58c46e','♪')}
+${bd(310,140,'口','#d9302c')}${bd(212,64,'鳥')}`),
+
+/* 男: 밭에서 힘을 써 일하는 사람 */
+男:()=>svg(`<defs><linearGradient id="s4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9c4"/><stop offset="1" stop-color="#fff8ea"/></linearGradient></defs>
+<rect width="400" height="300" fill="url(#s4)"/>${sun(340,52,22)}
+<path d="M0 150Q200 136 400 150L400 300L0 300Z" fill="#a8dc8c"/>
+<g><path d="M70 160L330 160L392 292L8 292Z" fill="#9b6a3e" stroke="#6d4626" stroke-width="5" stroke-linejoin="round"/>
+<path d="M200 160L200 292M39 226L361 226" stroke="#7fc26a" stroke-width="9"/>
+${[0,1,2,3].map(i=>`<path d="M${86+i*6} ${172+i*14}L${190} ${172+i*14}M${210} ${172+i*14}L${314-i*6} ${172+i*14}" stroke="#7a512c" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>`).join('')}
+${[0,1,2].map(i=>`<path d="M${46+i*4} ${240+i*16}L${190} ${240+i*16}M${210} ${240+i*16}L${354-i*4} ${240+i*16}" stroke="#7a512c" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>`).join('')}</g>
+${fr(200,262,.72,{ex:'joy',hat:true,arms:[[22,132,40,10,14],[190,108,-150,10,14]],under:'<g transform="translate(190 108) rotate(28)"><rect x="-5" y="-150" width="10" height="180" rx="5" fill="#c9924f" stroke="#8a5a2c" stroke-width="4"/><path d="M-5 -150L-50 -138L-48 -112L-5 -122Z" fill="#9aa6b2" stroke="#5f6b76" stroke-width="4" stroke-linejoin="round"/></g>'})}
+<path d="M262 120q6 10 0 14q-6-4 0-14zM272 140q5 8 0 11q-5-3 0-11z" fill="#7cc8ff" stroke="#3d9be0" stroke-width="1.5"/>
+<text x="268" y="96" font-size="18" font-weight="800" fill="#d9302c" font-family="'Noto Sans KR',sans-serif">영차!</text>
+${bd(64,206,'田','#8a5a2c')}${bd(300,190,'力','#d9302c')}`),
+
+/* 好: 여자(엄마 개구리)가 아이(아기 카에룽)를 안음 */
+好:()=>svg(`<rect width="400" height="300" fill="#fff1f4"/>
+<circle cx="200" cy="170" r="128" fill="#ffe0e8"/>
+<path d="M0 262Q200 248 400 262L400 300L0 300Z" fill="#ffd3de"/>
+${heart(80,70,1.2)}${heart(318,60,1.5,'#ff8fab')}${heart(344,140,.9)}${heart(52,150,.8,'#ff8fab')}
+${fr(200,270,.92,{ex:'joy',bow:true,under:tad(100,150,.62,'joy',-8),arms:[[56,140,-50,9,14],[146,144,60,9,14]]})}
+${bd(110,92,'女','#d64f80')}${bd(276,226,'子')}`),
+
+/* 明: 해와 달이 나란히 비추어 하루 종일 밝음 */
+明:()=>svg(`<defs><linearGradient id="d" x1="0" y1="0" x2="1" y2="0"><stop offset=".42" stop-color="#bfe4ff"/><stop offset=".58" stop-color="#26346e"/></linearGradient></defs>
+<rect width="400" height="300" fill="url(#d)"/>
+${sun(92,74,30)}
+<path d="M318 42a34 34 0 1 0 22 60a28 28 0 1 1 -22 -60z" fill="#ffe680" stroke="#e6c24a" stroke-width="4"/>
+${[[262,40],[362,150],[250,120],[384,60],[290,150]].map(p=>`<path transform="translate(${p[0]} ${p[1]}) scale(.5)" d="M0 -14L4 -4L14 0L4 4L0 14L-4 4L-14 0L-4 -4Z" fill="#fff6b0"/>`).join('')}
+<path d="M0 214Q200 200 400 214L400 300L0 300Z" fill="#6fbf7c"/><path d="M200 207Q300 200 400 214L400 300L200 300Z" fill="#2f6b4a"/>
+<ellipse cx="200" cy="262" rx="150" ry="26" fill="#7cc8ea"/><path d="M200 236Q300 240 350 262Q300 288 200 288Z" fill="#2f5e8a"/>
+<ellipse cx="200" cy="262" rx="62" ry="14" fill="#5cb85c" stroke="#2c8a45" stroke-width="3"/><path d="M200 262L252 256" stroke="#2c8a45" stroke-width="3"/>
+${fr(200,258,.6,{ex:'wow',arms:[[14,100,150],[186,100,-150]]})}
+${bd(140,74,'日','#e68a00')}${bd(266,92,'月','#9a7d10')}`,'#fff'),
+});
+window.KSC=SC;
+})();
