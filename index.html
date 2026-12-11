@@ -13879,9 +13879,12 @@ function fs(path,opt){return fbTok().then(t=>fetch(FSB+path,Object.assign({},opt
 const fsI=n=>({integerValue:String(Math.max(0,Math.floor(+n||0)))});
 /* 랭킹 */
 let rkSent=-1;
-/* 닉네임: 안 정하면 모찌#1234처럼 사람마다 다른 번호, 욕설·길이 막기 */
-const nkTag=id=>{let h=0;for(const c of String(id||''))h=(h*31+c.charCodeAt(0))>>>0;return String(1000+h%9000)};
-const rkName=(n,id)=>!n||n==='모찌'?'모찌'+(id?'#'+nkTag(id):''):n;
+/* 닉네임: 안 정하면 '졸린 수달'처럼 사람마다 정해진 랜덤 이름(uid로 고정, 사용자 요청 2026-12-11), 욕설·길이 막기 */
+const NKA='졸린 용감한 배고픈 수줍은 신난 느긋한 똑똑한 엉뚱한 반짝이는 씩씩한 조용한 행복한 부지런한 귀여운 날쌘 포근한 명랑한 꼼꼼한 호기심많은 다정한 당당한 상냥한 든든한 재빠른 말랑한 슬기로운 꿈꾸는 노래하는 춤추는 웃는'.split(' ');
+const NKB='수달 판다 고양이 강아지 토끼 여우 부엉이 펭귄 다람쥐 코알라 햄스터 고슴도치 너구리 사슴 오리 거북이 돌고래 기린 알파카 오소리 곰 사자 호랑이 참새 미어캣 해달 비버 라쿤 양 병아리'.split(' ');
+const nkH=(id,k)=>{let h=k;for(const c of String(id||''))h=(Math.imul(h,31)+c.charCodeAt(0))>>>0;return h};
+const nkRnd=id=>NKA[nkH(id,7)%NKA.length]+' '+NKB[nkH(id,131)%NKB.length];
+const rkName=(n,id)=>!n||n==='모찌'?(id?nkRnd(id):'모찌'):n;
 const NKBAD=['시발','씨발','씨빨','시빨','씨팔','ㅅㅂ','ㅆㅂ','병신','븅신','ㅂㅅ','좆','존나','ㅈㄴ','지랄','ㅈㄹ','개새','새끼','섹스','sex','fuck','shit','bitch','니애미','니미','느금','엠창','애미','애비','보지','자지','창녀','걸레','미친놈','미친년','ㅁㅊ','또라이','등신','일베','관리자','운영자','admin'];
 function nkCheck(t){t=String(t||'').replace(/[\u0000-\u001f]/g,'').replace(/\s+/g,' ').trim();const n=[...t].length;
   if(!n)return{v:''};if(n<2)return{e:'두 글자 이상으로 지어 주세요.'};if(n>10)return{e:'열 글자까지만 쓸 수 있어요.'};
@@ -13931,7 +13934,7 @@ const escH=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;
 /* 앱을 열 때·다시 볼 때 한 번 맞추기 */
 setTimeout(fbSync,3000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')fbSync();else if(fbTm){clearTimeout(fbTm);fbTm=0;fbG()?userPush().catch(()=>{}):0}});
 try{if(localStorage.getItem('kanji-note-fbr')){localStorage.removeItem('kanji-note-fbr');fbLoad().then(A=>A.getRedirectResult()).then(r=>r&&r.user?fbAfterGoogle(r.user):0).catch(()=>{})}}catch(e){}
-const NKH=()=>'<div class="rknick'+(S.nick?'':' ask')+'">'+(S.nick?'':'<b>✏️ 랭킹에 보일 닉네임을 정해 주세요</b>')+'<span>닉네임</span><input id="rknick" maxlength="10" value="'+escH(S.nick||'')+'" placeholder="2~10글자" enterkeyhint="done"><button id="rknok">'+(S.nick?'바꾸기':'정하기')+'</button><span class="nkm" id="rknm">'+(S.nick?'':'안 정하면 모찌#번호로 보여요')+'</span></div>';
+const NKH=()=>'<div class="rknick'+(S.nick?'':' ask')+'">'+(S.nick?'':'<b>✏️ 랭킹에 보일 닉네임을 정해 주세요</b>')+'<span>닉네임</span><input id="rknick" maxlength="10" value="'+escH(S.nick||'')+'" placeholder="2~10글자" enterkeyhint="done"><button id="rknok">'+(S.nick?'바꾸기':'정하기')+'</button><span class="nkm" id="rknm">'+(S.nick?'':'안 정하면 위의 랜덤 이름으로 보여요')+'</span></div>';
 function openRank(){
   const sc=myScore();$('cov').hidden=false;document.body.style.overflow='hidden';
   $('cbox').innerHTML='<div class="qhead"><b>🏆 '+(monN()%100)+'월 랭킹</b><div class="meter"></div><button id="cvx">닫기</button></div><div class="qcard done"><div class="rkme"><div class="gi">'+mochiSVG(growSt(growN()))+'</div><div><b class="nk" id="rkmyn" title="닉네임 바꾸기">'+escH(rkName(S.nick,FA&&FA.uid))+' ✏️</b><span>이번 달 내 점수</span><strong>'+sc.total.toLocaleString()+'점</strong><div class="rktoday">오늘 '+dayPts()+' / '+MP_CAP+'점 · ⏱ '+tMin()+'분'+(streakNow()>1?' · 🔥 '+streakNow()+'일 연속':'')+'</div></div></div>'+
