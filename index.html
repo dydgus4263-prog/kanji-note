@@ -499,7 +499,7 @@ header .tabs{background:var(--soft);border-radius:8px}header .tabs button{border
 
 <script>
 {
-const LEVELS=['n5','n4','n3','n2','n1'].map(id=>({id,name:id.toUpperCase(),file:'data/'+id+'.json?v=6a9e5bfd'}));
+const LEVELS=['n5','n4','n3','n2','n1'].map(id=>({id,name:id.toUpperCase(),file:'data/'+id+'.json?v=e792ffc9'}));
 const DATA={};
 const PER=10;
 const LVNAME={5:'N5',4:'N4',3:'N3',2:'N2',1:'N1'};
@@ -3475,8 +3475,8 @@ const ANIM={
   say(st,150,24,'무겁고(重) 알찬 것을 골라 남긴 씨',1.0,1.8,'#e67e22');
   return fin(st,c,[gr,sc,ck,...sd,...rc],3.6,'씨, 종!')},
  程(st,c){
-  const gr=ground(st),o=guy(st,40,230,.7);const sk=emo(st,60,190,'🌾',36,.3);say(st,150,24,'벼(禾)를 바칠(呈) 때',.3,1.0,'#2e86de');
-  walk(o,120,.5,.8);mv(sk,60,190,140,190,.5,.8);const k=emo(st,240,170,'🤴',50,.3);
+  const gr=ground(st),o=guy(st,40,230,.7);const sk=emo(st,60,190,'🌾',36,.3);say(st,150,24,'벼(禾)를 세금으로 낼(呈) 때',.3,1.0,'#2e86de');
+  walk(o,120,.5,.8);mv(sk,60,190,140,190,.5,.8);const k=emo(st,240,170,'🏛️',50,.3);
   const ln=road(st,'M175 160 L175 230',1.3,.3,'#c0392b',4);const rl=emo(st,175,140,'📏',26,1.4);at2(1.5,chime);
   const lv=mk('rect',{x:160,y:200,width:30,height:30,fill:'#f1c40f',opacity:0},st);fadeIn(lv,1.6,.3);
   say(st,150,24,'정해 둔 정도이니',1.4,1.5,'#e67e22');
