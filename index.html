@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest?v=kae">
@@ -471,6 +472,33 @@ section>.nav #nextK{background:var(--v2blue);color:#fff;box-shadow:0 4px 0 var(-
 .onb .onote{margin:0;font-size:13px;color:var(--v2mute)}
 .onb .go{margin-top:auto}
 .onb .op .opie,.onb .op .lvb{flex:none}
+/* 2026-12-11 사용자 피드백 반영(v3): 항상 밝게, 공부 중엔 탭 바 없음·왼쪽 위 카에룽 = 홈, 회화·랭킹 열어도 탭 바 유지, 이전·다음 버튼 작게, 위 N5~N1 줄 없앰, 컴퓨터는 넓게 */
+:root,:root[data-theme=dark]{color-scheme:only light}
+#tabs,header h1{display:none}
+body[data-v=study] nav.v2tabs{display:none}
+body[data-v=study]{padding-bottom:0}
+@media(max-width:760px){body[data-v=study] section>.nav{bottom:0;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}}
+section>.nav button{min-height:44px;font-size:15px;padding:8px 14px;border-radius:14px}
+body.v2cv nav.v2tabs{display:block!important;z-index:21}
+body.v2cv #cov{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+.v2hm{display:flex;align-items:center;gap:6px;border:0;background:none;padding:0 8px 0 0;cursor:pointer;font:inherit;font-size:13px;font-weight:800;color:var(--v2mute);min-height:44px}
+.v2hm span{width:44px;height:44px;border-radius:22px;background:var(--v2sky);display:grid;place-items:center;overflow:hidden}.v2hm svg{width:46px;height:46px}
+@media(min-width:900px){
+ nav.v2tabs div{max-width:640px}
+ .v2v{max-width:1100px;padding:36px 48px 40px;min-height:calc(100dvh - 78px);display:grid;gap:22px 32px;align-content:center;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+ .v2v>.top{grid-column:1/-1}.v2v .top h1{font-size:30px}
+ #homeV{grid-template-areas:"top top" "pond lv" "pond tiles" "go tiles"}
+ #homeV>:nth-child(2){grid-area:pond;height:auto!important;min-height:330px}#homeV>:nth-child(3){grid-area:go;min-height:84px!important}#homeV>:nth-child(4){grid-area:lv}#homeV>:nth-child(5){grid-area:tiles}
+ #homeV .v2pond .kae{width:220px!important;height:220px!important;bottom:34px!important}
+ #homeV .v2pond .v2bub,#homeV .v2pond>div:last-child{left:240px!important}#homeV .v2bub p:last-child{font-size:20px!important}
+ #homeV .v2lv{padding:16px 4px 14px}#homeV .v2lv b{font-size:21px}
+ .v2tile{min-height:92px;padding:0 18px}.v2tile b{font-size:17px}
+ #kaeV{grid-template-areas:"top top" "pond stats" "track week"}
+ #kaeV>:nth-child(2){grid-area:pond;height:auto!important;min-height:260px}#kaeV>:nth-child(3){grid-area:track;align-self:start}#kaeV>:nth-child(4){grid-area:stats}#kaeV>:nth-child(5){grid-area:week}
+ #kaeV .v2pond .kae{width:200px!important;height:200px!important}#kaeV .v2pond>div:not(.pad):not(.kae){left:240px!important}
+ #myV{grid-template-areas:"top top" "card save" "l1 l2";align-items:start}
+ #myV>:nth-child(2){grid-area:card}#myV>:nth-child(3){grid-area:save}#myV>:nth-child(4){grid-area:l1}#myV>:nth-child(5){grid-area:l2}
+}
 </style>
 
 <header>
@@ -14185,8 +14213,8 @@ const V2IC={home:'<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-
 const V2T=[['home','홈'],['chat','회화'],['rank','랭킹'],['kae','카에룽'],['my','마이']];
 const v2P=l=>{const d=DATA[l]||[],a=[];for(let i=0;i<d.length;i+=PER)a.push(d.slice(i,i+PER));return a};
 const v2Done=l=>{const P=v2P(l);return P.length?P.filter((_,i)=>S.passed[pkey(l,i+1)]).length/P.length:0};
-function v2Tabs(){const on=V2==='study'?'home':V2;$('v2tabs').innerHTML=V2T.map(([k,n])=>'<button data-v="'+k+'" class="'+(k===on?'on':'')+(k==='rank'&&!S.nick&&(S.ok||0)>0?' dot':'')+'"'+(k===on?' aria-current="page"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true">'+V2IC[k]+'</svg>'+n+'</button>').join('');
-  $('v2tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(v==='chat')openConv();else if(v==='rank')openRank();else v2Show(v,1)})}
+function v2Tabs(){const on=V2OV||(V2==='study'?'home':V2);if(typeof v2Hm==='function')v2Hm();$('v2tabs').innerHTML=V2T.map(([k,n])=>'<button data-v="'+k+'" class="'+(k===on?'on':'')+(k==='rank'&&!S.nick&&(S.ok||0)>0?' dot':'')+'"'+(k===on?' aria-current="page"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true">'+V2IC[k]+'</svg>'+n+'</button>').join('');
+  $('v2tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;v2Tab(v)})}
 function v2Show(v,push){V2=v;document.body.dataset.v=v;v2Tabs();
   if(v==='home')v2Home();else if(v==='kae')v2Kae();else if(v==='my')v2My();
   if(push)try{history.pushState(null,'',v==='study'?'#'+lv+'-'+part+(cur?'-'+cur:''):'#'+v)}catch(e){}
@@ -14256,6 +14284,14 @@ function v2OnbDraw(){const N=4,i=ONB.i,o=$('onbV');let q='',ops='',btn='계속�
   $('ogo').onclick=()=>{if(i===3&&!ONB.vg)return;if(i<3){ONB.i++;v2OnbDraw();o.scrollTop=0;return}
     S.vg=ONB.vg;S.goal=ONB.goal;S.onb=1;S.guided=true;save();o.remove();document.body.style.overflow='';
     if((DATA[ONB.lv]||[]).length)go(ONB.lv,1,0);v2Show('home')}}
+/* v3(2026-12-11 사용자 피드백): 회화·랭킹을 열어도 아래 탭 바 유지, 공부 화면 왼쪽 위 카에룽 = 홈 */
+let V2OV='';
+function v2Tab(v){const open=!$('cov').hidden;
+  if(v==='chat'||v==='rank'){if(open&&V2OV===v)return;if(open)closeConv();V2OV=v;v==='chat'?openConv():openRank();v2Tabs();return}
+  if(open)closeConv();v2Show(v,1)}
+new MutationObserver(()=>{const o=!$('cov').hidden;document.body.classList.toggle('v2cv',o);if(!o)V2OV='';v2Tabs()}).observe($('cov'),{attributes:true,attributeFilter:['hidden']});
+function v2Hm(){let b=$('v2hm');const h=document.querySelector('header');if(!h)return;if(!b){b=document.createElement('button');b.id='v2hm';b.className='v2hm';b.setAttribute('aria-label','홈으로');b.onclick=()=>v2Show('home',1);h.insertBefore(b,h.firstChild)}
+  b.innerHTML='<span>'+mochiSVG(growSt(growN()),'base')+'</span>홈'}
 Promise.all(LEVELS.map(L=>fetch(L.file).then(r=>r.ok?r.json():[]).catch(()=>[]).then(d=>{DATA[L.id]=d}))).then(()=>{
   migrate6();
   fromHash();
