@@ -104,6 +104,9 @@ button.plink{background:var(--paper);color:inherit;cursor:pointer;font:inherit;f
 .gprof{margin:2px auto 12px;max-width:420px;font-size:15px;line-height:1.6;color:var(--ink);background:var(--soft,#f6f3ee);border-radius:12px;padding:10px 14px;text-align:center}
 .lvup{background:#fff7d6;border-radius:16px;padding:10px;margin-bottom:12px;text-align:center}.lvup .gbig{width:110px;height:110px;animation:gpop .6s ease-out}.lvup b{display:block;font-size:18px}.lvov{position:fixed;inset:0;z-index:40;background:radial-gradient(circle at 50% 30%,#fff9e0,#ffe7ef 60%,#e6f2ff);overflow:auto;display:grid;place-items:center;padding:max(14px,env(safe-area-inset-top,0px)) 16px 20px}.lvov[hidden]{display:none}.lvbox{max-width:440px;width:100%;text-align:center;color:#3d2b20}.lvs1{margin:0;font-size:16px;line-height:1.6;word-break:keep-all}.lvs1 b{color:#e85d75}.lvstage{position:relative;width:min(150px,20vh);height:min(150px,20vh);margin:4px auto 0;perspective:500px;cursor:pointer}.lvstage>div{position:absolute;inset:0}.lvstage svg{width:100%;height:100%;display:block}.lvflash{background:radial-gradient(circle,#fff 0,#fff8 45%,#fff0 70%);border-radius:50%;opacity:0}.lvsp{position:absolute;left:50%;top:50%;font-size:22px;color:#ffb703;opacity:0;margin:-14px 0 0 -9px}.lvpop{position:absolute;right:-6px;top:6px;font-size:26px;font-weight:900;color:#e85d75;opacity:0;transform:rotate(12deg)}.lvbox h2{margin:2px 0 2px;font-size:21px}.lvbox .lvsub{margin:0 0 10px;color:#7a6457}.lvst{background:#fff;border-radius:18px;padding:12px 14px 8px;box-shadow:0 4px 18px rgba(0,0,0,.08);text-align:left}.lvq{margin:0 0 6px;font-size:13.5px;color:#7a6457;text-align:center;word-break:keep-all}.lvl{margin:0;padding:4px 4px;border-top:1px dashed #eee;cursor:pointer;border-radius:8px}.lvl:first-of-type{border-top:0}.lvl .jp{font-size:17px;line-height:1.75;display:block}.lvl rt{font-size:10px;color:#e85d75}.lvl small{display:block;color:#7a6457;font-size:13px;line-height:1.4}.lvl.on{background:#fff3c4}.lvbtns{display:flex;gap:10px;margin-top:12px}.lvbtns button{flex:1}.gname{display:flex;gap:8px;align-items:center;justify-content:center;margin:0 0 12px;font-size:14px}.gname input{font:inherit;width:130px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit;text-align:center}.glist .open{cursor:pointer}.glist .open .gi{outline:2px dashed #ffb703;outline-offset:-2px;border-radius:12px}.gtip{margin:6px 0 0;font-size:12.5px;color:var(--mute)}.skipb{display:flex;flex-direction:column;gap:6px;background:light-dark(#eef4ff,#1f2638);border:1px solid light-dark(#c9d8ff,#33405e);border-radius:14px;padding:12px;margin:10px 0;text-align:left;font-size:14px;line-height:1.5;word-break:keep-all}.skipb>b{font-size:16px}.skipb button{width:100%;margin:2px 0 0}.skipb button[disabled]{opacity:.55;cursor:default}.skipbtn{width:100%;margin:10px 0}.skipbtn small,.pick .next small{display:block;font-size:12px;font-weight:400;opacity:.85}.rsel{margin-top:12px;font-size:14px;text-align:center}.rsel span{display:block;color:var(--mute);font-size:12.5px;margin-bottom:4px}.rsel select{font:inherit;padding:4px 6px;border-radius:8px;border:1px solid var(--line);background:#fff}.fbo{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-size:13px;line-height:1.5;text-align:left}.fbo>b{display:block;font-size:12px;color:var(--mute)}.fbo>span{display:block}.fbo .jp{font-size:15px}.sims{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 8px;font-size:13px}.sims>span{color:var(--mute);font-size:12.5px}.sims .sim{display:inline-flex;gap:4px;align-items:center;padding:3px 9px;border:1px solid var(--line);border-radius:999px;background:#fff;font:inherit;font-size:13px;cursor:pointer}.sims .sim .jp{font-size:16px}@keyframes gpop{0%{transform:scale(.4) rotate(-10deg)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
 @media(max-width:760px){.mochi{width:40px;height:40px;border-radius:10px}}
+/* 카에룽 대사(2026-12-11): 정답·오답 작은 얼굴, 파트 통과 말풍선 */
+.kfi{display:inline-block;width:30px;height:30px;vertical-align:middle;margin:-8px 4px -6px -2px}.kfi svg{width:100%;height:100%;display:block}
+.kbub{display:flex;align-items:center;gap:10px;background:#eef9ef;border-radius:14px;padding:6px 12px;margin-bottom:10px;text-align:left}.kbub svg{width:56px;height:56px;flex:0 0 56px}.kbub b{color:#1f6e33;font-size:17px;display:block}.kbub small{display:block;color:var(--mute);font-size:12px}
 .ov{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;padding:max(16px,env(safe-area-inset-top,0px)) max(5vw,16px) 32px}
 .qwrap{max-width:560px;margin:0 auto}
 .awrap{max-width:420px;margin:0 auto}
@@ -395,7 +398,7 @@ header .tabs{background:var(--soft);border-radius:8px}header .tabs button{border
   <h1>한자 <span>처방전</span></h1>
   <div class="srch"><input id="sq" type="search" placeholder="한자 찾기 (예: 일)" autocomplete="off" aria-label="한자 검색"><div class="sres" id="sres" hidden></div></div>
   <div class="tabs" id="tabs"></div>
-  <button class="mochi" id="mochiBtn" aria-label="내 모찌 성장"></button>
+  <button class="mochi" id="mochiBtn" aria-label="내 카에룽 성장"></button>
   <button class="ghost" id="guideBtn"><span class="lg">읽기 </span>안내</button>
   <button class="ghost" id="convBtn" aria-label="일본어 회화">💬<span class="lg"> 회화</span></button>
   <button class="ghost" id="rankBtn" aria-label="랭킹">🏆</button>
@@ -13029,43 +13032,59 @@ function openVox(){$('vov').hidden=false;document.body.style.overflow='hidden';$
 $('vov').querySelectorAll('.vpick button').forEach(b=>b.onclick=()=>{S.vg=b.dataset.g;save();$('vov').hidden=true;document.body.style.overflow='';
   if(!S.guided)openGuide()});
 $('gVox').onclick=()=>{$('gov').hidden=true;openVox()};
+/* 카에룽(합격 개구리) 그림: 단계 st(0~8), 표정 ex(base/joy/sad/wow) — 2026-12-11 사용자 결정, 의사 모찌 대신 */
 const GROW=[
- {n:'아기',p:0,d:0,t:'응애! 이제 막 태어났어요'},
- {n:'초등학생',p:11,d:2,t:'책가방 메고 등교!'},
- {n:'중학생',p:30,d:3,t:'교복이 조금 커요'},
- {n:'고등학생',p:56,d:4,t:'안경 쓰고 열공 중'},
- {n:'의대생',p:82,d:5,t:'드디어 의대 합격!'},
- {n:'인턴',p:119,d:6,t:'청진기를 처음 받았어요'},
- {n:'레지던트',p:151,d:7,t:'커피로 버티는 중…'},
- {n:'전문의',p:183,d:8,t:'한자 진료 척척!'},
- {n:'교수',p:215,d:9,t:'상용한자 2136자 정복!'}];
-function mochiSVG(st){const g=GROW[st].d;
- const L='#5b3a29',sc=[.62,.7,.76,.82,.86,.9,.94,.96,.98,1][g],hr=26*sc,cx=50,cy=46-(1-sc)*4+(g<2?8:0);
- let b='',f='',top='',hand='';
- const torso=(fill,coat)=>{const w=34*sc+6,y0=cy+hr*.72;let s=`<path d="M${cx-w/2} 100 L${cx-w/2} ${y0+8} Q${cx-w/2} ${y0} ${cx-w/2+8} ${y0} L${cx+w/2-8} ${y0} Q${cx+w/2} ${y0} ${cx+w/2} ${y0+8} L${cx+w/2} 100 Z" fill="${fill}" stroke="${L}" stroke-width="2.2"/>`;
-  if(coat)s+=`<path d="M${cx-9} ${y0} L${cx} ${y0+13} L${cx+9} ${y0}" fill="${coat}" stroke="${L}" stroke-width="1.6"/><path d="M${cx} ${y0+13} L${cx} 100" stroke="#b2bec3" stroke-width="1.4"/>`;return s};
- const steth=()=>{const w=34*sc+6,y0=cy+hr*.72;return `<path d="M${cx-8} ${y0+1} Q${cx-w/2+3} ${y0+16} ${cx-6} ${y0+24}" fill="none" stroke="#4a5568" stroke-width="2.4"/><path d="M${cx+8} ${y0+1} Q${cx+w/2-2} ${y0+14} ${cx+w/2-5} ${y0+24}" fill="none" stroke="#4a5568" stroke-width="2.4"/><circle cx="${cx+w/2-5}" cy="${y0+26}" r="3.2" fill="#dfe6e9" stroke="#4a5568" stroke-width="1.8"/>`};
- if(g===0){b=`<path d="M${cx-14} 100 Q${cx-16} ${cy+hr*.6} ${cx} ${cy+hr*.6} Q${cx+16} ${cy+hr*.6} ${cx+14} 100 Z" fill="#ffe3ec" stroke="${L}" stroke-width="2"/><path d="M${cx-9} ${cy+hr*.75} Q${cx} ${cy+hr*1.15} ${cx+9} ${cy+hr*.75}" fill="#fff" stroke="${L}" stroke-width="1.6"/>`;
-   top=`<path d="M${cx} ${cy-hr} q-2 -7 4 -8 q5 0 3 5" fill="none" stroke="${L}" stroke-width="2"/>`;}
- else if(g===1){b=torso('#ffd166');top=`<path d="M${cx-hr*.9} ${cy-hr*.35} Q${cx} ${cy-hr*1.55} ${cx+hr*.9} ${cy-hr*.35} Z" fill="#ffd166" stroke="${L}" stroke-width="2"/><circle cx="${cx}" cy="${cy-hr*1.02}" r="2.6" fill="#ef476f"/>`;}
- else if(g===2){b=torso('#8ecae6')+`<path d="M${cx-12} ${cy+hr*.72} L${cx-12} 100 M${cx+12} ${cy+hr*.72} L${cx+12} 100" stroke="#d62828" stroke-width="4"/>`;top=`<path d="M${cx-hr*.95} ${cy-hr*.3} Q${cx} ${cy-hr*1.5} ${cx+hr*.95} ${cy-hr*.3} Z" fill="#ffd60a" stroke="${L}" stroke-width="2"/><path d="M${cx-hr*.95} ${cy-hr*.3} L${cx-hr*1.25} ${cy-hr*.15}" stroke="${L}" stroke-width="2"/>`;}
- else if(g===3){b=torso('#1d3557','#fff');}
- else if(g===4){b=torso('#2b2d42','#fff')+`<path d="M${cx-4} ${cy+hr*.72+2} l4 4 l4 -4" fill="#e63946"/>`;f=`<g fill="none" stroke="${L}" stroke-width="1.8"><circle cx="${cx-hr*.38}" cy="${cy+hr*.08}" r="${hr*.2}"/><circle cx="${cx+hr*.38}" cy="${cy+hr*.08}" r="${hr*.2}"/><path d="M${cx-hr*.18} ${cy+hr*.06} L${cx+hr*.18} ${cy+hr*.06}"/></g>`;hand=`<rect x="${cx+hr*.75}" y="${cy+hr*.95}" width="13" height="16" rx="2" fill="#457b9d" stroke="${L}" stroke-width="1.6"/>`;}
- else{b=torso('#fff','#4a7ec2');if(g>=6)b+=steth();
-   if(g===5)hand=`<rect x="${cx+hr*.7}" y="${cy+hr*.95}" width="14" height="17" rx="2" fill="#e63946" stroke="${L}" stroke-width="1.6"/><text x="${cx+hr*.7+7}" y="${cy+hr*.95+12}" font-size="8" text-anchor="middle" fill="#fff" font-weight="900">醫</text>`;
-   if(g===6)hand=`<rect x="${cx-hr*.95}" y="${cy+hr*1.05}" width="10" height="6" rx="1" fill="#fff" stroke="#4a7ec2" stroke-width="1.4"/>`;
-   if(g===7)hand=`<path d="M${cx+hr*.8} ${cy+hr*.95} l12 0 l-2 15 l-8 0 z" fill="#fff" stroke="${L}" stroke-width="1.6"/><path d="M${cx+hr*.8+3} ${cy+hr*.95-3} q2 -3 0 -6 M${cx+hr*.8+8} ${cy+hr*.95-3} q2 -3 0 -6" stroke="#b2bec3" stroke-width="1.4" fill="none"/>`;
-   if(g===8)top=`<path d="M${cx-hr*.95} ${cy-hr*.45} Q${cx} ${cy-hr*.95} ${cx+hr*.95} ${cy-hr*.45}" fill="none" stroke="#4a5568" stroke-width="3"/><circle cx="${cx}" cy="${cy-hr*.78}" r="${hr*.3}" fill="#e9eef3" stroke="#4a5568" stroke-width="2.4"/><text x="${cx}" y="${cy-hr*.78+hr*.13}" font-size="${hr*.34}" text-anchor="middle" fill="#e63946" font-weight="900">字</text>`;
-   if(g===9){top=`<path d="M${cx-hr*1.05} ${cy-hr*.82} L${cx} ${cy-hr*1.22} L${cx+hr*1.05} ${cy-hr*.82} L${cx} ${cy-hr*.45} Z" fill="#2d3436" stroke="${L}" stroke-width="1.6"/><path d="M${cx-hr*.55} ${cy-hr*.62} L${cx-hr*.55} ${cy-hr*.38} Q${cx} ${cy-hr*.2} ${cx+hr*.55} ${cy-hr*.38} L${cx+hr*.55} ${cy-hr*.62}" fill="#2d3436"/><path d="M${cx+hr*.8} ${cy-hr*.85} L${cx+hr*.95} ${cy-hr*.2}" stroke="#ffd60a" stroke-width="2"/><circle cx="${cx+hr*.95}" cy="${cy-hr*.18}" r="2.2" fill="#ffd60a"/>`;
-     f=`<path d="M${cx-hr*.55} ${cy-hr*.22} l${hr*.3} -${hr*.06} M${cx+hr*.55} ${cy-hr*.22} l-${hr*.3} -${hr*.06}" stroke="#b2bec3" stroke-width="2.4" stroke-linecap="round"/>`;}}
- const sleepy=g===7;
- const eyes=g===0?`<path d="M${cx-hr*.48} ${cy+hr*.08} q${hr*.12} -${hr*.14} ${hr*.24} 0 M${cx+hr*.24} ${cy+hr*.08} q${hr*.12} -${hr*.14} ${hr*.24} 0" fill="none" stroke="${L}" stroke-width="2" stroke-linecap="round"/>`
-  :g===9||g===5?`<path d="M${cx-hr*.5} ${cy+hr*.1} q${hr*.13} -${hr*.16} ${hr*.26} 0 M${cx+hr*.24} ${cy+hr*.1} q${hr*.13} -${hr*.16} ${hr*.26} 0" fill="none" stroke="${L}" stroke-width="2.2" stroke-linecap="round"/>`
-  :`<circle cx="${cx-hr*.38}" cy="${cy+hr*.08}" r="${hr*.09}" fill="${L}"/><circle cx="${cx+hr*.38}" cy="${cy+hr*.08}" r="${hr*.09}" fill="${L}"/>`+(sleepy?`<path d="M${cx-hr*.5} ${cy+hr*.25} q${hr*.12} ${hr*.08} ${hr*.24} 0 M${cx+hr*.26} ${cy+hr*.25} q${hr*.12} ${hr*.08} ${hr*.24} 0" fill="none" stroke="#a29bfe" stroke-width="1.6"/>`:'');
- const mouth=g===0?`<circle cx="${cx}" cy="${cy+hr*.42}" r="${hr*.16}" fill="#ff8fab" stroke="${L}" stroke-width="1.4"/><circle cx="${cx}" cy="${cy+hr*.42}" r="${hr*.06}" fill="#fff"/>`
-  :`<path d="M${cx-hr*.14} ${cy+hr*.33} q${hr*.14} ${hr*.16} ${hr*.28} 0" fill="none" stroke="${L}" stroke-width="2" stroke-linecap="round"/>`;
- const blush=`<ellipse cx="${cx-hr*.62}" cy="${cy+hr*.32}" rx="${hr*.17}" ry="${hr*.1}" fill="#ffb3c1"/><ellipse cx="${cx+hr*.62}" cy="${cy+hr*.32}" rx="${hr*.17}" ry="${hr*.1}" fill="#ffb3c1"/>`;
- return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">${b}<ellipse cx="${cx}" cy="${cy}" rx="${hr*1.05}" ry="${hr*.95}" fill="#fff" stroke="${L}" stroke-width="2.4"/>${blush}${eyes}${mouth}${f}${top}${hand}</svg>`;
+ {n:'알',p:0,t:'꼬물꼬물, 알 속에서 꿈꾸는 중'},
+ {n:'올챙이',p:11,t:'꼬리 흔들며 첫 헤엄!'},
+ {n:'뒷다리 올챙이',p:30,t:'뒷다리가 쏙!'},
+ {n:'앞다리 올챙이',p:56,t:'앞다리도 쏙!'},
+ {n:'아기 개구리',p:82,t:'꼬리가 사라지고 첫 폴짝!'},
+ {n:'꼬마 개구리',p:119,t:'연못 밖으로 폴짝폴짝'},
+ {n:'노래하는 개구리',p:151,t:'개굴개굴 목청 자랑'},
+ {n:'합격 개구리',p:183,t:'合格 어깨띠 질끈!'},
+ {n:'개구리 왕',p:215,t:'상용한자 2136자 정복!'}];
+const KF='#58c46e',KO='#2c8a45',KI='#1d2b1f';
+function kaeStar(cx,cy,r,ir){let p='';for(let i=0;i<10;i++){const rr=i%2?ir:r,a=(-90+i*36)*Math.PI/180;p+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+' '+(cy+rr*Math.sin(a)).toFixed(1)}return p+'Z'}
+function kaeSpk(x,y,r,c){const q=r*.18;return `<path d="M${x} ${y-r}Q${x+q} ${y-q} ${x+r} ${y}Q${x+q} ${y+q} ${x} ${y+r}Q${x-q} ${y+q} ${x-r} ${y}Q${x-q} ${y-q} ${x} ${y-r}Z" fill="${c}"/>`}
+function kaeFace(cx,ey,dx,my,s,scl,ex,bdy,bdx){let g='';const L=cx-dx,R=cx+dx,w=(a)=>(a*s).toFixed(1),I=KI,sc=x=>scl?`<ellipse cx="${x}" cy="${ey}" rx="${w(15)}" ry="${w(16)}" fill="#fff"/>`:'';
+ const eye=(x,k=1)=>{const px=x+(scl?1.5*s:0),py=ey+(scl?2*s:0);return sc(x)+`<ellipse cx="${px}" cy="${py}" rx="${w((scl?9:8.5)*k)}" ry="${w((scl?10.5:11)*k)}" fill="${I}"/><circle cx="${px+2.8*s}" cy="${py-4*s}" r="${w(3.6*k)}" fill="#fff"/><circle cx="${px-3*s}" cy="${py+4.2*s}" r="${w(1.7)}" fill="#fff"/>`};
+ const ln=`fill="none" stroke="${I}" stroke-width="${w(3.4)}" stroke-linecap="round"`;
+ if(ex==='joy'||ex==='zz'){g+=sc(L)+sc(R)+[L,R].map(x=>`<path d="M${x-9*s} ${ey+3*s}Q${x} ${ey-10*s} ${x+9*s} ${ey+3*s}" fill="none" stroke="${I}" stroke-width="${w(4.6)}" stroke-linecap="round"/>`).join('')}
+ else if(ex==='wow')g+=[L,R].map(x=>sc(x)+`<path d="${kaeStar(x+(scl?1.5*s:0),ey+(scl?1.5*s:0),12.5*s,5.6*s)}" fill="${I}" stroke="${I}" stroke-width="${w(2.4)}" stroke-linejoin="round"/><circle cx="${x+3*s}" cy="${ey-3*s}" r="${w(2.4)}" fill="#fff"/>`).join('');
+ else g+=eye(L,ex==='sad'?.92:1)+eye(R,ex==='sad'?.92:1);
+ if(ex==='sad'){g+=`<path d="M${L-10*s} ${ey-15*s}L${L+6*s} ${ey-21*s}M${R+10*s} ${ey-15*s}L${R-6*s} ${ey-21*s}" ${ln}/><path d="M${cx-8*s} ${my+5*s}Q${cx} ${my-3*s} ${cx+8*s} ${my+5*s}" ${ln}/>`;const tx=L-4*s,ty=ey+14*s;g+=`<path d="M${tx} ${ty}Q${tx+5*s} ${ty+8*s} ${tx} ${ty+11*s}Q${tx-5*s} ${ty+8*s} ${tx} ${ty}Z" fill="#7cc8ff" stroke="#3d9be0" stroke-width="1.2"/>`}
+ else if(ex==='joy'||ex==='wow'){const k=ex==='wow'?1.25:1;g+=`<path d="M${cx-11*k*s} ${my-2*s}Q${cx} ${my-4*s} ${cx+11*k*s} ${my-2*s}Q${cx+10*k*s} ${my+15*k*s} ${cx} ${my+15*k*s}Q${cx-10*k*s} ${my+15*k*s} ${cx-11*k*s} ${my-2*s}Z" fill="#7a2836"/><ellipse cx="${cx}" cy="${my+(ex==='wow'?13:10)*s}" rx="${w(6*k)}" ry="${w(3.6*k)}" fill="#ff8a9a"/>`}
+ else if(ex!=='zz')g+=`<path d="M${cx-7*s} ${my}Q${cx-3.5*s} ${my+5*s} ${cx} ${my}Q${cx+3.5*s} ${my+5*s} ${cx+7*s} ${my}" ${ln} stroke-linejoin="round"/>`;
+ g+=[cx-bdx*s,cx+bdx*s].map(x=>`<ellipse cx="${x}" cy="${ey+bdy*s}" rx="${w(8)}" ry="${w(5)}" fill="#ff8fb0" opacity="${ex==='sad'?.35:.75}"/>`).join('');return g}
+function kaeArm(x,y,a){return `<ellipse cx="${x}" cy="${y}" rx="7.5" ry="11" transform="rotate(${a} ${x} ${y})" fill="${KF}" stroke="${KO}" stroke-width="4"/>`}
+function kaeArms(ex,lx,ly,rx,ry){const A={base:[[0,0,35],[0,0,-35]],joy:[[0,0,35],[8,-34,30]],sad:[[4,6,12],[-4,6,-12]],wow:[[-8,-34,-30],[8,-34,30]]}[ex]||[[0,0,35],[0,0,-35]];return kaeArm(lx+A[0][0],ly+A[0][1],A[0][2])+kaeArm(rx+A[1][0],ry+A[1][1],A[1][2])}
+function kaeFrog(ex,st){let s='';
+ if(st===6)s+=`<ellipse cx="100" cy="178" rx="86" ry="14" fill="#7fcf8a" stroke="${KO}" stroke-width="3"/><path d="M100 178 L150 168" stroke="${KO}" stroke-width="3"/>`;
+ if(st===4)s+=`<path d="M150 160 Q172 156 176 142 Q164 160 146 150Z" fill="${KF}" stroke="${KO}" stroke-width="3.5" stroke-linejoin="round"/>`;
+ s+=`<ellipse cx="62" cy="172" rx="20" ry="9" fill="${KF}" stroke="${KO}" stroke-width="4"/><ellipse cx="138" cy="172" rx="20" ry="9" fill="${KF}" stroke="${KO}" stroke-width="4"/>`;
+ s+=`<path d="M64 74A28 28 0 0 1 100 70A28 28 0 0 1 136 74C168 82 176 112 172 138C168 166 140 176 100 176C60 176 32 166 28 138C24 112 32 82 64 74Z" fill="${KF}" stroke="${KO}" stroke-width="5" stroke-linejoin="round"/>`;
+ s+=`<circle cx="64" cy="80" r="27" fill="${KF}" stroke="${KO}" stroke-width="5"/><circle cx="136" cy="80" r="27" fill="${KF}" stroke="${KO}" stroke-width="5"/><path d="M40 100C40 120 160 120 160 100L160 112C150 130 50 130 40 112Z" fill="${KF}"/>`;
+ s+=`<ellipse cx="100" cy="152" rx="46" ry="22" fill="#e9f8d9"/>`;
+ if(st===7)s+=`<path d="M34 138 L166 160 L164 176 L30 154Z" fill="#e5383b" stroke="#a4161a" stroke-width="2.5" stroke-linejoin="round"/><text x="99" y="164" font-size="15" font-weight="900" fill="#fff" text-anchor="middle" transform="rotate(9.5 99 158)" font-family="sans-serif">合格</text>`;
+ s+=kaeArms(ex,32,140,168,140);
+ s+=kaeFace(100,82,36,122,1,true,ex,34,52);
+ if(st===8)s+=`<path d="M78 48 L84 22 L94 38 L100 16 L106 38 L116 22 L122 48Z" fill="#ffc83d" stroke="#c98a00" stroke-width="3.5" stroke-linejoin="round"/><circle cx="100" cy="40" r="4" fill="#e5383b"/>`;
+ return s}
+function kaeTad(ex,legs){let s=`<path d="M128 128C150 112 168 140 186 118C182 150 156 150 130 150Z" fill="${KF}" stroke="${KO}" stroke-width="4.5" stroke-linejoin="round"/>`;
+ if(legs)s+=`<ellipse cx="122" cy="172" rx="18" ry="9" transform="rotate(20 122 172)" fill="${KF}" stroke="${KO}" stroke-width="4"/><ellipse cx="66" cy="172" rx="18" ry="9" transform="rotate(-15 66 172)" fill="${KF}" stroke="${KO}" stroke-width="4"/>`;
+ s+=`<ellipse cx="94" cy="128" rx="56" ry="46" fill="${KF}" stroke="${KO}" stroke-width="5"/><path d="M64 100Q74 88 90 85" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/>`;
+ if(legs>1)s+=kaeArms(ex,46,150,142,150);
+ return s+kaeFace(94,122,22,142,.9,false,ex,14,40)}
+function mochiSVG(st,ex){ex=ex||'base';let s,sh=58,fx='';
+ if(st===0){sh=50;s=`<circle cx="100" cy="118" r="60" fill="#e6f7ff" stroke="#8ccbe8" stroke-width="5"/><path d="M70 92Q80 76 98 72" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M118 134Q140 140 138 120Q134 132 120 126Z" fill="${KF}" stroke="${KO}" stroke-width="3"/><ellipse cx="100" cy="122" rx="28" ry="24" fill="${KF}" stroke="${KO}" stroke-width="4"/>`+kaeFace(100,118,10,128,.45,false,ex==='base'?'zz':ex,6,22);
+   if(ex==='base')fx=`<text x="146" y="74" font-size="20" fill="#8ccbe8" font-family="sans-serif">z</text><text x="160" y="58" font-size="14" fill="#8ccbe8" font-family="sans-serif">z</text>`}
+ else if(st<4)s=kaeTad(ex,st-1);
+ else s=kaeFrog(ex,st);
+ if(st===5&&ex==='base')fx+=`<path d="M22 150h14M16 164h18M26 136h10" stroke="#9ad7a6" stroke-width="4" stroke-linecap="round"/>`;
+ if(st===6)fx+=`<text x="160" y="58" font-size="30" font-weight="700" fill="#2c8a45" font-family="sans-serif">♪</text><text x="18" y="70" font-size="22" font-weight="700" fill="#58c46e" font-family="sans-serif">♫</text>`;
+ if(st===8||ex==='wow')fx+=kaeSpk(30,46,11,'#ffc83d')+kaeSpk(172,44,13,'#ffc83d')+kaeSpk(178,100,7,'#ff8fb0')+kaeSpk(22,104,7,'#7cc8ff');
+ const [sx,sy]=ex==='sad'?[1.05,.93]:ex==='wow'?[.96,1.06]:[1,1];
+ return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><ellipse cx="100" cy="184" rx="${sh}" ry="7" fill="#000" opacity=".08"/><g transform="translate(100 176) scale(${sx} ${sy}) translate(-100 -176)">${s}</g>${fx}</svg>`;
 }
 
 const growN=()=>Object.keys(S.passed).filter(k=>/^(n5|n4|n3|n2|n1)-\d+$/.test(k)).length+(S.pbonus||0);
@@ -13074,36 +13093,35 @@ const josa=w=>{const c=w.charCodeAt(w.length-1)-44032;return c>=0&&c<11172&&c%28
 function drawMochi(){$('mochiBtn').innerHTML=mochiSVG(growSt(growN()));if(typeof nkDot==='function')nkDot()}
 /* 성장 단계별 프로필: 성격·체격·키 순위는 한 번 정해서 끝까지(S.pers), 학교·반 등은 단계마다(S.prof[단계]) */
 const PFP=['모리시타','사쿠라가오카','아오바','미나미야마','히가시노','카와구치','니시하라','키타모토','오오조라','하나미즈키','미도리가오카','아사히','후지미','시라토리','유메노'],
- PFD=['내과','외과','소아과','피부과','성형외과','정형외과','안과','이비인후과','응급의학과','신경과','영상의학과','마취과'],
- PFB=[['체격이 좋다','팔다리가 튼튼하다'],['날씬하다','길쭉길쭉하다'],['통통하다','포동포동하다'],['어깨가 넓다','등이 넓적하다'],['다리가 길다','다리가 길쭉하다']],
- PFT=[['팔다리를 힘차게 버둥거린다','운동을 잘한다','운동을 잘해서 체력이 좋기로 유명하다'],
-  ['누구에게나 방긋 웃는다','친구들에게 인기가 많다','환자들에게 인기가 많다'],
-  ['그림책을 뚫어지게 본다','한자 시험은 늘 만점이다','한자 실력이 뛰어나다'],
-  ['울음소리가 우렁차다','웃음소리가 크다','웃음소리가 커서 병동이 환해진다'],
-  ['고양이 인형을 꼭 안고 잔다','고양이를 좋아한다','집에서 고양이를 두 마리 키운다'],
-  ['자장가를 들으면 따라 옹알거린다','노래를 잘 부른다','회식 때 노래 잘하기로 유명하다'],
-  ['우유를 남김없이 먹는다','급식을 늘 두 번 먹는다','밥을 늘 두 공기 먹는다'],
+ PFD=['합창단','점프부','수영부','한자부','연잎 정원부','곤충 탐험대','달맞이 클럽','빗소리 악단'],
+ PFB=[['체격이 좋다','꼬리가 튼튼하다'],['날씬하다','꼬리가 길쭉하다'],['통통하다','포동포동하다'],['어깨가 넓다','머리가 넓적하다'],['다리가 길다','꼬리가 날렵하다']],
+ PFT=[['꼬리를 힘차게 흔든다','점프를 잘한다','점프 실력이 연못 최고다'],
+  ['누구에게나 방긋 웃는다','친구 개구리들에게 인기가 많다','연못 모두에게 인기가 많다'],
+  ['물풀 사이를 뚫어지게 본다','한자 시험은 늘 만점이다','한자 실력이 뛰어나다'],
+  ['뽀글뽀글 거품을 잘 만든다','개굴 소리가 크다','개굴 소리가 커서 연못이 환해진다'],
+  ['연잎 그늘에서 꼭 붙어 잔다','연잎 위 낮잠을 좋아한다','연잎 위 낮잠이 취미다'],
+  ['빗소리에 맞춰 꼬리를 흔든다','노래를 잘 부른다','합창 때 노래 잘하기로 유명하다'],
+  ['물이끼를 남김없이 먹는다','날파리를 한 번에 두 마리 잡는다','밥을 늘 두 그릇 먹는다'],
   ['아침에 늦게 일어난다','아침잠이 많아 가끔 지각한다','아침잠이 많아 알람을 다섯 개 맞춘다'],
-  ['어른들 말에 귀를 쫑긋 세운다','반장을 맡고 있다','후배들이 잘 따른다'],
-  ['손가락을 꼼지락거린다','손재주가 좋다','손이 빠르고 꼼꼼하기로 유명하다']],
- PFH=[[50,3],[117,5],[150,8],[166,7],[172,7],[173,7],[173,7],[173,7],[173,7]];
+  ['물결 소리에 귀를 쫑긋 세운다','반장을 맡고 있다','어린 개구리들이 잘 따른다'],
+  ['발가락을 꼼지락거린다','손재주가 좋다','손이 빠르고 꼼꼼하기로 유명하다']],
+ PFH=[[0.2,.03],[1.2,.2],[2,.3],[2.6,.4],[1.6,.25],[3,.4],[4.5,.6],[5.5,.7],[6.5,.8]];
 function pers(){let r=S.pers;if(!r||r.length<4){r=S.pers=Array.from({length:4},()=>Math.random());save()}return r}
 function prof(st){const P=pers();S.prof=S.prof||{};let r=S.prof[st];if(!r){r=Array.from({length:5},()=>Math.random());S.prof[st]=r;save()}
   const pk=(a,x)=>a[Math.floor(x*a.length)%a.length],ri=(a,b,x)=>a+Math.floor(x*(b-a+1))%(b-a+1),pl=pk(PFP,r[0]),nm=mname();
   const gn=growN(),cs=growSt(gn),nx=GROW[st+1],fr=st<cs||!nx?.999:Math.max(0,Math.min(.999,(gn-GROW[st].p)/(nx.p-GROW[st].p))),gr=G=>1+Math.floor(fr*G);
-  const z=(P[0]-.5)*2.4,[m,sd]=PFH[st],[m2,sd2]=PFH[Math.min(st+1,8)],h=Math.round(m+(m2-m)*(st?fr:0)+z*(sd+(sd2-sd)*fr)),tr=pk(PFT,P[2]),bd=pk(PFB,P[1]);
-  const hs='키는 '+h+'cm로 '+(z<-.6?'작은 편이지만 ':z>.6?'큰 편이고 ':'보통이고 ')+bd[0]+'.';
-  if(st===0)return '일본 '+pl+' 산부인과에서 태어난 '+nm+'.<br>몸무게 '+(2.8+P[3]*1.0).toFixed(1)+'kg, 키 '+h+'cm. '+bd[1]+'. '+tr[0]+'.';
-  const sc=['','초등학교','중학교','고등학교'][st];
-  if(st<=3)return '일본 '+pl+' '+sc+' '+gr(st===1?6:3)+'학년 '+ri(1,st===1?4:8,r[2])+'반 '+nm+'.<br>'+hs+' '+tr[1]+'.';
+  const z=(P[0]-.5)*2.4,[m,sd]=PFH[st],[m2,sd2]=PFH[Math.min(st+1,8)],h=Math.max(.1,m+(m2-m)*(st?fr:0)+z*(sd+(sd2-sd)*fr)).toFixed(1),tr=pk(PFT,P[2]),bd=pk(PFB,P[1]);
+  const hs='몸길이는 '+h+'cm로 '+(z<-.6?'작은 편이지만 ':z>.6?'큰 편이고 ':'보통이고 ')+(st<4?bd[1]:bd[0])+'.';
+  if(st===0)return '일본 '+pl+' 연못에서 태어날 알 '+nm+'.<br>알 속에서 '+tr[0]+'.';
+  if(st<=3)return '일본 '+pl+' 연못 올챙이 학교 '+gr(3)+'학년 '+ri(1,8,r[2])+'반 '+nm+'.<br>'+hs+' '+tr[0]+'.';
   const dp=pk(PFD,P[3]);
-  if(st===4)return pl+'대학 의학부 '+gr(6)+'학년 '+nm+'.<br>'+hs+' '+tr[1]+'.';
-  if(st===5)return pl+'대학병원 인턴 '+nm+'.<br>'+hs+' '+tr[2]+'.';
-  if(st===6)return pl+'대학병원 '+dp+' 레지던트 '+gr(4)+'년차 '+nm+'.<br>'+hs+' '+tr[2]+'.';
-  if(st===7)return pl+'병원 '+dp+' 전문의 '+nm+'.<br>'+hs+' '+tr[2]+'.';
-  return pl+'대학 의학부 '+dp+' 교수 '+nm+'.<br>'+hs+' '+tr[2]+'.'}
+  if(st===4)return '일본 '+pl+' 연못 개구리 학교 '+gr(6)+'학년 '+nm+'.<br>'+hs+' '+tr[1]+'.';
+  if(st===5)return pl+' 연못 '+dp+' 새내기 '+nm+'.<br>'+hs+' '+tr[1]+'.';
+  if(st===6)return pl+' 연못 '+dp+' '+gr(4)+'년차 '+nm+'.<br>'+hs+' '+tr[2]+'.';
+  if(st===7)return '일본어 시험에 합격한 '+pl+' 연못 '+dp+' 대표 '+nm+'.<br>'+hs+' '+tr[2]+'.';
+  return pl+' 연못을 다스리는 개구리 왕 '+nm+'.<br>'+hs+' '+tr[2]+'.'}
 function openGrow(sel){const n=growN(),st=growSt(n),nx=GROW[st+1],v=typeof sel!=="number"||sel>st?st:sel;
-  $('mcard').innerHTML='<div class="gbig">'+mochiSVG(v)+'</div><h2>'+GROW[v].n+' '+mname()+'</h2><p class="gprof">'+prof(v)+'</p>'+(v&&S.gh&&(S.gh[v]||v<=st)?'<button class="linkb" id="gstory" style="margin:-4px 0 10px">'+GROW[v].n+' 이야기 다시 보기</button>':'')+'<label class="gname">이름 <input id="gnick" maxlength="10" placeholder="모찌" value="'+(S.nick||'').replace(/"/g,'')+'"></label>'+
+  $('mcard').innerHTML='<div class="gbig">'+mochiSVG(v)+'</div><h2>'+GROW[v].n+' '+mname()+'</h2><p class="gprof">'+prof(v)+'</p>'+(v&&S.gh&&(S.gh[v]||v<=st)?'<button class="linkb" id="gstory" style="margin:-4px 0 10px">'+GROW[v].n+' 이야기 다시 보기</button>':'')+'<label class="gname">이름 <input id="gnick" maxlength="10" placeholder="카에룽" value="'+(S.nick||'').replace(/"/g,'')+'"></label>'+
   (nx?'<div class="gbar"><i style="width:'+Math.round((n-GROW[st].p)/(nx.p-GROW[st].p)*100)+'%"></i></div><p style="margin:0;font-size:14px">파트 '+(nx.p-n)+'개 더 통과하면 <b>'+nx.n+'</b>'+josa(nx.n)+' 돼요 (지금 '+n+'개 통과)</p>':'<p style="margin:10px 0 0;font-weight:700">모든 파트 통과! 최고 단계예요 🎉</p>')+
   '<div class="glist">'+GROW.map((g,i)=>'<div data-i="'+i+'" class="'+(i>st?'lock':i===v?'now':'')+(i<=st?' open':'')+'"><div class="gi">'+mochiSVG(i)+'</div>'+(i>st?'?':g.n)+'</div>').join('')+'</div>'+(st?'<p class="gtip">지나온 단계를 누르면 그때 프로필과 이야기를 볼 수 있어요</p>':'')+
   '<button class="next" id="gmClose" style="width:100%;margin-top:16px">닫기</button>';
@@ -13121,41 +13139,41 @@ let lastAct=Date.now();['pointerdown','keydown','wheel','touchstart'].forEach(e=
 setInterval(()=>{if(document.visibilityState==='visible'&&Date.now()-lastAct<120000){S.tm+=15;if(typeof mpTime==='function')mpTime(15);save()}},15000);
 const dayDiff=(a,b)=>Math.round((new Date(b+'T00:00')-new Date(a+'T00:00'))/864e5);
 const fmtTm=s=>{const h=Math.floor(s/3600),m=Math.round(s%3600/60);return h?h+'시간'+(m?' '+m+'분':''):Math.max(1,m)+'분'};
-const mname=()=>S.nick||'모찌',ga=w=>w+(josa(w)==='이'?'이':'가');
-const GEV=['','초등학교에 입학했어요!','중학교에 입학했어요!','고등학교에 입학했어요!','의대에 합격했어요!','인턴이 되었어요!','레지던트가 되었어요!','전문의가 되었어요!','교수가 되었어요!'];
+const mname=()=>S.nick||'카에룽',ga=w=>w+(josa(w)==='이'?'이':'가');
+const GEV=['','올챙이가 됐어요!','뒷다리가 쏙 나왔어요!','앞다리도 쏙 나왔어요!','꼬리가 사라지고 개구리가 됐어요!','연못 밖으로 첫 폴짝!','개굴개굴 노래를 시작했어요!','합격 개구리가 됐어요!','개구리 왕이 됐어요!'];
 const GSTORY=[null,
-[['一[いち]、二[に]、三[さん]！ 小学[しょうがく]せいの モチに なった！','하나, 둘, 셋! 초등학생 모찌가 됐다!'],
- ['月[げつ]よう日[び]、 父[ちち]と 母[はは]に 「いって きます！」','월요일, 아빠 엄마에게 "다녀오겠습니다!"'],
- ['大[おお]きい かばんの 中[なか]に 本[ほん]が 三[さん]さつ。','커다란 가방 속에 책이 세 권.'],
- ['雨[あめ]の 日[ひ]も 休[やす]まないで、 友[とも]だちと 学[がっ]こうへ！','비 오는 날도 쉬지 않고 친구랑 학교로!']],
-[['中学生[ちゅうがくせい]の モチ！ 新[あたら]しい 服[ふく]は ちょっと 大[おお]きい。','중학생 모찌! 새 교복은 좀 커요.'],
- ['毎朝[まいあさ] 七時[しちじ]に 起[お]きて、 歩[ある]いて 学校[がっこう]へ 行[い]く。','매일 아침 7시에 일어나 걸어서 학교에 가요.'],
+[['ぽちゃん！ カエルンは おたまじゃくしに なった！','퐁당! 카에룽은 올챙이가 됐어요!'],
+ ['父[ちち]と 母[はは]は 大[おお]よろこび。','아빠 엄마는 아주 기뻐했어요.'],
+ ['一[いち]、二[に]、三[さん]！ 小[ちい]さい しっぽで およぐ。','하나, 둘, 셋! 작은 꼬리로 헤엄쳐요.'],
+ ['雨[あめ]の 日[ひ]も 休[やす]まないで、 友[とも]だちと いけの 中[なか]へ！','비 오는 날도 쉬지 않고 친구랑 연못 속으로!']],
+[['毎朝[まいあさ] 七時[しちじ]に 起[お]きると…… うしろあしが ぴょこん！','매일 아침 7시에 일어났더니…… 뒷다리가 쏙!'],
+ ['新[あたら]しい あしで いけの 学校[がっこう]へ 行[い]く。','새 다리로 연못 학교에 가요.'],
  ['先生[せんせい]「今日[きょう]は 漢字[かんじ]の 試験[しけん]です！」','선생님 "오늘은 한자 시험이에요!"'],
- ['帰[かえ]りに 友[とも]だちと お茶[ちゃ]を 飲[の]んだ。','돌아오는 길에 친구랑 차를 마셨어요.']],
-[['高校生[こうこうせい]の モチ。 めがねを かけて 毎日[まいにち] 勉強[べんきょう]。','고등학생 모찌. 안경 쓰고 매일 공부.'],
- ['「わたし、 医者[いしゃ]に なりたい！」','"나, 의사가 되고 싶어!"'],
+ ['「ただいま！」 今日[きょう]も ちゃんと 帰[かえ]る カエルン。','"다녀왔습니다!" 오늘도 꼭 돌아오는(帰る) 카에룽.']],
+[['まえあしも ぴょこん！ これで 毎日[まいにち]の 勉強[べんきょう]も がんばれる。','앞다리도 쏙! 이제 매일 공부도 힘낼 수 있어요.'],
  ['夜[よる] おそくまで 本[ほん]を 読[よ]んで、 問題[もんだい]を 考[かんが]える。','밤늦게까지 책을 읽고 문제를 생각해요.'],
- ['母[はは]「たまには 休[やす]んでね」 ……そして、 合格[ごうかく]！','엄마 "가끔은 좀 쉬렴" …… 그리고, 합격!']],
-[['医学部[いがくぶ]に 入[はい]った モチ！','의대에 들어간 모찌!'],
- ['白[しろ]い 服[ふく]を 着[き]て、 初[はじ]めての 実習[じっしゅう]。','하얀 가운을 입고 첫 실습.'],
- ['体[からだ]の 名前[なまえ]が 多[おお]すぎて、 頭[あたま]が 痛[いた]い……','몸의 이름이 너무 많아서 머리가 아파……'],
- ['でも 夢[ゆめ]は 大[おお]きい。「みんなを 助[たす]ける 医者[いしゃ]に なる！」','그래도 꿈은 커요. "모두를 돕는 의사가 될 거야!"']],
-[['インターンの モチ。 はじめて 病院[びょういん]で 働[はたら]く。','인턴 모찌. 처음으로 병원에서 일해요.'],
- ['「モチ先生[せんせい]！」と 呼[よ]ばれて、 心[こころ]が どきどき。','"모찌 선생님!" 하고 불리니 마음이 두근두근.'],
- ['夜[よる]も 病室[びょうしつ]を 回[まわ]る。','밤에도 병실을 돌아요.'],
- ['「熱[ねつ]が 下[さ]がりました。ありがとう」 その 一言[ひとこと]で 疲[つか]れが 消[き]えた。','"열이 내렸어요. 고마워요" 그 한마디에 피로가 사라졌어요.']],
-[['レジデントの モチ。 コーヒーが 一番[いちばん]の 友[とも]だち。','레지던트 모찌. 커피가 제일 친한 친구.'],
- ['朝[あさ]から 晩[ばん]まで 手術[しゅじゅつ]と 会議[かいぎ]。','아침부터 밤까지 수술과 회의.'],
- ['眠[ねむ]くても、 病人[びょうにん]の 前[まえ]では 笑顔[えがお]。','졸려도 아픈 사람 앞에서는 웃는 얼굴.'],
- ['先生[せんせい]「よく がんばったね」 その 言葉[ことば]が うれしかった。','교수님 "잘 버텼구나" 그 말이 기뻤어요.']],
-[['専門医[せんもんい]の 試験[しけん]に 合格[ごうかく]！','전문의 시험에 합격!'],
- ['今日[きょう]から モチは 「漢字[かんじ]の お医者[いしゃ]さん」。','오늘부터 모찌는 "한자 의사 선생님".'],
+ ['母[はは]「たまには 休[やす]んでね」','엄마 "가끔은 좀 쉬렴"'],
+ ['「しっぽが なくなったら、 わたしも カエルだ！」','"꼬리가 없어지면 나도 개구리야!"']],
+[['しっぽが きえて、 ついに カエルに なった！','꼬리가 사라지고 드디어 개구리가 됐어요!'],
+ ['初[はじ]めての ジャンプ。 体[からだ]が かるい！','첫 점프. 몸이 가벼워!'],
+ ['名前[なまえ]を しらない ものが 多[おお]すぎて、 頭[あたま]が くらくら……','이름 모를 것들이 너무 많아서 머리가 빙글빙글……'],
+ ['でも 夢[ゆめ]は 大[おお]きい。「みんなを 助[たす]ける カエルに なる！」','그래도 꿈은 커요. "모두를 돕는 개구리가 될 거야!"']],
+[['ぴょん、 ぴょん！ 毎日[まいにち] いけの まわりを 回[まわ]る。','폴짝, 폴짝! 매일 연못 주변을 돌아요.'],
+ ['「カエルン！」と 呼[よ]ばれて、 心[こころ]が どきどき。','"카에룽!" 하고 불리니 마음이 두근두근.'],
+ ['かぜを ひいた 友[とも]だちに、 お茶[ちゃ]を とどける。','감기 걸린 친구에게 차를 가져다줘요.'],
+ ['「ありがとう」 その 一言[ひとこと]で 疲[つか]れが 消[き]えた。','"고마워" 그 한마디에 피로가 사라졌어요.']],
+[['ケロケロ♪ 朝[あさ]から 晩[ばん]まで うたの れんしゅう。','개굴개굴♪ 아침부터 밤까지 노래 연습.'],
+ ['いけの 会議[かいぎ]では、 カエルンの こえが 一番[いちばん] 大[おお]きい！','연못 회의에서는 카에룽 목소리가 제일 커요!'],
+ ['眠[ねむ]くても、 みんなの 前[まえ]では 笑顔[えがお]。','졸려도 모두 앞에서는 웃는 얼굴.'],
+ ['先生[せんせい]「よく がんばったね」 その 言葉[ことば]が うれしかった。','선생님 "잘 버텼구나" 그 말이 기뻤어요.']],
+[['漢字[かんじ]の 試験[しけん]に 合格[ごうかく]！','한자 시험에 합격!'],
  ['難[むずか]しい 漢字[かんじ]も 一目[ひとめ]で 分[わ]かる！','어려운 한자도 한눈에 척!'],
+ ['ケロッ！ じつりょくが カエル！','개굴! 실력이 바뀌었어요(変える)!'],
  ['処方[しょほう]「毎日[まいにち] 十字[じゅうじ]ずつ 読[よ]むこと」','처방 "매일 열 자씩 읽을 것"']],
-[['ついに 教授[きょうじゅ]に なった モチ！','드디어 교수가 된 모찌!'],
+[['ついに いけで 一番[いちばん]の カエルに なった！','드디어 연못 최고의 개구리가 됐어요!'],
  ['二千百三十六字[にせんひゃくさんじゅうろくじ]を 全部[ぜんぶ] 覚[おぼ]えた。','2136자를 전부 외웠어요.'],
- ['講義[こうぎ]の 日[ひ]、 学生[がくせい]たちの 目[め]が 輝[かがや]く。','강의 날, 학생들 눈이 반짝반짝.'],
- ['「赤[あか]ちゃんだった わたしも、 ここまで 来[き]たよ。 ありがとう！」','"아기였던 나도 여기까지 왔어. 고마워!"']]];
+ ['友[とも]だちの 目[め]が 輝[かがや]く。「カエルン、 すごい！」','친구들 눈이 반짝반짝. "카에룽, 대단해!"'],
+ ['「たまごだった わたしも、 ここまで 来[き]たよ。 ありがとう！」','"알이었던 나도 여기까지 왔어. 고마워!"']]];
 function growUp(to){const from=S.mst||0;S.mst=to;
   S.gh[to]={from,dd:dayDiff(S.gs.d0,today())+1,tm:S.tm-S.gs.tm,k:kanjiN()-S.gs.k};
   S.gs={d0:today(),tm:S.tm,k:kanjiN()};save();showLvUp(to)}
@@ -13187,8 +13205,8 @@ function showLvUp(to,replay){const h=S.gh[to]||{from:to-1},from=h.from==null?to-
   if(!S.mute){later(1.8,()=>{try{sweep(300,900,1.1,'sine',.06)}catch(e){}});later(3.05,()=>{try{popSnd();chime()}catch(e){}})}
   const skip=()=>{tm.forEach(clearTimeout);an.forEach(a=>{try{a.finish()}catch(e){}})};
   $('lvstg').onclick=skip;
-  $('lvbox').querySelectorAll('.lvl').forEach(l=>l.onclick=()=>playFile(VOXBASE+'ja-'+vg()+'/gs'+to+'-'+l.dataset.i+'.mp3?v=1',l,()=>speakTTS(st[l.dataset.i][0],l)));
-  if($('lvall'))$('lvall').onclick=()=>{skip();playFile(VOXBASE+'ja-'+vg()+'/gs'+to+'.mp3?v=1',$('lvall'),()=>speakTTS(st.map(l=>l[0]).join('。'),$('lvall')))};
+  $('lvbox').querySelectorAll('.lvl').forEach(l=>l.onclick=()=>playFile(VOXBASE+'ja-'+vg()+'/gs'+to+'-'+l.dataset.i+'.mp3?v=2',l,()=>speakTTS(st[l.dataset.i][0],l)));
+  if($('lvall'))$('lvall').onclick=()=>{skip();playFile(VOXBASE+'ja-'+vg()+'/gs'+to+'.mp3?v=2',$('lvall'),()=>speakTTS(st.map(l=>l[0]).join('。'),$('lvall')))};
   $('lvok').onclick=()=>{skip();stopAud();try{speechSynthesis.cancel()}catch(e){}$('lvov').hidden=true;document.body.style.overflow=''}}
 
 $('mochiBtn').onclick=openGrow;drawMochi();
@@ -13320,6 +13338,7 @@ function showQ0(){
     if(PW.length>=4){const lb='Part '+Q.part+' 단어';$('qwd').onclick=()=>pickWord(PW,lb)}
     bindHead();bindSkip();$('qre').onclick=startQuiz;
     if(up!=null){box.querySelector('.qcard.done').insertAdjacentHTML('afterbegin','<div class="lvup"><div class="gbig">'+mochiSVG(up)+'</div><b>'+ga(mname())+' '+GEV[up]+'</b><span>'+GROW[up].t+' · 눌러서 이야기 다시 보기</span></div>');const u=up;box.querySelector('.lvup').onclick=()=>showLvUp(u,true);growUp(up)}
+    else box.querySelector('.qcard.done').insertAdjacentHTML('afterbegin','<div class="kbub">'+mochiSVG(gs,'wow')+'<span><b>실력이 カエル!</b><small>カエル(개구리)는 変える(바꾸다)와 소리가 같아요</small></span></div>');
     $('qgo').onclick=()=>{closeQuiz();if(hasNext)go(Q.lv,Q.part+1)};return}
   const item=Q.queue[0];const q=item.q||(item.q=item.w?makeWQ(item.w):makeQ(item.c,item.keep));Q.answered=false;
   box.innerHTML=head()+'<div class="qcard"><p class="ask">'+q.ask+(item.miss?' · 다시 도전':'')+'</p>'+(Q.battle?btStage(q):'<div class="q '+(q.qjp?'jp':'txt')+(q.wq?' wq" style="--wq:min(84px,calc((min(100vw,560px) - 110px) / '+q.wq+'))':'')+'">'+q.q+'</div>')+
@@ -13612,7 +13631,7 @@ function answer(b,q,item){
   else{item.miss=true;if(item.q&&item.q.t)item.keep={t:item.q.t,kind:item.q.kind};item.q=null;Q.wrong.add(w?w.w:c.k);Q.queue.splice(Math.min(3,Q.queue.length),0,item)}
   if(c&&Q.type!=='skip'){if(!ok){S.wrong[c.k]=(S.wrong[c.k]||0)+1;save()}else if(Q.type==='wrong'&&!item.miss&&S.wrong[c.k]){delete S.wrong[c.k];save()}}
   const X=w?kidx():null;
-  $('fbx').innerHTML='<div class="fb">'+(ok?'<b style="color:var(--ok)">정답!</b>':(Q.type==='skip'||Q.pass?'<b>아쉬워요.</b>':'<b>'+(b?'아쉬워요.':'시간 초과!')+'</b> 맞힐 때까지 조금 뒤에 다시 나와요.')+(Q.battle?(ok?' <b style="color:var(--ok)">주문을 막았어요!</b>':' <b>주문에 맞았어요! ❤️ -1</b>'):''))+
+  $('fbx').innerHTML='<div class="fb">'+'<i class="kfi">'+mochiSVG(growSt(growN()),ok?'joy':'sad')+'</i>'+(ok?'<b style="color:var(--ok)">ケロッ! 정답!</b>':(Q.type==='skip'||Q.pass?'<b>아쉬워요.</b>':'<b>'+(b?'ケロッと 털고 다시!':'시간 초과!')+'</b> 맞힐 때까지 조금 뒤에 다시 나와요.')+(Q.battle?(ok?' <b style="color:var(--ok)">주문을 막았어요!</b>':' <b>주문에 맞았어요! ❤️ -1</b>'):''))+
     (w?'<br><span class="jp" style="font-size:22px">'+w.w+'</span> <span class="jp">'+w.y+'</span> · '+w.m+' <button class="say" id="qsay" aria-label="읽기 듣기">🔈</button><span class="brk">'+w.ks.map(k=>'<span class="jp">'+k+'</span> '+X[k].c.hun).join(' + ')+'</span>'
       :'<br><span class="jp" style="font-size:22px">'+c.k+'</span> '+c.hun+' · '+c.story+qfbRd(c,q)+qfbOth(q))+'</div><button class="next" id="qn">'+(Q.dead?'결과 보기':'다음')+'</button>';
   if(w)$('qsay').onclick=e=>speakTTS(w.y,e.currentTarget);
@@ -13842,7 +13861,7 @@ const attB=n=>Math.min(MP_MAXB,MP_STEP*Math.max(0,n-1));
 function mpAdd(n,key){const P=mpS(),d=dayN(),m=monN();
   if(key){const K=P.k[d]||(P.k[d]={});if(K[key])return 0;K[key]=1}
   let got=0;const add=v=>{const g=Math.max(0,Math.min(v,MP_CAP-(P.dd[d]||0)));P.dd[d]=(P.dd[d]||0)+g;P.p[m]=(P.p[m]||0)+g;got+=g;return g};
-  if((P.la||0)<d){P.st=P.la===d-1?(P.st||0)+1:1;P.la=d;const g=MP_ATT+attB(P.st);P.p[m]=(P.p[m]||0)+g;got+=g;mpToast('📅 출석 +'+g+'점'+(P.st>1?' · '+P.st+'일 연속!':''))}
+  if((P.la||0)<d){P.st=P.la===d-1?(P.st||0)+1:1;P.la=d;const g=MP_ATT+attB(P.st);P.p[m]=(P.p[m]||0)+g;got+=g;mpToast('🐸 오늘도 カエル! 출석 +'+g+'점'+(P.st>1?' · '+P.st+'일 연속!':''))}
   add(n);return got}
 /* 공부 시간 점수(2026-12-11 사용자 결정): 10분에 5점, 하루 최대 2시간(60점), 하루 200점 안. 2분 넘게 안 건드리면 시간이 멈춰요(위 setInterval). 출석은 안 줘요. */
 const MP_TBLK=600,MP_TPTS=5,MP_TMAX=7200;
@@ -13888,7 +13907,7 @@ const NKA='졸린 용감한 배고픈 수줍은 신난 느긋한 똑똑한 엉�
 const NKB='수달 판다 고양이 강아지 토끼 여우 부엉이 펭귄 다람쥐 코알라 햄스터 고슴도치 너구리 사슴 오리 거북이 돌고래 기린 알파카 오소리 곰 사자 호랑이 참새 미어캣 해달 비버 라쿤 양 병아리'.split(' ');
 const nkH=(id,k)=>{let h=k;for(const c of String(id||''))h=(Math.imul(h,31)+c.charCodeAt(0))>>>0;return h};
 const nkRnd=id=>NKA[nkH(id,7)%NKA.length]+' '+NKB[nkH(id,131)%NKB.length];
-const rkName=(n,id)=>!n||n==='모찌'?(id?nkRnd(id):'모찌'):n;
+const rkName=(n,id)=>!n||n==='모찌'||n==='카에룽'?(id?nkRnd(id):'카에룽'):n;
 const NKBAD=['시발','씨발','씨빨','시빨','씨팔','ㅅㅂ','ㅆㅂ','병신','븅신','ㅂㅅ','좆','존나','ㅈㄴ','지랄','ㅈㄹ','개새','새끼','섹스','sex','fuck','shit','bitch','니애미','니미','느금','엠창','애미','애비','보지','자지','창녀','걸레','미친놈','미친년','ㅁㅊ','또라이','등신','일베','관리자','운영자','admin'];
 function nkCheck(t){t=String(t||'').replace(/[\u0000-\u001f]/g,'').replace(/\s+/g,' ').trim();const n=[...t].length;
   if(!n)return{v:''};if(n<2)return{e:'두 글자 이상으로 지어 주세요.'};if(n>10)return{e:'열 글자까지만 쓸 수 있어요.'};
