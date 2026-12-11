@@ -48,6 +48,7 @@ function fr(x,y,s,o){o=o||{};const ex=o.ex||'base';let b='';
  if(o.hat)b+=`<ellipse cx="100" cy="52" rx="78" ry="14" fill="#f2c45a" stroke="#b8862a" stroke-width="4"/><path d="M62 52Q64 14 100 12Q136 14 138 52Z" fill="#f2c45a" stroke="#b8862a" stroke-width="4"/><path d="M63 44Q100 52 137 44" stroke="#d9302c" stroke-width="7" fill="none"/>`;
  if(o.bow)b+=`<g transform="translate(100 50)"><path d="M0 0L-26 -14Q-32 0 -26 14Z" fill="#ff7aa8" stroke="#d64f80" stroke-width="3.5" stroke-linejoin="round"/><path d="M0 0L26 -14Q32 0 26 14Z" fill="#ff7aa8" stroke="#d64f80" stroke-width="3.5" stroke-linejoin="round"/><circle r="7" fill="#ff7aa8" stroke="#d64f80" stroke-width="3.5"/></g>`;
  if(o.over)b+=o.over;
+ if(o.col)b=b.split(KF).join(o.col[0]).split(KO).join(o.col[1]);
  return `<g transform="translate(${x} ${y}) rotate(${o.rot||0}) scale(${(o.flip?-s:s)} ${s}) translate(-100 -176)">${b}</g>`}
 /* 올챙이 카에룽(아기) */
 function tad(x,y,s,ex,rot){return `<g transform="translate(${x} ${y}) rotate(${rot||0}) scale(${s}) translate(-100 -150)">${kaeTad(ex||'base',0)}</g>`}
@@ -78,6 +79,9 @@ function bolt(x,y,s){s=s||1;return `<path transform="translate(${x} ${y}) scale(
 function sprout(x,y,s){s=s||1;return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0V-34" stroke="#3f9a52" stroke-width="6" stroke-linecap="round"/><path d="M0 -28Q-30 -40 -28 -58Q-6 -54 0 -30Z" fill="#6cc070" stroke="#3f9a52" stroke-width="3"/><path d="M0 -30Q26 -50 32 -36Q22 -22 0 -26Z" fill="#6cc070" stroke="#3f9a52" stroke-width="3"/></g>`}
 function txt(x,y,t,sz,c,w){return `<text x="${x}" y="${y}" font-size="${sz||18}" font-weight="${w||800}" fill="${c||'#1d1d1f'}" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans JP',sans-serif">${t}</text>`}
 function bubble(x,y,t,sz){sz=sz||16;const w=t.length*sz*.95+22;return `<g><rect x="${x-w/2}" y="${y-sz-8}" width="${w}" height="${sz+18}" rx="${(sz+18)/2}" fill="#fff" stroke="#c9b48e" stroke-width="2.5"/>${txt(x,y+2,t,sz,'#6b4a36')}</g>`}
+/* 아빠 콧수염·엄마 앞치마 (body 좌표) */
+const MUST='<path d="M100 112Q84 100 70 112Q84 120 100 114Q116 120 130 112Q116 100 100 112Z" fill="#5a3b2a"/>';
+const APRON='<path d="M62 120Q100 112 138 120L144 170Q100 180 56 170Z" fill="#fff" stroke="#f0a0b8" stroke-width="4"/><path d="M70 120Q100 100 130 120" stroke="#f0a0b8" stroke-width="4" fill="none"/>';
 const SC={};
 /* N5 Part 1 (一~十) — 2026-12-11 */
 Object.assign(SC,{
@@ -290,7 +294,7 @@ ${bd(60,40,'川','#3d9be0')}`),
 
 /* 雨: 하늘(一) 아래 구름(冂) 속에서 빗방울 네 개 */
 雨:()=>svg(sky('#c9d6e3','#eef3f8')+`<path d="M20 30H380" stroke="#6b7c8f" stroke-width="8" stroke-linecap="round"/>
-<path d="M70 44V150M330 44V150M70 44H330" stroke="#6b7c8f" stroke-width="0"/>
+
 ${cloud(200,104,1.8,'#e9eef4','#8d9aa8')}
 ${[[140,140],[180,170],[230,140],[270,170]].map(p=>drop(p[0],p[1],1.4)).join('')}
 ${hill(250,'#9ccc8a','#8cbf7a')}
@@ -302,7 +306,7 @@ ${bd(376,30,'一','#6b7c8f')}${bd(320,96,'冂','#6b7c8f')}${bd(306,170,'丶','#3
 <path d="M0 64H400" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
 ${spark(60,30,9)}${spark(200,24,11)}${spark(330,34,8)}
 ${hill(244)}
-${fr(200,256,.72,{ex:'wow',arms:[[16,128,100,10,20],[184,128,-100,10,20]],under:'<path d="M36 176L10 200M164 176L190 200" stroke="#2c8a45" stroke-width="0"/>'})}
+${fr(200,256,.72,{ex:'wow',arms:[[16,128,100,10,20],[184,128,-100,10,20]]})}
 ${bd(372,64,'一','#2f8fd6')}${bd(330,170,'大')}`),
 
 /* 気: 솥에서 김(气)이 피어오르고 쌀(メ)이 익어 감, 기운 */
@@ -331,6 +335,78 @@ ${sun(160,130,56)}
 ${hill(250,'#d8efc8','#cfe8bc')}
 ${fr(310,262,.5,{ex:'joy',arms:[[30,140,35],[180,96,-150]],over:'<rect x="40" y="68" width="50" height="26" rx="10" fill="#1d1d1f"/><rect x="110" y="68" width="50" height="26" rx="10" fill="#1d1d1f"/><path d="M90 78H110" stroke="#1d1d1f" stroke-width="5"/>'})}
 ${bd(200,24,'丿','#e68a00')}${bd(90,200,'日','#e68a00')}`),
+});
+/* N5 Part 4 (人大小子学女男父母友) — 男은 sc-sample.js. 2026-12-12 */
+Object.assign(SC,{
+/* 人: 두 다리를 벌리고 성큼 걸어가는 사람(옆모습) */
+人:()=>svg(sky('#e3f4ff','#f9fdff')+hill(240)+`
+<path d="M40 262H360" stroke="#e8d3ad" stroke-width="24" stroke-linecap="round"/>
+${fr(200,262,.58,{ex:'joy',under:'<ellipse cx="34" cy="178" rx="30" ry="10" fill="#58c46e" stroke="#2c8a45" stroke-width="4" transform="rotate(-30 34 178)"/><ellipse cx="170" cy="178" rx="30" ry="10" fill="#58c46e" stroke="#2c8a45" stroke-width="4" transform="rotate(30 170 178)"/>',arms:[[24,128,70],[178,128,-110]]})}
+<path d="M84 190h-40M92 214h-50M84 238h-36" stroke="#9ad7a6" stroke-width="5" stroke-linecap="round"/>
+${txt(310,120,'성큼성큼',18,'#d9302c')}
+${bd(300,200,'人')}`),
+
+/* 大: 사람(人)이 두 팔(一)을 쫙 벌리고 "이만큼!" */
+大:()=>svg(sky('#fff1d6','#fffaf0')+hill(244,'#bfe0a0','#acd68c')+`
+${fr(200,256,.74,{ex:'wow',arms:[[12,124,90,10,22],[188,124,-90,10,22]]})}
+<path d="M40 128H360" stroke="#d9302c" stroke-width="4" stroke-dasharray="10 8"/><path d="M40 116V140M360 116V140" stroke="#d9302c" stroke-width="4"/>
+${bubble(200,60,'이만큼!',20)}
+${bd(370,170,'一','#d9302c')}${bd(300,236,'人')}`),
+
+/* 小: 가운데 갈고리(亅) 양옆으로 작은 점 둘(八)이 떨어져 나감 */
+小:()=>svg(sky('#e3f4ff','#f9fdff')+hill(250)+`
+<path d="M200 0V150Q200 180 176 176" stroke="#5f6b76" stroke-width="10" fill="none" stroke-linecap="round"/>
+<circle cx="200" cy="120" r="22" fill="#e8b46a" stroke="#a8723e" stroke-width="4"/>
+<circle cx="150" cy="150" r="9" fill="#e8b46a" stroke="#a8723e" stroke-width="3"/><circle cx="252" cy="150" r="9" fill="#e8b46a" stroke="#a8723e" stroke-width="3"/>
+<path d="M170 132l-10 8M230 132l10 8" stroke="#a8723e" stroke-width="3" stroke-linecap="round"/>
+${fr(306,262,.3,{ex:'wow',arms:[[14,100,150],[186,100,-150]]})}
+${txt(306,200,'작다!',14,'#d9302c')}
+${bd(226,40,'亅','#5f6b76')}${bd(110,150,'八','#a8723e')}`),
+
+/* 子: 강보에 싸여 두 팔만 내놓은 아기 */
+子:()=>svg(`<rect width="400" height="300" fill="#fff1f4"/><circle cx="200" cy="150" r="120" fill="#ffe0e8"/>
+${heart(80,70,1)}${heart(320,64,1.2,'#ff8fab')}
+<path d="M120 140Q200 120 280 140L250 270Q200 290 150 270Z" fill="#bfe4ff" stroke="#3d9be0" stroke-width="5" stroke-linejoin="round"/>
+<path d="M150 180L250 200M146 220L254 236" stroke="#8fc9f2" stroke-width="5"/>
+<g transform="translate(200 96)"><circle r="46" fill="#58c46e" stroke="#2c8a45" stroke-width="5"/>${kaeFace(0,-6,18,14,.7,false,'joy',8,26)}</g>
+<ellipse cx="114" cy="140" rx="16" ry="11" fill="#58c46e" stroke="#2c8a45" stroke-width="4" transform="rotate(-30 114 140)"/><ellipse cx="286" cy="140" rx="16" ry="11" fill="#58c46e" stroke="#2c8a45" stroke-width="4" transform="rotate(30 286 140)"/>
+${bd(320,200,'子')}`),
+
+/* 学: 지붕(冖) 아래 모인 아이(子)들 머리 위로 반짝(⺍) 깨달음 */
+学:()=>svg(sky('#e3f4ff','#f9fdff')+hill(256)+`
+<path d="M40 110L200 40L360 110" fill="none" stroke="#d9302c" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M70 110V258M330 110V258" stroke="#a8723e" stroke-width="10"/>
+<rect x="110" y="118" width="180" height="56" rx="6" fill="#2f5e4a" stroke="#7a4f28" stroke-width="5"/>${txt(200,154,'あいうえお',20,'#fff',700)}
+${fr(140,256,.34,{ex:'wow',arms:[[30,140,35],[186,96,-160]]})}${fr(200,262,.34,{ex:'joy'})}${fr(260,256,.34,{ex:'wow',arms:[[14,96,160],[170,140,-35]]})}
+${spark(130,196,10,'#ffc83d')}${spark(200,200,12,'#ffc83d')}${spark(268,196,10,'#ffc83d')}
+${bd(340,70,'冖','#d9302c')}${bd(110,206,'⺍','#e0a400')}${bd(330,236,'子')}`),
+
+/* 女: 두 손을 가슴 앞에 모으고 무릎을 굽혀 앉은 모습 */
+女:()=>svg(`<rect width="400" height="300" fill="#fff4ea"/><rect y="226" width="400" height="74" fill="#e8cfa8"/>
+<rect x="110" y="228" width="180" height="20" rx="8" fill="#ff9fb8" stroke="#d64f80" stroke-width="3"/>
+${fr(200,240,.72,{ex:'joy',bow:true,arms:[[84,140,-30],[116,140,30]]})}
+${[[70,90],[330,80],[90,180]].map(p=>spark(p[0],p[1],8,'#ffb3c8')).join('')}
+${bd(320,170,'女','#d64f80')}`),
+
+/* 父: 두 손(八)에 엇갈린 회초리(乂)를 쥐고 집안을 엄하게 이끎 */
+父:()=>svg(`<rect width="400" height="300" fill="#f3efe6"/><rect y="244" width="400" height="56" fill="#d9c6a6"/>
+${fr(200,266,.56,{ex:'base',arms:[[26,76,160,9,14],[174,76,-160,9,14]],under:'<path d="M26 80L150 -70M174 80L50 -70" stroke="#a8723e" stroke-width="12" stroke-linecap="round"/>',over:MUST+'<path d="M50 50L82 58M150 50L118 58" stroke="#1d2b1f" stroke-width="5" stroke-linecap="round"/>'})}
+${bd(100,90,'八','#2c8a45')}${bd(300,90,'乂','#a8723e')}`),
+
+/* 母: 아기를 품에 안은 여인 */
+母:()=>svg(`<rect width="400" height="300" fill="#fff1f4"/><circle cx="200" cy="160" r="124" fill="#ffe4ec"/>
+<path d="M0 262Q200 250 400 262L400 300L0 300Z" fill="#ffd3de"/>
+${fr(200,270,.9,{ex:'joy',bow:true,under:APRON+tad(100,150,.5,'zz',-6),arms:[[60,144,-55,9,14],[142,146,58,9,14]]})}
+${zz(250,110)}${heart(70,80,1)}${heart(330,70,1.2,'#ff8fab')}
+${bd(310,200,'母','#d64f80')}`),
+
+/* 友: 왼손(ナ)과 오른손(又)을 맞잡고 함께 걸어감 */
+友:()=>svg(sky('#e3f4ff','#f9fdff')+hill(240)+`
+<path d="M20 270Q200 236 380 270" stroke="#e8d3ad" stroke-width="26" fill="none" stroke-linecap="round"/>
+${fr(150,258,.5,{ex:'joy',arms:[[30,140,35],[190,130,-80,10,18]]})}
+${fr(250,258,.5,{ex:'joy',col:['#7cc8ff','#2f78b8'],arms:[[10,130,80,10,18],[170,140,-35]]})}
+${heart(200,150,.9)}
+${bd(160,120,'ナ')}${bd(244,120,'又','#2f78b8')}`),
 });
 /* 샘플 6자(2026-12-11) */
 Object.assign(SC,{
