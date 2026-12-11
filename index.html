@@ -499,7 +499,7 @@ header .tabs{background:var(--soft);border-radius:8px}header .tabs button{border
 
 <script>
 {
-const LEVELS=['n5','n4','n3','n2','n1'].map(id=>({id,name:id.toUpperCase(),file:'data/'+id+'.json?v=470bc641'}));
+const LEVELS=['n5','n4','n3','n2','n1'].map(id=>({id,name:id.toUpperCase(),file:'data/'+id+'.json?v=6a9e5bfd'}));
 const DATA={};
 const PER=10;
 const LVNAME={5:'N5',4:'N4',3:'N3',2:'N2',1:'N1'};
@@ -3465,8 +3465,8 @@ const ANIM={
   const o=emo(st,90,200,'👘',44,1.0);mv(o,90,200,170,200,1.2,1.4);[1.4,1.8,2.2].forEach(t=>at2(t,stepSnd));const bf=emo(st,140,130,'🦋',22,1.5);
   say(st,150,24,'긴 옷(袁) 입고 거니는 동산',1.3,1.6,'#e67e22');
   return fin(st,c,[gr,fc,o,bf,...tr],3.5,'동산, 원!')},
- 因(st,c){return sc(st,c,{e:[['🛏️',150,190,90,.2,3.2],['🤒',150,170,50,.6,3.2],['❓',230,100,36,1.4,3.2]],
-  s:[['울타리(囗) 안에',.3,.8,'#2e86de'],['큰(大) 사람이 누운 까닭',1.1,1.3,'#e67e22'],['인하다, 원인!',2.6,1,'var(--red)']],d:[[[0,1],'#2e86de',3.2,.25],[[2,3,4],'#e67e22',3.8,.22],[[5],'#2e86de',4.5,.3]],end:5.3})},
+ 因(st,c){return sc(st,c,{e:[['🧍',150,165,64,1.0,3.2],['⛓️',150,218,28,1.4,3.2],['❓',232,95,34,2.0,3.2]],
+  s:[['감옥(囗)에',.3,.8,'#2e86de'],['큰(大) 사람이 갇힌 데는 까닭이 있으니',1.1,1.6,'#e67e22'],['인하다, 원인!',2.9,1,'var(--red)']],d:[[[0,1,5],'#2e86de',.3,.25],[[2,3,4],'#e67e22',3.4,.22]],end:4.4})},
  種(st,c){
   const gr=ground(st),rc=[0,1,2,3,4].map(i=>emo(st,50+i*50,120,'🌾',30,.2+i*.05));say(st,150,24,'벼(禾) 중에',.3,.7,'#2e86de');
   const sc=mk('path',{d:'M90 200 L210 200 M150 200 L150 230 M90 200 L80 185 M210 200 L220 185',stroke:'#555','stroke-width':4,fill:'none',opacity:0},st);fadeIn(sc,.6,.3);
