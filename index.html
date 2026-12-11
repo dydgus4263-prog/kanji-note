@@ -14643,14 +14643,32 @@ function v2Shop(){gcWelcome();const c=coins(),ok=c>=GC_COST;
   $('gcbk').onclick=()=>history.length>1?history.back():v2Show('home',1);$('shopV').querySelectorAll('.gcser').forEach(b=>b.onclick=()=>{gcSer=+b.dataset.v;v2Shop()});$('gccol2').onclick=()=>gcCol(gcSer);$('gcbuy').onclick=gcBuyOpen;$('gcgo').onclick=gcPull;const m=$('shopV').querySelector('.gcm');if(m){m.style.cursor='pointer';m.onclick=gcPull}}
 function gcRoll(){const L=serOf(gcSer);let r=Math.random()*L.reduce((a,c)=>a+COSR[c.r].w,0);for(const c of L){r-=COSR[c.r].w;if(r<0)return c}return L[0]}
 let gcBusy=0;
+/* 뽑기 소리(2026-12-12 사용자: "띵똥 별로") — 레버 드르륵·캡슐 달그락 → 툭 떨어짐(통통) → 휘이익 → 팡 → 레어·전설은 반짝 */
+function gcSnd(r){if(S.mute)return null;try{const a=window.__gcAC||(window.__gcAC=new (window.AudioContext||window.webkitAudioContext)());if(a.state==='suspended')a.resume();
+  const M=a.createGain();M.gain.value=.9;M.connect(a.destination);const T0=a.currentTime+.03;
+  const nz=(t,dur,f,q,v,type)=>{const n=Math.max(1,Math.floor(a.sampleRate*dur)),b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);
+    const s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain();s.buffer=b;fl.type=type||'bandpass';fl.frequency.value=f;fl.Q.value=q;g.gain.value=v;s.connect(fl).connect(g).connect(M);s.start(T0+t)};
+  const tn=(t,f1,f2,dur,v,type)=>{const o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f1,T0+t);o.frequency.exponentialRampToValueAtTime(f2,T0+t+dur);
+    g.gain.setValueAtTime(.0001,T0+t);g.gain.exponentialRampToValueAtTime(v,T0+t+.01);g.gain.exponentialRampToValueAtTime(.0001,T0+t+dur);o.connect(g).connect(M);o.start(T0+t);o.stop(T0+t+dur+.05)};
+  for(let t=0;t<1.35;t+=.075)nz(t,.025,2600,4,.5,'bandpass');            /* 레버 드르륵 */
+  for(let i=0;i<26;i++)nz(.05+Math.random()*1.35,.03,3000+Math.random()*2500,6,.35); /* 캡슐 달그락 */
+  [[1.45,1],[1.62,.55],[1.74,.3]].forEach(([t,k])=>{tn(t,170,70,.16,.55*k);nz(t,.06,500,1.2,.6*k,'lowpass')}); /* 툭·통통 */
+  {const n=Math.floor(a.sampleRate*.7),b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/n);
+   const s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain();s.buffer=b;fl.type='bandpass';fl.Q.value=3;fl.frequency.setValueAtTime(400,T0+2);fl.frequency.exponentialRampToValueAtTime(2600,T0+2.6);g.gain.value=.35;s.connect(fl).connect(g).connect(M);s.start(T0+2)} /* 휘이익 */
+  nz(2.72,.03,1800,5,.4);nz(2.86,.03,1600,5,.4);                          /* 흔들 */
+  nz(3.02,.12,1200,.7,.9,'lowpass');tn(3.02,320,900,.14,.35,'triangle');  /* 팡 */
+  const ar=[[784,1047],[784,988,1175,1568],[784,988,1175,1568,1976,2349]][r];
+  ar.forEach((f,i)=>{tn(3.12+i*.07,f,f,.5,.18,'sine');tn(3.12+i*.07,f*2,f*2,.25,.04,'sine')});
+  if(r===2)for(let i=0;i<10;i++)tn(3.5+Math.random()*.5,2500+Math.random()*2000,3000+Math.random()*2000,.15,.05,'sine');
+  return M}catch(e){return null}}
 /* 뽑기 연출(2026-12-12 사용자 요청): 화면 전체 — 레버 돌림 → 캡슐이 기계 안에서 빙글빙글 → 하나가 굴러 나옴 → 가운데로 커지며 흔들림 → 열리며 빛 → 결과 카드. 누르면 건너뛰기 */
 function gcPull(){if(gcBusy||coins()<GC_COST)return;gcBusy=1;if(!GC_ADM)S.cS=(S.cS||0)+GC_COST;const c=gcRoll(),dup=!!S.cosOwn[c.id];S.cosOwn[c.id]=(S.cosOwn[c.id]||0)+1;if(dup&&!GC_ADM)coinAdd(GC_DUP);save();gcChip();
   let o=$('gcfx');if(!o){o=document.createElement('div');o.id='gcfx';o.className='gcfx';document.body.appendChild(o)}
   const col=['#7cc8ff','#ff8fb0','#ffd166'][c.r];
   o.innerHTML='<div class="gcfxm">'+gcMachine()+'</div><div class="gcburst r'+c.r+'"></div><div class="gccap" style="--c1:'+col+'"><i class="t"></i><i class="b"></i></div>'+(c.r===2?'<p class="gcfxl">전설!</p>':'')+'<p class="gcfxtip">눌러서 건너뛰기</p>';
   o.hidden=false;o.classList.remove('go');void o.offsetWidth;o.classList.add('go');document.body.style.overflow='hidden';
-  try{sfx(true)}catch(e){}const T=[setTimeout(()=>{try{sfx(true)}catch(e){}},1450),setTimeout(()=>{try{sfx(true)}catch(e){}},3000)];
-  let done=0;const fin=()=>{if(done)return;done=1;T.forEach(clearTimeout);clearTimeout(tm);o.hidden=true;o.classList.remove('go');document.body.style.overflow='';gcBusy=0;gcShow(COS.indexOf(c),dup?'dup':'new')};
+  const SND=gcSnd(c.r);
+  let done=0;const fin=()=>{if(done)return;done=1;if(SND)try{SND.gain.setTargetAtTime(0,window.__gcAC.currentTime,.03);setTimeout(()=>SND.disconnect(),300)}catch(e){}clearTimeout(tm);o.hidden=true;o.classList.remove('go');document.body.style.overflow='';gcBusy=0;gcShow(COS.indexOf(c),dup?'dup':'new')};
   const tm=setTimeout(fin,3500);o.onclick=fin}
 function gcShow(i,mode){const c=COS[i],R=COSR[c.r],st=Math.max(4,growSt(growN())),on=S.cos===c.id;
   let o=$('gcov');if(!o){o=document.createElement('div');o.id='gcov';o.className='gcov';o.setAttribute('role','dialog');document.body.appendChild(o)}
