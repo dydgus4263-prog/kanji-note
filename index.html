@@ -471,6 +471,13 @@ section>.nav #nextK{background:var(--v2blue);color:#fff;box-shadow:0 4px 0 var(-
 .onb .onote{margin:0;font-size:13px;color:var(--v2mute)}
 .onb .go{margin-top:auto}
 .onb .op .opie,.onb .op .lvb{flex:none}
+/* 친구 리그 */
+#rklg .lgtabs{display:flex;gap:6px;overflow-x:auto;margin:8px 0}
+#rklg .lgtabs button{flex:none;border:0;border-radius:14px;padding:6px 12px;background:var(--v2soft);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+#rklg .lgtabs button.on{background:var(--v2blue);color:#fff}
+#rklg .lgbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}
+#rklg .lgme{margin:6px 0 0;font-weight:700;color:var(--v2blued)}
+#rklg .lgbtns .next{font-size:15px;padding:10px 8px;min-height:48px}
 </style>
 
 <header>
@@ -13996,8 +14003,8 @@ function nkCheck(t){t=String(t||'').replace(/[\u0000-\u001f]/g,'').replace(/\s+/
   if(!n)return{v:''};if(n<2)return{e:'두 글자 이상으로 지어 주세요.'};if(n>10)return{e:'열 글자까지만 쓸 수 있어요.'};
   const z=t.toLowerCase().replace(/[^0-9a-z가-힣ㄱ-ㅎㅏ-ㅣ]/g,'');if(NKBAD.some(w=>z.includes(w)))return{e:'그 이름은 쓸 수 없어요. 다른 이름으로 지어 주세요.'};return{v:t}}
 function nkDot(){const b=$('rankBtn');if(b)b.classList.toggle('nkdot',!S.nick&&(S.ok||0)>0)}
-function rankPush(force){const sc=myScore(),mk='m'+monN();if(!sc.total||(!force&&sc.total===rkSent))return Promise.resolve();
-  const f={name:{stringValue:(S.nick||'모찌').slice(0,10)},score:fsI(sc.total),st:fsI(growSt(growN())),at:{timestampValue:new Date().toISOString()},g:{booleanValue:fbG()}};f[mk]=fsI(sc.total);
+function rankPush(force){const sc=myScore(),mk='m'+monN();if(!force&&(!sc.total||sc.total===rkSent))return Promise.resolve();
+  const f={name:{stringValue:(S.nick||'모찌').slice(0,10)},score:fsI(sc.total),st:fsI(growSt(growN())),at:{timestampValue:new Date().toISOString()},g:{booleanValue:fbG()},lg:{arrayValue:{values:(Array.isArray(S.lg)?S.lg:[]).map(x=>({stringValue:x.c}))}}};f[mk]=fsI(sc.total);
   const q=Object.keys(f).map(k=>'updateMask.fieldPaths='+k).join('&');
   return fbTok().then(()=>fs('/scores/'+FA.uid+'?'+q,{method:'PATCH',body:JSON.stringify({fields:f})})).then(()=>{rkSent=sc.total})}
 function rankTop(m,lim){m=m||monN();const mk='m'+m,bf=m===BF_M;return fetch(FSB+':runQuery',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:Object.assign({from:[{collectionId:'scores'}]},bf?{limit:1000}:{orderBy:[{field:{fieldPath:mk},direction:'DESCENDING'}],limit:lim||50})})})
@@ -14222,6 +14229,31 @@ function v2OnbDraw(){const N=4,i=ONB.i,o=$('onbV');let q='',ops='',btn='계속�
   $('ogo').onclick=()=>{if(i===3&&!ONB.vg)return;if(i<3){ONB.i++;v2OnbDraw();o.scrollTop=0;return}
     S.vg=ONB.vg;S.goal=ONB.goal;S.onb=1;S.guided=true;save();o.remove();document.body.style.overflow='';
     if((DATA[ONB.lv]||[]).length)go(ONB.lv,1,0);v2Show('home')}}
+/* ---------- 친구 리그(2026-12-11 사용자 요청: 카톡 친구끼리 랭킹전) ----------
+   초대 링크 ?lg=코드 를 카카오톡 등으로 보내면, 링크로 들어온 사람의 scores 문서 lg 배열에 코드가 들어가요.
+   리그 순위 = scores 중 lg에 그 코드가 있는 사람들의 이번 달 점수. 새 Firestore 규칙 필요 없음(내 문서만 씀).
+   카카오 로그인 + 카톡 친구 자동 연동은 카카오 '친구 목록' 권한 검수 후 다음 단계. */
+const lgList=()=>Array.isArray(S.lg)?S.lg:[];
+const lgNew=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<6;i++)c+=A[Math.random()*A.length|0];return c};
+function lgUrl(c,n){return location.origin+location.pathname.replace(/index\.html$/,'')+'?lg='+c+(n?'&n='+encodeURIComponent(n):'')}
+function lgJoin(c,n){c=String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);if(c.length<6)return false;const L=lgList();if(!L.some(x=>x.c===c)){L.unshift({c,n:String(n||'친구 리그').slice(0,20)});S.lg=L.slice(0,5);save()}rankPush(true).catch(()=>{});return true}
+function lgTop(c){return fetch(FSB+':runQuery',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'scores'}],where:{fieldFilter:{field:{fieldPath:'lg'},op:'ARRAY_CONTAINS',value:{stringValue:c}}},limit:200}})})
+  .then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(a=>{const mk='m'+monN();return a.filter(x=>x.document).map(x=>{const f=x.document.fields,id=x.document.name.split('/').pop();return{id,name:rkName((f.name||{}).stringValue,id),score:f[mk]?+f[mk].integerValue:0,st:+((f.st||{}).integerValue||0)}}).sort((a,b)=>b.score-a.score)})}
+function lgShare(c,n){const url=lgUrl(c,n),t=n+'에 들어와요! 한자 처방전에서 이번 달 한자 점수로 겨뤄요 🐸';
+  if(navigator.share)return navigator.share({title:'한자 처방전 친구 리그',text:t,url}).catch(()=>{});
+  (navigator.clipboard?navigator.clipboard.writeText(t+' '+url):Promise.reject()).then(()=>mpToast('초대 링크를 복사했어요. 카톡에 붙여 넣어 보내세요')).catch(()=>prompt('이 링크를 복사해서 보내세요',url))}
+function lgBox(){const e=$('rklg');if(!e)return;const L=lgList(),me=FA&&FA.uid;let sel=S.lgSel&&L.find(x=>x.c===S.lgSel)?S.lgSel:(L[0]||{}).c;
+  e.innerHTML='<b>👫 친구 리그</b>'+(L.length?'<div class="lgtabs">'+L.map(x=>'<button data-c="'+x.c+'" class="'+(x.c===sel?'on':'')+'">'+escH(x.n)+'</button>').join('')+'</div><div id="lgl"><p>불러오는 중…</p></div><div class="lgbtns"><button class="next" id="lgsh">카톡으로 친구 초대</button><button class="next alt" id="lgnw">새 리그 만들기</button></div>':
+    '<p>초대 링크를 카카오톡으로 보내면, 링크로 들어온 친구끼리 이번 달 점수로 순위를 겨뤄요.</p><div class="lgbtns"><button class="next" id="lgnw">친구 리그 만들기</button></div>');
+  e.querySelectorAll('.lgtabs button').forEach(b=>b.onclick=()=>{S.lgSel=b.dataset.c;save();lgBox()});
+  $('lgnw').onclick=()=>{const n=rkName(S.nick,me)+'의 리그',c=lgNew();lgJoin(c,n);S.lgSel=c;save();lgBox();lgShare(c,n)};
+  if(!sel)return;const cur=L.find(x=>x.c===sel);$('lgsh').onclick=()=>lgShare(cur.c,cur.n);
+  lgTop(sel).then(R=>{const x=$('lgl');if(!x)return;const i=R.findIndex(r=>r.id===me);
+    x.innerHTML=R.length>1?'<ol class="rkl">'+R.map((r,j)=>'<li class="'+(r.id===me?'me':'')+'"><span>'+(j<3?['🥇','🥈','🥉'][j]:(j+1))+'</span><b>'+escH(r.name)+'</b><em>'+r.score.toLocaleString()+'점</em></li>').join('')+'</ol>'+(i>=0?'<p class="lgme">나는 '+R.length+'명 중 '+(i+1)+'등</p>':''):'<p>아직 '+(R.length?'나만':'아무도')+' 있어요. 초대 링크를 카톡으로 보내 보세요.</p>'})
+   .catch(()=>{const x=$('lgl');if(x)x.innerHTML='<p>순위를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p>'})}
+{const _o=openRank;openRank=function(){_o.apply(this,arguments);const a=$('rkall');if(a&&!$('rklg')){a.insertAdjacentHTML('beforebegin','<div class="rkbox" id="rklg"></div>');lgBox()}}}
+{const q=new URLSearchParams(location.search),c=q.get('lg');if(c){const ok=lgJoin(c,q.get('n'));try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
+  if(ok)setTimeout(()=>{S.lgSel=c.toUpperCase();save();mpToast('🐸 '+(q.get('n')||'친구 리그')+'에 들어왔어요! 랭킹 탭에서 순위를 봐요')},1500)}}
 Promise.all(LEVELS.map(L=>fetch(L.file).then(r=>r.ok?r.json():[]).catch(()=>[]).then(d=>{DATA[L.id]=d}))).then(()=>{
   migrate6();
   fromHash();
