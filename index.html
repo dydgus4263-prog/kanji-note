@@ -601,6 +601,50 @@ body[data-v=my] #kaeV .v2stats,body[data-v=my] #kaeV .v2week{display:none}
 .prlist i{width:28px;height:28px;border-radius:14px;background:var(--v2greenl);color:var(--v2greend);display:grid;place-items:center;font-style:normal;font-weight:900;flex:none}
 .prlist b{display:block;font-size:15px}.prlist small{font-size:12px;color:var(--v2mute)}
 .prnote{margin:0;text-align:center;font-size:12px;color:var(--v2mute)}
+.gcsers{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gcsers .gcser{background:#fff;color:inherit;box-shadow:0 0 0 1.5px var(--v2line);padding:10px 12px}
+.gcsers .gcser.on{background:var(--sc);color:#fff;box-shadow:none}
+.gcsers .gcser b{font-size:16px}.gcsers .gcser .gcown{background:#0000000d}.gcsers .gcser.on .gcown{background:#ffffff26}
+.gctabs{display:flex;gap:6px;margin-bottom:10px;overflow-x:auto}
+.gctabs button{flex:none;border:0;border-radius:12px;padding:8px 12px;font:inherit;font-size:13px;font-weight:800;background:var(--v2soft);color:var(--v2mute);cursor:pointer}
+.gctabs button.on{background:var(--v2bluel);color:var(--v2blued);box-shadow:0 0 0 1.5px var(--v2blue)}
+.gcpack{display:flex;align-items:center;gap:8px;padding:12px;border-radius:14px;box-shadow:0 0 0 1px var(--v2line);margin-bottom:8px}
+.gcpack b{flex:1;font-size:16px}.gcpack em{font-style:normal;font-size:11px;font-weight:900;color:#fff;background:#e5383b;border-radius:8px;padding:2px 7px}
+.gcpack button{border:0;border-radius:12px;padding:8px 12px;font:inherit;font-weight:800;background:#d8d2c8;color:#fff}
+/* 뽑기 연출: 화면 전체 */
+.gcfx{position:fixed;inset:0;z-index:45;overflow:hidden;background:radial-gradient(circle at 50% 40%,#e6f7ff,#cfe8f7 55%,#8fcbe9);cursor:pointer;--w:min(80vw,400px,52vh)}
+.gcfx[hidden]{display:none}
+.gcfxm{position:absolute;left:50%;top:40%;width:var(--w);transform:translate(-50%,-50%)}
+.gcfxm .gcm{width:100%;max-width:none}
+.gcfx.go .gcfxm{animation:gcfxm 3.5s both}
+@keyframes gcfxm{0%{transform:translate(-50%,-50%)}4%,8%,12%,16%,20%,24%,28%,32%,36%{transform:translate(calc(-50% - 6px),-50%) rotate(-2deg)}6%,10%,14%,18%,22%,26%,30%,34%,38%{transform:translate(calc(-50% + 6px),-50%) rotate(2deg)}40%,62%{transform:translate(-50%,-50%);opacity:1}74%,100%{transform:translate(-50%,-50%) scale(.9);opacity:.25}}
+.gcfx.go .gclev{animation:gcfxlev 1.4s ease-in-out both}
+@keyframes gcfxlev{to{transform:rotate(1080deg)}}
+.gcfx .gccaps{transform-box:view-box;transform-origin:120px 96px}
+.gcfx.go .gccaps{animation:gcfxswirl 1.5s cubic-bezier(.4,0,.3,1) both}
+@keyframes gcfxswirl{to{transform:rotate(900deg)}}
+.gccap{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;opacity:0;--cy:calc(-10% + var(--w)*.34)}
+.gccap i{position:absolute;left:0;width:60px;height:30px;box-shadow:0 0 0 3px #3a6b48}
+.gccap .t{top:0;border-radius:30px 30px 0 0;background:var(--c1)}
+.gccap .b{bottom:0;border-radius:0 0 30px 30px;background:#fff}
+.gcfx.go .gccap{animation:gcfxcap 3.5s both}
+@keyframes gcfxcap{0%,41%{opacity:0;transform:translateY(var(--cy)) scale(.45)}42%{opacity:1;transform:translateY(var(--cy)) scale(.45)}
+ 50%{transform:translateY(calc(var(--cy) + 15vh)) scale(.6) rotate(200deg)}54%{transform:translateY(calc(var(--cy) + 11vh)) scale(.6) rotate(280deg)}58%{transform:translateY(calc(var(--cy) + 15vh)) scale(.6) rotate(360deg)}
+ 72%{opacity:1;transform:translateY(0) scale(2.4) rotate(360deg)}76%{transform:translateY(0) scale(2.4) rotate(375deg)}80%{transform:translateY(0) scale(2.4) rotate(345deg)}84%{transform:translateY(0) scale(2.5) rotate(360deg)}100%{opacity:1;transform:translateY(0) scale(2.5) rotate(360deg)}}
+.gcfx.go .gccap .t{animation:gcfxt 3.5s both}.gcfx.go .gccap .b{animation:gcfxb 3.5s both}
+@keyframes gcfxt{0%,86%{transform:none;opacity:1}100%{transform:translate(-14px,-40px) rotate(-35deg);opacity:0}}
+@keyframes gcfxb{0%,86%{transform:none;opacity:1}100%{transform:translateY(30px);opacity:0}}
+.gcburst{position:absolute;left:50%;top:50%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;border-radius:50%;opacity:0;transform:scale(0);
+ background:repeating-conic-gradient(from 0deg,#ffffffcc 0 8deg,#fff0 8deg 20deg),radial-gradient(circle,#fff 0 6%,#fff0 30%)}
+.gcburst.r1{background:repeating-conic-gradient(from 0deg,#bfe3ffcc 0 8deg,#fff0 8deg 20deg),radial-gradient(circle,#fff 0 6%,#fff0 30%)}
+.gcburst.r2{background:repeating-conic-gradient(from 0deg,#ffd166dd 0 8deg,#fff0 8deg 20deg),radial-gradient(circle,#fff 0 8%,#fff0 34%)}
+.gcfx.go .gcburst{animation:gcfxburst 3.5s both}
+@keyframes gcfxburst{0%,84%{opacity:0;transform:scale(0) rotate(0)}92%{opacity:1;transform:scale(.8) rotate(20deg)}100%{opacity:1;transform:scale(1) rotate(40deg)}}
+.gcfxl{position:absolute;left:0;right:0;top:16%;text-align:center;font-size:40px;font-weight:900;color:#c27a0e;text-shadow:0 3px 0 #fff;opacity:0;margin:0}
+.gcfx.go .gcfxl{animation:gcfxl 3.5s both}@keyframes gcfxl{0%,86%{opacity:0;transform:scale(.4)}94%,100%{opacity:1;transform:scale(1)}}
+.gcfxtip{position:absolute;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom,0px));text-align:center;margin:0;font-size:13px;font-weight:700;color:#1d4a68;opacity:.7}
+@media (prefers-reduced-motion:reduce){.gcfx.go *{animation-duration:.01s!important}}
+.gcstage{min-height:340px}.gcm{width:270px;max-width:78%}
 </style>
 
 <header>
@@ -14493,7 +14537,13 @@ function v2Hm(){let b=$('v2hm');const h=document.querySelector('header');if(!h)r
 const GC_COST=100,GC_DUP=30,GC_ATT=10,GC_OK=1,GC_PART=20,GC_T=5;
 MAXK.push('cE','cS');
 if(!S.hist)S.hist={};if(!S.cosOwn)S.cosOwn={};if(S.skc==null)S.skc=Object.keys(S.seen||{}).length;
-const coins=()=>Math.max(0,(S.cE||0)-(S.cS||0)),coinAdd=n=>{S.cE=(S.cE||0)+n};
+/* 관리자(사용자 본인 구글 계정) 무한 코인: 이메일은 코드에 두지 않고 SHA-256 해시만 비교. 다른 사람에겐 영향 없음 */
+const GC_ADMH='d637bea5b1988931314ac4490db7d6297fb5a7bffa05f8285aab72fab7d70d81';let GC_ADM=false;
+function gcAdmCheck(){const e=typeof FA!=='undefined'&&FA&&FA.g&&FA.em;if(!e||!(window.crypto&&crypto.subtle)){GC_ADM=false;return Promise.resolve()}
+  return crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(e).trim().toLowerCase())).then(b=>{const h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');const was=GC_ADM;GC_ADM=h===GC_ADMH;if(was!==GC_ADM){gcChip();if(V2==='shop')v2Shop()}}).catch(()=>{})}
+setTimeout(gcAdmCheck,1500);setInterval(gcAdmCheck,20000);
+const coinTxt=()=>GC_ADM?'∞':coins().toLocaleString();
+const coins=()=>GC_ADM?1e9:Math.max(0,(S.cE||0)-(S.cS||0)),coinAdd=n=>{S.cE=(S.cE||0)+n};
 const hDay=d=>S.hist[d]||(S.hist[d]={t:0,q:0,k:0,p:0});
 {const _a=mpAdd;mpAdd=function(n,key){const P=mpS(),d=dayN(),la=P.la,used=!!(key&&P.k[d]&&P.k[d][key]);const r=_a(n,key);
   if(P.la!==la)coinAdd(GC_ATT);
@@ -14503,7 +14553,7 @@ const hDay=d=>S.hist[d]||(S.hist[d]={t:0,q:0,k:0,p:0});
   const n=Math.floor(Math.min(h.t,7200)/600)-Math.floor(Math.min(b,7200)/600);if(n>0)coinAdd(n*GC_T);
   const sk=Object.keys(S.seen||{}).length;if(sk>S.skc){h.k+=sk-S.skc;S.skc=sk}
   gcChip();return _t(sec)}}
-function gcChip(){document.querySelectorAll('.gccoin b').forEach(e=>e.textContent=coins().toLocaleString())}
+function gcChip(){document.querySelectorAll('.gccoin b').forEach(e=>e.textContent=coinTxt())}
 
 /* 옷 12벌 — 옷장 Vol.1 「일본 여행」. hat: 머리 꼭대기 가운데가 (0,0)인 좌표(개구리 크기), b: 몸(개구리 단계만, 팔 아래), f: 얼굴 위(개구리 단계만) */
 const OL='#4a3728',ol=(w)=>` stroke="${OL}" stroke-width="${w||3.5}" stroke-linejoin="round"`;
@@ -14542,6 +14592,26 @@ COS=[
   hat:`<path d="M-76 34Q-80 -38 0 -40Q80 -38 76 34L62 30Q64 -22 0 -24Q-64 -22 -62 30Z" fill="#e03a3a"${ol()}/><path d="M-40 -30q10 6 20 0M20 -30q10 6 20 0" stroke="#f2c14e" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
   b:`<path d="M30 116C30 166 64 179 100 179C136 179 170 166 170 116Q100 136 30 116Z" fill="#e03a3a"${ol()}/><circle cx="100" cy="156" r="15" fill="#f2c14e" stroke="#b8860b" stroke-width="2.5"/><text x="100" y="162" font-size="17" font-weight="900" fill="#b0262b" text-anchor="middle" font-family="sans-serif">福</text>`}];
 COSR=[{n:'일반',c:'#6f8f6f',bg:'#eef5ee',w:11},{n:'레어',c:'#2f8fd6',bg:'#eaf4fc',w:7},{n:'전설',c:'#c27a0e',bg:'#fff3d6',w:3}];
+/* 옷장 Vol.2 「동물 잠옷」: 모두 후드(모자). 대사에 동물 한자 */
+const gcHood=(c,ears,extra,c2)=>ears+`<path d="M-76 40Q-82 -36 0 -38Q82 -36 76 40L62 36Q64 -22 0 -24Q-64 -22 -62 36Z" fill="${c}"${ol()}/>`+(c2?`<path d="M-61 34Q-63 -20 0 -22Q63 -20 61 34" stroke="${c2}" stroke-width="5" fill="none"/>`:'')+(extra||'');
+const gcTri=(x,c,ci)=>`<path d="M${x-20} -18L${x+(x<0?-6:6)} -58L${x+20} -24Z" fill="${c}"${ol()}/><path d="M${x-10} -22L${x+(x<0?-5:5)} -46L${x+10} -24Z" fill="${ci}"/>`;
+const gcRnd=(x,y,r,c,ci)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"${ol()}/>`+(ci?`<circle cx="${x}" cy="${y}" r="${r*.5}" fill="${ci}"/>`:'');
+COS.push(
+ {id:'a-cat',s:2,r:0,n:'고양이 잠옷',j:'猫[ねこ]みたいに、のんびり勉強[べんきょう]。',ko:'고양이처럼 느긋하게 공부.',hat:gcHood('#f4a259',gcTri(-44,'#f4a259','#ffd1dc')+gcTri(44,'#f4a259','#ffd1dc'),'<path d="M-20 -30l6 10M0 -32v11M20 -30l-6 10" stroke="#c46a1b" stroke-width="4" stroke-linecap="round"/>')},
+ {id:'a-rab',s:2,r:0,n:'토끼 잠옷',j:'ぴょんぴょん、次[つぎ]のパートへ!',ko:'깡충깡충, 다음 파트로!',hat:gcHood('#fff',`<g transform="rotate(-12 -26 -30)"><ellipse cx="-26" cy="-64" rx="13" ry="38" fill="#fff"${ol()}/><ellipse cx="-26" cy="-64" rx="6" ry="28" fill="#ffc4d6"/></g><g transform="rotate(14 26 -30)"><ellipse cx="26" cy="-64" rx="13" ry="38" fill="#fff"${ol()}/><ellipse cx="26" cy="-64" rx="6" ry="28" fill="#ffc4d6"/></g>`,'','#ffd9e5')},
+ {id:'a-pen',s:2,r:0,n:'펭귄 잠옷',j:'寒[さむ]い日[ひ]も休[やす]まないよ。',ko:'추운 날에도 쉬지 않아.',hat:gcHood('#2d3142','','<path d="M-10 -34L10 -34L0 -22Z" fill="#ffb703" stroke="#c77d00" stroke-width="2.5" stroke-linejoin="round"/><circle cx="-16" cy="-40" r="4" fill="#fff"/><circle cx="16" cy="-40" r="4" fill="#fff"/>','#fff')},
+ {id:'a-sqr',s:2,r:0,n:'다람쥐 잠옷',j:'漢字[かんじ]をほっぺにためておこう。',ko:'한자를 볼에 모아 두자.',hat:gcHood('#a0673b',gcRnd(-42,-34,15,'#a0673b','#e9c39b')+gcRnd(42,-34,15,'#a0673b','#e9c39b'),'<path d="M-30 -18q30 -14 60 0" stroke="#e9c39b" stroke-width="6" fill="none" stroke-linecap="round"/>')},
+ {id:'a-shp',s:2,r:0,n:'양 잠옷',j:'羊[ひつじ]を数[かぞ]えたら、もう朝[あさ]?',ko:'양을 세다 보니 벌써 아침?',hat:[-56,-34,-10,14,38,58].map((x,i)=>`<circle cx="${x}" cy="${-22-(i%2?14:4)-(Math.abs(x)<30?10:0)}" r="16" fill="#fffaf0"${ol(3)}/>`).join('')+gcHood('#fffaf0','','<path d="M-70 18q-18 -4 -14 -20q10 -10 18 2q4 8 -6 10" stroke="#b08968" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M70 18q18 -4 14 -20q-10 -10 -18 2q-4 8 6 10" stroke="#b08968" stroke-width="6" fill="none" stroke-linecap="round"/>')},
+ {id:'a-dog',s:2,r:0,n:'강아지 잠옷',j:'犬[いぬ]も歩[ある]けば、漢字[かんじ]に当[あ]たる。',ko:'개도 걸으면 한자를 만난다.',hat:gcHood('#e9c46a','','<ellipse cx="-74" cy="12" rx="15" ry="30" transform="rotate(16 -74 12)" fill="#8d5a2b"'+ol()+'/><ellipse cx="74" cy="12" rx="15" ry="30" transform="rotate(-16 74 12)" fill="#8d5a2b"'+ol()+'/><circle cx="22" cy="-26" r="9" fill="#8d5a2b"/>')},
+ {id:'a-fox',s:2,r:1,n:'여우 잠옷',j:'キツネにつままれたみたい。',ko:'여우에 홀린 것 같아.',hat:gcHood('#f07c28',gcTri(-44,'#f07c28','#fff')+gcTri(44,'#f07c28','#fff')+'<path d="M-56 -50l8 -10l6 12zM56 -50l-8 -10l-6 12z" fill="#3d2b1f"/>','','#fff')},
+ {id:'a-pan',s:2,r:1,n:'판다 잠옷',j:'パンダの白[しろ]と黒[くろ]、どっちも好[す]き。',ko:'판다의 흰색과 검은색, 둘 다 좋아.',hat:gcHood('#fff',gcRnd(-48,-30,17,'#262626')+gcRnd(48,-30,17,'#262626'),'','#262626')},
+ {id:'a-tig',s:2,r:1,n:'호랑이 잠옷',j:'虎[とら]のように強[つよ]くなる!',ko:'호랑이처럼 강해질 거야!',hat:gcHood('#f9a03f',gcRnd(-46,-32,15,'#f9a03f','#fff')+gcRnd(46,-32,15,'#f9a03f','#fff'),'<path d="M-14 -36l6 12M0 -37v13M14 -36l-6 12M-58 0l12 4M-62 14l12 2M58 0l-12 4M62 14l-12 2" stroke="#2b2b2b" stroke-width="5" stroke-linecap="round"/>')},
+ {id:'a-din',s:2,r:1,n:'공룡 잠옷',j:'恐竜[きょうりゅう]も漢字[かんじ]は苦手[にがて]だった。',ko:'공룡도 한자는 어려워했어.',hat:[-48,-24,0,24,48].map(x=>`<path d="M${x-12} ${-28-(Math.abs(x)<30?8:0)}L${x} ${-52-(Math.abs(x)<30?10:0)}L${x+12} ${-28-(Math.abs(x)<30?8:0)}Z" fill="#ffd166"${ol(3)}/>`).join('')+gcHood('#9b7fd4','','<circle cx="-30" cy="-6" r="5" fill="#7a5fb8"/><circle cx="34" cy="-12" r="4" fill="#7a5fb8"/><circle cx="8" cy="-28" r="4" fill="#7a5fb8"/>')},
+ {id:'a-drg',s:2,r:2,n:'용 잠옷',j:'竜[りゅう]になって、空[そら]へ!',ko:'용이 되어 하늘로!',hat:'<path d="M-30 -30q-14 -30 -34 -36q16 14 18 38zM30 -30q14 -30 34 -36q-16 14 -18 38z" fill="#ffd166"'+ol(3)+'/>'+gcHood('#e63946','','<path d="M-64 20q-30 6 -40 30M64 20q30 6 40 30" stroke="#ffd166" stroke-width="4" fill="none" stroke-linecap="round"/>'+[-24,0,24].map(x=>`<path d="M${x-8} -30l8 -10l8 10z" fill="#ffd166"/>`).join(''),'#ffd166')},
+ {id:'a-uni',s:2,r:2,n:'유니콘 잠옷',j:'一角獣[いっかくじゅう]、見[み]たことある?',ko:'유니콘 본 적 있어?',hat:'<path d="M-8 -32L0 -86L8 -32Z" fill="#ffd166"'+ol(3)+'/><path d="M-6 -44l12 -4M-4 -58l9 -3M-3 -72l6 -2" stroke="#c98a00" stroke-width="2.5"/>'+gcTri(-46,'#fff','#ffd1dc')+gcTri(46,'#fff','#ffd1dc')+gcHood('#fff','','<path d="M40 -30q26 6 34 40" stroke="#ff8fb0" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M48 -24q20 8 24 34" stroke="#7cc8ff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M54 -16q14 8 16 26" stroke="#c7a6ff" stroke-width="5" fill="none" stroke-linecap="round"/>')});
+COS.forEach(c=>{if(!c.s)c.s=1});
+var COSSER=[{v:1,n:'일본 여행',c:'#2b4c7e'},{v:2,n:'동물 잠옷',c:'#b5651d'}];
+let gcSer=1;const serOf=v=>COS.filter(c=>c.s===v);
 function cosBy(id){return COS.find(c=>c.id===id)}
 function cosNow(){return COS?cosBy(COSX!==undefined?COSX:S.cos):null}
 const cosWith=(id,f)=>{const o=COSX;COSX=id||null;try{return f()}finally{COSX=o}};
@@ -14552,8 +14622,8 @@ function gcSay(i,el){if(S.mute)return;const c=COS[i];playFile(VOXBASE+'ja-'+vg()
 
 /* 뽑기 화면 */
 function gcWelcome(){if(S.cW)return;S.cW=1;const g=100+Math.min(300,Object.keys(S.passed).filter(k=>/^(n5|n4|n3|n2|n1)-\d+$/.test(k)).length*10);coinAdd(g);save();setTimeout(()=>mpToast('🎁 첫 방문 선물 '+g+'코인! 지금까지 통과한 파트만큼 더 드렸어요'),300)}
-const gcOwnN=()=>COS.filter(c=>S.cosOwn[c.id]).length;
-const gcCoinChip=()=>'<span class="v2chip gccoin" style="background:#fff6dc;color:#9a5a00"><i class="gcc"></i><b>'+coins().toLocaleString()+'</b></span>';
+const gcOwnN=v=>(v?serOf(v):COS).filter(c=>S.cosOwn[c.id]).length;
+const gcCoinChip=()=>'<span class="v2chip gccoin" style="background:#fff6dc;color:#9a5a00"><i class="gcc"></i><b>'+coinTxt()+'</b></span>';
 function gcMachine(){const cap=['#ff8fb0','#7cc8ff','#ffd166','#8fe0a0','#c7a6ff','#ff9f6b','#7cc8ff','#ffd166','#ff8fb0','#8fe0a0'];
   return '<svg viewBox="0 0 240 250" class="gcm" aria-hidden="true"><ellipse cx="120" cy="240" rx="92" ry="9" fill="#000" opacity=".08"/>'+
   '<circle cx="74" cy="34" r="22" fill="#58c46e" stroke="#2c8a45" stroke-width="5"/><circle cx="166" cy="34" r="22" fill="#58c46e" stroke="#2c8a45" stroke-width="5"/><circle cx="74" cy="34" r="12" fill="#fff"/><circle cx="166" cy="34" r="12" fill="#fff"/><circle cx="76" cy="36" r="6" fill="#1d2b1f"/><circle cx="168" cy="36" r="6" fill="#1d2b1f"/>'+
@@ -14563,35 +14633,51 @@ function gcMachine(){const cap=['#ff8fb0','#7cc8ff','#ffd166','#8fe0a0','#c7a6ff
   '<path d="M48 150H192L184 232H56Z" fill="#58c46e" stroke="#2c8a45" stroke-width="6" stroke-linejoin="round"/><path d="M60 150Q120 176 180 150" fill="#e9f8d9"/>'+
   '<rect x="92" y="190" width="56" height="34" rx="10" fill="#1d4a2a"/><rect x="158" y="176" width="16" height="30" rx="5" fill="#ffd166" stroke="#c98a00" stroke-width="2.5"/>'+
   '<g class="gclev"><circle cx="76" cy="200" r="20" fill="#ff6b5a" stroke="#c0392b" stroke-width="4"/><rect x="72" y="184" width="8" height="32" rx="4" fill="#fff"/></g></svg>'}
-function v2Shop(){gcWelcome();const own=gcOwnN(),c=coins(),ok=c>=GC_COST;
+function v2Shop(){gcWelcome();const c=coins(),ok=c>=GC_COST;
   $('shopV').innerHTML='<div class="top"><button class="v2ib" id="gcbk" aria-label="뒤로">'+v2I('#6f6558','<path d="M15 5l-7 7 7 7"/>',22)+'</button><h1>카에룽 뽑기</h1>'+gcCoinChip()+'</div>'+
-  '<button class="gcser" id="gccol"><span><small>옷장 Vol.1</small><b>일본 여행</b></span><span class="gcown">'+own+' / '+COS.length+'벌 모음 ›</span></button>'+
-  '<div class="gcstage"><div class="gcpreview">'+COS.slice(10).map(x=>'<span>'+cosWith(x.id,()=>mochiSVG(4,'joy'))+'</span>').join('')+'</div>'+gcMachine()+'<div class="gcdrop" id="gcdrop"></div></div>'+
-  '<button class="v2btn g" id="gcgo"'+(ok?'':' disabled')+'>'+(ok?'레버 돌리기 · <i class="gcc"></i>'+GC_COST:'코인이 '+(GC_COST-c)+'개 모자라요')+'</button>'+
-  '<div class="v2flat gcrule"><h3>코인 모으는 법</h3><ul><li><span>📅 출석</span><b>'+GC_ATT+'</b></li><li><span>🎯 문제 맞히기</span><b>'+GC_OK+'</b></li><li><span>✅ 파트 처음 통과</span><b>'+GC_PART+'</b></li><li><span>⏱ 공부 10분 (하루 2시간까지)</span><b>'+GC_T+'</b></li></ul><p>같은 옷이 또 나오면 '+GC_DUP+'코인을 돌려드려요. 확률: 일반 66% · 레어 28% · 전설 6%</p></div>';
-  $('gcbk').onclick=()=>history.length>1?history.back():v2Show('home',1);$('gccol').onclick=()=>gcCol();$('gcgo').onclick=gcPull}
-function gcRoll(){let r=Math.random()*COS.reduce((a,c)=>a+COSR[c.r].w,0);for(const c of COS){r-=COSR[c.r].w;if(r<0)return c}return COS[0]}
+  '<div class="gcsers">'+COSSER.map(x=>'<button class="gcser'+(x.v===gcSer?' on':'')+'" data-v="'+x.v+'" style="--sc:'+x.c+'"><span><small>옷장 Vol.'+x.v+'</small><b>'+x.n+'</b></span><span class="gcown">'+gcOwnN(x.v)+' / '+serOf(x.v).length+'</span></button>').join('')+'</div>'+
+  '<div class="gcstage"><div class="gcpreview">'+serOf(gcSer).filter(x=>x.r===2).map(x=>'<span>'+cosWith(x.id,()=>mochiSVG(4,'joy'))+'</span>').join('')+'</div>'+gcMachine()+'</div>'+
+  '<button class="v2btn g" id="gcgo"'+(ok?'':' disabled')+'>'+(ok?'Vol.'+gcSer+' 뽑기 · <i class="gcc"></i>'+(GC_ADM?'무료':GC_COST):'코인이 '+(GC_COST-c)+'개 모자라요')+'</button>'+
+  '<div class="gcrow"><button class="v2btn w" id="gccol2">옷장 보기</button><button class="v2btn w" id="gcbuy"><i class="gcc"></i>코인 충전</button></div>'+
+  '<div class="v2flat gcrule"><h3>코인 모으는 법</h3><ul><li><span>📅 출석</span><b>'+GC_ATT+'</b></li><li><span>🎯 문제 맞히기</span><b>'+GC_OK+'</b></li><li><span>✅ 파트 처음 통과</span><b>'+GC_PART+'</b></li><li><span>⏱ 공부 10분 (하루 2시간까지)</span><b>'+GC_T+'</b></li></ul><p>같은 옷이 또 나오면 '+GC_DUP+'코인을 돌려드려요. 확률: 일반 66% · 레어 28% · 전설 6%'+(GC_ADM?'<br><b>관리자 계정: 코인 무한</b>':'')+'</p></div>';
+  $('gcbk').onclick=()=>history.length>1?history.back():v2Show('home',1);$('shopV').querySelectorAll('.gcser').forEach(b=>b.onclick=()=>{gcSer=+b.dataset.v;v2Shop()});$('gccol2').onclick=()=>gcCol(gcSer);$('gcbuy').onclick=gcBuyOpen;$('gcgo').onclick=gcPull;const m=$('shopV').querySelector('.gcm');if(m){m.style.cursor='pointer';m.onclick=gcPull}}
+function gcRoll(){const L=serOf(gcSer);let r=Math.random()*L.reduce((a,c)=>a+COSR[c.r].w,0);for(const c of L){r-=COSR[c.r].w;if(r<0)return c}return L[0]}
 let gcBusy=0;
-function gcPull(){if(gcBusy||coins()<GC_COST)return;gcBusy=1;S.cS=(S.cS||0)+GC_COST;const c=gcRoll(),dup=!!S.cosOwn[c.id];S.cosOwn[c.id]=(S.cosOwn[c.id]||0)+1;if(dup)coinAdd(GC_DUP);save();gcChip();
-  const st=$('shopV').querySelector('.gcstage');st.classList.add('spin');try{sfx(true)}catch(e){}
-  setTimeout(()=>{$('gcdrop').innerHTML='<i style="background:'+['#ff8fb0','#7cc8ff','#ffd166'][c.r]+'"></i>';st.classList.add('drop')},900);
-  setTimeout(()=>{st.classList.remove('spin','drop');gcBusy=0;gcShow(COS.indexOf(c),dup?'dup':'new')},1900)}
+/* 뽑기 연출(2026-12-12 사용자 요청): 화면 전체 — 레버 돌림 → 캡슐이 기계 안에서 빙글빙글 → 하나가 굴러 나옴 → 가운데로 커지며 흔들림 → 열리며 빛 → 결과 카드. 누르면 건너뛰기 */
+function gcPull(){if(gcBusy||coins()<GC_COST)return;gcBusy=1;if(!GC_ADM)S.cS=(S.cS||0)+GC_COST;const c=gcRoll(),dup=!!S.cosOwn[c.id];S.cosOwn[c.id]=(S.cosOwn[c.id]||0)+1;if(dup&&!GC_ADM)coinAdd(GC_DUP);save();gcChip();
+  let o=$('gcfx');if(!o){o=document.createElement('div');o.id='gcfx';o.className='gcfx';document.body.appendChild(o)}
+  const col=['#7cc8ff','#ff8fb0','#ffd166'][c.r];
+  o.innerHTML='<div class="gcfxm">'+gcMachine()+'</div><div class="gcburst r'+c.r+'"></div><div class="gccap" style="--c1:'+col+'"><i class="t"></i><i class="b"></i></div>'+(c.r===2?'<p class="gcfxl">전설!</p>':'')+'<p class="gcfxtip">눌러서 건너뛰기</p>';
+  o.hidden=false;o.classList.remove('go');void o.offsetWidth;o.classList.add('go');document.body.style.overflow='hidden';
+  try{sfx(true)}catch(e){}const T=[setTimeout(()=>{try{sfx(true)}catch(e){}},1450),setTimeout(()=>{try{sfx(true)}catch(e){}},3000)];
+  let done=0;const fin=()=>{if(done)return;done=1;T.forEach(clearTimeout);clearTimeout(tm);o.hidden=true;o.classList.remove('go');document.body.style.overflow='';gcBusy=0;gcShow(COS.indexOf(c),dup?'dup':'new')};
+  const tm=setTimeout(fin,3500);o.onclick=fin}
 function gcShow(i,mode){const c=COS[i],R=COSR[c.r],st=Math.max(4,growSt(growN())),on=S.cos===c.id;
   let o=$('gcov');if(!o){o=document.createElement('div');o.id='gcov';o.className='gcov';o.setAttribute('role','dialog');document.body.appendChild(o)}
   o.innerHTML='<div class="gccard'+(mode?' pop':'')+'" style="--rc:'+R.c+';--rb:'+R.bg+'">'+(mode==='new'?'<span class="gcnew">NEW</span>':'')+
-  '<div class="gcbig">'+cosWith(c.id,()=>mochiSVG(st,mode?'wow':'joy'))+'</div><span class="gcr">'+R.n+'</span><h2>'+c.n+'</h2><p class="gcser2">옷장 Vol.1 · 일본 여행</p>'+
+  '<div class="gcbig">'+cosWith(c.id,()=>mochiSVG(st,mode?'wow':'joy'))+'</div><span class="gcr">'+R.n+'</span><h2>'+c.n+'</h2><p class="gcser2">옷장 Vol.'+c.s+' · '+COSSER[c.s-1].n+'</p>'+
   '<button class="gcline" id="gcsay"><span class="jp">'+gcRuby(c.j)+'</span><small>'+c.ko+'</small><em>▶ 듣기</em></button>'+
-  (mode==='dup'?'<p class="gcdup">이미 있는 옷이라 '+GC_DUP+'코인을 돌려받았어요</p>':'')+
+  (mode==='dup'&&!GC_ADM?'<p class="gcdup">이미 있는 옷이라 '+GC_DUP+'코인을 돌려받았어요</p>':'')+
   '<div class="gcbtns"><button class="v2btn w" id="gccl">닫기</button><button class="v2btn g" id="gcwear">'+(on?'벗기':'입히기')+'</button></div></div>';
   o.hidden=false;$('gccl').onclick=()=>{o.hidden=true;if(V2==='shop')v2Shop()};
-  $('gcwear').onclick=()=>{S.cos=on?null:c.id;save();o.hidden=true;try{drawMochi()}catch(e){}if(typeof v2Hm==='function')v2Hm();mpToast(on?'옷을 벗었어요':'🐸 '+c.n+' 입었어요! 홈과 프로필에 보여요');if(V2==='shop')v2Shop();else if($('gccolV'))gcCol()};
+  $('gcwear').onclick=()=>{S.cos=on?null:c.id;save();o.hidden=true;try{drawMochi()}catch(e){}if(typeof v2Hm==='function')v2Hm();mpToast(on?'옷을 벗었어요':'🐸 '+c.n+' 입었어요! 홈과 프로필에 보여요');if(V2==='shop')v2Shop();else if($('gccolV'))gcCol(c.s)};
   $('gcsay').onclick=e=>gcSay(i,e.currentTarget);if(mode)setTimeout(()=>gcSay(i,$('gcsay')),500)}
-function gcCol(){const st=Math.max(4,growSt(growN()));let o=$('gcov');if(!o){o=document.createElement('div');o.id='gcov';o.className='gcov';document.body.appendChild(o)}
-  o.innerHTML='<div class="gccard gccolw" id="gccolV"><div class="gchd"><b>옷장 Vol.1 · 일본 여행</b><span>'+gcOwnN()+' / '+COS.length+'</span><button class="v2ib" id="gcx" aria-label="닫기">✕</button></div><div class="gcgrid">'+
-  COS.map((c,i)=>{const h=S.cosOwn[c.id];return '<button class="gcit'+(h?'':' lock')+(S.cos===c.id?' on':'')+'" data-i="'+i+'" style="--rc:'+COSR[c.r].c+';--rb:'+COSR[c.r].bg+'"'+(h?'':' disabled')+'><span class="gcth">'+cosWith(c.id,()=>mochiSVG(st,'base'))+'</span><b>'+(h?c.n:'???')+'</b><small>'+COSR[c.r].n+(h>1?' ×'+h:'')+'</small></button>'}).join('')+
+function gcCol(v){v=v||gcSer;const L=serOf(v),st=Math.max(4,growSt(growN()));let o=$('gcov');if(!o){o=document.createElement('div');o.id='gcov';o.className='gcov';document.body.appendChild(o)}
+  o.innerHTML='<div class="gccard gccolw" id="gccolV"><div class="gchd"><b>옷장</b><span>'+gcOwnN()+' / '+COS.length+'</span><button class="v2ib" id="gcx" aria-label="닫기">✕</button></div><div class="gctabs">'+COSSER.map(x=>'<button data-v="'+x.v+'" class="'+(x.v===v?'on':'')+'">Vol.'+x.v+' '+x.n+' <small>'+gcOwnN(x.v)+'/'+serOf(x.v).length+'</small></button>').join('')+'</div><div class="gcgrid">'+
+  L.map(c=>{const i=COS.indexOf(c),h=S.cosOwn[c.id];return '<button class="gcit'+(h?'':' lock')+(S.cos===c.id?' on':'')+'" data-i="'+i+'" style="--rc:'+COSR[c.r].c+';--rb:'+COSR[c.r].bg+'"'+(h?'':' disabled')+'><span class="gcth">'+cosWith(c.id,()=>mochiSVG(st,'base'))+'</span><b>'+(h?c.n:'???')+'</b><small>'+COSR[c.r].n+(h>1?' ×'+h:'')+'</small></button>'}).join('')+
   '</div><button class="v2btn w" id="gcoff"'+(S.cos?'':' disabled')+'>옷 벗기 (기본 카에룽)</button></div>';
-  o.hidden=false;$('gcx').onclick=()=>{o.hidden=true};$('gcoff').onclick=()=>{S.cos=null;save();try{drawMochi()}catch(e){}if(typeof v2Hm==='function')v2Hm();gcCol()};
-  o.querySelectorAll('.gcit:not(.lock)').forEach(b=>b.onclick=()=>gcShow(+b.dataset.i))}
+  o.hidden=false;$('gcx').onclick=()=>{o.hidden=true};$('gcoff').onclick=()=>{S.cos=null;save();try{drawMochi()}catch(e){}if(typeof v2Hm==='function')v2Hm();gcCol(v)};
+  o.querySelectorAll('.gcit:not(.lock)').forEach(b=>b.onclick=()=>gcShow(+b.dataset.i));o.querySelectorAll('.gctabs button').forEach(b=>b.onclick=()=>gcCol(+b.dataset.v))}
+
+/* 코인 충전 — 플레이 스토어 출시 뒤 Google Play 결제(TWA의 Digital Goods API + Payment Request)로 연결 예정.
+   상품 id는 플레이 콘솔 인앱 상품(소모성)과 같게. 구매 확인은 서버(Cloud Functions)에서 영수증 검증 후 S.cE에 더하기. 지금은 안내만. */
+const GC_PACKS=[{id:'coin_500',c:500},{id:'coin_1200',c:1200,b:'인기'},{id:'coin_3000',c:3000,b:'+20%'}];
+const gcPayOK=()=>'getDigitalGoodsService' in window;
+function gcBuyOpen(){let o=$('gcov');if(!o){o=document.createElement('div');o.id='gcov';o.className='gcov';document.body.appendChild(o)}
+  o.innerHTML='<div class="gccard gccolw"><div class="gchd"><b>코인 충전</b><button class="v2ib" id="gcx" aria-label="닫기">✕</button></div>'+
+  GC_PACKS.map(p=>'<div class="gcpack"><i class="gcc"></i><b>'+p.c.toLocaleString()+' 코인</b>'+(p.b?'<em>'+p.b+'</em>':'')+'<button disabled>출시 후</button></div>').join('')+
+  '<p class="prnote" style="margin-top:12px">플레이 스토어 앱이 나오면 구글 플레이 결제로 살 수 있어요.<br>지금은 공부해서 모은 코인으로 뽑아 주세요.</p></div>';
+  o.hidden=false;$('gcx').onclick=()=>{o.hidden=true}}
 
 /* 통계 탭 */
 let stP='w',stM='t',stOff=0;
