@@ -408,6 +408,93 @@ ${fr(250,258,.5,{ex:'joy',col:['#7cc8ff','#2f78b8'],arms:[[10,130,80,10,18],[170
 ${heart(200,150,.9)}
 ${bd(160,120,'ナ')}${bd(244,120,'又','#2f78b8')}`),
 });
+/* N5 Part 5 (上下中左右前後外北南) — 2026-12-12 */
+Object.assign(SC,{
+/* 上: 땅(一) 위로 깃대(卜)가 꽂혀 하늘을 향함 */
+上:()=>svg(sky('#cfeaff','#f4fbff')+`<rect y="230" width="400" height="70" fill="#a8dc8c"/><path d="M40 232H360" stroke="#6d4626" stroke-width="10" stroke-linecap="round"/>
+<path d="M200 232V40" stroke="#8a5a2c" stroke-width="10" stroke-linecap="round"/><path d="M204 50L270 72L204 96Z" fill="#d9302c" stroke="#a4161a" stroke-width="3" stroke-linejoin="round"/>
+${txt(300,40,'↑ 위!',22,'#2f8fd6',900)}
+${fr(120,236,.46,{ex:'wow',arms:[[30,140,35],[186,92,-160]]})}
+${bd(330,232,'一','#6d4626')}${bd(250,130,'卜','#8a5a2c')}`),
+
+/* 下: 천장(一) 밑으로 고드름(卜)이 거꾸로 매달림 */
+下:()=>svg(`<rect width="400" height="300" fill="#e6f2fb"/><rect width="400" height="50" fill="#c9d6e3"/><path d="M30 50H370" stroke="#6b7c8f" stroke-width="10" stroke-linecap="round"/>
+<path d="M200 50L190 200L200 230L210 200Z" fill="#dff4ff" stroke="#7cb7e0" stroke-width="4" stroke-linejoin="round"/>
+<path d="M206 70L250 92L236 106L204 96Z" fill="#dff4ff" stroke="#7cb7e0" stroke-width="4" stroke-linejoin="round"/>
+${[[120,50],[290,50],[330,50]].map(p=>`<path d="M${p[0]-8} ${p[1]}L${p[0]} ${p[1]+34}L${p[0]+8} ${p[1]}Z" fill="#dff4ff" stroke="#7cb7e0" stroke-width="3"/>`).join('')}
+<rect y="262" width="400" height="38" fill="#fff"/>
+${fr(300,272,.44,{ex:'wow',arms:[[14,96,160],[170,140,-35]]})}
+${txt(110,180,'↓ 아래!',22,'#2f8fd6',900)}
+${bd(60,50,'一','#6b7c8f')}${bd(250,130,'卜','#3d9be0')}`),
+
+/* 中: 네모난 과녁(口) 한복판을 화살(丨)이 꿰뚫음 */
+中:()=>svg(sky('#e3f4ff','#f9fdff')+hill(244)+`
+<rect x="120" y="50" width="160" height="160" rx="6" fill="#fff" stroke="#d9302c" stroke-width="10"/><rect x="150" y="80" width="100" height="100" fill="none" stroke="#d9302c" stroke-width="8"/><rect x="180" y="110" width="40" height="40" fill="#d9302c"/>
+<path d="M200 10V250" stroke="#8a5a2c" stroke-width="8" stroke-linecap="round"/><path d="M200 2L188 26H212Z" fill="#5f6b76"/><path d="M190 240L200 228L210 240L210 256L200 248L190 256Z" fill="#2f8fd6"/>
+${fr(330,262,.42,{ex:'joy',arms:[[14,96,160],[170,140,-35]]})}${txt(330,170,'명중!',18,'#d9302c')}
+${bd(104,60,'口','#d9302c')}${bd(232,30,'丨','#8a5a2c')}`),
+
+/* 左: 왼손(ナ)에 자(工)를 쥐고 오른손을 거드는 쪽 */
+左:()=>svg(`<rect width="400" height="300" fill="#f6efe4"/><rect x="60" y="190" width="300" height="20" rx="6" fill="#a8723e"/>
+<rect x="150" y="150" width="190" height="40" fill="#fff" stroke="#c9b48e" stroke-width="3"/>
+${fr(200,196,.56,{ex:'base',arms:[[20,130,60,9,14],[180,140,-60]],under:'<g transform="translate(-10 120)"><rect x="-12" y="-80" width="24" height="12" fill="#ffd34d" stroke="#c98a00" stroke-width="3"/><rect x="-5" y="-70" width="10" height="70" fill="#ffd34d" stroke="#c98a00" stroke-width="3"/><rect x="-12" y="0" width="24" height="12" fill="#ffd34d" stroke="#c98a00" stroke-width="3"/></g>'})}
+${txt(70,60,'← 왼쪽',22,'#2f8fd6',900)}
+${bd(70,170,'ナ')}${bd(110,90,'工','#c98a00')}`),
+
+/* 右: 손(ナ)으로 밥을 떠서 입(口)에 넣는 쪽 */
+右:()=>svg(`<rect width="400" height="300" fill="#fff4e6"/><rect x="60" y="210" width="300" height="20" rx="6" fill="#a8723e"/>
+<path d="M240 210Q240 180 280 180Q320 180 320 210Z" fill="#fff" stroke="#c9b48e" stroke-width="4"/><ellipse cx="280" cy="184" rx="36" ry="10" fill="#fffdf4"/>
+${fr(180,214,.6,{ex:'wow',arms:[[30,140,35],[160,110,-140,9,14]],over:'<path d="M168 96L110 120" stroke="#a8723e" stroke-width="5" stroke-linecap="round"/><ellipse cx="108" cy="122" rx="12" ry="8" fill="#fffdf4" stroke="#c9b48e" stroke-width="2"/>'})}
+${txt(320,60,'오른쪽 →',22,'#2f8fd6',900)}
+${bd(270,120,'ナ')}${bd(80,120,'口','#d9302c')}`),
+
+/* 前: 배(月)가 칼(刂)처럼 물살을 가르며 뱃머리(丷)를 내밂 */
+前:()=>svg(sky('#d8f0ff','#f2faff',190)+`<rect y="180" width="400" height="120" fill="#5fb0e6"/>
+<path d="M60 170H300L350 150L330 210Q200 228 80 210Z" fill="#c98b4f" stroke="#8a5a2c" stroke-width="5" stroke-linejoin="round"/>
+<path d="M350 150L376 190L332 208" fill="#9aa6b2" stroke="#5f6b76" stroke-width="4" stroke-linejoin="round"/>
+<path d="M340 214q20 -10 40 0M300 226q24 -12 50 0M40 226q16 -8 34 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M120 170V60M120 70L190 120L120 140Z" stroke="#8a5a2c" stroke-width="6" fill="#fff"/>
+${fr(250,172,.42,{ex:'wow',arms:[[30,140,35],[190,104,-110,10,18]]})}
+${txt(330,110,'앞으로!',18,'#d9302c')}
+${bd(366,132,'丷','#5f6b76')}${bd(80,196,'月','#8a5a2c')}${bd(380,236,'刂','#5f6b76')}`),
+
+/* 後: 걸어가는(彳) 사람 발목에 실(幺)이 엉켜 발걸음(夂)이 느려 뒤처짐 */
+後:()=>svg(sky('#e3f4ff','#f9fdff')+hill(244)+`
+<path d="M20 262H380" stroke="#e8d3ad" stroke-width="22" stroke-linecap="round"/>
+${fr(320,262,.36,{ex:'joy',arms:[[14,100,150],[170,140,-35]],col:['#7cc8ff','#2f78b8']})}
+${fr(120,262,.46,{ex:'sad',arms:[[30,140,35],[170,140,-35]]})}
+<path d="M76 258q-10 -16 6 -18q14 2 4 14q-12 8 -18 -6q-2 -14 14 -16q20 0 12 16" stroke="#d9302c" stroke-width="3" fill="none"/>
+<path d="M150 260q30 -8 40 4" stroke="#d9302c" stroke-width="3" fill="none"/>
+${txt(220,180,'헉, 뒤처졌다…',16,'#6b4a36')}
+${bd(40,170,'彳')}${bd(60,224,'幺','#d9302c')}${bd(176,228,'夂')}`),
+
+/* 外: 저녁(夕)에 점(卜)을 치는 건 늘 하던 일의 바깥 */
+外:()=>svg(sky('#f6a77a','#ffe2c4')+`<circle cx="320" cy="120" r="40" fill="#ff7a4a" opacity=".85"/>
+<rect y="220" width="400" height="80" fill="#c9a77a"/>
+<rect x="120" y="200" width="160" height="26" rx="6" fill="#7a2836"/>
+<circle cx="200" cy="176" r="30" fill="#dff4ff" stroke="#7cb7e0" stroke-width="5"/><path d="M188 166q8-6 16 0" stroke="#fff" stroke-width="4" fill="none"/>
+${fr(110,222,.42,{ex:'wow',hat:false,arms:[[30,140,35],[186,104,-130]]})}
+${moon(70,60,26)}${spark(150,60,8)}
+${txt(300,250,'평소랑 달라…?',16,'#fff')}
+${bd(40,96,'夕','#9a7d10')}${bd(240,140,'卜','#7a2836')}`),
+
+/* 北: 두 사람이 등을 맞대고 돌아앉음, 해를 등진 쪽이 북쪽 */
+北:()=>svg(sky('#d8f0ff','#f4fbff')+hill(238)+`${sun(200,50,22)}
+${fr(166,250,.48,{ex:'base',rot:10,arms:[[30,140,35],[170,140,-35]]})}
+${fr(234,250,.48,{ex:'base',rot:-10,col:['#7cc8ff','#2f78b8'],arms:[[30,140,35],[170,140,-35]]})}
+${txt(60,150,'← 북',20,'#2f8fd6',900)}${txt(344,150,'북 →',20,'#2f8fd6',900)}
+${bd(200,130,'北')}${txt(200,290,'등을 맞대고',15,'#6b4a36')}`),
+
+/* 南: 울타리(冂) 안 양지바른 곳에 새싹(丷)이 줄기(干)를 올림, 볕 드는 남쪽 */
+南:()=>svg(sky('#fff1c8','#fffaf0')+`${sun(330,50,26)}
+<rect y="230" width="400" height="70" fill="#a0764e"/>
+<path d="M90 236V110H310V236" fill="none" stroke="#a8723e" stroke-width="12" stroke-linejoin="round"/>${[120,150,250,280].map(x=>`<path d="M${x} 236V130" stroke="#c9924f" stroke-width="6"/>`).join('')}
+<path d="M200 232V140M170 180H230" stroke="#3f9a52" stroke-width="7" stroke-linecap="round"/>
+<path d="M200 140Q176 112 184 100Q206 110 200 140ZM200 140Q224 112 216 100Q194 110 200 140Z" fill="#6cc070" stroke="#3f9a52" stroke-width="3"/>
+${fr(60,262,.36,{ex:'joy',arms:[[30,140,35],[186,96,-150]]})}
+<path d="M300 70L240 130M320 80L270 150" stroke="#ffd34d" stroke-width="4" stroke-dasharray="6 8"/>
+${bd(320,150,'冂','#a8723e')}${bd(170,96,'丷','#3f9a52')}${bd(250,190,'干','#3f9a52')}${bd(200,24,'十','#a8723e')}`),
+});
 /* 샘플 6자(2026-12-11) */
 Object.assign(SC,{
 /* 休: 사람이 나무에 기대어 그늘에서 쉼 */
