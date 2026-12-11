@@ -43,6 +43,8 @@ main{display:grid;gap:24px;max-width:1240px;margin:0 auto;padding-block:16px 24p
 .psw button:disabled{opacity:.35;cursor:default}
 .psw .cur{font-size:17px}
 .psw .cur small{font-weight:500;color:var(--mute);font-size:13px}
+.psw{position:relative}.psw .cur .pdd{display:inline-block;padding:8px 10px;margin:-8px -6px -8px 0;border-radius:8px}.psw .cur .pdd:hover{background:#e6f2fc}
+#pnum{position:absolute;left:0;right:0;top:100%;margin-top:4px;z-index:30;display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:5px;padding:8px;max-height:min(55vh,330px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.15)}#pnum button{min-height:38px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-weight:700;font-size:14px}#pnum button.pass{background:#e6f2fc;border-color:#8ec3ea;color:#1b5f93}#pnum button.on{outline:2px solid #d9302c}
 .pstat{font-size:13px;color:var(--mute);margin:0 0 4px}
 .pstat.pass{color:var(--ok);font-weight:700}
 .grp{margin:10px 0 4px;font-size:12px;font-weight:700;color:var(--mute)}
@@ -141,6 +143,8 @@ button.plink{background:var(--paper);color:inherit;cursor:pointer;font:inherit;f
 .pcard.on{outline:2px solid var(--ink)}
 .pcard b{font-size:14px}
 .pcard b small{color:var(--ok);margin-left:6px}
+.pcard.pass{background:#e6f2fc;border-color:#8ec3ea}.pcard.pass b small{background:#2f8fd6;color:#fff;border-radius:99px;padding:1px 7px;font-size:11px}.pcard.pass .ks{color:#1b5f93}
+.top{position:relative}.bkbtn{position:absolute;top:-6px;right:-6px;z-index:2;margin:0;padding:5px 10px;border:1px solid #2f8fd6;background:#fff;color:#2f8fd6;border-radius:99px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}.bkbtn .jp{font-size:16px}
 .pcard .ks{display:block;font-size:20px;letter-spacing:.06em;line-height:1.4}
 .pcard .ks em{font-style:normal;background:var(--hl);border-radius:4px}
 .lvh{font-size:15px;color:var(--mute);margin:18px 0 8px}
@@ -244,7 +248,9 @@ header .tabs{background:var(--soft);border-radius:8px}header .tabs button{border
 .qcard{border-radius:14px!important;border:1px solid var(--line)!important;box-shadow:none!important}
 .opts button{border-radius:10px!important}.next{border-radius:10px}.next:not(.alt){background:var(--ind)}
 
-@media(min-width:900px) and (min-height:640px){main{min-height:calc(100dvh - 72px);align-content:center;padding-block:24px 48px}}
+@media(min-width:900px) and (min-height:640px){main{min-height:calc(100dvh - 72px);align-content:start;padding-block:max(24px,calc((100dvh - 744px)/2)) 48px}section{display:flex;flex-direction:column;min-height:min(672px,calc(100dvh - 120px))}section>.page{flex:1}}
+/* 폰: 이전·다음 한자 버튼을 화면 아래에 고정 */
+@media(max-width:760px){section>.nav{position:sticky;bottom:0;z-index:4;margin:8px calc(-1*max(5vw,16px)) 0;padding:8px max(5vw,16px) calc(8px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}section>.nav button{flex:1}}
 /* ---------- 전투 시험 (악당이 한자 주문을 던지면 뜻·음을 골라 막아요) ---------- */
 .bt{position:relative;height:clamp(240px,40vh,300px);border-radius:16px;overflow:hidden;margin:2px 0 6px;color:#fff;isolation:isolate;text-align:left;
   background:radial-gradient(ellipse 80% 60% at 78% 18%,#7b2cbf 0,#3c1361 38%,#12091f 78%),#12091f}
@@ -512,10 +518,12 @@ let lv=S.lv||'n5',part=S.part||1,cur=0;
 const parts=()=>{const d=DATA[lv]||[],a=[];for(let i=0;i<d.length;i+=PER)a.push(d.slice(i,i+PER));return a};
 const list=()=>parts()[part-1]||[];
 const pkey=(l,p)=>l+'-'+p;
-function setHash(){try{history.replaceState(null,'','#'+lv+'-'+part+(cur?'-'+cur:''))}catch(e){}}
+function setHash(){try{history.replaceState(history.state,'','#'+lv+'-'+part+(cur?'-'+cur:''))}catch(e){}}
 function go(l,p,i){lv=l;part=Math.max(1,Math.min(p,parts().length||1));cur=i||0;S.lv=lv;S.part=part;save();setHash();render();scrollTo(0,0)}
 /* 다른 한자로 건너뛰기: 기록을 남겨 뒤로가기로 돌아올 수 있게 */
-function jump(l,p,i){setHash();try{history.pushState(null,'','#'+l+'-'+p+(i?'-'+i:''))}catch(e){}go(l,p,i)}
+function jump(l,p,i){setHash();const o=list()[cur];try{history.pushState({bk:o?o.k:''},'','#'+l+'-'+p+(i?'-'+i:''))}catch(e){}go(l,p,i)}
+/* 부품·비슷한 한자로 건너온 경우: 원래 한자로 돌아가기 버튼 (폰 뒤로가기와 같은 기록) */
+function bkHtml(){const b=history.state&&history.state.bk;return b?'<button class="bkbtn" id="bkBtn">← <span class="jp">'+b+'</span> 로 돌아가기</button>':''}
 function jumpK(k){const x=kidx()[k];if(x)jump(x.l,Math.floor(x.i/PER)+1,x.i%PER)}
 function renderTabs(){
   $('tabs').innerHTML=LEVELS.map(L=>'<button data-l="'+L.id+'" class="'+(L.id===lv?'on':'')+'"'+((DATA[L.id]||[]).length?'':' disabled title="준비 중"')+'>'+L.name+'</button>').join('');
@@ -523,7 +531,7 @@ function renderTabs(){
 }
 function renderSide(){
   const P=parts(),L=list();
-  $('pCur').innerHTML='Part '+part+' <small>/ '+P.length+' ▾</small>';
+  $('pCur').innerHTML='Part '+part+' <small class="pdd" id="pDD">/ '+P.length+' ▾</small>';
   $('pPrev').disabled=part<=1;$('pNext').disabled=part>=P.length;
   const ps=S.passed[pkey(lv,part)];const seen=L.filter(c=>S.seen[c.k]).length;
   $('pStat').className='pstat'+(ps?' pass':'');
@@ -593,7 +601,7 @@ function renderPage(){
   const L=list(),c=L[cur],sp=c&&sndPart(c);
   if(!c){$('page').innerHTML='<p class="loading">이 레벨은 아직 준비 중이에요.</p>';return}
   if(!S.seen[c.k]){S.seen[c.k]=1;save()}
-  $('page').innerHTML='<div class="top"><div><button class="kbox" id="kbox" aria-label="획순 보기"><span class="no">'+String(c.n).padStart(4,'0')+'</span><span class="big jp">'+c.k+'</span><span class="play">획순 ▶</span></button><p class="kmeta">'+c.st+'획 · '+GRADE(c.grade)+' · '+LVNAME[c.lv]+'</p></div>'+
+  $('page').innerHTML='<div class="top"><div><button class="kbox" id="kbox" aria-label="획순 보기"><span class="no">'+String(c.n).padStart(4,'0')+'</span><span class="big jp">'+c.k+'</span><span class="play">획순 ▶</span></button><p class="kmeta">'+c.st+'획 · '+GRADE(c.grade)+' · '+LVNAME[c.lv]+'</p>'+bkHtml()+'</div>'+
   '<div><p class="hun" id="hunp">'+c.hun+(c.sub?'<small>'+c.sub+'</small>':'')+'</p>'+
   '<div class="parts">'+c.parts.map(([p,m])=>{const x=p!==c.k&&kidx()[p];const so=sp&&sp[0]===p?'<i>소리</i>':'';if(!x)return '<span class="part'+(so?' sp':'')+'"><span class="jp">'+p+'</span>'+m+so+'</span>';const h=x.c.hun,mw=h.replace(/\s+\S+$/,'');return '<button class="part plink'+(so?' sp':'')+'" data-k="'+p+'"><span class="jp">'+p+'</span>'+(m===h||m===mw||h.includes(m)?h:h+'('+m+')')+so+' ›</button>'}).join('<span class="plus">+</span>')+'</div></div></div>'+
   '<p class="story">'+c.story+(hasAnim(c)?' <button class="vbtn" id="vbtn">▶ 연상 영상</button>':'')+'</p>'+
@@ -603,9 +611,10 @@ function renderPage(){
   (c.kx&&!c.ex2?'<div class="exs"><span class="lab kun">훈독<br>예문</span><div><p class="exj jp" id="exk" role="button" tabindex="0" title="눌러서 듣기">'+ruby(c.kx[0],c.k)+'<span class="spk" aria-hidden="true">🔈</span></p><p class="exk">'+c.kx[1]+'</p></div></div>':'')+
   (c.note?'<div class="note"><b>잠깐!</b> '+c.note+'</div>':'')+simHtml(c);
   $('kbox').onclick=()=>drawStrokes(c);
+  if($('bkBtn'))$('bkBtn').onclick=()=>history.back();
   if(hasAnim(c))$('vbtn').onclick=()=>openAnim(c);
   if(c.kx&&!c.ex2){const ek=$('exk');ek.onclick=()=>speakTTS(c.kx[0],ek);ek.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();speakTTS(c.kx[0],ek)}}}
-  $('page').querySelectorAll('.sim button[data-k]').forEach(b=>{if(b.dataset.k===c.k)return;b.onclick=()=>{const h=kidx()[b.dataset.k];if(h)go(h.l,Math.floor(h.i/PER)+1,h.i%PER)}});
+  $('page').querySelectorAll('.sim button[data-k]').forEach(b=>{if(b.dataset.k===c.k)return;b.onclick=()=>jumpK(b.dataset.k)});
   document.querySelectorAll('.plink').forEach(b=>b.onclick=()=>jumpK(b.dataset.k));
   [c.ex,c.ex2].forEach((x,i)=>{if(!x)return;const ej=$('exj'+(i||''));const f=()=>speak(x[0],ej,c,i);ej.onclick=f;ej.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
   const last=cur>=L.length-1;
@@ -617,7 +626,10 @@ function render(){renderTabs();renderSide();renderPage();$('qLbl').textContent='
 $('prev').onclick=()=>{if(cur>0){cur--;render();scrollTo(0,0)}else if(part>1)go(lv,part-1,PER-1)};
 $('nextK').onclick=()=>{if(cur<list().length-1){cur++;render();scrollTo(0,0)}else startQuiz()};
 $('pPrev').onclick=()=>go(lv,part-1);$('pNext').onclick=()=>go(lv,part+1);
-$('pCur').onclick=openParts;
+$('pCur').onclick=e=>{if(e.target.closest('#pDD'))togglePN();else openParts()};
+/* ▾ 누르면 파트 번호 목록 */
+function togglePN(){let d=$('pnum');if(d){d.remove();return}const P=parts();d=document.createElement('div');d.id='pnum';d.innerHTML=P.map((_,i)=>'<button data-p="'+(i+1)+'" class="'+(i+1===part?'on ':'')+(S.passed[pkey(lv,i+1)]?'pass':'')+'">'+(i+1)+'</button>').join('');document.querySelector('.psw').appendChild(d);d.onclick=e=>{const b=e.target.closest('button');if(b){d.remove();go(lv,+b.dataset.p)}};const o=d.querySelector('.on');if(o)d.scrollTop=o.offsetTop-d.clientHeight/2}
+document.addEventListener('click',e=>{const d=$('pnum');if(d&&!e.target.closest('#pnum,#pDD'))d.remove()});
 
 /* ---------- story animations (a few kanji): parts act out the mnemonic, then turn into the kanji ---------- */
 const SVGNS='http://www.w3.org/2000/svg';
@@ -12976,7 +12988,7 @@ function drawParts(q){
   LEVELS.forEach(L=>{const d=DATA[L.id]||[];if(!d.length)return;let cards='';
     for(let i=0;i<d.length;i+=PER){const p=i/PER+1,ch=d.slice(i,i+PER);
       const hit=q?ch.filter(c=>c.k===q||c.hun.includes(q)||c.sub.includes(q)):[];if(q&&!hit.length)continue;
-      cards+='<button class="pcard'+(L.id===lv&&p===part?' on':'')+'" data-l="'+L.id+'" data-p="'+p+'" data-i="'+(hit.length?ch.indexOf(hit[0]):0)+'"><b>Part '+p+(S.passed[pkey(L.id,p)]?'<small>✓ 통과</small>':'')+'</b><span class="ks jp">'+ch.map(c=>hit.includes(c)?'<em>'+c.k+'</em>':c.k).join('')+'</span></button>'}
+      cards+='<button class="pcard'+(L.id===lv&&p===part?' on':'')+(S.passed[pkey(L.id,p)]?' pass':'')+'" data-l="'+L.id+'" data-p="'+p+'" data-i="'+(hit.length?ch.indexOf(hit[0]):0)+'"><b>Part '+p+(S.passed[pkey(L.id,p)]?'<small>✓ 통과</small>':'')+'</b><span class="ks jp">'+ch.map(c=>hit.includes(c)?'<em>'+c.k+'</em>':c.k).join('')+'</span></button>'}
     let rq='';
     if(!q){const np=Math.ceil(d.length/PER);
       rq='<div class="rq"><button class="all" data-l="'+L.id+'" data-a="1" data-b="'+np+'">'+L.name+' 전체 시험'+(S.passed[rkey(L.id,1,np)]?'<small>✓</small>':'')+'</button>';
