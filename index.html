@@ -500,9 +500,9 @@ body.v2cv #cov{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
  #myV>:nth-child(2){grid-area:card}#myV>:nth-child(3){grid-area:save}#myV>:nth-child(4){grid-area:l1}#myV>:nth-child(5){grid-area:l2}
 }
 /* 2026-12-11 카에룽 뽑기·옷장·통계 */
-body[data-v=stat] header,body[data-v=stat] main,body[data-v=shop] header,body[data-v=shop] main{display:none}
-body:not([data-v=stat]) #statV,body:not([data-v=shop]) #shopV{display:none}
-body[data-v=stat],body[data-v=shop]{background:var(--v2bg)}
+body[data-v=prem] header,body[data-v=prem] main,body[data-v=stat] header,body[data-v=stat] main,body[data-v=shop] header,body[data-v=shop] main{display:none}
+body:not([data-v=prem]) #premV,body:not([data-v=stat]) #statV,body:not([data-v=shop]) #shopV{display:none}
+body[data-v=prem],body[data-v=stat],body[data-v=shop]{background:var(--v2bg)}
 .gcc{display:inline-block;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe58a,#f5b301 70%);box-shadow:inset 0 0 0 2px #d99a00;vertical-align:-2px;margin-right:4px;font-style:normal}
 .gccoin{cursor:pointer}
 #homeV .top h1{font-size:18px;white-space:nowrap}#homeV .top .v2chip{padding:0 9px}
@@ -594,6 +594,13 @@ body[data-v=my] #kaeV{display:flex;min-height:0;padding-bottom:0}
 body[data-v=my] #myV{min-height:0;padding-top:14px}
 body[data-v=my] #myV>.top{display:none}
 body[data-v=my] #kaeV .v2stats,body[data-v=my] #kaeV .v2week{display:none}
+.prhero{border-radius:24px;background:linear-gradient(160deg,#fff3d6,#ffe1ec);padding:18px;text-align:center}
+.prk{display:block;width:150px;height:150px;margin:0 auto}.prk svg{width:100%;height:100%}
+.prhero b{display:block;font-size:22px;font-weight:900;margin-top:4px}.prhero p{margin:6px 0 0;font-size:14px;color:var(--v2mute);line-height:1.5}
+.prlist{padding:6px 16px}.prlist>div{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--v2soft)}.prlist>div:last-child{border:0}
+.prlist i{width:28px;height:28px;border-radius:14px;background:var(--v2greenl);color:var(--v2greend);display:grid;place-items:center;font-style:normal;font-weight:900;flex:none}
+.prlist b{display:block;font-size:15px}.prlist small{font-size:12px;color:var(--v2mute)}
+.prnote{margin:0;text-align:center;font-size:12px;color:var(--v2mute)}
 </style>
 
 <header>
@@ -623,6 +630,7 @@ body[data-v=my] #kaeV .v2stats,body[data-v=my] #kaeV .v2week{display:none}
 <div id="myV" class="v2v"></div>
 <div id="statV" class="v2v"></div>
 <div id="shopV" class="v2v"></div>
+<div id="premV" class="v2v"></div>
 <nav class="v2tabs" aria-label="아래 메뉴"><div id="v2tabs"></div></nav>
 
 <div class="ov" id="ov" hidden><div class="qwrap" id="quiz"></div></div>
@@ -14359,8 +14367,8 @@ function v2My(){const st=growSt(growN()),g=typeof fbG==='function'&&fbG();
   $('v2gl').onclick=()=>{S.goal={15:30,30:45,45:60,60:15}[S.goal||30]||30;save();v2My()};
   $('v2mu').onclick=()=>{S.mute=!S.mute;save();v2My()}}
 {const _r=render;render=function(){_r();if(V2!=='study')v2Refresh()}}
-addEventListener('popstate',()=>{const h=location.hash.slice(1);if(h==='home'||h==='kae'||h==='my'||h==='stat'||h==='shop')v2Show(h);else if(/^(n5|n4|n3|n2|n1)-\d+/.test(h))v2Show('study');else if(!h)v2Show('home')});
-function v2Start(){const h=location.hash.slice(1);v2Show(/^(n5|n4|n3|n2|n1)-\d+/.test(h)?'study':(h==='kae'||h==='my'||h==='stat'||h==='shop')?h:'home');try{if(V2!=='study')history.replaceState(null,'','#'+V2)}catch(e){}}
+addEventListener('popstate',()=>{const h=location.hash.slice(1);if(h==='home'||h==='kae'||h==='my'||h==='stat'||h==='shop'||h==='prem')v2Show(h);else if(/^(n5|n4|n3|n2|n1)-\d+/.test(h))v2Show('study');else if(!h)v2Show('home')});
+function v2Start(){const h=location.hash.slice(1);v2Show(/^(n5|n4|n3|n2|n1)-\d+/.test(h)?'study':(h==='kae'||h==='my'||h==='stat'||h==='shop'||h==='prem')?h:'home');try{if(V2!=='study')history.replaceState(null,'','#'+V2)}catch(e){}}
 setInterval(()=>{if(V2==='home'&&!document.hidden)v2Home()},60000);
 /* 첫 실행 질문(2026-12-11 사용자 요청): 시작 레벨 → 하루 목표 → 목소리. 기존 사용자(목소리 이미 고름)는 건너뜀. 알림은 푸시 서버 연결 뒤에 추가 예정 */
 let ONB={i:0,lv:'n5',goal:15,vg:''};
@@ -14531,10 +14539,18 @@ function v2Stat(){const d=dayN(),h=S.hist[d]||{},goal=S.goal||30,m=tMin(),pd=stP
   $('sttPrev').onclick=()=>{stOff--;v2Stat()};$('sttNext').onclick=()=>{if(stOff<0){stOff++;v2Stat()}};
   V_.querySelectorAll('.stt-b').forEach(b=>b.onclick=()=>{V_.querySelectorAll('.stt-b.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');$('sttTip').textContent=b.dataset.t})}
 
-/* 탭 배치(2026-12-11 사용자 결정): 홈 · 통계 · 회화 · 랭킹 · 마이. 카에룽(성장·옷장·뽑기)은 마이 화면 위쪽에 들어감 */
+/* 탭 배치(2026-12-11 사용자 결정): 홈 · 통계 · 랭킹 · 마이 · 프리미엄. 회화는 홈 버튼. 카에룽(성장·옷장·뽑기)은 마이 화면 위쪽에 들어감 */
 V2IC.stat='<path d="M5 20V11M12 20V5M19 20v-6"/>';
-V2T.splice(0,V2T.length,['home','홈'],['stat','통계'],['chat','회화'],['rank','랭킹'],['my','마이']);
-{const _s=v2Show;v2Show=function(v,push){if(v==='kae')v='my';if(v==='stat'||v==='shop'){V2=v;document.body.dataset.v=v;v2Tabs();v==='stat'?v2Stat():v2Shop();if(push)try{history.pushState(null,'','#'+v)}catch(e){}scrollTo(0,0);return}_s(v,push);if(v==='my')v2Kae()}}
+V2IC.prem='<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>';
+V2T.splice(0,V2T.length,['home','홈'],['stat','통계'],['rank','랭킹'],['my','마이'],['prem','프리미엄']);
+/* 프리미엄: 결제는 아직 없음(플레이 출시 후 결정). 안내 화면만 */
+function v2Prem(){const B=[['N2·N1 한자 평생 이용','1,337자 전부, 한 번 사면 계속'],['광고 없이 공부','공부 화면에는 원래 광고를 넣지 않아요'],['새 옷장 시리즈 먼저','카에룽 옷 Vol.2부터 먼저 받아요'],['회화·단어 확장','앞으로 추가될 단어·문법도 포함']];
+  $('premV').innerHTML='<div class="top"><h1>프리미엄</h1>'+gcCoinChip()+'</div>'+
+  '<div class="prhero"><span class="prk">'+cosWith('fj',()=>mochiSVG(8,'wow'))+'</span><b>카에룽 프리미엄</b><p>지금은 모든 기능을 무료로 쓸 수 있어요.<br>플레이 스토어 출시 뒤에 열려요.</p></div>'+
+  '<div class="v2flat prlist">'+B.map(([t,d])=>'<div><i>✓</i><span><b>'+t+'</b><small>'+d+'</small></span></div>').join('')+'</div>'+
+  '<button class="v2btn" disabled style="background:#d8d2c8;box-shadow:0 5px 0 #bdb5a8">출시 후 열려요</button>'+
+  '<p class="prnote">N5~N3 한자와 뽑기·통계·랭킹은 앞으로도 무료예요.</p>'}
+{const _s=v2Show;v2Show=function(v,push){if(v==='kae')v='my';if(v==='stat'||v==='shop'||v==='prem'){V2=v;document.body.dataset.v=v;v2Tabs();v==='stat'?v2Stat():v==='prem'?v2Prem():v2Shop();if(push)try{history.pushState(null,'','#'+v)}catch(e){}scrollTo(0,0);return}_s(v,push);if(v==='my')v2Kae()}}
 {const _r=v2Refresh;v2Refresh=function(){if(V2==='stat')v2Stat();else{_r();if(V2==='my')v2Kae()}}}
 {const _t=v2Tabs;v2Tabs=function(){_t();if(V2==='shop'){const b=$('v2tabs').querySelector('[data-v="home"]');if(b)b.classList.add('on')}}}
 {const _h=v2Home;v2Home=function(){_h();const t=$('homeV').querySelector('.top .v2chip');if(t)t.insertAdjacentHTML('afterend',gcCoinChip().replace('gccoin"','gccoin" role="button" id="v2cn"'));
