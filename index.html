@@ -3,11 +3,11 @@
 <head>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: dark)">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest?v=kae">
+<link rel="icon" href="icon-192.png?v=kae">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=kae">
 <meta charset="utf-8">
-<title>한자 처방전</title>
+<title>카에룽 일본어 한자</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
@@ -474,7 +474,7 @@ section>.nav #nextK{background:var(--v2blue);color:#fff;box-shadow:0 4px 0 var(-
 </style>
 
 <header>
-  <h1>한자 <span>처방전</span></h1>
+  <h1>카에룽 <span>일본어 한자</span></h1>
   <div class="srch"><input id="sq" type="search" placeholder="한자 찾기 (예: 일)" autocomplete="off" aria-label="한자 검색"><div class="sres" id="sres" hidden></div></div>
   <div class="tabs" id="tabs"></div>
   <button class="mochi" id="mochiBtn" aria-label="내 카에룽 성장"></button>
@@ -13841,6 +13841,40 @@ function openBackup(){
   $('qx').onclick=closeQuiz;fbBind('fbb',openBackup);$('bex').onclick=exportRec;$('bim').onclick=()=>$('bfile').click();
   $('bfile').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(importRec).catch(()=>bmsg('파일을 읽지 못했어요.',1));e.target.value=''};
 }
+/* 계정·기록 삭제(2026-12-11, 플레이 정책): 랭킹 점수·구글 기록·Firebase 계정·이 기기 기록 */
+function openDelAcc(step){
+  $('ov').hidden=false;document.body.style.overflow='hidden';const g=typeof fbG==='function'&&fbG();
+  $('quiz').innerHTML='<div class="qhead"><b>계정·기록 삭제</b><div class="meter"></div><button id="qx">닫기</button></div><div class="qcard done"><h2>모든 기록을 지울까요?</h2>'+
+    '<p>아래 내용이 바로 지워지고 되돌릴 수 없어요.</p><ul style="text-align:left;margin:0 0 10px;padding-left:20px;line-height:1.7"><li>랭킹 점수·닉네임·친구 리그</li>'+(g?'<li>구글 계정에 저장된 공부 기록과 앱 로그인 연결 ('+escH(FA.em||'')+')</li>':'')+'<li>이 기기의 공부 기록 (지금 기록: '+bstat(S)+')</li></ul>'+
+    '<p class="tip">'+(g?'구글 계정 자체는 지워지지 않아요. 본인 확인을 위해 구글 로그인 창이 한 번 더 열릴 수 있어요.':'기록을 남겨 두려면 먼저 마이 탭의 백업에서 파일로 내보내 두세요.')+'</p>'+
+    '<div class="pick" style="margin-top:12px"><button class="next" id="dlok" style="background:var(--red);border-color:var(--red)">'+(step?'정말 삭제할게요':'삭제하기')+'</button><button class="next alt" id="dlno">그만두기</button></div><p id="dlmsg">'+(step?'한 번 더 누르면 바로 지워져요.':'')+'</p></div>';
+  $('qx').onclick=closeQuiz;$('dlno').onclick=closeQuiz;
+  $('dlok').onclick=()=>{if(!step)return openDelAcc(1);$('dlok').disabled=true;$('dlno').disabled=true;delAcc()}}
+function delMsg(t,bad){const m=$('dlmsg');if(m){m.textContent=t;m.style.color=bad?'var(--red)':'var(--ok)'}}
+function delAcc(){
+  if(typeof fbTm!=='undefined'&&fbTm){clearTimeout(fbTm);fbTm=0}
+  const A=typeof FA!=='undefined'&&FA?FA:null,g=!!(A&&A.g),uid=A&&A.uid;
+  if(A&&!navigator.onLine){delMsg('인터넷에 연결된 뒤 다시 눌러 주세요.',1);$('dlok').disabled=false;$('dlno').disabled=false;return}
+  delMsg('지우는 중…');
+  const authDel=()=>fbTok().then(t=>fbPost('https://identitytoolkit.googleapis.com/v1/accounts:delete?key='+FB.apiKey,{idToken:t}));
+  const reauthDel=()=>fbLoad().then(Au=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});return Au.signInWithPopup(p)})
+    .then(r=>{if(!r||!r.user)throw new Error('cancel');if(r.user.uid!==uid){Promise.resolve(r.user.delete&&firebase.auth().signOut()).catch(()=>{});throw new Error('other')}return r.user.delete()});
+  const job=!A?Promise.resolve():
+    (g?fs('/users/'+uid,{method:'DELETE'}):Promise.resolve())
+    .then(()=>fs('/scores/'+uid,{method:'DELETE'}))
+    .then(r=>{if(r&&r.ok===false&&r.status!==404)throw new Error('del '+r.status)})
+    .then(()=>authDel().catch(e=>{
+      if(!/CREDENTIAL_TOO_OLD|TOKEN_EXPIRED|INVALID_ID_TOKEN|USER_NOT_FOUND/.test(e.message||''))throw e;
+      if(/USER_NOT_FOUND/.test(e.message))return;
+      if(!g)return; /* 익명 계정은 점수를 지웠으니 빈 로그인 기록만 남아요 */
+      delMsg('본인 확인을 위해 구글로 한 번 더 로그인해 주세요…');return reauthDel()}));
+  job.then(()=>{
+    try{if(window.firebase&&firebase.apps&&firebase.apps.length)firebase.auth().signOut().catch(()=>{})}catch(e){}
+    FA=null;try{Storage.prototype.setItem=function(){}}catch(e){}
+    try{Object.keys(localStorage).filter(k=>/^kanji-note/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}
+    delMsg('모두 지웠어요. 처음 화면으로 돌아가요.');setTimeout(()=>{location.hash='';location.reload()},1200)})
+  .catch(e=>{const m=(e&&e.message)||'';delMsg(m==='other'?'처음에 로그인했던 구글 계정으로 골라 주세요.':m==='cancel'||/popup-closed|cancelled-popup/.test((e&&e.code)||'')?'본인 확인을 취소했어요. 다시 눌러 주세요.':'지우지 못했어요. 인터넷 연결을 확인하고 다시 해 주세요.',1);
+    const b=$('dlok');if(b)b.disabled=false;const n=$('dlno');if(n)n.disabled=false})}
 function bmsg(t,bad){const m=$('bmsg');if(m){m.innerHTML=t;m.style.color=bad?'var(--red)':'var(--ok)'}}
 function exportRec(){
   const o={app:'kanji-note',v:1,at:new Date().toISOString(),passed:S.passed,seen:S.seen,wrong:S.wrong,vg:S.vg||null};
@@ -13850,7 +13884,7 @@ function exportRec(){
 }
 function importRec(txt){
   let o;try{o=JSON.parse(txt)}catch(e){}
-  if(!o||o.app!=='kanji-note'||typeof o.passed!=='object'){bmsg('한자 처방전 기록 파일이 아니에요.',1);return}
+  if(!o||o.app!=='kanji-note'||typeof o.passed!=='object'){bmsg('카에룽 일본어 한자(한자 처방전) 기록 파일이 아니에요.',1);return}
   bmsg('파일 기록: '+bstat(o)+'<br>지금 기록과 합쳐요. 지금 기록은 지워지지 않아요.<button class="next" id="bok">합쳐서 불러오기</button>');
   $('bok').onclick=()=>{
     for(const k in o.passed){const v=o.passed[k];if(typeof v==='string'&&(!S.passed[k]||v<S.passed[k]))S.passed[k]=v}
@@ -14161,7 +14195,7 @@ function v2Refresh(){if(V2==='home')v2Home();else if(V2==='kae')v2Kae();else if(
 function v2Spot(){const P=v2P(lv);let p=part;if(S.passed[pkey(lv,p)]){for(let i=1;i<=P.length;i++)if(!S.passed[pkey(lv,i)]){p=i;break}}return p}
 function v2Home(){const st=growSt(growN()),stk=streakNow(),p=v2Spot(),L=v2P(lv)[p-1]||[],c=L[p===part?cur:0]||L[0],nw=wrongList().length,tot=LEVELS.reduce((a,X)=>a+(DATA[X.id]||[]).length,0),m=tMin(),goal=S.goal||30;
   const seen=L.filter(x=>S.seen[x.k]).length;
-  $('homeV').innerHTML='<div class="top"><h1>한자 <span>처방전</span></h1><span class="v2chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="#f59e0b" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg>'+stk+'일</span><button class="v2ib" id="v2s" aria-label="한자 찾기">'+v2I('#6f6558','<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>',20)+'</button></div>'+
+  $('homeV').innerHTML='<div class="top"><h1>카에룽 <span>일본어 한자</span></h1><span class="v2chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="#f59e0b" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg>'+stk+'일</span><button class="v2ib" id="v2s" aria-label="한자 찾기">'+v2I('#6f6558','<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>',20)+'</button></div>'+
   '<div class="v2pond" style="height:172px"><div class="pad" style="left:-20px;bottom:28px;width:150px;height:34px"></div><div class="pad" style="right:18px;bottom:16px;width:56px;height:18px;background:#7fca82"></div><button class="kae" id="v2k" aria-label="내 카에룽 보기" style="left:4px;bottom:20px;width:132px;height:132px;border:0;background:none;padding:0;cursor:pointer">'+mochiSVG(st,'joy')+'</button>'+
   '<div class="v2bub" style="left:142px;top:20px;right:14px"><p style="margin:0;font-size:12px;color:var(--v2mute);font-weight:600">'+v2E(mname())+'</p><p style="margin:2px 0 0;font-size:16px;font-weight:900;line-height:1.3">'+(stk?'오늘도 カエル!<br>'+stk+'일째 출석이에요':'반가워요!<br>오늘 한 문제만 풀어 볼까요')+'</p></div>'+
   '<div style="position:absolute;left:142px;right:14px;bottom:14px"><p style="margin:0 0 5px;font-size:12px;font-weight:800;color:#1d4a68">오늘 공부 '+m+'분 / 목표 '+goal+'분</p><div class="v2bar"><i style="width:'+Math.min(100,m/goal*100)+'%"></i></div></div></div>'+
@@ -14193,8 +14227,8 @@ function v2My(){const st=growSt(growN()),g=typeof fbG==='function'&&fbG();
   '<div class="v2card" style="padding:14px;display:flex;align-items:center;gap:14px"><span style="width:72px;height:72px;border-radius:36px;background:var(--v2sky);overflow:hidden;flex:none;display:grid;place-items:center">'+mochiSVG(st).replace('<svg ','<svg width="76" height="76" ')+'</span><div style="flex:1"><p style="margin:0;font-size:19px;font-weight:900">'+v2E(rkName(S.nick,typeof FA!=='undefined'&&FA&&FA.uid))+'</p><p style="margin:2px 0 0;font-size:13px;color:'+(g?'var(--v2greend)':'var(--v2mute)')+';font-weight:700">'+(g?'구글 계정 연결됨':GROW[st].n+' · 외운 한자 '+kanjiN()+'자')+'</p></div><button class="v2ib" id="v2nk" aria-label="닉네임 바꾸기" style="background:var(--v2soft);box-shadow:none">'+v2I('#6f6558','<path d="M4 20h4L19 9l-4-4L4 16z"/>',20)+'</button></div>'+
   '<div style="background:var(--v2greenl);border-radius:20px;padding:14px 16px 16px"><p style="margin:0;font-size:15px;font-weight:800">공부 기록 저장</p><p style="margin:3px 0 12px;font-size:13px;color:var(--v2mute)">'+(g?'구글 계정에 자동으로 저장되고 있어요. 다른 기기에서도 이어져요.':'구글로 로그인하면 폰을 바꿔도 기록이 그대로 이어져요.')+'</p><button class="v2btn g" id="v2bk" style="font-size:16px">'+(g?'기록 백업 · 불러오기':'구글로 기록 지키기')+'</button></div>'+
   '<div class="v2flat v2list"><h3>공부 설정</h3><button class="v2li" id="v2vx"><span>목소리</span><small>'+(S.vg==='m'?'남자':'여자')+'</small>›</button><button class="v2li" id="v2gl"><span>하루 목표</span><small>'+(S.goal||30)+'분</small>›</button><button class="v2li" id="v2gd"><span>음독·훈독 읽기 안내</span>›</button><button class="v2li" id="v2mu"><span>효과음·읽어 주기</span><small>'+(S.mute?'끔':'켬')+'</small>›</button></div>'+
-  '<div class="v2flat v2list"><h3>도움</h3><a class="v2li" href="mailto:hello@eomyonghyun.xyz?subject=%ED%95%9C%EC%9E%90%20%EC%B2%98%EB%B0%A9%EC%A0%84%20%EC%98%A4%EB%A5%98%20%EC%8B%A0%EA%B3%A0"><span>틀린 내용 신고하기</span><small>hello@eomyonghyun.xyz</small>›</a><a class="v2li" href="privacy.html"><span>개인정보 처리방침</span>›</a></div>';
-  $('v2nk').onclick=()=>openGrow(st);$('v2bk').onclick=openBackup;$('v2vx').onclick=openVox;$('v2gd').onclick=openGuide;
+  '<div class="v2flat v2list"><h3>도움</h3><a class="v2li" href="mailto:hello@eomyonghyun.xyz?subject=%ED%95%9C%EC%9E%90%20%EC%B2%98%EB%B0%A9%EC%A0%84%20%EC%98%A4%EB%A5%98%20%EC%8B%A0%EA%B3%A0"><span>틀린 내용 신고하기</span><small>hello@eomyonghyun.xyz</small>›</a><a class="v2li" href="privacy.html"><span>개인정보 처리방침</span>›</a><button class="v2li" id="v2del"><span style="color:var(--red)">계정·기록 삭제</span>›</button></div>';
+  $('v2nk').onclick=()=>openGrow(st);$('v2del').onclick=()=>openDelAcc(0);$('v2bk').onclick=openBackup;$('v2vx').onclick=openVox;$('v2gd').onclick=openGuide;
   $('v2gl').onclick=()=>{S.goal={15:30,30:45,45:60,60:15}[S.goal||30]||30;save();v2My()};
   $('v2mu').onclick=()=>{S.mute=!S.mute;save();v2My()}}
 {const _r=render;render=function(){_r();if(V2!=='study')v2Refresh()}}
