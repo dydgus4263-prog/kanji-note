@@ -499,6 +499,108 @@ body.v2cv #cov{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
  #myV{grid-template-areas:"top top" "card save" "l1 l2";align-items:start}
  #myV>:nth-child(2){grid-area:card}#myV>:nth-child(3){grid-area:save}#myV>:nth-child(4){grid-area:l1}#myV>:nth-child(5){grid-area:l2}
 }
+/* 2026-12-11 카에룽 뽑기·옷장·통계 */
+body[data-v=prem] header,body[data-v=prem] main,body[data-v=stat] header,body[data-v=stat] main,body[data-v=shop] header,body[data-v=shop] main{display:none}
+body:not([data-v=prem]) #premV,body:not([data-v=stat]) #statV,body:not([data-v=shop]) #shopV{display:none}
+body[data-v=prem],body[data-v=stat],body[data-v=shop]{background:var(--v2bg)}
+.gcc{display:inline-block;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe58a,#f5b301 70%);box-shadow:inset 0 0 0 2px #d99a00;vertical-align:-2px;margin-right:4px;font-style:normal}
+.gccoin{cursor:pointer}
+#homeV .top h1{font-size:18px;white-space:nowrap}#homeV .top .v2chip{padding:0 9px}
+.gcban{display:flex;align-items:center;gap:12px;border:0;border-radius:20px;padding:8px 14px 8px 8px;background:linear-gradient(100deg,#fff3d6,#ffe1ec);box-shadow:0 0 0 1px #f3dcc0,0 4px 0 #efcfae;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.gcbk{width:66px;height:66px;flex:none;border-radius:18px;background:#fff8;display:grid;place-items:center}.gcbk svg{width:64px;height:64px}
+.gcbt{flex:1;display:flex;flex-direction:column}.gcbt b{font-size:17px;font-weight:900}.gcbt small{font-size:12px;color:var(--v2mute)}
+.gcbc{font-weight:900;color:#9a5a00;background:#fff;border-radius:14px;padding:5px 10px;white-space:nowrap}
+.gcser{display:flex;justify-content:space-between;align-items:center;border:0;border-radius:18px;background:#2b4c7e;color:#fff;padding:12px 16px;font:inherit;cursor:pointer;text-align:left}
+.gcser small{display:block;font-size:12px;opacity:.8}.gcser b{font-size:18px;font-weight:900}.gcown{font-size:13px;font-weight:800;background:#ffffff26;border-radius:12px;padding:5px 10px}
+.gcstage{position:relative;border-radius:24px;background:linear-gradient(#cfe8f7 0 62%,#8fcbe9 62%);padding:14px 0 6px;overflow:hidden;min-height:290px}
+.gcpreview{position:absolute;left:0;right:0;top:8px;display:flex;justify-content:space-between;padding:0 6px;pointer-events:none}
+.gcpreview span{width:58px;height:58px;opacity:.95}.gcpreview span svg{width:100%;height:100%}.gcpreview span:nth-child(n+4){display:none}
+.gcm{display:block;width:230px;max-width:66%;margin:0 auto}
+.gclev{transform-origin:76px 200px;transition:transform .8s}
+.gcstage.spin .gclev{transform:rotate(360deg)}
+.gcstage.spin .gcm{animation:gcshake .25s 3}
+.gcstage.spin .gccaps{animation:gcmix .3s infinite alternate}
+@keyframes gcshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px) rotate(-1.5deg)}75%{transform:translateX(5px) rotate(1.5deg)}}
+@keyframes gcmix{to{transform:translateY(-6px)}}
+.gcdrop{position:absolute;left:50%;bottom:44px;width:0;height:0}
+.gcdrop i{position:absolute;left:-17px;top:-17px;width:34px;height:34px;border-radius:50%;box-shadow:inset 0 -12px 0 #fff8,0 0 0 3px #3a6b48;opacity:0}
+.gcstage.drop .gcdrop i{animation:gcfall .9s ease-out forwards}
+@keyframes gcfall{0%{opacity:1;transform:translateY(-40px)}60%{transform:translateY(16px)}80%{transform:translateY(8px)}100%{opacity:1;transform:translateY(16px) scale(1.3)}}
+#gcgo[disabled]{background:#d8d2c8;box-shadow:0 5px 0 #bdb5a8;cursor:default}
+.gcrule{padding:14px 16px}.gcrule h3{margin:0 0 6px;font-size:15px}
+.gcrule ul{list-style:none;margin:0;padding:0}.gcrule li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--v2soft);font-size:14px}
+.gcrule li b::before{content:"";display:inline-block;width:13px;height:13px;border-radius:50%;background:#f5b301;margin-right:5px;vertical-align:-1px}
+.gcrule p{margin:8px 0 0;font-size:12px;color:var(--v2mute)}
+.gcrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gcrow .v2btn{min-height:50px;font-size:16px}
+.gcov{position:fixed;inset:0;z-index:40;background:#1d2b1fcc;display:grid;place-items:center;padding:16px}
+.gcov[hidden]{display:none}
+.gccard{position:relative;width:min(380px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:#fff;border-radius:26px;padding:18px 18px 12px;text-align:center;box-shadow:0 0 0 4px var(--rc,#ccc)}
+.gccard.pop{animation:gcpop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes gcpop{from{transform:scale(.4);opacity:0}}
+.gcnew{position:absolute;left:14px;top:14px;background:#e5383b;color:#fff;font-weight:900;font-size:12px;border-radius:10px;padding:3px 9px}
+.gcbig{width:190px;height:190px;margin:0 auto;border-radius:50%;background:radial-gradient(var(--rb) 60%,#fff 61%)}.gcbig svg{width:100%;height:100%}
+.gcr{display:inline-block;margin-top:6px;font-size:12px;font-weight:900;color:#fff;background:var(--rc);border-radius:10px;padding:2px 10px}
+.gccard h2{margin:6px 0 0;font-size:23px;font-weight:900}.gcser2{margin:2px 0 10px;font-size:12px;color:var(--v2mute)}
+.gcline{display:block;width:100%;border:0;border-radius:16px;background:var(--v2yel);padding:12px 14px;font:inherit;color:inherit;cursor:pointer;text-align:left;position:relative}
+.gcline .jp{display:block;font-size:19px;font-weight:700;line-height:1.9}.gcline rt{font-size:10px;color:var(--v2mute)}
+.gcline small{display:block;font-size:14px;color:var(--v2mute)}.gcline em{position:absolute;right:12px;top:8px;font-style:normal;font-size:12px;font-weight:800;color:var(--v2yeld)}
+.gcline.on em{color:var(--v2blue)}
+.gcdup{margin:8px 0 0;font-size:13px;color:var(--v2greend);font-weight:700}
+.gcbtns{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:14px}
+.gccolw{width:min(460px,100%);box-shadow:none;text-align:left}
+.gchd{display:flex;align-items:center;gap:8px;margin-bottom:10px}.gchd b{flex:1;font-size:18px;font-weight:900}.gchd span{font-weight:800;color:var(--v2mute)}
+.gcgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.gcit{border:0;border-radius:16px;background:var(--rb);box-shadow:0 0 0 1.5px var(--rc);padding:6px 4px 8px;font:inherit;color:inherit;cursor:pointer;text-align:center}
+.gcit.on{box-shadow:0 0 0 3px var(--v2green);background:var(--v2greenl)}
+.gcth{display:block;width:80px;height:80px;margin:0 auto}.gcth svg{width:100%;height:100%}
+.gcit b{display:block;font-size:13px;font-weight:800}.gcit small{font-size:11px;color:var(--rc);font-weight:800}
+.gcit.lock{background:var(--v2soft);box-shadow:none;cursor:default}.gcit.lock .gcth{filter:brightness(0) opacity(.18)}.gcit.lock small{color:var(--v2faint)}
+.gcov .v2btn[disabled]{opacity:.5}
+/* 통계 */
+.stt-today{display:grid;grid-template-columns:86px 1fr;grid-template-rows:auto auto;gap:6px 14px;padding:16px}
+.stt-ring{width:86px;height:86px}
+.stt-tm{display:flex;flex-direction:column;justify-content:center}.stt-tm small{font-size:12px;color:var(--v2mute);font-weight:700}.stt-tm b{font-size:32px;font-weight:900;line-height:1.1}.stt-tm b span{font-size:16px;margin-left:2px}
+.stt-mini{grid-column:1/3;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid var(--v2soft);padding-top:10px}
+.stt-mini p{margin:0;text-align:center}.stt-mini small{display:block;font-size:12px;color:var(--v2mute)}.stt-mini b{font-size:20px;font-weight:900}
+.stt-att{display:flex;align-items:center;gap:12px;padding:12px 14px}.stt-att>div:first-child small{display:block;font-size:12px;color:var(--v2mute)}.stt-att>div:first-child b{font-size:22px;font-weight:900;color:#c27a0e;white-space:nowrap}
+.stt-dots{flex:1;display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.stt-dots span{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--v2mute);gap:3px}
+.stt-dots i{width:26px;height:26px;border-radius:13px;background:var(--v2soft);display:grid;place-items:center;font-style:normal;color:#fff;font-weight:900;font-size:13px}
+.stt-dots .on i{background:var(--v2green)}.stt-dots .td{font-weight:900;color:inherit}
+.stt-chart{padding:12px 14px 14px}
+.stt-seg{display:grid;grid-template-columns:1fr 1fr;background:var(--v2soft);border-radius:14px;padding:3px}
+.stt-seg button,.stt-met button{border:0;background:none;font:inherit;font-weight:800;color:var(--v2mute);border-radius:11px;padding:8px 0;cursor:pointer}
+.stt-seg button.on{background:#fff;color:var(--v2blued);box-shadow:0 1px 3px #0001}
+.stt-nav{display:flex;align-items:center;justify-content:space-between;margin:10px 0 4px}.stt-nav b{font-size:15px}
+.stt-nav button{width:36px;height:36px;border:0;border-radius:18px;background:var(--v2soft);font-size:20px;font-weight:900;color:var(--v2mute);cursor:pointer}.stt-nav button[disabled]{opacity:.35}
+.stt-met{display:flex;gap:6px;overflow-x:auto;margin-bottom:8px}.stt-met button{flex:none;padding:6px 12px;font-size:13px;background:#fff;box-shadow:0 0 0 1px var(--v2line)}
+.stt-met button.on{background:var(--v2bluel);color:var(--v2blued);box-shadow:0 0 0 1.5px var(--v2blue)}
+.stt-plot{position:relative;height:170px;padding-left:30px}
+.stt-grid{position:absolute;left:0;right:0;top:0;bottom:20px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.stt-grid span{font-size:10px;color:var(--v2faint);border-bottom:1px dashed var(--v2line);line-height:1;padding-bottom:1px;width:100%}
+.stt-bars{position:relative;height:100%;display:flex;align-items:stretch;gap:6px}.stt-plot.mo .stt-bars{gap:2px}
+.stt-b{flex:1;border:0;background:none;padding:0;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;min-width:0}
+.stt-b i{display:block;margin:0 auto;width:min(100%,26px);background:#8fc4ec;border-radius:4px 4px 0 0;margin-bottom:0}
+.stt-b small{height:20px;line-height:20px;font-size:11px;color:var(--v2mute);text-align:center}
+.stt-b.td i{background:var(--v2blue)}.stt-b.td small{color:var(--v2blued);font-weight:900}.stt-b.sel i{background:var(--v2blued)}
+.stt-tip{margin:6px 0 0;text-align:center;font-size:13px;color:var(--v2mute);font-weight:700}
+.stt-sum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.stt-sum p{margin:0;background:var(--v2soft);border-radius:14px;padding:10px 12px}
+.stt-sum small{display:block;font-size:12px;color:var(--v2mute)}.stt-sum b{font-size:19px;font-weight:900}
+.stt-lv{padding:14px 16px}.stt-lv h3{margin:0 0 8px;font-size:15px}
+.stt-row{display:grid;grid-template-columns:34px 1fr 92px;align-items:center;gap:10px;padding:6px 0}.stt-row b{font-weight:900}
+.stt-row .m{height:10px;border-radius:5px;background:var(--v2soft);overflow:hidden}.stt-row .m i{display:block;height:100%;background:var(--v2green);border-radius:5px}
+.stt-row span{font-size:13px;color:var(--v2mute);text-align:right}
+/* 마이 = 카에룽(위) + 계정·설정(아래) */
+body[data-v=my] #kaeV{display:flex;min-height:0;padding-bottom:0}
+body[data-v=my] #myV{min-height:0;padding-top:14px}
+body[data-v=my] #myV>.top{display:none}
+body[data-v=my] #kaeV .v2stats,body[data-v=my] #kaeV .v2week{display:none}
+.prhero{border-radius:24px;background:linear-gradient(160deg,#fff3d6,#ffe1ec);padding:18px;text-align:center}
+.prk{display:block;width:150px;height:150px;margin:0 auto}.prk svg{width:100%;height:100%}
+.prhero b{display:block;font-size:22px;font-weight:900;margin-top:4px}.prhero p{margin:6px 0 0;font-size:14px;color:var(--v2mute);line-height:1.5}
+.prlist{padding:6px 16px}.prlist>div{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--v2soft)}.prlist>div:last-child{border:0}
+.prlist i{width:28px;height:28px;border-radius:14px;background:var(--v2greenl);color:var(--v2greend);display:grid;place-items:center;font-style:normal;font-weight:900;flex:none}
+.prlist b{display:block;font-size:15px}.prlist small{font-size:12px;color:var(--v2mute)}
+.prnote{margin:0;text-align:center;font-size:12px;color:var(--v2mute)}
 </style>
 
 <header>
@@ -526,6 +628,9 @@ body.v2cv #cov{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 <div id="homeV" class="v2v"></div>
 <div id="kaeV" class="v2v"></div>
 <div id="myV" class="v2v"></div>
+<div id="statV" class="v2v"></div>
+<div id="shopV" class="v2v"></div>
+<div id="premV" class="v2v"></div>
 <nav class="v2tabs" aria-label="아래 메뉴"><div id="v2tabs"></div></nav>
 
 <div class="ov" id="ov" hidden><div class="qwrap" id="quiz"></div></div>
@@ -13177,9 +13282,10 @@ function kaeFrog(ex,st){let s='';
  s+=`<circle cx="64" cy="80" r="27" fill="${KF}" stroke="${KO}" stroke-width="5"/><circle cx="136" cy="80" r="27" fill="${KF}" stroke="${KO}" stroke-width="5"/><path d="M40 100C40 120 160 120 160 100L160 112C150 130 50 130 40 112Z" fill="${KF}"/>`;
  s+=`<ellipse cx="100" cy="152" rx="46" ry="22" fill="#e9f8d9"/>`;
  if(st===7)s+=`<path d="M34 138 L166 160 L164 176 L30 154Z" fill="#e5383b" stroke="#a4161a" stroke-width="2.5" stroke-linejoin="round"/><text x="99" y="164" font-size="15" font-weight="900" fill="#fff" text-anchor="middle" transform="rotate(9.5 99 158)" font-family="sans-serif">合格</text>`;
+ s+=cosBody(st,'b');
  s+=kaeArms(ex,32,140,168,140);
  s+=kaeFace(100,82,36,122,1,true,ex,34,52);
- if(st===8)s+=`<path d="M78 48 L84 22 L94 38 L100 16 L106 38 L116 22 L122 48Z" fill="#ffc83d" stroke="#c98a00" stroke-width="3.5" stroke-linejoin="round"/><circle cx="100" cy="40" r="4" fill="#e5383b"/>`;
+ if(st===8&&!(cosNow()&&cosNow().hat))s+=`<path d="M78 48 L84 22 L94 38 L100 16 L106 38 L116 22 L122 48Z" fill="#ffc83d" stroke="#c98a00" stroke-width="3.5" stroke-linejoin="round"/><circle cx="100" cy="40" r="4" fill="#e5383b"/>`;
  return s}
 function kaeTad(ex,legs){let s=`<path d="M128 128C150 112 168 140 186 118C182 150 156 150 130 150Z" fill="${KF}" stroke="${KO}" stroke-width="4.5" stroke-linejoin="round"/>`;
  if(legs)s+=`<ellipse cx="122" cy="172" rx="18" ry="9" transform="rotate(20 122 172)" fill="${KF}" stroke="${KO}" stroke-width="4"/><ellipse cx="66" cy="172" rx="18" ry="9" transform="rotate(-15 66 172)" fill="${KF}" stroke="${KO}" stroke-width="4"/>`;
@@ -13194,6 +13300,7 @@ function mochiSVG(st,ex){ex=ex||'base';let s,sh=58,fx='';
  if(st===5&&ex==='base')fx+=`<path d="M22 150h14M16 164h18M26 136h10" stroke="#9ad7a6" stroke-width="4" stroke-linecap="round"/>`;
  if(st===6)fx+=`<text x="160" y="58" font-size="30" font-weight="700" fill="#2c8a45" font-family="sans-serif">♪</text><text x="18" y="70" font-size="22" font-weight="700" fill="#58c46e" font-family="sans-serif">♫</text>`;
  if(st===8||ex==='wow')fx+=kaeSpk(30,46,11,'#ffc83d')+kaeSpk(172,44,13,'#ffc83d')+kaeSpk(178,100,7,'#ff8fb0')+kaeSpk(22,104,7,'#7cc8ff');
+ s+=cosBody(st,'f')+cosHat(st);
  const [sx,sy]=ex==='sad'?[1.05,.93]:ex==='wow'?[.96,1.06]:[1,1];
  return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><ellipse cx="100" cy="184" rx="${sh}" ry="7" fill="#000" opacity=".08"/><g transform="translate(100 176) scale(${sx} ${sy}) translate(-100 -176)">${s}</g>${fx}</svg>`;
 }
@@ -14260,8 +14367,8 @@ function v2My(){const st=growSt(growN()),g=typeof fbG==='function'&&fbG();
   $('v2gl').onclick=()=>{S.goal={15:30,30:45,45:60,60:15}[S.goal||30]||30;save();v2My()};
   $('v2mu').onclick=()=>{S.mute=!S.mute;save();v2My()}}
 {const _r=render;render=function(){_r();if(V2!=='study')v2Refresh()}}
-addEventListener('popstate',()=>{const h=location.hash.slice(1);if(h==='home'||h==='kae'||h==='my')v2Show(h);else if(/^(n5|n4|n3|n2|n1)-\d+/.test(h))v2Show('study');else if(!h)v2Show('home')});
-function v2Start(){const h=location.hash.slice(1);v2Show(/^(n5|n4|n3|n2|n1)-\d+/.test(h)?'study':(h==='kae'||h==='my')?h:'home');try{if(V2!=='study')history.replaceState(null,'','#'+V2)}catch(e){}}
+addEventListener('popstate',()=>{const h=location.hash.slice(1);if(h==='home'||h==='kae'||h==='my'||h==='stat'||h==='shop'||h==='prem')v2Show(h);else if(/^(n5|n4|n3|n2|n1)-\d+/.test(h))v2Show('study');else if(!h)v2Show('home')});
+function v2Start(){const h=location.hash.slice(1);v2Show(/^(n5|n4|n3|n2|n1)-\d+/.test(h)?'study':(h==='kae'||h==='my'||h==='stat'||h==='shop'||h==='prem')?h:'home');try{if(V2!=='study')history.replaceState(null,'','#'+V2)}catch(e){}}
 setInterval(()=>{if(V2==='home'&&!document.hidden)v2Home()},60000);
 /* 첫 실행 질문(2026-12-11 사용자 요청): 시작 레벨 → 하루 목표 → 목소리. 기존 사용자(목소리 이미 고름)는 건너뜀. 알림은 푸시 서버 연결 뒤에 추가 예정 */
 let ONB={i:0,lv:'n5',goal:15,vg:''};
@@ -14292,6 +14399,169 @@ function v2Tab(v){const open=!$('cov').hidden;
 new MutationObserver(()=>{const o=!$('cov').hidden;document.body.classList.toggle('v2cv',o);if(!o)V2OV='';v2Tabs()}).observe($('cov'),{attributes:true,attributeFilter:['hidden']});
 function v2Hm(){let b=$('v2hm');const h=document.querySelector('header');if(!h)return;if(!b){b=document.createElement('button');b.id='v2hm';b.className='v2hm';b.setAttribute('aria-label','홈으로');b.onclick=()=>v2Show('home',1);h.insertBefore(b,h.firstChild)}
   b.innerHTML='<span>'+mochiSVG(growSt(growN()),'base')+'</span>홈'}
+/* ---------- 2026-12-11 카에룽 뽑기(가챠샵)·옷장·통계 (사용자 요청, 경쟁 앱은 기능 구성만 참고, 그림·문구는 새로 만듦) ----------
+   코인: S.cE(모은 코인 누계)·S.cS(쓴 코인 누계) → 잔액 cE-cS. 기기 합칠 때 둘 다 큰 값(MAXK).
+   코인 얻기: 출석 10 · 맞힌 문제 1(같은 문제 하루 한 번, 랭킹 점수와 같은 규칙) · 파트 첫 통과 20 · 공부 10분 5(하루 2시간까지). 첫 방문 선물.
+   옷: S.cosOwn[id]=개수, 입은 옷 S.cos. 하루 기록(통계용): S.hist[dayN]={t:초,q:맞힘,k:새로 본 한자,p:통과 파트}. 날짜 복습(망각곡선)은 없음. */
+const GC_COST=100,GC_DUP=30,GC_ATT=10,GC_OK=1,GC_PART=20,GC_T=5;
+MAXK.push('cE','cS');
+if(!S.hist)S.hist={};if(!S.cosOwn)S.cosOwn={};if(S.skc==null)S.skc=Object.keys(S.seen||{}).length;
+const coins=()=>Math.max(0,(S.cE||0)-(S.cS||0)),coinAdd=n=>{S.cE=(S.cE||0)+n};
+const hDay=d=>S.hist[d]||(S.hist[d]={t:0,q:0,k:0,p:0});
+{const _a=mpAdd;mpAdd=function(n,key){const P=mpS(),d=dayN(),la=P.la,used=!!(key&&P.k[d]&&P.k[d][key]);const r=_a(n,key);
+  if(P.la!==la)coinAdd(GC_ATT);
+  if(!used){const h=hDay(d);if(n===MP_PART){coinAdd(GC_PART);h.p++}else if(key){coinAdd(GC_OK);h.q++}}
+  gcChip();return r}}
+{const _t=mpTime;mpTime=function(sec){const d=dayN(),h=hDay(d),b=h.t;h.t=b+sec;
+  const n=Math.floor(Math.min(h.t,7200)/600)-Math.floor(Math.min(b,7200)/600);if(n>0)coinAdd(n*GC_T);
+  const sk=Object.keys(S.seen||{}).length;if(sk>S.skc){h.k+=sk-S.skc;S.skc=sk}
+  gcChip();return _t(sec)}}
+function gcChip(){document.querySelectorAll('.gccoin b').forEach(e=>e.textContent=coins().toLocaleString())}
+
+/* 옷 12벌 — 옷장 Vol.1 「일본 여행」. hat: 머리 꼭대기 가운데가 (0,0)인 좌표(개구리 크기), b: 몸(개구리 단계만, 팔 아래), f: 얼굴 위(개구리 단계만) */
+const OL='#4a3728',ol=(w)=>` stroke="${OL}" stroke-width="${w||3.5}" stroke-linejoin="round"`;
+const gcBand=(c1,c2)=>`<path d="M-64 2Q0 -14 64 2L64 14Q0 -2 -64 14Z" fill="${c1}"${ol(3)}/>`+[-44,-22,0,22,44].map(x=>`<path d="M${x-6} ${Math.abs(x)/6-6}l10 12" stroke="${c2}" stroke-width="4" stroke-linecap="round"/>`).join('')+`<path d="M62 6q16 -10 24 -2q-10 2 -22 8zM62 8q14 6 18 16q-10 -6 -20 -10z" fill="${c1}"${ol(2.5)}/>`;
+const gcFl=(x,y,r,c)=>[0,72,144,216,288].map(a=>{const t=a*Math.PI/180;return `<circle cx="${(x+Math.sin(t)*r*.62).toFixed(1)}" cy="${(y-Math.cos(t)*r*.62).toFixed(1)}" r="${(r*.5).toFixed(1)}" fill="${c}" stroke="#e07aa0" stroke-width="1.5"/>`}).join('')+`<circle cx="${x}" cy="${y}" r="${(r*.28).toFixed(1)}" fill="#ffd166"/>`;
+const gcTop=(c)=>`<path d="M34 126C40 166 66 177 100 177C134 177 160 166 166 126Q100 144 34 126Z" fill="${c}"${ol()}/>`;
+var COS,COSR,COSX;
+COS=[
+ {id:'hc',r:0,n:'필승 머리띠',j:'試験[しけん]まであと少[すこ]し。がんばるケロ!',ko:'시험까지 얼마 안 남았어. 힘낼게, 개굴!',
+  hat:`<path d="M-66 4Q0 -12 66 4L66 18Q0 2 -66 18Z" fill="#fff"${ol(3)}/><text x="0" y="11" font-size="12" font-weight="900" fill="#e5383b" text-anchor="middle" font-family="sans-serif">必勝</text><path d="M64 8q18 -12 26 -4q-10 3 -24 10zM64 12q16 6 20 18q-10 -8 -22 -12z" fill="#fff"${ol(2.5)}/>`},
+ {id:'sk',r:0,n:'벚꽃 머리핀',j:'桜[さくら]の下[した]で漢字[かんじ]を一[ひと]つ覚[おぼ]えた。',ko:'벚꽃 아래에서 한자를 하나 외웠어.',
+  hat:gcFl(-44,-4,15,'#ffc4d6')+gcFl(-18,6,10,'#ffd9e5')+gcFl(40,-2,8,'#ffd9e5')},
+ {id:'rh',r:0,n:'장마 우비 모자',j:'雨[あめ]の日[ひ]はカエルの日[ひ]!',ko:'비 오는 날은 개구리의 날!',
+  hat:`<path d="M-40 4Q-42 -34 0 -36Q42 -34 40 4Z" fill="#ffd23f"${ol()}/><path d="M-72 6Q0 -8 72 6Q78 18 62 18Q0 8 -62 18Q-78 18 -72 6Z" fill="#ffc21a"${ol()}/><path d="M-86 -30q5 9 0 12q-5 -3 0 -12zM84 -40q4 8 0 10q-4 -2 0 -10zM-70 -54q4 7 0 9q-4 -2 0 -9z" fill="#7cc8ff"/>`},
+ {id:'mw',r:0,n:'밀짚모자',j:'夏休[なつやす]みも毎日[まいにち]少[すこ]しずつ。',ko:'여름 방학에도 매일 조금씩.',
+  hat:`<ellipse cx="0" cy="4" rx="78" ry="13" fill="#f6dc8f"${ol()}/><path d="M-38 4Q-40 -32 0 -34Q40 -32 38 4Z" fill="#f3d27a"${ol()}/><path d="M-39 -8Q0 -13 39 -8L39 1Q0 -4 -39 1Z" fill="#e5383b"/><path d="M-60 6q20 4 40 0M20 7q20 3 40 -1" stroke="#d9b45a" stroke-width="2" fill="none"/>`},
+ {id:'on',r:0,n:'온천 수건',j:'勉強[べんきょう]のあとは温泉[おんせん]でひと休[やす]み。',ko:'공부 끝나고 온천에서 잠깐 쉬기.',
+  hat:`<path d="M-18 -30q-6 -6 0 -12q6 -6 0 -12M2 -32q-6 -6 0 -12q6 -6 0 -12M22 -30q-6 -6 0 -12q6 -6 0 -12" stroke="#b9c9d6" stroke-width="3.5" fill="none" stroke-linecap="round"/><rect x="-32" y="-20" width="64" height="22" rx="7" fill="#fff"${ol(3)}/><path d="M-30 -13h60M-30 -6h60" stroke="#5aa7e0" stroke-width="3"/>`},
+ {id:'gk',r:0,n:'학생모',j:'今日[きょう]から一年生[いちねんせい]です!',ko:'오늘부터 1학년이에요!',
+  hat:`<path d="M-36 2L-40 -28Q0 -38 40 -28L36 2Z" fill="#2d2f3a"${ol()}/><path d="M-38 2Q0 10 38 2Q32 16 0 18Q-32 16 -38 2Z" fill="#15161c"${ol(2.5)}/><circle cx="0" cy="-16" r="7" fill="#f2c14e" stroke="#b8860b" stroke-width="2"/>`},
+ {id:'yk',r:1,n:'유카타',j:'花火[はなび]、きれいだね。',ko:'불꽃놀이, 예쁘다.',
+  hat:`<g transform="translate(58 -18) rotate(20)"><path d="M0 0v30" stroke="#a0522d" stroke-width="5" stroke-linecap="round"/><circle cx="0" cy="-8" r="20" fill="#fff"${ol(3)}/><circle cx="-6" cy="-12" r="6" fill="#ff8fb0"/><circle cx="7" cy="-4" r="5" fill="#7cc8ff"/></g>`,
+  b:gcTop('#2b4c7e')+`<g fill="#fff" opacity=".85"><circle cx="58" cy="146" r="4"/><circle cx="142" cy="146" r="4"/><circle cx="70" cy="166" r="3"/><circle cx="130" cy="166" r="3"/></g><path d="M70 130L100 160L130 130" stroke="#fff" stroke-width="7" fill="none"/><path d="M42 150Q100 166 158 150L156 164Q100 180 44 164Z" fill="#f2b134"${ol(3)}/>`},
+ {id:'ss',r:1,n:'초밥 요리사',j:'へい、いらっしゃい!',ko:'어서 오세요!',
+  hat:gcBand('#fff','#5aa7e0'),
+  b:gcTop('#fff')+`<path d="M72 130L100 156L128 130" stroke="#2f6fd6" stroke-width="5" fill="none"/><circle cx="100" cy="164" r="10" fill="#e5383b"/><text x="100" y="169" font-size="13" font-weight="900" fill="#fff" text-anchor="middle" font-family="sans-serif">寿</text>`},
+ {id:'nj',r:1,n:'닌자',j:'漢字[かんじ]の術[じゅつ]、見[み]せてやる!',ko:'한자의 술법을 보여 주지!',
+  hat:`<path d="M-68 14Q-72 -34 0 -38Q72 -34 68 14Q0 -6 -68 14Z" fill="#2a2d4a"${ol()}/><rect x="-16" y="-14" width="32" height="14" rx="3" fill="#c9d1da" stroke="#6b7785" stroke-width="2"/><text x="0" y="-3" font-size="11" font-weight="900" fill="#2a2d4a" text-anchor="middle" font-family="sans-serif">忍</text><path d="M66 6q18 -8 26 2q-12 0 -22 6zM66 10q14 10 14 22q-8 -10 -18 -14z" fill="#2a2d4a"${ol(2.5)}/>`,
+  f:`<path d="M42 108Q100 128 158 108L154 134Q100 152 46 134Z" fill="#2a2d4a"${ol()}/>`},
+ {id:'hp',r:1,n:'축제 핫피',j:'わっしょい、わっしょい!',ko:'영차, 영차!',
+  hat:gcBand('#fff','#e5383b'),
+  b:gcTop('#2f6fd6')+`<path d="M72 128L90 176M128 128L110 176" stroke="#fff" stroke-width="9"/><text x="100" y="164" font-size="17" font-weight="900" fill="#fff" text-anchor="middle" font-family="sans-serif">祭</text>`},
+ {id:'fj',r:2,n:'후지산 모자',j:'日本一[にっぽんいち]高[たか]いぼうしだよ。',ko:'일본에서 제일 높은 모자야.',
+  hat:`<circle cx="44" cy="-44" r="11" fill="#ff6b5a"/><path d="M-46 6L-16 -42L16 -42L46 6Z" fill="#4a7fd0"${ol()}/><path d="M-16 -42L16 -42L25 -28L14 -22L6 -29L-2 -21L-10 -29L-24 -26Z" fill="#fff"${ol(2.5)}/><path d="M-70 -14q6 -10 16 -6q6 -8 14 -2q8 0 6 8h-36z" fill="#fff" stroke="#c9d6e0" stroke-width="2"/>`},
+ {id:'dr',r:2,n:'다루마',j:'七[なな]回[かい]ころんでも、八[や]回[かい]起[お]きる。',ko:'일곱 번 넘어져도 여덟 번 일어난다.',
+  hat:`<path d="M-76 34Q-80 -38 0 -40Q80 -38 76 34L62 30Q64 -22 0 -24Q-64 -22 -62 30Z" fill="#e03a3a"${ol()}/><path d="M-40 -30q10 6 20 0M20 -30q10 6 20 0" stroke="#f2c14e" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
+  b:`<path d="M30 116C30 166 64 179 100 179C136 179 170 166 170 116Q100 136 30 116Z" fill="#e03a3a"${ol()}/><circle cx="100" cy="156" r="15" fill="#f2c14e" stroke="#b8860b" stroke-width="2.5"/><text x="100" y="162" font-size="17" font-weight="900" fill="#b0262b" text-anchor="middle" font-family="sans-serif">福</text>`}];
+COSR=[{n:'일반',c:'#6f8f6f',bg:'#eef5ee',w:11},{n:'레어',c:'#2f8fd6',bg:'#eaf4fc',w:7},{n:'전설',c:'#c27a0e',bg:'#fff3d6',w:3}];
+function cosBy(id){return COS.find(c=>c.id===id)}
+function cosNow(){return COS?cosBy(COSX!==undefined?COSX:S.cos):null}
+const cosWith=(id,f)=>{const o=COSX;COSX=id||null;try{return f()}finally{COSX=o}};
+function cosBody(st,L){const c=cosNow();return c&&c[L]&&st>=4?c[L]:''}
+function cosHat(st){const c=cosNow();if(!c||!c.hat)return '';const [x,y,k]=st===0?[100,100,.42]:st<4?[94,86,.82]:[100,56,1];return `<g transform="translate(${x} ${y}) scale(${k})">${c.hat}</g>`}
+const gcRuby=t=>t.replace(/([一-鿿々]+)\[([^\]]+)\]/g,'<ruby>$1<rt>$2</rt></ruby>');
+function gcSay(i,el){if(S.mute)return;const c=COS[i];playFile(VOXBASE+'ja-'+vg()+'/gc-'+c.id+'.mp3',el,()=>speakTTS(c.j,el))}
+
+/* 뽑기 화면 */
+function gcWelcome(){if(S.cW)return;S.cW=1;const g=100+Math.min(300,Object.keys(S.passed).filter(k=>/^(n5|n4|n3|n2|n1)-\d+$/.test(k)).length*10);coinAdd(g);save();setTimeout(()=>mpToast('🎁 첫 방문 선물 '+g+'코인! 지금까지 통과한 파트만큼 더 드렸어요'),300)}
+const gcOwnN=()=>COS.filter(c=>S.cosOwn[c.id]).length;
+const gcCoinChip=()=>'<span class="v2chip gccoin" style="background:#fff6dc;color:#9a5a00"><i class="gcc"></i><b>'+coins().toLocaleString()+'</b></span>';
+function gcMachine(){const cap=['#ff8fb0','#7cc8ff','#ffd166','#8fe0a0','#c7a6ff','#ff9f6b','#7cc8ff','#ffd166','#ff8fb0','#8fe0a0'];
+  return '<svg viewBox="0 0 240 250" class="gcm" aria-hidden="true"><ellipse cx="120" cy="240" rx="92" ry="9" fill="#000" opacity=".08"/>'+
+  '<circle cx="74" cy="34" r="22" fill="#58c46e" stroke="#2c8a45" stroke-width="5"/><circle cx="166" cy="34" r="22" fill="#58c46e" stroke="#2c8a45" stroke-width="5"/><circle cx="74" cy="34" r="12" fill="#fff"/><circle cx="166" cy="34" r="12" fill="#fff"/><circle cx="76" cy="36" r="6" fill="#1d2b1f"/><circle cx="168" cy="36" r="6" fill="#1d2b1f"/>'+
+  '<circle cx="120" cy="96" r="74" fill="#e6f7ff" stroke="#2c8a45" stroke-width="6"/>'+
+  '<g class="gccaps">'+[[78,120],[104,132],[134,128],[160,116],[90,98],[122,104],[150,92],[70,82],[112,76],[144,64]].map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="15" fill="'+cap[i]+'" stroke="#3a6b48" stroke-width="2.5"/><path d="M'+(x-15)+' '+y+'h30" stroke="#fff" stroke-width="3" opacity=".8"/>').join('')+'</g>'+
+  '<path d="M66 50Q84 34 106 30" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" opacity=".8"/>'+
+  '<path d="M48 150H192L184 232H56Z" fill="#58c46e" stroke="#2c8a45" stroke-width="6" stroke-linejoin="round"/><path d="M60 150Q120 176 180 150" fill="#e9f8d9"/>'+
+  '<rect x="92" y="190" width="56" height="34" rx="10" fill="#1d4a2a"/><rect x="158" y="176" width="16" height="30" rx="5" fill="#ffd166" stroke="#c98a00" stroke-width="2.5"/>'+
+  '<g class="gclev"><circle cx="76" cy="200" r="20" fill="#ff6b5a" stroke="#c0392b" stroke-width="4"/><rect x="72" y="184" width="8" height="32" rx="4" fill="#fff"/></g></svg>'}
+function v2Shop(){gcWelcome();const own=gcOwnN(),c=coins(),ok=c>=GC_COST;
+  $('shopV').innerHTML='<div class="top"><button class="v2ib" id="gcbk" aria-label="뒤로">'+v2I('#6f6558','<path d="M15 5l-7 7 7 7"/>',22)+'</button><h1>카에룽 뽑기</h1>'+gcCoinChip()+'</div>'+
+  '<button class="gcser" id="gccol"><span><small>옷장 Vol.1</small><b>일본 여행</b></span><span class="gcown">'+own+' / '+COS.length+'벌 모음 ›</span></button>'+
+  '<div class="gcstage"><div class="gcpreview">'+COS.slice(10).map(x=>'<span>'+cosWith(x.id,()=>mochiSVG(4,'joy'))+'</span>').join('')+'</div>'+gcMachine()+'<div class="gcdrop" id="gcdrop"></div></div>'+
+  '<button class="v2btn g" id="gcgo"'+(ok?'':' disabled')+'>'+(ok?'레버 돌리기 · <i class="gcc"></i>'+GC_COST:'코인이 '+(GC_COST-c)+'개 모자라요')+'</button>'+
+  '<div class="v2flat gcrule"><h3>코인 모으는 법</h3><ul><li><span>📅 출석</span><b>'+GC_ATT+'</b></li><li><span>🎯 문제 맞히기</span><b>'+GC_OK+'</b></li><li><span>✅ 파트 처음 통과</span><b>'+GC_PART+'</b></li><li><span>⏱ 공부 10분 (하루 2시간까지)</span><b>'+GC_T+'</b></li></ul><p>같은 옷이 또 나오면 '+GC_DUP+'코인을 돌려드려요. 확률: 일반 66% · 레어 28% · 전설 6%</p></div>';
+  $('gcbk').onclick=()=>history.length>1?history.back():v2Show('home',1);$('gccol').onclick=()=>gcCol();$('gcgo').onclick=gcPull}
+function gcRoll(){let r=Math.random()*COS.reduce((a,c)=>a+COSR[c.r].w,0);for(const c of COS){r-=COSR[c.r].w;if(r<0)return c}return COS[0]}
+let gcBusy=0;
+function gcPull(){if(gcBusy||coins()<GC_COST)return;gcBusy=1;S.cS=(S.cS||0)+GC_COST;const c=gcRoll(),dup=!!S.cosOwn[c.id];S.cosOwn[c.id]=(S.cosOwn[c.id]||0)+1;if(dup)coinAdd(GC_DUP);save();gcChip();
+  const st=$('shopV').querySelector('.gcstage');st.classList.add('spin');try{sfx(true)}catch(e){}
+  setTimeout(()=>{$('gcdrop').innerHTML='<i style="background:'+['#ff8fb0','#7cc8ff','#ffd166'][c.r]+'"></i>';st.classList.add('drop')},900);
+  setTimeout(()=>{st.classList.remove('spin','drop');gcBusy=0;gcShow(COS.indexOf(c),dup?'dup':'new')},1900)}
+function gcShow(i,mode){const c=COS[i],R=COSR[c.r],st=Math.max(4,growSt(growN())),on=S.cos===c.id;
+  let o=$('gcov');if(!o){o=document.createElement('div');o.id='gcov';o.className='gcov';o.setAttribute('role','dialog');document.body.appendChild(o)}
+  o.innerHTML='<div class="gccard'+(mode?' pop':'')+'" style="--rc:'+R.c+';--rb:'+R.bg+'">'+(mode==='new'?'<span class="gcnew">NEW</span>':'')+
+  '<div class="gcbig">'+cosWith(c.id,()=>mochiSVG(st,mode?'wow':'joy'))+'</div><span class="gcr">'+R.n+'</span><h2>'+c.n+'</h2><p class="gcser2">옷장 Vol.1 · 일본 여행</p>'+
+  '<button class="gcline" id="gcsay"><span class="jp">'+gcRuby(c.j)+'</span><small>'+c.ko+'</small><em>▶ 듣기</em></button>'+
+  (mode==='dup'?'<p class="gcdup">이미 있는 옷이라 '+GC_DUP+'코인을 돌려받았어요</p>':'')+
+  '<div class="gcbtns"><button class="v2btn w" id="gccl">닫기</button><button class="v2btn g" id="gcwear">'+(on?'벗기':'입히기')+'</button></div></div>';
+  o.hidden=false;$('gccl').onclick=()=>{o.hidden=true;if(V2==='shop')v2Shop()};
+  $('gcwear').onclick=()=>{S.cos=on?null:c.id;save();o.hidden=true;try{drawMochi()}catch(e){}if(typeof v2Hm==='function')v2Hm();mpToast(on?'옷을 벗었어요':'🐸 '+c.n+' 입었어요! 홈과 프로필에 보여요');if(V2==='shop')v2Shop();else if($('gccolV'))gcCol()};
+  $('gcsay').onclick=e=>gcSay(i,e.currentTarget);if(mode)setTimeout(()=>gcSay(i,$('gcsay')),500)}
+function gcCol(){const st=Math.max(4,growSt(growN()));let o=$('gcov');if(!o){o=document.createElement('div');o.id='gcov';o.className='gcov';document.body.appendChild(o)}
+  o.innerHTML='<div class="gccard gccolw" id="gccolV"><div class="gchd"><b>옷장 Vol.1 · 일본 여행</b><span>'+gcOwnN()+' / '+COS.length+'</span><button class="v2ib" id="gcx" aria-label="닫기">✕</button></div><div class="gcgrid">'+
+  COS.map((c,i)=>{const h=S.cosOwn[c.id];return '<button class="gcit'+(h?'':' lock')+(S.cos===c.id?' on':'')+'" data-i="'+i+'" style="--rc:'+COSR[c.r].c+';--rb:'+COSR[c.r].bg+'"'+(h?'':' disabled')+'><span class="gcth">'+cosWith(c.id,()=>mochiSVG(st,'base'))+'</span><b>'+(h?c.n:'???')+'</b><small>'+COSR[c.r].n+(h>1?' ×'+h:'')+'</small></button>'}).join('')+
+  '</div><button class="v2btn w" id="gcoff"'+(S.cos?'':' disabled')+'>옷 벗기 (기본 카에룽)</button></div>';
+  o.hidden=false;$('gcx').onclick=()=>{o.hidden=true};$('gcoff').onclick=()=>{S.cos=null;save();try{drawMochi()}catch(e){}if(typeof v2Hm==='function')v2Hm();gcCol()};
+  o.querySelectorAll('.gcit:not(.lock)').forEach(b=>b.onclick=()=>gcShow(+b.dataset.i))}
+
+/* 통계 탭 */
+let stP='w',stM='t',stOff=0;
+function stDays(){const d=dayN();if(stP==='w'){const dow=(kstD().getUTCDay()+6)%7,s=d-dow+stOff*7;return [...Array(7)].map((_,i)=>s+i)}
+  const k=kstD(),y=k.getUTCFullYear(),m=k.getUTCMonth()+stOff,f=Math.floor(Date.UTC(y,m,1)/864e5),l=Math.floor(Date.UTC(y,m+1,1)/864e5);return [...Array(l-f)].map((_,i)=>f+i)}
+function stPassDays(){const o={};for(const k in S.passed){if(!/^(n5|n4|n3|n2|n1)-\d+$/.test(k))continue;const v=S.passed[k];if(typeof v!=='string')continue;const t=Date.parse(v.slice(0,10)+'T00:00:00Z');if(!isNaN(t)){const x=Math.floor(t/864e5);o[x]=(o[x]||0)+1}}return o}
+function stVal(x,pd){const h=S.hist[x]||{},P=S.mp||{};if(stM==='t')return Math.floor(((x===dayN()?Math.max(h.t||0,(P.ts||{})[x]||0):h.t)||0)/60);if(stM==='q')return h.q||0;if(stM==='k')return h.k||0;return Math.max(h.p||0,pd[x]||0)}
+const stUnit=()=>({t:'분',q:'문제',k:'자',p:'파트'})[stM];
+function v2Stat(){const d=dayN(),h=S.hist[d]||{},goal=S.goal||30,m=tMin(),pd=stPassDays(),D=stDays(),V=D.map(x=>x>d?null:stVal(x,pd)),
+  tot=V.reduce((a,v)=>a+(v||0),0),nd=V.filter(v=>v!=null).length||1,mx=Math.max(1,...V.map(v=>v||0)),P=S.mp||{},dow=(kstD().getUTCDay()+6)%7,
+  att=x=>(P.la&&x<=P.la&&x>P.la-(P.st||0))||(S.hist[x]&&(S.hist[x].t||S.hist[x].q)),k0=new Date(D[0]*864e5),k1=new Date(D[D.length-1]*864e5),
+  lab=stP==='w'?(k0.getUTCMonth()+1)+'월 '+k0.getUTCDate()+'일 – '+(k1.getUTCMonth()+1)+'월 '+k1.getUTCDate()+'일':k0.getUTCFullYear()+'년 '+(k0.getUTCMonth()+1)+'월',
+  pct=Math.min(1,m/goal),R=34,C=2*Math.PI*R,wk=['월','화','수','목','금','토','일'];
+  const nice=v=>{const s=[1,2,5,10,15,20,30,60,90,120,180,240,300,500,1000];return s.find(x=>x>=v)||v},top=nice(mx);
+  $('statV').innerHTML='<div class="top"><h1>통계</h1>'+gcCoinChip()+'</div>'+
+  '<div class="v2card stt-today"><svg viewBox="0 0 80 80" class="stt-ring" aria-hidden="true"><circle cx="40" cy="40" r="'+R+'" stroke="#eaf4fc" stroke-width="10" fill="none"/><circle cx="40" cy="40" r="'+R+'" stroke="var(--v2blue)" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="'+(C*pct).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 40 40)"/></svg>'+
+   '<div class="stt-tm"><small>오늘 공부</small><b>'+m+'<span>분</span></b><small>목표 '+goal+'분'+(m>=goal?' · 달성!':' · '+(goal-m)+'분 남음')+'</small></div>'+
+   '<div class="stt-mini"><p><small>맞힌 문제</small><b>'+(h.q||0)+'</b></p><p><small>새로 본 한자</small><b>'+(h.k||0)+'</b></p><p><small>통과 파트</small><b>'+Math.max(h.p||0,pd[d]||0)+'</b></p></div></div>'+
+  '<div class="v2flat stt-att"><div><small>연속 출석</small><b>'+streakNow()+'일</b></div><div class="stt-dots">'+wk.map((w,i)=>{const x=d-dow+i;return '<span class="'+(att(x)?'on':'')+(x===d?' td':'')+'"><i>'+(att(x)?'✓':'')+'</i>'+w+'</span>'}).join('')+'</div></div>'+
+  '<div class="v2flat stt-chart"><div class="stt-seg">'+[['w','주간'],['m','월간']].map(([k,n])=>'<button data-p="'+k+'" class="'+(stP===k?'on':'')+'">'+n+'</button>').join('')+'</div>'+
+   '<div class="stt-nav"><button id="sttPrev" aria-label="이전">‹</button><b>'+lab+'</b><button id="sttNext" aria-label="다음"'+(stOff>=0?' disabled':'')+'>›</button></div>'+
+   '<div class="stt-met">'+[['t','공부 시간'],['q','맞힌 문제'],['k','본 한자'],['p','통과 파트']].map(([k,n])=>'<button data-m="'+k+'" class="'+(stM===k?'on':'')+'">'+n+'</button>').join('')+'</div>'+
+   '<div class="stt-plot'+(stP==='m'?' mo':'')+'"><div class="stt-grid"><span>'+top+'</span><span>'+Math.round(top/2)+'</span><span>0</span></div><div class="stt-bars">'+D.map((x,i)=>{const v=V[i],hp=v?Math.max(3,v/top*100):0,dt=new Date(x*864e5);
+     return '<button class="stt-b'+(x===d?' td':'')+'" data-t="'+(dt.getUTCMonth()+1)+'/'+dt.getUTCDate()+' · '+(v==null?'-':v+stUnit())+'"><i style="height:'+hp+'%"></i><small>'+(stP==='w'?wk[i]:(dt.getUTCDate()%5===1||x===d?dt.getUTCDate():''))+'</small></button>'}).join('')+'</div></div>'+
+   '<p class="stt-tip" id="sttTip">막대를 누르면 그날 기록이 보여요</p>'+
+   '<div class="stt-sum"><p><small>합계</small><b>'+tot.toLocaleString()+stUnit()+'</b></p><p><small>하루 평균</small><b>'+(Math.round(tot/nd*10)/10)+stUnit()+'</b></p></div></div>'+
+  '<div class="v2flat stt-lv"><h3>레벨별 진도</h3>'+LEVELS.map(X=>{const n=(DATA[X.id]||[]).length,Pn=Math.ceil(n/PER),pp=[...Array(Pn)].filter((_,i)=>S.passed[pkey(X.id,i+1)]).length,kk=Math.min(n,pp*PER);
+     return '<div class="stt-row"><b>'+X.name+'</b><div class="m"><i style="width:'+(Pn?pp/Pn*100:0)+'%"></i></div><span>'+kk+' / '+n+'자</span></div>'}).join('')+'</div>'+
+  '<div class="v2stats"><div class="v2flat"><p>외운 한자</p><b>'+kanjiN()+'</b></div><div class="v2flat"><p>총 공부 시간</p><b>'+fmtTm(S.tm||0)+'</b></div><div class="v2flat"><p>맞힌 문제 (누적)</p><b>'+(S.ok||0).toLocaleString()+'</b></div><div class="v2flat"><p>통과 파트</p><b>'+growN()+'</b></div></div>';
+  const V_=$('statV');V_.querySelectorAll('.stt-seg button').forEach(b=>b.onclick=()=>{stP=b.dataset.p;stOff=0;v2Stat()});
+  V_.querySelectorAll('.stt-met button').forEach(b=>b.onclick=()=>{stM=b.dataset.m;v2Stat()});
+  $('sttPrev').onclick=()=>{stOff--;v2Stat()};$('sttNext').onclick=()=>{if(stOff<0){stOff++;v2Stat()}};
+  V_.querySelectorAll('.stt-b').forEach(b=>b.onclick=()=>{V_.querySelectorAll('.stt-b.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');$('sttTip').textContent=b.dataset.t})}
+
+/* 탭 배치(2026-12-11 사용자 결정): 홈 · 통계 · 랭킹 · 마이 · 프리미엄. 회화는 홈 버튼. 카에룽(성장·옷장·뽑기)은 마이 화면 위쪽에 들어감 */
+V2IC.stat='<path d="M5 20V11M12 20V5M19 20v-6"/>';
+V2IC.prem='<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>';
+V2T.splice(0,V2T.length,['home','홈'],['stat','통계'],['rank','랭킹'],['my','마이'],['prem','프리미엄']);
+/* 프리미엄: 결제는 아직 없음(플레이 출시 후 결정). 안내 화면만 */
+function v2Prem(){const B=[['N2·N1 한자 평생 이용','1,337자 전부, 한 번 사면 계속'],['광고 없이 공부','공부 화면에는 원래 광고를 넣지 않아요'],['새 옷장 시리즈 먼저','카에룽 옷 Vol.2부터 먼저 받아요'],['회화·단어 확장','앞으로 추가될 단어·문법도 포함']];
+  $('premV').innerHTML='<div class="top"><h1>프리미엄</h1>'+gcCoinChip()+'</div>'+
+  '<div class="prhero"><span class="prk">'+cosWith('fj',()=>mochiSVG(8,'wow'))+'</span><b>카에룽 프리미엄</b><p>지금은 모든 기능을 무료로 쓸 수 있어요.<br>플레이 스토어 출시 뒤에 열려요.</p></div>'+
+  '<div class="v2flat prlist">'+B.map(([t,d])=>'<div><i>✓</i><span><b>'+t+'</b><small>'+d+'</small></span></div>').join('')+'</div>'+
+  '<button class="v2btn" disabled style="background:#d8d2c8;box-shadow:0 5px 0 #bdb5a8">출시 후 열려요</button>'+
+  '<p class="prnote">N5~N3 한자와 뽑기·통계·랭킹은 앞으로도 무료예요.</p>'}
+{const _s=v2Show;v2Show=function(v,push){if(v==='kae')v='my';if(v==='stat'||v==='shop'||v==='prem'){V2=v;document.body.dataset.v=v;v2Tabs();v==='stat'?v2Stat():v==='prem'?v2Prem():v2Shop();if(push)try{history.pushState(null,'','#'+v)}catch(e){}scrollTo(0,0);return}_s(v,push);if(v==='my')v2Kae()}}
+{const _r=v2Refresh;v2Refresh=function(){if(V2==='stat')v2Stat();else{_r();if(V2==='my')v2Kae()}}}
+{const _t=v2Tabs;v2Tabs=function(){_t();if(V2==='shop'){const b=$('v2tabs').querySelector('[data-v="home"]');if(b)b.classList.add('on')}}}
+{const _h=v2Home;v2Home=function(){_h();const t=$('homeV').querySelector('.top .v2chip');if(t)t.insertAdjacentHTML('afterend',gcCoinChip().replace('gccoin"','gccoin" role="button" id="v2cn"'));
+  const tl=$('homeV').querySelector('.v2tiles');if(tl)tl.insertAdjacentHTML('beforebegin','<button class="gcban" id="v2gc"><span class="gcbk">'+cosWith(S.cos||'hc',()=>mochiSVG(Math.max(4,growSt(growN())),'joy'))+'</span><span class="gcbt"><b>카에룽 뽑기</b><small>코인으로 카에룽 옷 뽑기 · '+gcOwnN()+' / '+COS.length+'벌</small></span><span class="gcbc"><i class="gcc"></i>'+GC_COST+'</span></button>');
+  $('v2gc').onclick=()=>v2Show('shop',1);$('v2cn').onclick=()=>v2Show('shop',1);
+  if(!V2T.some(t=>t[0]==='chat')&&!$('v2cv')&&tl)tl.insertAdjacentHTML('beforeend','<button class="v2tile" id="v2cv"><span class="ic" style="background:#f1ecfb">'+v2I('#7b5cc4',V2IC.chat)+'</span><span><b>회화</b><small>상황별 일본어 문장</small></span></button>');
+  if($('v2cv'))$('v2cv').onclick=()=>v2Tab('chat')}}
+{const _k=v2Kae;v2Kae=function(){_k();const h=$('kaeV').querySelector('.top h1');if(h)h.textContent='마이';
+  const pd=$('kaeV').querySelector('.v2track');if(pd)pd.insertAdjacentHTML('beforebegin','<div class="gcrow"><button class="v2btn g" id="v2gc2"><i class="gcc"></i>카에룽 뽑기</button><button class="v2btn w" id="v2cl">옷장 '+gcOwnN()+' / '+COS.length+'</button></div>');
+  $('v2gc2').onclick=()=>v2Show('shop',1);$('v2cl').onclick=()=>gcCol()}}
+
 Promise.all(LEVELS.map(L=>fetch(L.file).then(r=>r.ok?r.json():[]).catch(()=>[]).then(d=>{DATA[L.id]=d}))).then(()=>{
   migrate6();
   fromHash();
