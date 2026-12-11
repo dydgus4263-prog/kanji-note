@@ -13102,7 +13102,7 @@ const kanjiN=()=>Object.keys(S.passed).reduce((s,k)=>{const m=k.match(/^(n5|n4|n
 if(!S.tm)S.tm=0;if(!S.gh)S.gh={};
 if(!S.gs){S.gs={d0:today(),tm:S.tm,k:(S.mst||0)>0?kanjiN():0};save()}
 let lastAct=Date.now();['pointerdown','keydown','wheel','touchstart'].forEach(e=>addEventListener(e,()=>{lastAct=Date.now()},{passive:true,capture:true}));
-setInterval(()=>{if(document.visibilityState==='visible'&&Date.now()-lastAct<120000){S.tm+=15;save()}},15000);
+setInterval(()=>{if(document.visibilityState==='visible'&&Date.now()-lastAct<120000){S.tm+=15;if(typeof mpTime==='function')mpTime(15);save()}},15000);
 const dayDiff=(a,b)=>Math.round((new Date(b+'T00:00')-new Date(a+'T00:00'))/864e5);
 const fmtTm=s=>{const h=Math.floor(s/3600),m=Math.round(s%3600/60);return h?h+'시간'+(m?' '+m+'분':''):Math.max(1,m)+'분'};
 const mname=()=>S.nick||'모찌',ga=w=>w+(josa(w)==='이'?'이':'가');
@@ -13820,7 +13820,7 @@ function convQuiz(){
 const MP_CAP=200,MP_OK=2,MP_PART=30,MP_ATT=20,MP_STEP=5,MP_MAXB=30;
 const kstD=()=>new Date(Date.now()+9*3600e3),dayN=()=>Math.floor((Date.now()+9*3600e3)/864e5);
 const monN=()=>{const d=kstD();return d.getUTCFullYear()*100+d.getUTCMonth()+1},prevMon=m=>m%100===1?m-89:m-1;
-function mpS(){if(!S.mp||typeof S.mp!=='object')S.mp={};const P=S.mp,d=dayN(),m=monN();P.p=P.p||{};P.dd=P.dd||{};P.k=P.k||{};
+function mpS(){if(!S.mp||typeof S.mp!=='object')S.mp={};const P=S.mp,d=dayN(),m=monN();P.p=P.p||{};P.dd=P.dd||{};P.k=P.k||{};P.ts=P.ts||{};for(const x in P.ts)if(+x<d-1)delete P.ts[x];
   for(const x in P.dd)if(+x<d-1)delete P.dd[x];for(const x in P.k)if(+x<d)delete P.k[x];for(const x in P.p)if(+x<prevMon(prevMon(m)))delete P.p[x];return P}
 const attB=n=>Math.min(MP_MAXB,MP_STEP*Math.max(0,n-1));
 function mpAdd(n,key){const P=mpS(),d=dayN(),m=monN();
@@ -13828,6 +13828,11 @@ function mpAdd(n,key){const P=mpS(),d=dayN(),m=monN();
   let got=0;const add=v=>{const g=Math.max(0,Math.min(v,MP_CAP-(P.dd[d]||0)));P.dd[d]=(P.dd[d]||0)+g;P.p[m]=(P.p[m]||0)+g;got+=g;return g};
   if((P.la||0)<d){P.st=P.la===d-1?(P.st||0)+1:1;P.la=d;const g=MP_ATT+attB(P.st);P.p[m]=(P.p[m]||0)+g;got+=g;mpToast('📅 출석 +'+g+'점'+(P.st>1?' · '+P.st+'일 연속!':''))}
   add(n);return got}
+/* 공부 시간 점수(2026-12-11 사용자 결정): 10분에 5점, 하루 최대 2시간(60점), 하루 200점 안. 2분 넘게 안 건드리면 시간이 멈춰요(위 setInterval). 출석은 안 줘요. */
+const MP_TBLK=600,MP_TPTS=5,MP_TMAX=7200;
+function mpTime(sec){const P=mpS(),d=dayN(),m=monN(),b=P.ts[d]||0;if(b>=MP_TMAX)return;const a=Math.min(MP_TMAX,b+sec);P.ts[d]=a;
+  const n=Math.floor(a/MP_TBLK)-Math.floor(b/MP_TBLK);if(n<=0)return;const g=Math.max(0,Math.min(n*MP_TPTS,MP_CAP-(P.dd[d]||0)));P.dd[d]=(P.dd[d]||0)+g;P.p[m]=(P.p[m]||0)+g}
+const tMin=()=>Math.floor((((S.mp&&S.mp.ts)||{})[dayN()]||0)/60);
 const monPts=()=>((S.mp&&S.mp.p)||{})[monN()]||0,dayPts=()=>((S.mp&&S.mp.dd)||{})[dayN()]||0;
 const streakNow=()=>{const P=S.mp||{},d=dayN();return P.la===d||P.la===d-1?(P.st||0):0};
 let mpTm=0;function mpToast(t){let e=document.getElementById('mptoast');if(!e){e=document.createElement('div');e.id='mptoast';e.className='mptoast';document.body.appendChild(e)}
@@ -13917,8 +13922,8 @@ try{if(localStorage.getItem('kanji-note-fbr')){localStorage.removeItem('kanji-no
 const NKH=()=>'<div class="rknick'+(S.nick?'':' ask')+'">'+(S.nick?'':'<b>✏️ 랭킹에 보일 닉네임을 정해 주세요</b>')+'<span>닉네임</span><input id="rknick" maxlength="10" value="'+escH(S.nick||'')+'" placeholder="2~10글자" enterkeyhint="done"><button id="rknok">'+(S.nick?'바꾸기':'정하기')+'</button><span class="nkm" id="rknm">'+(S.nick?'':'안 정하면 모찌#번호로 보여요')+'</span></div>';
 function openRank(){
   const sc=myScore();$('cov').hidden=false;document.body.style.overflow='hidden';
-  $('cbox').innerHTML='<div class="qhead"><b>🏆 '+(monN()%100)+'월 랭킹</b><div class="meter"></div><button id="cvx">닫기</button></div><div class="qcard done"><div class="rkme"><div class="gi">'+mochiSVG(growSt(growN()))+'</div><div><b class="nk" id="rkmyn" title="닉네임 바꾸기">'+escH(rkName(S.nick,FA&&FA.uid))+' ✏️</b><span>이번 달 내 점수</span><strong>'+sc.total.toLocaleString()+'점</strong><div class="rktoday">오늘 문제 '+dayPts()+' / '+MP_CAP+'점'+(streakNow()>1?' · 🔥 '+streakNow()+'일 연속':'')+'</div></div></div>'+
-    '<div class="rkrule"><b>🎁 1월 앱 출시 이후부터 매달 1등에게 스타벅스 쿠폰!</b><small style="display:block;margin-top:1px">구글 로그인한 분(순위표 🔗 표시)만 받을 수 있어요 (연락드릴 수 있도록)</small><details><summary>점수 얻는 방법 · 매달 1일 0시 초기화</summary><ul><li>🎯 문제 맞히기 '+MP_OK+'점 (같은 한자·단어·문장은 하루 한 번)</li><li>✅ 파트 시험 처음 통과 '+MP_PART+'점 (월반 통과는 0점)</li><li>📅 출석: 첫날 20점, 다음 날 25점… 7일 연속부터 매일 50점 (하루 빠지면 20점부터). 그날 첫 문제를 맞히면 출석</li><li>⏳ 문제·파트 점수는 하루 최대 '+MP_CAP+'점 (출석 점수는 따로)</li></ul></details></div>'+
+  $('cbox').innerHTML='<div class="qhead"><b>🏆 '+(monN()%100)+'월 랭킹</b><div class="meter"></div><button id="cvx">닫기</button></div><div class="qcard done"><div class="rkme"><div class="gi">'+mochiSVG(growSt(growN()))+'</div><div><b class="nk" id="rkmyn" title="닉네임 바꾸기">'+escH(rkName(S.nick,FA&&FA.uid))+' ✏️</b><span>이번 달 내 점수</span><strong>'+sc.total.toLocaleString()+'점</strong><div class="rktoday">오늘 '+dayPts()+' / '+MP_CAP+'점 · ⏱ '+tMin()+'분'+(streakNow()>1?' · 🔥 '+streakNow()+'일 연속':'')+'</div></div></div>'+
+    '<div class="rkrule"><b>🎁 1월 앱 출시 이후부터 매달 1등에게 스타벅스 쿠폰!</b><small style="display:block;margin-top:1px">구글 로그인한 분(순위표 🔗 표시)만 받을 수 있어요 (연락드릴 수 있도록)</small><details><summary>점수 얻는 방법 · 매달 1일 0시 초기화</summary><ul><li>🎯 문제 맞히기 '+MP_OK+'점 (같은 한자·단어·문장은 하루 한 번)</li><li>✅ 파트 시험 처음 통과 '+MP_PART+'점 (월반 통과는 0점)</li><li>📅 출석: 첫날 20점, 다음 날 25점… 7일 연속부터 매일 50점 (하루 빠지면 20점부터). 그날 첫 문제를 맞히면 출석</li><li>⏱ 공부 시간 10분에 '+MP_TPTS+'점 (하루 최대 2시간 = 60점, 2분 넘게 손대지 않으면 시간이 멈춰요)</li><li>⏳ 문제·파트·공부 시간 점수는 합쳐서 하루 최대 '+MP_CAP+'점 (출석 점수는 따로)</li></ul></details></div>'+
     (S.nick?'':NKH())+'<div class="rkbox" id="rkall"><b>전체 순위</b><p>불러오는 중…</p></div>'+
     (S.nick?NKH():'')+
 
