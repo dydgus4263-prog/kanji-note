@@ -589,6 +589,11 @@ body[data-v=stat],body[data-v=shop]{background:var(--v2bg)}
 .stt-row{display:grid;grid-template-columns:34px 1fr 92px;align-items:center;gap:10px;padding:6px 0}.stt-row b{font-weight:900}
 .stt-row .m{height:10px;border-radius:5px;background:var(--v2soft);overflow:hidden}.stt-row .m i{display:block;height:100%;background:var(--v2green);border-radius:5px}
 .stt-row span{font-size:13px;color:var(--v2mute);text-align:right}
+/* 마이 = 카에룽(위) + 계정·설정(아래) */
+body[data-v=my] #kaeV{display:flex;min-height:0;padding-bottom:0}
+body[data-v=my] #myV{min-height:0;padding-top:14px}
+body[data-v=my] #myV>.top{display:none}
+body[data-v=my] #kaeV .v2stats,body[data-v=my] #kaeV .v2week{display:none}
 </style>
 
 <header>
@@ -14526,21 +14531,20 @@ function v2Stat(){const d=dayN(),h=S.hist[d]||{},goal=S.goal||30,m=tMin(),pd=stP
   $('sttPrev').onclick=()=>{stOff--;v2Stat()};$('sttNext').onclick=()=>{if(stOff<0){stOff++;v2Stat()}};
   V_.querySelectorAll('.stt-b').forEach(b=>b.onclick=()=>{V_.querySelectorAll('.stt-b.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');$('sttTip').textContent=b.dataset.t})}
 
-/* 탭 배치: 홈 · 통계 · 회화 · 랭킹 · 카에룽 (마이는 카에룽 화면 오른쪽 위 ⚙). 바꾸려면 V2T만 고치면 됨 */
+/* 탭 배치(2026-12-11 사용자 결정): 홈 · 통계 · 회화 · 랭킹 · 마이. 카에룽(성장·옷장·뽑기)은 마이 화면 위쪽에 들어감 */
 V2IC.stat='<path d="M5 20V11M12 20V5M19 20v-6"/>';
-V2T.splice(0,V2T.length,['home','홈'],['stat','통계'],['chat','회화'],['rank','랭킹'],['kae','카에룽']);
-{const _s=v2Show;v2Show=function(v,push){if(v==='stat'||v==='shop'){V2=v;document.body.dataset.v=v;v2Tabs();v==='stat'?v2Stat():v2Shop();if(push)try{history.pushState(null,'','#'+v)}catch(e){}scrollTo(0,0);return}_s(v,push)}}
-{const _r=v2Refresh;v2Refresh=function(){if(V2==='stat')v2Stat();else _r()}}
-{const _t=v2Tabs;v2Tabs=function(){_t();if(V2==='shop'||V2==='my'){const b=$('v2tabs').querySelector('[data-v="'+(V2==='shop'?'home':'kae')+'"]');if(b){b.classList.add('on')}}}}
+V2T.splice(0,V2T.length,['home','홈'],['stat','통계'],['chat','회화'],['rank','랭킹'],['my','마이']);
+{const _s=v2Show;v2Show=function(v,push){if(v==='kae')v='my';if(v==='stat'||v==='shop'){V2=v;document.body.dataset.v=v;v2Tabs();v==='stat'?v2Stat():v2Shop();if(push)try{history.pushState(null,'','#'+v)}catch(e){}scrollTo(0,0);return}_s(v,push);if(v==='my')v2Kae()}}
+{const _r=v2Refresh;v2Refresh=function(){if(V2==='stat')v2Stat();else{_r();if(V2==='my')v2Kae()}}}
+{const _t=v2Tabs;v2Tabs=function(){_t();if(V2==='shop'){const b=$('v2tabs').querySelector('[data-v="home"]');if(b)b.classList.add('on')}}}
 {const _h=v2Home;v2Home=function(){_h();const t=$('homeV').querySelector('.top .v2chip');if(t)t.insertAdjacentHTML('afterend',gcCoinChip().replace('gccoin"','gccoin" role="button" id="v2cn"'));
   const tl=$('homeV').querySelector('.v2tiles');if(tl)tl.insertAdjacentHTML('beforebegin','<button class="gcban" id="v2gc"><span class="gcbk">'+cosWith(S.cos||'hc',()=>mochiSVG(Math.max(4,growSt(growN())),'joy'))+'</span><span class="gcbt"><b>카에룽 뽑기</b><small>코인으로 카에룽 옷 뽑기 · '+gcOwnN()+' / '+COS.length+'벌</small></span><span class="gcbc"><i class="gcc"></i>'+GC_COST+'</span></button>');
   $('v2gc').onclick=()=>v2Show('shop',1);$('v2cn').onclick=()=>v2Show('shop',1);
   if(!V2T.some(t=>t[0]==='chat')&&!$('v2cv')&&tl)tl.insertAdjacentHTML('beforeend','<button class="v2tile" id="v2cv"><span class="ic" style="background:#f1ecfb">'+v2I('#7b5cc4',V2IC.chat)+'</span><span><b>회화</b><small>상황별 일본어 문장</small></span></button>');
   if($('v2cv'))$('v2cv').onclick=()=>v2Tab('chat')}}
-{const _k=v2Kae;v2Kae=function(){_k();const t=$('kaeV').querySelector('.top');if(t&&!$('v2set')){t.insertAdjacentHTML('beforeend','<button class="v2ib" id="v2set" aria-label="마이·설정">'+v2I('#6f6558','<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',20)+'</button>');$('v2set').onclick=()=>v2Show('my',1)}
+{const _k=v2Kae;v2Kae=function(){_k();const h=$('kaeV').querySelector('.top h1');if(h)h.textContent='마이';
   const pd=$('kaeV').querySelector('.v2track');if(pd)pd.insertAdjacentHTML('beforebegin','<div class="gcrow"><button class="v2btn g" id="v2gc2"><i class="gcc"></i>카에룽 뽑기</button><button class="v2btn w" id="v2cl">옷장 '+gcOwnN()+' / '+COS.length+'</button></div>');
   $('v2gc2').onclick=()=>v2Show('shop',1);$('v2cl').onclick=()=>gcCol()}}
-{const _m=v2My;v2My=function(){_m();const t=$('myV').querySelector('.top');if(t&&!$('v2myb')){t.insertAdjacentHTML('afterbegin','<button class="v2ib" id="v2myb" aria-label="카에룽으로">'+v2I('#6f6558','<path d="M15 5l-7 7 7 7"/>',22)+'</button>');$('v2myb').onclick=()=>v2Show('kae',1)}}}
 
 Promise.all(LEVELS.map(L=>fetch(L.file).then(r=>r.ok?r.json():[]).catch(()=>[]).then(d=>{DATA[L.id]=d}))).then(()=>{
   migrate6();
