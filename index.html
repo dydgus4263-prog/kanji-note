@@ -449,6 +449,28 @@ section>.nav button{border-radius:18px;min-height:52px;font-weight:800;box-shado
 section>.nav #nextK{background:var(--v2blue);color:#fff;box-shadow:0 4px 0 var(--v2blued)}
 @media(max-width:760px){section>.nav{bottom:calc(78px + env(safe-area-inset-bottom,0px));padding-bottom:10px}}
 .quizbtn{border-radius:14px;box-shadow:0 3px 0 var(--v2blued)}
+/* 첫 실행 질문 화면 (2026-12-11 사용자 요청) */
+#onbV{position:fixed;inset:0;z-index:25;background:#fff;overflow:auto}
+#onbV[hidden]{display:none}
+.onb{max-width:480px;margin:0 auto;min-height:100%;padding:max(14px,env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:16px}
+.onb .ohead{display:flex;align-items:center;gap:12px;min-height:44px}
+.onb .ohead .v2bar{flex:1;background:var(--v2soft)}.onb .ohead .v2bar i{background:var(--v2green)}
+.onb .oq{display:flex;align-items:center;gap:10px}.onb .oq div{flex:1}
+.onb .oq small{display:block;font-size:14px;font-weight:800;color:var(--v2greend);margin-bottom:4px}
+.onb .oq h2{margin:0;font-size:24px;line-height:1.35;font-weight:900}
+.onb .oq .kae{width:118px;height:118px;flex:none}.onb .oq .kae svg{width:100%;height:100%}
+.onb .ops{display:flex;flex-direction:column;gap:10px}
+.onb .op{display:flex;align-items:center;gap:14px;min-height:64px;padding:0 18px;border:0;border-radius:18px;background:var(--v2bg);box-shadow:0 0 0 2px var(--v2line);font:inherit;font-size:17px;font-weight:700;color:inherit;text-align:left;cursor:pointer;position:relative}
+.onb .op span{flex:1}.onb .op small{display:block;font-size:13px;font-weight:600;color:var(--v2mute)}
+.onb .op .ck{width:26px;height:26px;border-radius:13px;box-shadow:inset 0 0 0 2px var(--v2line);flex:none}
+.onb .op.on{background:var(--v2greenl);box-shadow:0 0 0 2px var(--v2green);color:var(--v2greend)}
+.onb .op.on .ck{background:var(--v2green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/18px no-repeat;box-shadow:none}
+.onb .op .tag{position:absolute;right:14px;top:-10px;background:#f2b630;color:#5a3d00;font-size:12px;font-weight:800;padding:2px 10px;border-radius:10px}
+.onb .lvb{display:flex;align-items:flex-end;gap:3px;height:20px}.onb .lvb i{width:5px;border-radius:2px;background:var(--v2line)}.onb .lvb i.f{background:var(--v2blue)}
+.onb .opie{width:34px;height:34px;border-radius:17px;flex:none}
+.onb .onote{margin:0;font-size:13px;color:var(--v2mute)}
+.onb .go{margin-top:auto}
+.onb .op .opie,.onb .op .lvb{flex:none}
 </style>
 
 <header>
@@ -14173,19 +14195,40 @@ function v2My(){const st=growSt(growN()),g=typeof fbG==='function'&&fbG();
   '<div class="v2flat v2list"><h3>공부 설정</h3><button class="v2li" id="v2vx"><span>목소리</span><small>'+(S.vg==='m'?'남자':'여자')+'</small>›</button><button class="v2li" id="v2gl"><span>하루 목표</span><small>'+(S.goal||30)+'분</small>›</button><button class="v2li" id="v2gd"><span>음독·훈독 읽기 안내</span>›</button><button class="v2li" id="v2mu"><span>효과음·읽어 주기</span><small>'+(S.mute?'끔':'켬')+'</small>›</button></div>'+
   '<div class="v2flat v2list"><h3>도움</h3><a class="v2li" href="mailto:hello@eomyonghyun.xyz?subject=%ED%95%9C%EC%9E%90%20%EC%B2%98%EB%B0%A9%EC%A0%84%20%EC%98%A4%EB%A5%98%20%EC%8B%A0%EA%B3%A0"><span>틀린 내용 신고하기</span><small>hello@eomyonghyun.xyz</small>›</a><a class="v2li" href="privacy.html"><span>개인정보 처리방침</span>›</a></div>';
   $('v2nk').onclick=()=>openGrow(st);$('v2bk').onclick=openBackup;$('v2vx').onclick=openVox;$('v2gd').onclick=openGuide;
-  $('v2gl').onclick=()=>{S.goal={10:20,20:30,30:60,60:10}[S.goal||30]||30;save();v2My()};
+  $('v2gl').onclick=()=>{S.goal={15:30,30:45,45:60,60:15}[S.goal||30]||30;save();v2My()};
   $('v2mu').onclick=()=>{S.mute=!S.mute;save();v2My()}}
 {const _r=render;render=function(){_r();if(V2!=='study')v2Refresh()}}
 addEventListener('popstate',()=>{const h=location.hash.slice(1);if(h==='home'||h==='kae'||h==='my')v2Show(h);else if(/^(n5|n4|n3|n2|n1)-\d+/.test(h))v2Show('study');else if(!h)v2Show('home')});
 function v2Start(){const h=location.hash.slice(1);v2Show(/^(n5|n4|n3|n2|n1)-\d+/.test(h)?'study':(h==='kae'||h==='my')?h:'home');try{if(V2!=='study')history.replaceState(null,'','#'+V2)}catch(e){}}
 setInterval(()=>{if(V2==='home'&&!document.hidden)v2Home()},60000);
+/* 첫 실행 질문(2026-12-11 사용자 요청): 시작 레벨 → 하루 목표 → 목소리. 기존 사용자(목소리 이미 고름)는 건너뜀. 알림은 푸시 서버 연결 뒤에 추가 예정 */
+let ONB={i:0,lv:'n5',goal:15,vg:''};
+function v2Onb(){const o=document.createElement('div');o.id='onbV';o.setAttribute('role','dialog');o.setAttribute('aria-label','시작 설정');document.body.appendChild(o);v2OnbDraw()}
+function v2OnbDraw(){const N=4,i=ONB.i,o=$('onbV');let q='',ops='',btn='계속하기',kx=['base',0];
+  if(i===0){q='<small>반가워요</small><h2>저는 카에룽이에요.<br>파트를 통과할 때마다<br>저도 자라요</h2>';kx=['wow',0];
+    ops='<div class="v2flat" style="padding:14px 16px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;align-items:end">'+[0,1,4,7,8].map(s=>'<div style="text-align:center">'+mochiSVG(s).replace('<svg ','<svg width="100%" ')+'<p style="margin:0;font-size:11px;color:var(--v2mute)">'+GROW[s].n+'</p></div>').join('')+'</div><p class="onote">알에서 시작해 올챙이, 개구리를 거쳐 개구리 왕까지. 상용한자 2136자를 다 통과하면 왕관을 써요.</p>';btn='좋아요'}
+  else if(i===1){q='<small>시작 레벨</small><h2>어디서부터<br>시작할까요?</h2>';
+    ops=[['n5','처음이에요','N5 · 기초 한자 103자'],['n4','기초는 알아요','N4 · 181자'],['n3','중급','N3 · 515자'],['n2','고급','N2 · 368자'],['n1','최고급','N1 · 969자']].map(([l,t,s],k)=>'<button class="op'+(ONB.lv===l?' on':'')+'" data-l="'+l+'"><span class="lvb" aria-hidden="true">'+[0,1,2,3,4].map(j=>'<i style="height:'+(6+j*3.5)+'px" class="'+(j<=k?'f':'')+'"></i>').join('')+'</span><span>'+t+'<small>'+s+'</small></span><i class="ck"></i></button>').join('')+'<p class="onote">앞 레벨을 이미 안다면 나중에 월반 시험 한 번으로 넘어갈 수 있어요.</p>'}
+  else if(i===2){q='<small>하루 목표</small><h2>매일 얼마나<br>공부할까요?</h2>';
+    ops=[[15,'#58c46e','가볍게, 한 파트 정도'],[30,'#f2b630','꾸준히, 두세 파트'],[45,'#d9302c','집중해서 쭉']].map(([m,c,s])=>'<button class="op'+(ONB.goal===m?' on':'')+'" data-g="'+m+'">'+(m===15?'<b class="tag">추천</b>':'')+'<span class="opie" aria-hidden="true" style="background:conic-gradient('+c+' 0 '+(m/60*360)+'deg,#e6e1d8 0)"></span><span>'+m+'분<small>'+s+'</small></span><i class="ck"></i></button>').join('')+'<p class="onote">목표는 마이 탭에서 언제든 바꿀 수 있어요.</p>'}
+  else{q='<small>목소리</small><h2>누구 목소리로<br>읽어 드릴까요?</h2>';
+    ops=[['f','여자 목소리','일본어 나나미 · 한국어 선히'],['m','남자 목소리','일본어 케이타 · 한국어 인준']].map(([g,t,s])=>'<button class="op'+(ONB.vg===g?' on':'')+'" data-v="'+g+'"><span>'+t+'<small>'+s+'</small></span><i class="ck"></i></button>').join('')+'<p class="onote">고르면 한 번 들려 드려요. 마이 탭에서 바꿀 수 있어요.</p>';btn='공부 시작하기';kx=['joy',0]}
+  o.innerHTML='<div class="onb"><div class="ohead">'+(i?'<button class="v2ib" id="obk" aria-label="이전" style="box-shadow:none;background:none">'+v2I('#6f6558','<path d="M15 5l-7 7 7 7"/>',24)+'</button>':'<span style="width:44px"></span>')+'<div class="v2bar" role="progressbar" aria-valuemin="0" aria-valuemax="'+N+'" aria-valuenow="'+(i+1)+'"><i style="width:'+((i+1)/N*100)+'%"></i></div><span style="width:44px"></span></div>'+
+    '<div class="oq"><div>'+q+'</div><div class="kae">'+mochiSVG(i===0?0:Math.max(1,i+3),kx[0])+'</div></div><div class="ops">'+ops+'</div><button class="v2btn g go" id="ogo"'+(i===3&&!ONB.vg?' disabled style="opacity:.45"':'')+'>'+btn+'</button></div>';
+  if($('obk'))$('obk').onclick=()=>{ONB.i--;v2OnbDraw()};
+  o.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{ONB.lv=b.dataset.l;v2OnbDraw()});
+  o.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{ONB.goal=+b.dataset.g;v2OnbDraw()});
+  o.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{ONB.vg=b.dataset.v;S.vg=ONB.vg;v2OnbDraw();try{playFile(VOXBASE+'ko-'+ONB.vg+'/'+vhex('日')+'.mp3?v=3',null,()=>{})}catch(e){}});
+  $('ogo').onclick=()=>{if(i===3&&!ONB.vg)return;if(i<3){ONB.i++;v2OnbDraw();o.scrollTop=0;return}
+    S.vg=ONB.vg;S.goal=ONB.goal;S.onb=1;S.guided=true;save();o.remove();document.body.style.overflow='';
+    if((DATA[ONB.lv]||[]).length)go(ONB.lv,1,0);v2Show('home')}}
 Promise.all(LEVELS.map(L=>fetch(L.file).then(r=>r.ok?r.json():[]).catch(()=>[]).then(d=>{DATA[L.id]=d}))).then(()=>{
   migrate6();
   fromHash();
   if(!(DATA[lv]||[]).length)lv='n5';
   part=Math.max(1,Math.min(part,parts().length||1));
   render();v2Start();
-  if(!S.vg)openVox();else if(!S.guided)openGuide();
+  if(!S.vg&&!S.onb)v2Onb();
 });
 }
 </script>
