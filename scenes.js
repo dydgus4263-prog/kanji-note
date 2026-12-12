@@ -666,6 +666,88 @@ ${fr(140,256,.56,{ex:'wow',pose:'hold',over:'<path d="M40 130L100 110L160 130L16
 ${txt(150,60,'큰 소리로 읽어요!',18,'#d9302c')}
 ${bd(60,130,'言')}${bd(310,100,'売','#a4161a')}`),
 });
+/* N5 Part 8 (話語何名国校高長車口) — 2026-12-12 */
+Object.assign(SC,{
+/* 話: 말(言)을 하려면 혀(舌)를 부지런히 놀림 */
+話:()=>svg(sky('#e3f4ff','#f9fdff')+hill(244)+`
+${fr(130,256,.5,{ex:'joy',pose:'waveR',over:'<path d="M92 126Q100 150 108 126" fill="#ff8a9a" stroke="#d64f80" stroke-width="3"/>'})}
+${fr(290,256,.5,{ex:'joy',col:['#7cc8ff','#2f78b8'],pose:'waveL'})}
+${bubble(130,90,'있잖아~',15)}${bubble(290,90,'응응!',15)}
+${txt(210,160,'조잘조잘',14,'#6b4a36')}
+${bd(60,170,'言')}${bd(200,210,'舌','#d64f80')}`),
+
+/* 語: 나(吾)의 생각을 말(言)로 풀어냄 */
+語:()=>svg(`<rect width="400" height="300" fill="#f6efe4"/><rect y="240" width="400" height="60" fill="#d9c6a6"/>
+<rect x="150" y="200" width="100" height="44" fill="#a8723e" stroke="#7a4f28" stroke-width="4"/>
+${fr(200,204,.5,{ex:'wow',pose:'waveR'})}
+<g transform="translate(110 70)"><circle r="40" fill="#fff" stroke="#c9b48e" stroke-width="3"/><circle cy="-6" r="16" fill="#fff59a" stroke="#d4a400" stroke-width="4"/><rect x="-8" y="10" width="16" height="10" rx="3" fill="#9aa6b2"/></g>
+<path d="M150 100Q200 70 250 90" stroke="#c9b48e" stroke-width="3" fill="none" stroke-dasharray="6 6"/>
+${bubble(300,70,'제 생각은요!',15)}
+${bd(60,140,'吾','#8a5a2c')}${bd(350,130,'言')}`),
+
+/* 何: 사람(亻)이 "옳은가(可)?" 하고 고개를 갸웃 */
+何:()=>svg(sky('#e3f4ff','#f9fdff')+hill(244)+`
+${fr(200,256,.62,{ex:'base',rot:-14,pose:'waveR'})}
+${txt(300,100,'?',60,'#2f8fd6',900)}${txt(110,80,'?',36,'#8fc0e4',900)}
+${bd(110,180,'亻')}${bd(320,170,'可','#2f8fd6')}`),
+
+/* 名: 저녁(夕)이 되어 얼굴이 안 보이니 입(口)으로 이름을 불러 알림 */
+名:()=>svg(sky('#2b3566','#5a4e80')+`${moon(320,60,26)}${spark(60,50,7)}${spark(200,30,6)}
+<rect y="220" width="400" height="80" fill="#3e4c86"/>
+${fr(110,250,.46,{ex:'wow',pose:'waveR'})}
+<g opacity=".5">${fr(320,240,.36,{ex:'base',col:['#7cc8ff','#2f78b8']})}</g>
+${bubble(150,120,'카에룽이야~!',16)}
+${bd(270,90,'夕','#9a7d10')}${bd(60,160,'口','#d9302c')}`),
+
+/* 国: 국경(囗) 안에서 귀한 구슬(玉)처럼 백성을 지킴 */
+国:()=>svg(`<rect width="400" height="300" fill="#a8dc8c"/>
+<path d="M60 40H340V270H60Z" fill="#c8ecb0" stroke="#a4161a" stroke-width="8" stroke-dasharray="18 10"/>
+<circle cx="200" cy="130" r="40" fill="#bfe4ff" stroke="#3d9be0" stroke-width="5"/><path d="M184 114q10-8 22-4" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>
+${spark(250,96,10,'#fff6b0')}
+${fr(200,250,.44,{ex:'joy',pose:'hold'})}
+${fr(110,250,.28,{ex:'joy',col:['#7cc8ff','#2f78b8']})}${fr(290,250,.28,{ex:'joy',col:['#ffb070','#c96a20']})}
+${bd(340,40,'囗','#a4161a')}${bd(250,160,'玉','#3d9be0')}`),
+
+/* 校: 나무(木) 그늘 아래 모여 서로 사귀며(交) 배우는 곳 */
+校:()=>svg(sky('#e3f4ff','#f9fdff')+hill(236)+`
+${tree(110,240,1)}
+<rect x="230" y="100" width="150" height="140" fill="#fff4e0" stroke="#a8723e" stroke-width="5"/><path d="M220 100L305 50L390 100Z" fill="#d9302c" stroke="#a4161a" stroke-width="4" stroke-linejoin="round"/>
+${[0,1].map(r=>[0,1,2].map(c=>`<rect x="${246+c*44}" y="${118+r*46}" width="30" height="30" fill="#bfe4ff" stroke="#a8723e" stroke-width="3"/>`).join('')).join('')}
+${fr(90,262,.34,{ex:'joy',pose:'reachR'})}${fr(160,262,.34,{ex:'joy',col:['#7cc8ff','#2f78b8'],pose:'reachL'})}
+${heart(126,210,.6)}
+${bd(40,130,'木','#3f9a52')}${bd(125,180,'交')}`),
+
+/* 高: 지붕·창·벽·문을 차곡차곡 쌓아 올린 누각 */
+高:()=>svg(sky('#cfeaff','#f4fbff')+`<rect y="270" width="400" height="30" fill="#a8dc8c"/>
+<path d="M200 20L280 70H120Z" fill="#d9302c" stroke="#a4161a" stroke-width="5" stroke-linejoin="round"/>
+<rect x="140" y="70" width="120" height="70" fill="#fff4e0" stroke="#8a5a2c" stroke-width="5"/><rect x="180" y="88" width="40" height="34" fill="#bfe4ff" stroke="#8a5a2c" stroke-width="4"/>
+<rect x="110" y="140" width="180" height="130" fill="#fff4e0" stroke="#8a5a2c" stroke-width="5"/><rect x="176" y="200" width="48" height="70" fill="#a8723e" stroke="#7a4f28" stroke-width="4"/>
+${fr(200,74,.22,{ex:'wow',pose:'up'})}
+${txt(330,120,'높다!',20,'#d9302c')}
+${bd(300,40,'亠','#a4161a')}${bd(250,104,'口','#8a5a2c')}${bd(90,160,'冂','#8a5a2c')}${bd(250,236,'口','#7a4f28')}`),
+
+/* 長: 긴 머리카락 휘날리며 지팡이 짚은 노인, 긴 어른 */
+長:()=>svg(sky('#e3f4ff','#f9fdff')+hill(244)+`
+${fr(180,258,.6,{ex:'joy',arms:[[32,140,35],[176,130,-60]],under:'<path d="M60 64Q10 70 -24 120Q14 100 30 110Q0 140 -10 176Q30 130 50 120Z" fill="#f4f4f4" stroke="#bdbdbd" stroke-width="3" stroke-linejoin="round"/>',over:'<path d="M78 118Q100 210 122 118Q100 128 78 118Z" fill="#f4f4f4" stroke="#bdbdbd" stroke-width="3"/><path d="M44 50Q64 40 84 50M116 50Q136 40 156 50" stroke="#f4f4f4" stroke-width="8" fill="none" stroke-linecap="round"/>'})}
+<path d="M236 170V262" stroke="#8a5a2c" stroke-width="8" stroke-linecap="round"/><path d="M236 170q0-16 16-16" stroke="#8a5a2c" stroke-width="8" fill="none" stroke-linecap="round"/>
+${txt(300,90,'에헴~',18,'#6b4a36')}
+${bd(340,140,'長')}`),
+
+/* 車: 위에서 내려다본 수레, 가운데 바퀴를 꿰는 굴대 */
+車:()=>svg(`<rect width="400" height="300" fill="#cfe8c0"/><path d="M0 120H400V200H0Z" fill="#e8d3ad"/>
+<rect x="150" y="90" width="100" height="140" rx="8" fill="#c98b4f" stroke="#8a5a2c" stroke-width="6"/>
+<path d="M120 120H280M120 200H280M200 60V250" stroke="#5f6b76" stroke-width="8" stroke-linecap="round"/>
+${[[120,120],[280,120],[120,200],[280,200]].map(p=>`<rect x="${p[0]-10}" y="${p[1]-24}" width="20" height="48" rx="6" fill="#3b3b3f"/>`).join('')}
+${fr(200,170,.3,{ex:'joy',pose:'up'})}
+${txt(330,60,'위에서 본 수레',15,'#6b4a36')}
+${bd(330,160,'車','#8a5a2c')}`),
+
+/* 口: "아~" 하고 크게 벌린 네모난 입 */
+口:()=>svg(`<rect width="400" height="300" fill="#fff4f6"/>
+${fr(200,280,.95,{ex:'wow',pose:'down',over:'<rect x="72" y="104" width="56" height="44" rx="6" fill="#7a2836" stroke="#4e1a22" stroke-width="5"/><ellipse cx="100" cy="138" rx="16" ry="7" fill="#ff8a9a"/>'})}
+${txt(330,80,'아~',30,'#d9302c',900)}
+${bd(80,200,'口','#d9302c')}`),
+});
 /* 샘플 6자(2026-12-11) */
 Object.assign(SC,{
 /* 休: 사람이 나무에 기대어 그늘에서 쉼 */
