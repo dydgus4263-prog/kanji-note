@@ -41,6 +41,7 @@ const POSE={down:[[32,140,35],[168,140,-35]],up:[[14,96,160],[186,96,-160]],wave
 /* 카에룽 몸(팔 없이) + 팔 직접 지정. x,y=발 가운데, s=크기, o={ex,rot,arms:[[x,y,각],[x,y,각]],hat,bow,flip} */
 function fr(x,y,s,o){o=o||{};const ex=o.ex||'base';let b='';
  b+=`<ellipse cx="100" cy="182" rx="62" ry="8" fill="#000" opacity=".1"/>`;
+ if(o.back)b+=o.back;
  b+=`<ellipse cx="62" cy="172" rx="20" ry="9" fill="${KF}" stroke="${KO}" stroke-width="4"/><ellipse cx="138" cy="172" rx="20" ry="9" fill="${KF}" stroke="${KO}" stroke-width="4"/>`;
  b+=`<path d="M64 74A28 28 0 0 1 100 70A28 28 0 0 1 136 74C168 82 176 112 172 138C168 166 140 176 100 176C60 176 32 166 28 138C24 112 32 82 64 74Z" fill="${KF}" stroke="${KO}" stroke-width="5" stroke-linejoin="round"/>`;
  b+=`<circle cx="64" cy="80" r="27" fill="${KF}" stroke="${KO}" stroke-width="5"/><circle cx="136" cy="80" r="27" fill="${KF}" stroke="${KO}" stroke-width="5"/><path d="M40 100C40 120 160 120 160 100L160 112C150 130 50 130 40 112Z" fill="${KF}"/>`;
@@ -747,6 +748,85 @@ ${bd(330,160,'車','#8a5a2c')}`),
 ${fr(200,280,.95,{ex:'wow',pose:'down',over:'<rect x="72" y="104" width="56" height="44" rx="6" fill="#7a2836" stroke="#4e1a22" stroke-width="5"/><ellipse cx="100" cy="138" rx="16" ry="7" fill="#ff8a9a"/>'})}
 ${txt(330,80,'아~',30,'#d9302c',900)}
 ${bd(80,200,'口','#d9302c')}`),
+});
+/* N5 Part 9 (古多安足週道店言買飲) — 2026-12-12 */
+Object.assign(SC,{
+/* 古: 열(十) 사람의 입(口)을 거쳐 전해 내려온 이야기, 오래됨 */
+古:()=>svg(`<rect width="400" height="300" fill="#f3e6cf"/><rect y="240" width="400" height="60" fill="#d9c6a6"/>
+${[0,1,2,3,4].map(i=>fr(50+i*75,250-i*4,.26-i*.01,{ex:i%2?'joy':'base',col:i===4?null:[['#a8c79a','#6d8a62'],['#b5cfa6','#7a9670'],['#c2d6b3','#879e7c'],['#cfdfc1','#94a88a']][i]})).join('')}
+${[0,1,2,3].map(i=>`<path d="M${74+i*75} 210q20 -16 40 0" stroke="#a8723e" stroke-width="3" fill="none" stroke-dasharray="5 5"/>`).join('')}
+<rect x="40" y="40" width="130" height="90" rx="6" fill="#e8d3ad" stroke="#8a6a3a" stroke-width="4"/><path d="M56 64h96M56 84h80M56 104h90" stroke="#8a6a3a" stroke-width="3"/>
+${txt(290,80,'옛날 옛적에~',17,'#6b4a36')}
+${bd(200,150,'十','#8a6a3a')}${bd(340,180,'口','#d9302c')}`),
+
+/* 多: 저녁(夕)이 쌓이고 또 저녁(夕)이 쌓여 날이 많음 */
+多:()=>svg(sky('#2b3566','#5a4e80')+`<rect y="230" width="400" height="70" fill="#3e4c86"/>
+${[[90,60],[180,40],[270,70],[340,40],[130,120],[230,120],[320,130]].map((p,i)=>`<g transform="rotate(-15 ${p[0]} ${p[1]})">${moon(p[0],p[1],14+i%3*3)}</g>`).join('')}
+${fr(200,262,.46,{ex:'wow',pose:'up'})}
+${txt(80,200,'또 밤…',15,'#fff')}${txt(320,200,'또 밤!',15,'#fff')}
+${bd(40,90,'夕','#9a7d10')}${bd(370,96,'夕','#9a7d10')}`),
+
+/* 安: 지붕(宀) 아래 여자(女)가 집을 지키니 편안 */
+安:()=>svg(sky('#ffe9c4','#fff8ea')+hill(250,'#bfe0a0','#acd68c')+`
+<path d="M70 120L200 40L330 120" fill="none" stroke="#d9302c" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M200 40V18" stroke="#d9302c" stroke-width="10" stroke-linecap="round"/>
+<path d="M100 120V256M300 120V256" stroke="#a8723e" stroke-width="10"/>
+${fr(200,256,.6,{ex:'joy',bow:true,pose:'hold'})}
+${zz(270,150)}
+${bd(340,70,'宀','#d9302c')}${bd(120,190,'女','#d64f80')}`),
+
+/* 足: 무릎(口) 아래 발(龰)까지 이어진 다리 */
+足:()=>svg(sky('#e3f4ff','#f9fdff')+hill(250)+`
+${fr(200,200,.5,{ex:'wow',pose:'up',back:'<path d="M60 170Q50 240 30 270M140 170Q150 240 170 270" stroke="#2c8a45" stroke-width="40" fill="none" stroke-linecap="round"/><path d="M60 170Q50 240 30 270M140 170Q150 240 170 270" stroke="#58c46e" stroke-width="32" fill="none" stroke-linecap="round"/><circle cx="52" cy="226" r="14" fill="#58c46e" stroke="#2c8a45" stroke-width="4"/><circle cx="148" cy="226" r="14" fill="#58c46e" stroke="#2c8a45" stroke-width="4"/><ellipse cx="20" cy="276" rx="30" ry="12" fill="#58c46e" stroke="#2c8a45" stroke-width="4"/><ellipse cx="180" cy="276" rx="30" ry="12" fill="#58c46e" stroke="#2c8a45" stroke-width="4"/>'})}
+${txt(320,80,'다리 쭉!',18,'#d9302c')}
+${bd(120,210,'口','#2c8a45')}${bd(300,262,'龰','#2c8a45')}`),
+
+/* 週: 길(辶)을 한 바퀴(周) 돌아 다시 오는 일곱 날 */
+週:()=>svg(`<rect width="400" height="300" fill="#a8dc8c"/>
+<ellipse cx="200" cy="150" rx="160" ry="100" fill="none" stroke="#e8d3ad" stroke-width="34"/>
+${['월','화','수','목','금','토','일'].map((d,i)=>{const a=-Math.PI/2+i*2*Math.PI/7;return txt(200+Math.cos(a)*160,156+Math.sin(a)*100,d,18,i>4?'#d9302c':'#6b4a36',900)}).join('')}
+<path d="M300 70l20 -6l-4 20" stroke="#2f8fd6" stroke-width="5" fill="none" stroke-linecap="round"/>
+${fr(200,190,.42,{ex:'joy',pose:'waveR'})}
+${bd(60,40,'辶','#a8723e')}${bd(340,250,'周','#2f8fd6')}`),
+
+/* 道: 머리(首)가 향하는 쪽으로 걸어가는(辶) 길 */
+道:()=>svg(sky('#cfeaff','#f4fbff',140)+`<rect y="130" width="400" height="170" fill="#a8dc8c"/>
+<path d="M190 130L60 300H340L210 130Z" fill="#e8d3ad"/><path d="M200 140V300" stroke="#fff" stroke-width="5" stroke-dasharray="14 12"/>
+${cloud(320,60,.6)}
+${fr(200,280,.44,{ex:'base',pose:'waveR'})}
+<path d="M200 170L190 196H210Z" fill="#d9302c"/>${txt(200,160,'이쪽!',14,'#d9302c')}
+${bd(80,200,'辶','#a8723e')}${bd(300,220,'首')}`),
+
+/* 店: 지붕(广) 아래 자리를 차지하고(占) 물건을 파는 가게 */
+店:()=>svg(sky('#fff1d6','#fffaf0')+`<rect y="240" width="400" height="60" fill="#e8d3ad"/>
+<path d="M60 100H340V70H90Z" fill="#2f8fd6" stroke="#1f6fae" stroke-width="4"/><path d="M90 70V240" stroke="#1f6fae" stroke-width="8"/>
+${[0,1,2,3,4,5,6].map(i=>`<path d="M${60+i*40} 100h40l-4 22q-16 8 -32 0z" fill="${i%2?'#fff':'#2f8fd6'}" stroke="#1f6fae" stroke-width="2"/>`).join('')}
+<rect x="100" y="180" width="240" height="60" fill="#c98b4f" stroke="#8a5a2c" stroke-width="4"/>
+${[130,170,210,250,290].map((x,i)=>`<circle cx="${x}" cy="170" r="12" fill="${['#ff7a4a','#ffd34d','#7cc070','#ff7aa8','#ffb020'][i]}"/>`).join('')}
+${fr(220,190,.36,{ex:'joy',pose:'waveR'})}${bubble(320,60,'어서 오세요!',14)}
+${bd(60,140,'广','#1f6fae')}${bd(360,200,'占','#8a5a2c')}`),
+
+/* 言: 입(口)에서 소리(二)가 입김(亠)과 함께 나옴 */
+言:()=>svg(`<rect width="400" height="300" fill="#eaf6ff"/>
+${fr(140,280,.8,{ex:'wow',pose:'down'})}
+<path d="M220 150h60M220 180h80" stroke="#2f8fd6" stroke-width="8" stroke-linecap="round"/>
+<path d="M210 110q30 -40 70 -20q30 -30 60 0" stroke="#c9d6e3" stroke-width="8" fill="none" stroke-linecap="round"/>
+${txt(330,240,'안녕하세요!',16,'#2f8fd6')}
+${bd(350,90,'亠','#8d9aa8')}${bd(330,170,'二')}${bd(80,180,'口','#d9302c')}`),
+
+/* 買: 그물(罒)에 돈(貝)을 담아 들고 가서 물건을 삼 */
+買:()=>svg(sky('#e3f4ff','#f9fdff')+hill(250)+`
+${fr(150,262,.5,{ex:'joy',pose:'reachR',over:'<g transform="translate(196 150)"><path d="M-30 -10H30L20 40H-20Z" fill="none" stroke="#5f6b76" stroke-width="3"/><path d="M-26 6H26M-24 22H24M-10 -10L-6 40M10 -10L6 40" stroke="#5f6b76" stroke-width="2"/></g>'})}
+${[[244,250],[256,240],[236,236]].map(p=>`<path d="M${p[0]-10} ${p[1]}Q${p[0]} ${p[1]-18} ${p[0]+10} ${p[1]}Z" fill="#ffd7c4" stroke="#c97a5a" stroke-width="2"/>`).join('')}
+<rect x="290" y="170" width="90" height="80" fill="#fff4e0" stroke="#a8723e" stroke-width="4"/>${txt(335,206,'가게',16,'#a8723e')}
+${txt(330,140,'이거 주세요!',14,'#d9302c')}
+${bd(200,110,'罒','#5f6b76')}${bd(250,200,'貝','#c97a5a')}`),
+
+/* 飲: 밥(食) 먹다가 입을 크게 벌리고(欠) 꿀꺽 마심 */
+飲:()=>svg(`<rect width="400" height="300" fill="#fff4e6"/><rect y="230" width="400" height="70" fill="#e8cfa8"/>
+<path d="M60 200Q60 236 100 236Q140 236 140 200Z" fill="#d9302c" stroke="#a4161a" stroke-width="4"/><path d="M64 200Q70 180 100 178Q130 180 136 200Z" fill="#fffdf4"/>
+${fr(240,250,.6,{ex:'wow',rot:-10,arms:[[32,140,35],[158,122,-120]],over:'<g transform="translate(124 134) rotate(-70)"><rect x="-16" y="-30" width="32" height="50" rx="4" fill="#bfe4ff" stroke="#3d9be0" stroke-width="4"/><rect x="-16" y="0" width="32" height="20" fill="#7cc8ff"/></g>'})}
+${txt(340,90,'꿀꺽!',22,'#2f8fd6',900)}
+${bd(100,160,'食','#a4161a')}${bd(330,190,'欠')}`),
 });
 /* 샘플 6자(2026-12-11) */
 Object.assign(SC,{
