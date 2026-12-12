@@ -88,6 +88,92 @@ function bubble(x,y,t,sz){sz=sz||16;const w=t.length*sz*.95+22;return `<g><rect 
 const MUST='<path d="M100 112Q84 100 70 112Q84 120 100 114Q116 120 130 112Q116 100 100 112Z" fill="#5a3b2a"/>';
 const APRON='<path d="M62 120Q100 112 138 120L144 170Q100 180 56 170Z" fill="#fff" stroke="#f0a0b8" stroke-width="4"/><path d="M70 120Q100 100 130 120" stroke="#f0a0b8" stroke-width="4" fill="none"/>';
 const SC={};
+/* N4 Part 1 (早昼春映曜朝有服肉) — 2026-12-12 (明은 sc-sample) */
+const MEAT=(x,y,s,r)=>`<g transform="translate(${x} ${y}) rotate(${r||0}) scale(${s})"><path d="M-6 -4L40 -40" stroke="#c9b48a" stroke-width="14" stroke-linecap="round"/><path d="M-6 -4L40 -40" stroke="#fff4e0" stroke-width="8" stroke-linecap="round"/><circle cx="40" cy="-46" r="7" fill="#fff4e0" stroke="#c9b48a" stroke-width="3"/><circle cx="48" cy="-38" r="7" fill="#fff4e0" stroke="#c9b48a" stroke-width="3"/><ellipse cx="-16" cy="8" rx="30" ry="22" transform="rotate(-40 -16 8)" fill="#c0622e" stroke="#7a3a1a" stroke-width="4"/><path d="M-30 0q10 -8 20 -2" stroke="#e8955a" stroke-width="4" fill="none" stroke-linecap="round"/></g>`;
+Object.assign(SC,{
+/* 早: 해(日)가 풀숲(十) 위로 막 고개를 내민 이른 아침 */
+早:()=>svg(sky('#ffd9b8','#fff1e0')+`
+<clipPath id="kcHz"><rect width="400" height="214"/></clipPath><g clip-path="url(#kcHz)">${sun(200,226,46)}</g>
+<rect y="212" width="400" height="88" fill="#8fcf7a"/>
+${[50,130].map(x=>`<path d="M${x} 216V170M${x-20} 190H${x+20}" stroke="#3f9a4a" stroke-width="9" stroke-linecap="round"/>`).join('')}
+${fr(300,262,.4,{ex:'joy'})}<rect x="236" y="236" width="148" height="44" rx="18" fill="#9fd2ff" stroke="#3d9be0" stroke-width="4"/>
+${zz(340,180)}
+${txt(90,80,'아직 이른데…',16,'#a0502a')}
+${bd(200,140,'日','#f0a020')}${bd(60,140,'十','#3f9a4a')}`),
+
+/* 昼: 땅(一) 위 해(日)가 자(尺)로 잰 듯 하늘 한가운데 — 낮 */
+昼:()=>svg(sky('#8fd0ff','#d8f0ff')+`<rect y="240" width="400" height="60" fill="#e8d3ad"/><path d="M0 240H400" stroke="#a8723e" stroke-width="6"/>
+${sun(200,62,34)}
+<rect x="120" y="104" width="22" height="136" fill="#ffd34d" stroke="#b8862a" stroke-width="3"/>${[0,1,2,3,4,5,6,7,8].map(i=>`<path d="M120 ${112+i*15}h${i%2?8:14}" stroke="#b8862a" stroke-width="3"/>`).join('')}
+<path d="M131 100L131 70L160 62" stroke="#b8862a" stroke-width="3" fill="none" stroke-dasharray="5 4"/>
+${fr(260,248,.46,{ex:'joy',hat:true,pose:'waveR'})}
+${txt(320,110,'딱 정오!',17,'#d9302c')}
+${bd(250,50,'日','#f0a020')}${bd(90,150,'尺','#b8862a')}${bd(370,262,'一','#a8723e')}`),
+
+/* 春: 해(日) 아래 풀잎(三)이 돋고 사람(人)들이 밖으로 나오니 봄 */
+春:()=>svg(sky('#e3f4ff','#fffaf2')+hill(230,'#bfe7a6','#a6db88')+`
+${sun(70,64,28)}
+${[[300,60],[340,96],[260,40],[370,50],[220,80]].map(p=>`<g transform="translate(${p[0]} ${p[1]})">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-7" rx="5" ry="8" transform="rotate(${a})" fill="#ffb6cf"/>`).join('')}<circle r="3" fill="#ffd34d"/></g>`).join('')}
+${[90,110,130].map((x,i)=>`<path d="M${x} 252q${i-1}0 -26 ${(i-1)*8} -40" stroke="#3f9a4a" stroke-width="7" fill="none" stroke-linecap="round"/>`).join('')}
+${fr(210,262,.42,{ex:'joy',pose:'up'})}
+${fr(310,262,.34,{ex:'joy',pose:'waveL',col:['#7cc8ff','#2f78b8']})}
+${bd(120,64,'日','#f0a020')}${bd(60,212,'三','#3f9a4a')}${bd(360,190,'人','#2f78b8')}`),
+
+/* 映: 해(日)가 한가운데(央)에서 내리쬐어 물에 모습이 비치니 */
+映:()=>svg(sky('#8fd0ff','#e3f4ff',170)+`<rect y="170" width="400" height="130" fill="#5fb0e8"/>
+${sun(200,48,26)}
+<path d="M200 82V100" stroke="#f0a020" stroke-width="4" stroke-dasharray="4 4"/>
+<rect x="120" y="150" width="160" height="22" rx="8" fill="#8fcf7a"/>
+${fr(200,170,.4,{ex:'joy',pose:'waveR'})}
+<g opacity=".45" transform="translate(0 340) scale(1 -1)">${fr(200,170,.4,{ex:'joy',pose:'waveR'})}</g>
+${[220,250,280].map((y,i)=>`<path d="M${60+i*30} ${y}h${60-i*10}M${280-i*20} ${y+10}h${50-i*10}" stroke="#fff" stroke-width="3" opacity=".6" stroke-linecap="round"/>`).join('')}
+${txt(320,120,'비친다~',16,'#2f78b8')}
+${bd(250,40,'日','#f0a020')}${bd(150,40,'央','#2f78b8')}`),
+
+/* 曜: 해(日)빛에 새(隹)의 깃털(羽)이 반짝 — 요일 */
+曜:()=>svg(sky('#e3f4ff','#f9fdff')+`<rect y="230" width="400" height="70" fill="#fff4e0"/>
+${sun(60,56,26)}
+<g transform="translate(200 110)"><ellipse rx="44" ry="30" fill="#ffd34d" stroke="#b8862a" stroke-width="4"/><path d="M-10 -10Q-60 -70 -80 -20Q-50 -10 -10 4Z" fill="#ffe27a" stroke="#b8862a" stroke-width="4" stroke-linejoin="round"/><path d="M10 -10Q60 -70 80 -20Q50 -10 10 4Z" fill="#ffe27a" stroke="#b8862a" stroke-width="4" stroke-linejoin="round"/><circle cx="34" cy="-20" r="18" fill="#ffd34d" stroke="#b8862a" stroke-width="4"/><circle cx="40" cy="-24" r="3.5" fill="#1d1d1f"/><path d="M50 -18l14 4l-14 4Z" fill="#f08a20"/></g>
+${spark(120,70,8)}${spark(284,64,8)}${spark(250,150,6)}
+${['월','화','수','목','금','토','일'].map((d,i)=>`<rect x="${18+i*54}" y="244" width="46" height="40" rx="6" fill="#fff" stroke="${i>4?'#d9302c':'#a8723e'}" stroke-width="3"/>${txt(41+i*54,271,d,17,i>4?'#d9302c':'#6b4a36',900)}`).join('')}
+${fr(340,226,.28,{ex:'wow',pose:'up'})}
+${bd(100,56,'日','#f0a020')}${bd(110,140,'羽','#b8862a')}${bd(290,150,'隹','#b8862a')}`),
+
+/* 朝: 풀숲(十) 사이로 해(日)가 뜨고 달(月)은 아직 남은 아침 */
+朝:()=>svg(sky('#ffc9a8','#fff1e0')+`
+<g opacity=".7">${moon(70,60,20)}</g>
+${sun(300,200,40)}
+<rect y="210" width="400" height="90" fill="#8fcf7a"/>
+${[240,360].map(x=>`<path d="M${x} 214V168M${x-20} 188H${x+20}" stroke="#3f9a4a" stroke-width="9" stroke-linecap="round"/>`).join('')}
+${fr(140,262,.46,{ex:'joy',pose:'up'})}
+${txt(160,110,'좋은 아침!',18,'#a0502a')}
+${bd(110,40,'月','#9a7d10')}${bd(300,130,'日','#f0a020')}${bd(380,160,'十','#3f9a4a')}`),
+
+/* 有: 손(ナ)에 고기(月)를 들고 있으니 있음 */
+有:()=>svg(sky('#fff1e0','#fffaf2')+`<rect y="240" width="400" height="60" fill="#e8d3ad"/>
+${fr(180,262,.56,{ex:'joy',pose:'reachR',over:MEAT(254,52,1.6,180)})}
+${txt(320,90,'내 거 있다!',18,'#c0622e')}
+${bd(330,200,'月','#c0622e')}${bd(250,250,'ナ','#2c8a45')}`),
+
+/* 服: 몸(月)에 맞춰 무릎 꿇은(卩) 사람에게 손(又)으로 입혀 주는 옷 */
+服:()=>svg(sky('#f3eaff','#fbf8ff')+`<rect y="240" width="400" height="60" fill="#e8d3ad"/>
+${fr(200,262,.56,{ex:'wow',pose:'up'})}
+<g transform="translate(200 98)"><path d="M-46 -30L-20 -40Q0 -30 20 -40L46 -30L60 0L40 8L36 -6V44H-36V-6L-40 8L-60 0Z" fill="#ff8a7a" stroke="#c0453a" stroke-width="4" stroke-linejoin="round"/><path d="M0 -32V40" stroke="#c0453a" stroke-width="3"/><circle cy="-10" r="3" fill="#c0453a"/><circle cy="10" r="3" fill="#c0453a"/></g>
+<path d="M330 20Q300 40 260 64" stroke="#f2c49a" stroke-width="22" fill="none" stroke-linecap="round"/><circle cx="252" cy="68" r="16" fill="#f2c49a" stroke="#c99a6a" stroke-width="3"/>
+${txt(90,80,'쏙~',18,'#c0453a')}
+${bd(140,190,'月','#c0453a')}${bd(260,230,'卩','#2c8a45')}${bd(360,60,'又','#c99a6a')}`),
+
+/* 肉: 덩어리(冂) 안에 근육 결(人)이 두 줄 보이는 고기 */
+肉:()=>svg(sky('#fff1e0','#fffaf2')+`<rect y="230" width="400" height="70" fill="#e8d3ad"/>
+<ellipse cx="160" cy="214" rx="120" ry="20" fill="#fff" stroke="#c9b48a" stroke-width="4"/>
+<path d="M70 200V100Q70 80 90 80H230Q250 80 250 100V200Z" fill="#e0606a" stroke="#9a2e38" stroke-width="5" stroke-linejoin="round"/>
+<path d="M120 110L100 150M120 110L140 150M190 120L170 160M190 120L210 160" stroke="#fff3f0" stroke-width="7" stroke-linecap="round"/>
+<path d="M70 108Q160 96 250 108" stroke="#fff3f0" stroke-width="8" fill="none"/>
+${fr(320,262,.4,{ex:'wow',pose:'reachL'})}
+${drop(296,170,.5,'#7fd0ff')}
+${txt(330,110,'고기다!',18,'#9a2e38')}
+${bd(50,90,'冂','#9a2e38')}${bd(155,180,'人','#9a2e38')}`)
+});
 /* N5 Part 1 (一~十) — 2026-12-11 */
 Object.assign(SC,{
 /* 一: 막대 한 줄 */
