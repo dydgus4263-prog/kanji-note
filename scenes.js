@@ -1151,6 +1151,27 @@ function star5(x,y,r,c){return star(x,y,r,c)}
 function letter(x,y,s){return tg(x,y,s,0,`<rect x="-30" y="-20" width="60" height="40" rx="4" fill="#fff" stroke="#c9b48e" stroke-width="4"/><path d="M-30 -20L0 4L30 -20" stroke="#c9b48e" stroke-width="4" fill="none"/>`)}
 function tv(x,y,s,inner){return tg(x,y,s,0,`<rect x="-60" y="-80" width="120" height="80" rx="8" fill="#333"/><rect x="-52" y="-72" width="104" height="64" rx="4" fill="#bfe4ff"/>${inner||''}`)}
 function sign(x,y,t,c){const w=t.length*17+24;return `<path d="M${x} ${y}V${y-50}" stroke="#8a5a2c" stroke-width="6"/><rect x="${x-w/2}" y="${y-86}" width="${w}" height="38" rx="6" fill="#fff4e0" stroke="#8a5a2c" stroke-width="4"/>`+txt(x,y-60,t,17,'#6b4a36')}
-window.KSCH={svg,fr,F,bd,sun,heart,note,zz,sky,hill,plank,tree,cloud,drop,coin,coinF,flame,star,spark,moon,bolt,sprout,txt,bubble,tad,MUST,APRON,POSE,gr,bx,CB,CP,CY,CV,CO,CG,CR,ln,pa,ci,el,tg,house,mt,water,shell,arrow,knife,hand,grain,field,book,bowl,stone,spool,bird,fish,beast,car,money,clock,road,door,gate,flag,sword,bed,pot,bag,rain,eye,ear,letter,tv,sign};
+/* 공용 소품 2 (N4에서 옮김) */
+const GLS='<g fill="none" stroke="#333" stroke-width="4"><circle cx="64" cy="82" r="22"/><circle cx="136" cy="82" r="22"/><path d="M86 80H114"/></g>';
+const OHAT='<rect x="68" y="24" width="64" height="30" rx="6" fill="#333"/><rect x="48" y="48" width="104" height="9" rx="4" fill="#333"/>';
+const CROWN='<path d="M74 52L80 24L92 40L100 18L108 40L120 24L126 52Z" fill="#ffc83d" stroke="#c98a00" stroke-width="3.5" stroke-linejoin="round"/>';
+const SAW='<path d="M0 0H90L90 -26L0 -10Z" fill="#dfe6ee" stroke="#7a8796" stroke-width="3"/><path d="M0 0l6 6l6 -6l6 6l6 -6l6 6l6 -6l6 6l6 -6l6 6l6 -6l6 6l6 -6l6 6l6 -6" stroke="#7a8796" stroke-width="2" fill="none"/><rect x="-26" y="-14" width="28" height="18" rx="6" fill="#8a5a2c"/>';
+const axe=(x,y,s,r)=>tg(x,y,s,r,'<rect x="-4" y="-60" width="8" height="70" rx="3" fill="#8a5a2c"/><path d="M-4 -60H-32Q-40 -44 -32 -30H-4Z" fill="#dfe6ee" stroke="#7a8796" stroke-width="3" stroke-linejoin="round"/>');
+const HELM='<path d="M52 62Q100 4 148 62Z" fill="#7a8a4a" stroke="#4a5a2a" stroke-width="4"/>';
+const BAND='<path d="M40 56Q100 40 160 56" stroke="#e5383b" stroke-width="10" fill="none"/>';
+const snake=(d)=>ln(d,'#8fbf3a',16)+ln(d,'#c8e86a',6);
+const bell=(x,y)=>pa(`M${x-12} ${y+16}Q${x-12} ${y-6} ${x} ${y-8}Q${x+12} ${y-6} ${x+12} ${y+16}Z`,'#ffd34d','#b8862a',3)+ci(x,y+18,3,'#b8862a');
+const SCARF='<path d="M46 118Q100 140 154 118L156 132Q100 156 44 132Z" fill="#e5383b"/><path d="M130 130L140 170L124 170Z" fill="#e5383b"/>';
+const snow=(n)=>{let g='';for(let i=0;i<n;i++)g+=ci((i*73)%400,(i*47)%220+10,4+(i%3),'#fff','#cfe3f5',1.5);return g};
+const bamboo=(x,y,h)=>`<rect x="${x-8}" y="${y-h}" width="16" height="${h}" fill="#7cc06a" stroke="#3f8a3a" stroke-width="3"/>`+[1,2,3].map(i=>`<path d="M${x-8} ${y-h*i/4}h16" stroke="#3f8a3a" stroke-width="3"/>`).join('');
+const temple=(x,y,s)=>tg(x,y,s,0,'<path d="M-90 -100L0 -140L90 -100Z" fill="#6a4a3a" stroke="#3a2a1a" stroke-width="4" stroke-linejoin="round"/><path d="M-70 -100Q0 -90 70 -100" stroke="#3a2a1a" stroke-width="4" fill="none"/><rect x="-66" y="-100" width="132" height="100" fill="#e0604a" stroke="#a03a2a" stroke-width="4"/><rect x="-20" y="-60" width="40" height="60" fill="#8a3a2a"/>');
+const STETH='<path d="M70 120Q70 150 100 150Q130 150 130 120" stroke="#555" stroke-width="5" fill="none"/><circle cx="100" cy="158" r="8" fill="#aaa" stroke="#555" stroke-width="3"/>';
+const GOWN='<path d="M44 112Q100 128 156 112L162 170Q100 184 38 170Z" fill="#fff" stroke="#bbb" stroke-width="3"/>';
+const maple=(x,y,s,c)=>tg(x,y,s,0,`<path d="M0 -20L6 -8L18 -12L12 0L22 8L8 8L6 20L0 12L-6 20L-8 8L-22 8L-12 0L-18 -12L-6 -8Z" fill="${c||'#e5383b'}"/>`);
+const WOOL='<path d="M40 118Q100 100 160 118L166 172Q100 186 34 172Z" fill="#fff" stroke="#ccc" stroke-width="3"/><circle cx="60" cy="130" r="8" fill="#eee"/><circle cx="100" cy="150" r="9" fill="#eee"/><circle cx="140" cy="132" r="8" fill="#eee"/>';
+const lamp=(x,y,s)=>tg(x,y,s,0,'<rect x="-30" y="-10" width="60" height="10" rx="4" fill="#b8862a"/><rect x="-6" y="-60" width="12" height="50" fill="#d8a84a"/><rect x="-24" y="-66" width="48" height="10" rx="4" fill="#b8862a"/><path d="M0 -70Q-12 -86 0 -104Q12 -86 0 -70Z" fill="#ff8a2e"/>');
+const bean=(x,y,s)=>tg(x,y,s,0,'<ellipse rx="22" ry="16" fill="#c9a060" stroke="#8a6a2a" stroke-width="3"/>');
+const bug=(x,y,s)=>tg(x,y,s,0,'<ellipse rx="14" ry="10" fill="#5a4a3a"/><ellipse cx="-6" cy="-8" rx="10" ry="6" fill="#cfe3f5" opacity=".8"/><ellipse cx="6" cy="-8" rx="10" ry="6" fill="#cfe3f5" opacity=".8"/>');
+window.KSCH={GLS,OHAT,CROWN,SAW,axe,HELM,BAND,snake,bell,SCARF,snow,bamboo,temple,STETH,GOWN,maple,WOOL,lamp,bean,bug,svg,fr,F,bd,sun,heart,note,zz,sky,hill,plank,tree,cloud,drop,coin,coinF,flame,star,spark,moon,bolt,sprout,txt,bubble,tad,MUST,APRON,POSE,gr,bx,CB,CP,CY,CV,CO,CG,CR,ln,pa,ci,el,tg,house,mt,water,shell,arrow,knife,hand,grain,field,book,bowl,stone,spool,bird,fish,beast,car,money,clock,road,door,gate,flag,sword,bed,pot,bag,rain,eye,ear,letter,tv,sign};
 window.KSC=SC;
 })();
