@@ -468,4 +468,54 @@ Object.assign(S,{
 泥:()=>svg(sky('#e3f4ff','#fbfdff')+gr(220,'#7a5a3a')+pa('M60 230Q200 210 340 230L330 256H70Z','#5a3a1a')+F(200,250,.5,'wow','up',{col:CO})+drop(130,170,.6,'#8a6a4a')+bd(60,80,'氵','#2f78b8')+bd(340,80,'尼','#a03a2a')),
 班:()=>svg(sky('#e3f4ff','#fbfdff')+gr(256)+ln('M200 60V256','#e5383b',4)+[[100,0],[150,CB]].map(p=>F(p[0],262,.3,'joy','up',{col:p[1]||undefined})).join('')+[[250,CP],[300,CY]].map(p=>F(p[0],262,.3,'joy','up',{col:p[1]})).join('')+knife(200,90,.8,90)+bd(60,80,'王','#2f78b8')+bd(340,80,'王','#2f78b8'))
 });
+/* N2 Part 34 (潔隅辛磨姓筒粒詞畳寸) — 2026-12-13 */
+Object.assign(S,{
+潔:()=>svg(sky('#f6fbff','#ffffff')+gr(256)+SH(150,150,1.2,'#fff')+[[90,90],[220,100],[200,200]].map(p=>spark(p[0],p[1],12)).join('')+F(310,262,.5,'joy','reachL')+drop(250,160,.6)+bd(60,220,'氵','#2f78b8')+bd(340,80,'絜','#999')),
+隅:()=>svg(sky('#eef3f8','#fbfdff')+pa('M0 40H200V256H0Z','#e8e0d0','#a8906a')+pa('M200 40L400 80V256H200Z','#f0e8d8','#a8906a')+gr(256)+F(200,262,.3,'zz','down')+beast(260,250,.3,'dog')+bd(60,80,'阝','#8a6a3a')+bd(340,140,'禺','#8a5a2c')),
+辛:()=>svg(sky('#fff0f0','#fffafa')+gr(256)+tg(130,190,1.4,20,'<path d="M0 -50Q30 0 10 50Q-20 10 0 -50Z" fill="#e5383b" stroke="#a01a1a" stroke-width="3"/><path d="M0 -50l-6 -10" stroke="#3e8a3a" stroke-width="5"/>')+F(280,262,.6,'wow','down',{col:CR})+flame(280,110,.4)+bd(60,80,'立','#2f78b8')+bd(60,240,'十','#555')),
+磨:()=>svg(sky('#ececf4','#fbfbff')+gr(256)+stone(150,256,1.6)+knife(170,180,1,-10)+spark(230,170,10)+F(300,262,.5,'base','reachL',{over:BAND})+bd(60,80,'麻','#3e8a3a')+bd(340,80,'石','#777')),
+姓:()=>svg(sky('#fff0f5','#fffafc')+gr(256)+F(150,262,.56,'joy','down',{col:CP,bow:true})+F(220,262,.28,'joy','up',{col:CY})+sign(310,170,'김','#d64f80')+bd(60,80,'女','#d64f80')+bd(340,80,'生','#3e8a3a')),
+筒:()=>svg(sky('#eef7ee','#fbfdfb')+gr(256)+tg(160,170,1.4,0,'<rect x="-24" y="-70" width="48" height="140" fill="#9ad07a" stroke="#3e8a3a" stroke-width="4"/><ellipse cy="-70" rx="24" ry="8" fill="#5a9a4a"/><path d="M-24 0H24" stroke="#3e8a3a" stroke-width="3"/>')+F(300,262,.5,'wow','reachL')+bd(60,80,'竹','#3e8a3a')+bd(340,80,'同','#2f78b8')),
+粒:()=>svg(sky('#fff6e6','#fffaf2')+gr(256)+bowl(150,230,1)+[[120,180],[140,170],[160,180],[180,172]].map(p=>el(p[0],p[1],6,9,'#fff','#ddd',2)).join('')+F(300,262,.5,'wow','reachL',{over:GLS})+el(240,150,10,14,'#fff','#ddd',2)+bd(60,80,'米','#b8862a')+bd(340,80,'立','#2f78b8')),
+詞:()=>svg(sky('#e3f4ff','#fbfdff')+gr(256)+paper(80,80,150,150)+note(260,100,26,'#2f78b8','♪')+F(310,262,.5,'joy','up')+bd(60,240,'言','#2f78b8')+bd(340,80,'司','#2c8a45')),
+畳:()=>svg(sky('#fff6e6','#fffaf2')+gr(256)+[0,1,2].map(i=>bx(100,220-i*24,180,24,'#c8d890','#7a8a4a',3)).join('')+F(310,262,.4,'joy','reachL')+bd(60,80,'田','#3e8a3a')+bd(190,80,'冖','#999')+bd(340,80,'且','#8a5a2c')),
+寸:()=>svg(sky('#eef3f8','#fbfdff')+gr(256)+hand(160,170,2,0)+ln('M190 210h40','#e5383b',4)+ln('M190 200v20M230 200v20','#e5383b',3)+F(320,262,.44,'base','reachL',{over:GLS})+bd(330,80,'寸','#2c8a45'))
+});
+/* N2 Part 35 (机膚磁濯塔沸灰菓垂帽) — 2026-12-13 */
+Object.assign(S,{
+机:()=>svg(sky('#fff6e6','#fffaf2')+gr(256)+bx(100,170,200,20,'#c98b4f','#8a5a2c',4)+ln('M120 190V256M280 190V256','#8a5a2c',8)+book(160,160,.6)+lamp(250,150,.5)+F(200,262,.36,'base','down',{over:GLS})+bd(60,80,'木','#8a5a2c')+bd(340,80,'几','#8a5a2c')),
+膚:()=>svg(sky('#fff0f5','#fffafc')+gr(256)+F(200,262,.7,'joy','down',{arms:[[60,150,0],[150,150,-40]]})+[[150,170],[250,160]].map(p=>spark(p[0],p[1],10)).join('')+beast(330,250,.3,'cow')+bd(60,80,'虍','#e0a050')+bd(340,80,'胃','#d64f80')),
+磁:()=>svg(sky('#e3f4ff','#fbfdff')+gr(256)+tg(150,170,1.4,0,'<path d="M-40 -40V10A40 40 0 0 0 40 10V-40H20V10A20 20 0 0 1 -20 10V-40Z" fill="#e5383b" stroke="#a01a1a" stroke-width="3"/><rect x="-40" y="-50" width="20" height="14" fill="#ccc"/><rect x="20" y="-50" width="20" height="14" fill="#ccc"/>')+[240,270].map(x=>tg(x,120,1,30,'<rect x="-14" y="-3" width="28" height="6" fill="#777"/>')).join('')+F(320,262,.44,'wow','reachL')+bd(60,80,'石','#777')+bd(340,80,'茲','#3e8a3a')),
+濯:()=>svg(sky('#e3f4ff','#fbfdff')+gr(256)+tg(160,220,1.4,0,'<path d="M-50 -20H50L40 30H-40Z" fill="#9aa8b8" stroke="#556" stroke-width="4"/><path d="M-46 -16H46" stroke="#7cc8ff" stroke-width="10"/>')+[140,180].map(x=>ci(x,180,10,'#fff','#bfe4ff',2)).join('')+bird(160,110,.8,'#e0604a')+F(310,262,.5,'joy','reachL')+bd(60,80,'氵','#2f78b8')+bd(340,80,'翟','#e0604a')),
+塔:()=>svg(sky('#e3f4ff','#fbfdff')+gr(256)+[0,1,2,3,4].map(i=>pa('M'+(130+i*12)+' '+(250-i*40)+'L'+(200)+' '+(225-i*40)+'L'+(270-i*12)+' '+(250-i*40)+'Z','#c9302c','#7a1a1a')+bx(150+i*12,225-i*40,100-i*24,25,'#fff4e0','#8a5a2c',2)).join('')+F(330,262,.36,'wow','up')+bd(60,80,'土','#8a6a3a')+bd(60,200,'艹','#3e8a3a')+bd(340,80,'合','#2f78b8')),
+沸:()=>svg(sky('#fff6e6','#fffaf2')+gr(256)+pot(170,230,1.2)+flame(170,256,.5)+[[140,170],[170,160],[200,172]].map(p=>ci(p[0],p[1],10,'#fff','#bfe4ff',2)).join('')+F(310,262,.5,'wow','reachL')+bd(60,80,'氵','#2f78b8')+bd(340,80,'弗','#e0604a')),
+灰:()=>svg(sky('#d8d8e0','#ececf0')+pa('M0 60H220L170 256H0Z','#b8b8c8','#777')+gr(256)+pa('M200 256Q240 210 280 256Z','#999')+ln('M240 210q10 -20 0 -40','#bbb',4)+F(330,262,.4,'sad','down')+bd(60,120,'厂','#777')+bd(240,120,'火','#e0604a')),
+菓:()=>svg(sky('#fff0f5','#fffafc')+gr(256)+tg(160,210,1,0,'<rect x="-60" y="-10" width="120" height="30" rx="6" fill="#ffd0e0" stroke="#d64f80" stroke-width="3"/>')+[[120,195],[160,190],[200,195]].map((p,i)=>ci(p[0],p[1],14,['#ff8fb0','#ffd34d','#7ac06a'][i])).join('')+F(310,262,.5,'joy','down',{over:'<path d="M80 110q20 30 40 0" fill="#ff8fb0"/>'})+bd(60,80,'艹','#3e8a3a')+bd(340,80,'果','#e5383b')),
+垂:()=>svg(sky('#eef7ee','#fbfdfb')+gr(256)+ln('M60 60H300','#7a4f28',8)+[90,130,170,210,250].map(x=>ln('M'+x+' 60Q'+(x+10)+' 140 '+x+' 200','#7ac06a',4)).join('')+F(330,262,.4,'wow','up')+bd(340,80,'垂','#3e8a3a')),
+帽:()=>svg(sky('#e3f4ff','#fbfdff')+gr(256)+F(200,262,.7,'joy','down',{hat:true})+tg(330,140,1,0,'<path d="M-30 10Q-30 -30 0 -30Q30 -30 30 10Z" fill="#ff8fb0" stroke="#d64f80" stroke-width="3"/><path d="M-40 10H40" stroke="#d64f80" stroke-width="6"/>')+bd(60,80,'巾','#d64f80')+bd(60,200,'冒','#2f78b8'))
+});
+/* N2 Part 36 (穀枯涼舟符憎肯燥畜舌) — 2026-12-13 */
+Object.assign(S,{
+穀:()=>svg(sky('#fff6dd','#fffaf2')+gr(256)+[90,130,170].map(x=>grain(x,256,1.2)).join('')+sack(250,220,.8)+ln('M300 140L280 200','#8a5a2c',6)+F(330,262,.44,'joy','reachL',{hat:true})+bd(60,80,'禾','#b8862a')+bd(200,80,'殳','#8a5a2c')),
+枯:()=>svg(sky('#e8dcc8','#f5efe4')+gr(256,'#c9a27a')+ln('M150 256V120M150 170L200 130M150 150L100 110','#8a6a4a',8)+maple(220,240,.5,'#c9a050')+F(300,262,.44,'sad','down',{col:CO})+bd(60,200,'木','#8a5a2c')+bd(340,80,'古','#8a6a3a')),
+涼:()=>svg(sky('#e3f4ff','#fbfdff')+water(220,'#7cc8ff')+gr(220)+[260,300,340].map((x,i)=>bx(x-15,140-i*10,30,80+i*10,'#d0d8e8','#8aa0b8',3)).join('')+F(140,226,.5,'joy','down')+[[90,120],[180,100]].map(p=>ln('M'+p[0]+' '+p[1]+'q20 -10 40 0','#7cc8ff',4)).join('')+bd(60,80,'氵','#2f78b8')+bd(300,60,'京','#2f78b8')),
+舟:()=>svg(sky('#bfe4ff','#e8f6ff',160)+water(200,'#7cc8ff')+tg(200,200,1.4,0,'<path d="M-70 -10H70L50 20H-50Z" fill="#c98b4f" stroke="#8a5a2c" stroke-width="4"/>')+F(200,186,.36,'joy','up')+bd(340,80,'舟','#8a5a2c')),
+符:()=>svg(sky('#eef7ee','#fbfdfb')+gr(256)+tg(160,170,1.4,0,'<rect x="-14" y="-60" width="28" height="120" fill="#e8d8a0" stroke="#a8723e" stroke-width="3"/><path d="M-6 -30h12M-6 0h12M-6 30h12" stroke="#e5383b" stroke-width="3"/>')+F(300,262,.5,'joy','reachL')+bd(60,80,'竹','#3e8a3a')+bd(340,80,'付','#2c8a45')),
+憎:()=>svg(sky('#e6e6ee','#f6f6fa')+gr(256)+F(140,262,.56,'sad','down',{over:'<path d="M60 60L90 70M140 60L110 70" stroke="#333" stroke-width="5"/>'})+cloud(140,70,.5,'#888')+F(300,262,.44,'base','reachL',{col:CB})+bd(60,200,'忄','#e0604a')+bd(340,80,'曽','#555')),
+肯:()=>svg(sky('#eef7ee','#fbfdfb')+gr(256)+F(200,262,.66,'joy','down',{rot:10})+ci(320,110,30,'none','#3e8a3a',7)+txt(100,90,'응, 좋아',18,'#3e8a3a')+bd(60,200,'止','#2c8a45')+bd(340,200,'月','#d64f80')),
+燥:()=>svg(sky('#ffe9b0','#fff6dd')+sun(200,60,30)+gr(256)+ln('M60 120H340','#8a5a2c',3)+[100,180,260].map((x,i)=>SH(x,160,.4,['#ff8fb0','#7cc8ff','#ffd34d'][i])).join('')+[90,300].map(x=>bird(x,90,.5,'#7cc8ff')).join('')+F(330,262,.36,'joy','up')+bd(40,200,'火','#e0604a')+bd(360,200,'喿','#2f78b8')),
+畜:()=>svg(sky('#eef7ee','#fbfdfb')+field(30,180,340,76)+beast(120,240,.7,'cow')+beast(230,240,.6,'pig')+F(320,262,.4,'joy','reachL',{hat:true})+bd(60,80,'玄','#555')+bd(340,80,'田','#3e8a3a')),
+舌:()=>svg(sky('#fff0f5','#fffafc')+gr(256)+F(200,262,.8,'joy','down',{over:'<path d="M85 105Q100 160 115 105Z" fill="#ff8fb0" stroke="#d64f80" stroke-width="3"/>'})+bd(60,80,'千','#2f78b8')+bd(340,80,'口','#d9302c'))
+});
+/* N2 Part 37 (坊挟曇絹尺滴伺蚕) — 2026-12-13 */
+Object.assign(S,{
+坊:()=>svg(sky('#e3f4ff','#fbfdff')+gr(240,'#bfe7a6')+[80,150,220].map(x=>house(x,240,.45)).join('')+road(250)+F(320,262,.4,'joy','waveL',{col:CY})+bd(60,80,'土','#8a6a3a')+bd(340,80,'方','#8a5a2c')),
+挟:()=>svg(sky('#eef3f8','#fbfdff')+gr(256)+F(200,262,.4,'wow','down',{col:CY})+F(110,262,.5,'joy','reachR')+F(290,262,.5,'joy','reachL',{col:CB})+bd(60,80,'扌','#2c8a45')+bd(340,80,'夹','#e0604a')),
+曇:()=>svg(sky('#c0c8d0','#e0e4e8')+sun(140,90,30)+cloud(180,90,1,'#aaa')+cloud(300,70,.7,'#bbb')+gr(256)+F(220,262,.56,'sad','up')+bd(60,200,'日','#e0604a')+bd(340,200,'雲','#777')),
+絹:()=>svg(sky('#fff6e6','#fffaf2')+gr(256)+pa('M60 90H260Q240 180 260 250H60Q80 170 60 90Z','#fff8e8','#d8c8a0')+[[100,130],[180,200]].map(p=>spark(p[0],p[1],10)).join('')+bug(300,180,.8)+F(330,262,.36,'joy','reachL')+bd(40,240,'糸','#b8862a')+bd(340,80,'肙','#5a4a3a')),
+尺:()=>svg(sky('#eef3f8','#fbfdff')+gr(256)+tg(180,160,1,0,'<rect x="-120" y="-14" width="240" height="28" fill="#ffd34d" stroke="#b8862a" stroke-width="3"/>'+[0,1,2,3,4,5,6,7,8,9,10,11,12].map(i=>'<path d="M'+(-120+i*20)+' -14v'+(i%5?8:14)+'" stroke="#b8862a" stroke-width="2"/>').join('')+'')+F(300,262,.44,'base','up',{over:GLS})+bd(60,80,'尸','#a03a2a')+bd(340,80,'乀','#2c8a45')),
+滴:()=>svg(sky('#e3f4ff','#fbfdff')+gr(256)+ln('M120 40V100','#555',6)+[130,170,210].map(y=>drop(120,y,.8)).join('')+ripple(120,250)+F(280,262,.56,'wow','up')+bd(60,80,'氵','#2f78b8')+bd(340,80,'啇','#555')),
+伺:()=>svg(sky('#eef3f8','#fbfdff')+gr(256)+wall(160,80,60,176)+F(140,262,.5,'base','reachR',{over:GLS})+F(300,262,.36,'joy','down',{col:CB})+eye(200,110,.6)+bd(60,80,'亻','#2c8a45')+bd(340,80,'司','#2f78b8')),
+蚕:()=>svg(sky('#eef7ee','#fbfdfb')+gr(256)+[[110,150],[170,130],[230,150]].map(p=>maple(p[0],p[1],.8,'#7ac06a')).join('')+tg(170,200,1.4,0,'<path d="M-40 0q10 -16 20 0t20 0t20 0t20 0" stroke="#fff8e8" stroke-width="16" fill="none" stroke-linecap="round"/><circle cx="40" cy="-2" r="3" fill="#333"/>')+F(320,262,.44,'wow','reachL')+bd(60,80,'天','#2f78b8')+bd(60,220,'虫','#3e8a3a'))
+});
 }})();
