@@ -1,10 +1,6 @@
 /* 카에룽 연상 장면 N4. 도우미(fr·bd·svg 등)는 scenes.js의 window.KSCH */
 (function(){const H=window.KSCH,S=window.KSC;if(!H||!S)return;with(H){
 /* N4 공용 소품 */
-const GLS='<g fill="none" stroke="#333" stroke-width="4"><circle cx="64" cy="82" r="22"/><circle cx="136" cy="82" r="22"/><path d="M86 80H114"/></g>';
-const OHAT='<rect x="68" y="24" width="64" height="30" rx="6" fill="#333"/><rect x="48" y="48" width="104" height="9" rx="4" fill="#333"/>';
-const CROWN='<path d="M74 52L80 24L92 40L100 18L108 40L120 24L126 52Z" fill="#ffc83d" stroke="#c98a00" stroke-width="3.5" stroke-linejoin="round"/>';
-const SAW='<path d="M0 0H90L90 -26L0 -10Z" fill="#dfe6ee" stroke="#7a8796" stroke-width="3"/><path d="M0 0l6 6l6 -6l6 6l6 -6l6 6l6 -6l6 6l6 -6l6 6l6 -6l6 6l6 -6l6 6l6 -6" stroke="#7a8796" stroke-width="2" fill="none"/><rect x="-26" y="-14" width="28" height="18" rx="6" fill="#8a5a2c"/>';
 /* N4 Part 2 (品味同員知京図夕夜代) — 2026-12-13 */
 Object.assign(S,{
 品:()=>svg(sky('#fff1e0','#fffaf2')+gr(240)+bx(30,172,220,68,'#e8c79a')+bx(95,60,70,56,'#ffb27a','#c96a2a')+bx(55,116,70,56,'#9fd2ff','#3d9be0')+bx(135,116,70,56,'#b8e68a','#5a9a3a')+
@@ -61,11 +57,6 @@ bd(56,200,'口','#d9302c')+bd(214,254,'儿','#2c8a45')),
 tg(180,224,1,0,'<path d="M0 -30Q26 0 0 30" stroke="#8a5a2c" stroke-width="5" fill="none"/><path d="M0 -30V30" stroke="#bbb" stroke-width="2"/>')+txt(160,150,'형아 같이 가!',15,'#2c8a45')+
 bd(80,150,'丷','#2c8a45')+bd(214,254,'弓','#8a5a2c')+bd(44,236,'丿','#8a5a2c'))
 });
-const axe=(x,y,s,r)=>tg(x,y,s,r,'<rect x="-4" y="-60" width="8" height="70" rx="3" fill="#8a5a2c"/><path d="M-4 -60H-32Q-40 -44 -32 -30H-4Z" fill="#dfe6ee" stroke="#7a8796" stroke-width="3" stroke-linejoin="round"/>');
-const HELM='<path d="M52 62Q100 4 148 62Z" fill="#7a8a4a" stroke="#4a5a2a" stroke-width="4"/>';
-const BAND='<path d="M40 56Q100 40 160 56" stroke="#e5383b" stroke-width="10" fill="none"/>';
-const snake=(d)=>ln(d,'#8fbf3a',16)+ln(d,'#c8e86a',6);
-const bell=(x,y)=>pa(`M${x-12} ${y+16}Q${x-12} ${y-6} ${x} ${y-8}Q${x+12} ${y-6} ${x+12} ${y+16}Z`,'#ffd34d','#b8862a',3)+ci(x,y+18,3,'#b8862a');
 /* N4 Part 4 (姉妹始家室字写力動勉) — 2026-12-13 */
 Object.assign(S,{
 姉:()=>svg(sky('#fff1e0','#fffaf2')+gr(250)+bx(230,120,150,130,'#fff','#c96a2a',0)+pa('M220 120H390L376 90H234Z','#ff8a7a','#c0453a')+ln('M260 90L254 120M300 90V120M340 90L346 120','#fff',6)+
@@ -187,13 +178,6 @@ F(200,270,.4,'sad','up')+drop(250,200,.8)+txt(200,50,'영차 영차',16,'#8a5a2c
 楽:()=>svg(sky('#fff6dd','#fffaf2')+gr(256)+ln('M110 256L140 170M190 256L160 170','#8a5a2c',8)+el(150,140,52,34,'#fff4e0','#c0453a',5)+ci(150,140,20,'#e0604a')+
 bell(80,100)+bell(220,100)+F(300,262,.5,'joy','up')+note(250,90,30,'#7a4fc0')+note(360,120,26,'#2f78b8','♫')+bd(150,80,'白','#c0453a')+bd(60,220,'木','#8a5a2c'))
 });
-const SCARF='<path d="M46 118Q100 140 154 118L156 132Q100 156 44 132Z" fill="#e5383b"/><path d="M130 130L140 170L124 170Z" fill="#e5383b"/>';
-const snow=(n)=>{let g='';for(let i=0;i<n;i++)g+=ci((i*73)%400,(i*47)%220+10,4+(i%3),'#fff','#cfe3f5',1.5);return g};
-const bamboo=(x,y,h)=>`<rect x="${x-8}" y="${y-h}" width="16" height="${h}" fill="#7cc06a" stroke="#3f8a3a" stroke-width="3"/>`+[1,2,3].map(i=>`<path d="M${x-8} ${y-h*i/4}h16" stroke="#3f8a3a" stroke-width="3"/>`).join('');
-const temple=(x,y,s)=>tg(x,y,s,0,'<path d="M-90 -100L0 -140L90 -100Z" fill="#6a4a3a" stroke="#3a2a1a" stroke-width="4" stroke-linejoin="round"/><path d="M-70 -100Q0 -90 70 -100" stroke="#3a2a1a" stroke-width="4" fill="none"/><rect x="-66" y="-100" width="132" height="100" fill="#e0604a" stroke="#a03a2a" stroke-width="4"/><rect x="-20" y="-60" width="40" height="60" fill="#8a3a2a"/>');
-const STETH='<path d="M70 120Q70 150 100 150Q130 150 130 120" stroke="#555" stroke-width="5" fill="none"/><circle cx="100" cy="158" r="8" fill="#aaa" stroke="#555" stroke-width="3"/>';
-const GOWN='<path d="M44 112Q100 128 156 112L162 170Q100 184 38 170Z" fill="#fff" stroke="#bbb" stroke-width="3"/>';
-const maple=(x,y,s,c)=>tg(x,y,s,0,`<path d="M0 -20L6 -8L18 -12L12 0L22 8L8 8L6 20L0 12L-6 20L-8 8L-22 8L-12 0L-18 -12L-6 -8Z" fill="${c||'#e5383b'}"/>`);
 /* N4 Part 9 (親方旅族海注洋漢牛物) — 2026-12-13 */
 Object.assign(S,{
 親:()=>svg(sky('#e3f4ff','#fbfdff')+gr(250,'#bfe7a6')+tree(110,250,1)+F(110,118,.36,'base','waveR',{col:CP,over:APRON})+eye(190,100,.6)+road(266)+F(330,262,.22,'joy','up')+
@@ -312,10 +296,6 @@ note(290,90,34,'#d64f80')+note(340,140,28,'#7a4fc0','♫')+bd(60,100,'哥','#d64
 F(290,262,.3,'joy','up',{col:CY,over:'<rect x="56" y="-4" width="88" height="50" rx="6" fill="#e8c79a" stroke="#8a5a2c" stroke-width="5"/>'})+F(360,262,.28,'joy','up',{col:CB,over:'<rect x="56" y="-4" width="88" height="50" rx="6" fill="#e8c79a" stroke="#8a5a2c" stroke-width="5"/>'})+
 bd(150,60,'一','#2f78b8')+bd(60,220,'亅','#8a5a2c')+bd(210,220,'彐','#2c8a45')+bd(230,90,'口','#d9302c'))
 });
-const WOOL='<path d="M40 118Q100 100 160 118L166 172Q100 186 34 172Z" fill="#fff" stroke="#ccc" stroke-width="3"/><circle cx="60" cy="130" r="8" fill="#eee"/><circle cx="100" cy="150" r="9" fill="#eee"/><circle cx="140" cy="132" r="8" fill="#eee"/>';
-const lamp=(x,y,s)=>tg(x,y,s,0,'<rect x="-30" y="-10" width="60" height="10" rx="4" fill="#b8862a"/><rect x="-6" y="-60" width="12" height="50" fill="#d8a84a"/><rect x="-24" y="-66" width="48" height="10" rx="4" fill="#b8862a"/><path d="M0 -70Q-12 -86 0 -104Q12 -86 0 -70Z" fill="#ff8a2e"/>');
-const bean=(x,y,s)=>tg(x,y,s,0,'<ellipse rx="22" ry="16" fill="#c9a060" stroke="#8a6a2a" stroke-width="3"/>');
-const bug=(x,y,s)=>tg(x,y,s,0,'<ellipse rx="14" ry="10" fill="#5a4a3a"/><ellipse cx="-6" cy="-8" rx="10" ry="6" fill="#cfe3f5" opacity=".8"/><ellipse cx="6" cy="-8" rx="10" ry="6" fill="#cfe3f5" opacity=".8"/>');
 /* N4 Part 14 (着台集発風不世主切別) — 2026-12-13 */
 Object.assign(S,{
 着:()=>svg(sky('#e3f4ff','#fbfdff')+gr(250)+beast(80,256,.6,'sheep')+F(220,264,.6,'joy','up',{over:WOOL})+flag(340,250,1,'#e0604a')+txt(320,140,'도착!',20,'#e0604a')+
@@ -404,7 +384,7 @@ Object.assign(S,{
 弱:()=>svg(sky('#eef3f8','#fbfdff')+gr(256)+tg(160,160,1.4,0,'<path d="M0 -50Q36 0 0 50" stroke="#8a5a2c" stroke-width="5" fill="none"/><path d="M0 -50V50" stroke="#bbb" stroke-width="2"/>')+pa('M200 150q30 -30 50 -10q-20 20 -50 10Z','#fff','#bbb',3)+
 F(300,262,.44,'sad','down')+txt(300,140,'흐물흐물…',16,'#999')+bd(100,80,'弓','#8a5a2c')+bd(240,190,'冫','#999')),
 池:()=>svg(sky('#e3f4ff','#fbfdff')+gr(150,'#a6d77a')+pa('M60 200Q80 150 180 160Q300 140 340 200Q330 260 200 260Q70 260 60 200Z','#5fb0e8','#3d8ac8')+el(250,210,34,10,'#5cb85c','#2c8a45',3)+
-F(250,210,.26,'joy','down')+snake('M40 280Q100 260 160 280T280 280')+bd(120,200,'氵','#fff')+bd(340,270,'也','#5a8a1a')),
+F(250,210,.26,'joy','down')+snake('M40 280Q100 260 160 280T280 280')+bd(120,200,'氵','#2f78b8')+bd(340,270,'也','#5a8a1a')),
 門:()=>svg(sky('#eef7ff','#fbfdff')+gr(256)+bx(60,40,280,216,'#8a5a2c','#5a3a1a',4)+bx(80,60,114,196,'#c98b4f','#8a5a2c',3)+bx(206,60,114,196,'#c98b4f','#8a5a2c',3)+ci(180,170,6,'#ffd34d')+ci(220,170,6,'#ffd34d')+
 F(360,262,.26,'joy','waveL')+bd(200,30,'門','#5a3a1a')),
 区:()=>svg(sky('#f3f3ff','#fbfbff')+gr(256)+pa('M300 70H80V230H300','none','#8a5a2c',10)+ln('M100 90L280 210M280 90L100 210','#e0604a',6)+ci(140,150,10,'#ffd34d')+ci(240,150,10,'#7cc8ff')+ci(190,100,10,'#ff8fb0')+ci(190,200,10,'#b8e68a')+
