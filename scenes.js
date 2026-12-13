@@ -1092,5 +1092,65 @@ ${[[262,40],[362,150],[250,120],[384,60],[290,150]].map(p=>`<path transform="tra
 ${fr(200,258,.6,{ex:'wow',arms:[[14,100,150],[186,100,-150]]})}
 ${bd(140,74,'日','#e68a00')}${bd(266,92,'月','#9a7d10')}`,'#fff'),
 });
+/* ---- N4~N1 공용 소품 (2026-12-13). 레벨별 scenes-n4.js 등에서 window.KSCH로 씀 ---- */
+const gr=(y,c)=>`<rect y="${y}" width="400" height="${300-y}" fill="${c||'#e8d3ad'}"/>`;
+const bx=(x,y,w,h,f,s,r)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r==null?6:r}" fill="${f||'#fff'}" stroke="${s||'#8a5a2c'}" stroke-width="4"/>`;
+const F=(x,y,s,ex,pose,o)=>fr(x,y,s,Object.assign({ex:ex||'base',pose:pose||'down'},o||{}));
+const CB=['#7cc8ff','#2f78b8'],CP=['#ffb3c7','#d64f80'],CY=['#ffd34d','#b8862a'],CV=['#c9a6ff','#7a4fc0'],CO=['#ffb27a','#c96a2a'],CG=['#cfcfcf','#7a7a7a'],CR=['#ff8a7a','#c0453a'];
+const ln=(d,c,w)=>`<path d="${d}" stroke="${c||'#6b4a36'}" stroke-width="${w||5}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+const pa=(d,f,s,w)=>`<path d="${d}" fill="${f}" stroke="${s||'none'}" stroke-width="${w||4}" stroke-linejoin="round"/>`;
+const ci=(x,y,r,f,s,w)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${s||'none'}" stroke-width="${w||4}"/>`;
+const el=(x,y,rx,ry,f,s,w)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" stroke="${s||'none'}" stroke-width="${w||4}"/>`;
+const tg=(x,y,s,r,inner)=>`<g transform="translate(${x} ${y}) rotate(${r||0}) scale(${s||1})">${inner}</g>`;
+/* 집: x=가운데, y=바닥 */
+function house(x,y,s,c,r){return tg(x,y,s,0,`<rect x="-56" y="-80" width="112" height="80" fill="${c||'#fff4e0'}" stroke="#8a5a2c" stroke-width="4"/><path d="M-72 -78L0 -132L72 -78Z" fill="${r||'#e0604a'}" stroke="#a03a2a" stroke-width="4" stroke-linejoin="round"/><rect x="-16" y="-44" width="32" height="44" fill="#c98b4f" stroke="#8a5a2c" stroke-width="4"/><rect x="24" y="-64" width="22" height="20" fill="#bfe4ff" stroke="#8a5a2c" stroke-width="3"/>`)}
+function mt(x,y,w,h,c,o){return `<path d="M${x-w/2} ${y}L${x} ${y-h}L${x+w/2} ${y}Z" fill="${c||'#8fbf7a'}" stroke="${o||'#5a8a4a'}" stroke-width="4" stroke-linejoin="round"/>`}
+function water(y,c){let g=`<rect y="${y}" width="400" height="${300-y}" fill="${c||'#7cc8ff'}"/>`;for(let i=0;i<4;i++)g+=`<path d="M${20+i*100} ${y+20+(i%2)*18}q12 -8 24 0t24 0" stroke="#fff" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/>`;return g}
+/* 조개(돈) */
+function shell(x,y,s){return tg(x,y,s,0,`<path d="M0 -22Q26 -20 28 8Q20 22 0 22Q-20 22 -28 8Q-26 -20 0 -22Z" fill="#ffe7b8" stroke="#c98a00" stroke-width="4"/><path d="M0 -18V18M-12 -14Q-8 4 -14 16M12 -14Q8 4 14 16" stroke="#c98a00" stroke-width="2.5" fill="none"/>`)}
+/* 화살: (x1,y1)→(x2,y2) */
+function arrow(x1,y1,x2,y2,c){c=c||'#8a5a2c';const a=Math.atan2(y2-y1,x2-x1)*180/Math.PI;return `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`+tg(x2,y2,1,a,`<path d="M4 0L-14 -9L-10 0L-14 9Z" fill="${c}"/>`)+tg(x1,y1,1,a,`<path d="M0 0L-10 -8M0 0L-10 8M8 0L-2 -8M8 0L-2 8" stroke="#e0604a" stroke-width="3"/>`)}
+function knife(x,y,s,r){return tg(x,y,s,r,`<path d="M0 0L60 -6Q74 0 60 8L0 8Z" fill="#dfe6ee" stroke="#7a8796" stroke-width="3.5" stroke-linejoin="round"/><rect x="-30" y="-4" width="32" height="14" rx="5" fill="#8a5a2c"/>`)}
+/* 사람 손(사람 피부) */
+function hand(x,y,s,r){return tg(x,y,s,r,`<path d="M-14 -10Q-16 -36 -8 -36Q-2 -36 -2 -14L-2 -40Q2 -48 8 -40L8 -14L10 -36Q16 -42 20 -34L18 -6Q30 -18 34 -10Q22 14 8 22Q-12 26 -18 10Z" fill="#f2c49a" stroke="#c99a6a" stroke-width="3.5" stroke-linejoin="round"/>`)}
+function grain(x,y,s){return tg(x,y,s,0,`<path d="M0 0V-70Q10 -90 26 -96" stroke="#b8862a" stroke-width="5" fill="none" stroke-linecap="round"/>`+[0,1,2,3].map(i=>`<ellipse cx="${8+i*5}" cy="${-74-i*6}" rx="5" ry="9" transform="rotate(50 ${8+i*5} ${-74-i*6})" fill="#ffd34d" stroke="#b8862a" stroke-width="2.5"/>`).join('')+`<path d="M0 -30Q-20 -44 -26 -36M0 -44Q20 -58 26 -50" stroke="#7cb04a" stroke-width="5" fill="none" stroke-linecap="round"/>`)}
+function field(x,y,w,h){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#a6d77a" stroke="#6b4a36" stroke-width="5"/><path d="M${x+w/2} ${y}V${y+h}M${x} ${y+h/2}H${x+w}" stroke="#6b4a36" stroke-width="5"/>`}
+function book(x,y,s,c){return tg(x,y,s,0,`<path d="M0 -26Q-24 -34 -48 -26V22Q-24 14 0 22Q24 14 48 22V-26Q24 -34 0 -26Z" fill="#fff" stroke="${c||'#2f78b8'}" stroke-width="4" stroke-linejoin="round"/><path d="M0 -26V22" stroke="${c||'#2f78b8'}" stroke-width="3"/><path d="M-38 -12h28M-38 0h28M10 -12h28M10 0h28" stroke="#bbb" stroke-width="3"/>`)}
+function bowl(x,y,s,c){return tg(x,y,s,0,`<path d="M-40 -10H40Q38 24 0 26Q-38 24 -40 -10Z" fill="${c||'#fff'}" stroke="#8a5a2c" stroke-width="4" stroke-linejoin="round"/><rect x="-14" y="24" width="28" height="7" rx="3" fill="#c98b4f"/>`)}
+function stone(x,y,s,c){return tg(x,y,s,0,`<path d="M-30 10Q-34 -12 -14 -20Q6 -30 24 -16Q38 -4 30 12Z" fill="${c||'#b9b4ab'}" stroke="#6f6a62" stroke-width="4" stroke-linejoin="round"/><path d="M-12 -8q8 -6 16 -2" stroke="#e5e1da" stroke-width="3" fill="none"/>`)}
+function spool(x,y,s,c){return tg(x,y,s,0,`<rect x="-20" y="-30" width="40" height="8" rx="3" fill="#c98b4f"/><rect x="-20" y="22" width="40" height="8" rx="3" fill="#c98b4f"/><rect x="-14" y="-22" width="28" height="44" fill="${c||'#ff8fb0'}"/><path d="M-14 -14H14M-14 -4H14M-14 6H14M-14 16H14" stroke="#fff" stroke-width="2" opacity=".6"/><path d="M14 10Q40 20 30 40" stroke="${c||'#ff8fb0'}" stroke-width="3" fill="none"/>`)}
+function bird(x,y,s,c,flip){return tg(x,y,s,0,`<g transform="scale(${flip?-1:1} 1)"><ellipse rx="26" ry="18" fill="${c||'#7cc8ff'}" stroke="#2f78b8" stroke-width="4"/><circle cx="20" cy="-14" r="13" fill="${c||'#7cc8ff'}" stroke="#2f78b8" stroke-width="4"/><circle cx="24" cy="-16" r="3" fill="#1d1d1f"/><path d="M32 -14l12 4l-12 4Z" fill="#f08a20"/><path d="M-6 -6Q-24 -30 -34 -8Z" fill="#fff" stroke="#2f78b8" stroke-width="3"/></g>`)}
+function fish(x,y,s,c){return tg(x,y,s,0,`<path d="M-30 0Q0 -26 28 0Q0 26 -30 0Z" fill="${c||'#ff9a5a'}" stroke="#c0622e" stroke-width="4"/><path d="M-28 0L-46 -14V14Z" fill="${c||'#ff9a5a'}" stroke="#c0622e" stroke-width="4" stroke-linejoin="round"/><circle cx="14" cy="-4" r="3.5" fill="#1d1d1f"/>`)}
+/* 네발 짐승: kind 'dog'|'cow'|'pig'|'horse'|'sheep' */
+function beast(x,y,s,kind,flip){const C={dog:['#e8b878','#a8723e'],cow:['#fff','#555'],pig:['#ffb6c8','#d6708e'],horse:['#c98b4f','#7a4f28'],sheep:['#fff','#999']}[kind]||['#e8b878','#a8723e'];
+ let b=`<ellipse cx="0" cy="-34" rx="44" ry="24" fill="${C[0]}" stroke="${C[1]}" stroke-width="4"/>`+[-30,-14,14,30].map(i=>`<rect x="${i-5}" y="-18" width="10" height="20" rx="4" fill="${C[0]}" stroke="${C[1]}" stroke-width="3.5"/>`).join('');
+ b+=`<circle cx="44" cy="-52" r="20" fill="${C[0]}" stroke="${C[1]}" stroke-width="4"/><circle cx="50" cy="-56" r="3.2" fill="#1d1d1f"/>`;
+ if(kind==='cow')b+=`<path d="M30 -70l-6 -12M56 -70l6 -12" stroke="#b8862a" stroke-width="5" stroke-linecap="round"/><ellipse cx="-10" cy="-38" rx="12" ry="9" fill="#555"/><ellipse cx="58" cy="-44" rx="9" ry="6" fill="#ffc0cc"/>`;
+ if(kind==='pig')b+=`<ellipse cx="62" cy="-50" rx="8" ry="7" fill="#ff9ab4" stroke="#d6708e" stroke-width="3"/><path d="M36 -70l-4 -10l10 4Z" fill="#ffb6c8" stroke="#d6708e" stroke-width="3"/><path d="M-44 -38q-12 -4 -8 -12" stroke="#d6708e" stroke-width="3" fill="none"/>`;
+ if(kind==='dog')b+=`<ellipse cx="34" cy="-56" rx="7" ry="14" fill="#a8723e" transform="rotate(20 34 -56)"/><circle cx="64" cy="-50" r="4" fill="#1d1d1f"/><path d="M-44 -40q-14 -10 -10 -22" stroke="${C[1]}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+ if(kind==='horse')b+=`<path d="M30 -70Q20 -50 26 -34" stroke="#3a2614" stroke-width="7" fill="none"/><path d="M-44 -36q-16 6 -12 26" stroke="#3a2614" stroke-width="6" fill="none"/>`;
+ if(kind==='sheep')b+=[-24,0,24].map(i=>`<circle cx="${i}" cy="-50" r="12" fill="#fff" stroke="#bbb" stroke-width="3"/>`).join('')+`<path d="M36 -64q-8 10 2 14M52 -64q8 10 -2 14" stroke="#b8862a" stroke-width="4" fill="none"/>`;
+ return tg(x,y,s,0,`<g transform="scale(${flip?-1:1} 1)">${b}</g>`)}
+function car(x,y,s,c){return tg(x,y,s,0,`<path d="M-60 -10V-34Q-58 -42 -46 -44L-30 -66H30L46 -44Q60 -42 62 -32V-10Z" fill="${c||'#ff6b5a'}" stroke="#a83a2e" stroke-width="4" stroke-linejoin="round"/><path d="M-24 -60H-4V-44H-38ZM4 -60H24L38 -44H4Z" fill="#bfe4ff"/>${ci(-34,-8,13,'#333','#111')}${ci(34,-8,13,'#333','#111')}`)}
+function money(x,y,s){return tg(x,y,s,0,`<path d="M-22 -10Q-30 -34 -8 -36L8 -36Q30 -34 22 -10Q34 20 0 22Q-34 20 -22 -10Z" fill="#f2d28a" stroke="#b8862a" stroke-width="4"/><path d="M-12 -34Q0 -26 12 -34" stroke="#b8862a" stroke-width="4" fill="none"/>${txt(0,10,'₩',20,'#8a5a2c',900)}`)}
+function heartB(x,y,s){return heart(x-14*s,y-12*s,s*1.2,'#ff6f91')}
+function clock(x,y,r){return ci(x,y,r,'#fff','#555',4)+`<path d="M${x} ${y}V${y-r*.6}M${x} ${y}L${x+r*.45} ${y+r*.15}" stroke="#333" stroke-width="4" stroke-linecap="round"/>`}
+function road(y){return `<rect y="${y}" width="400" height="${300-y}" fill="#b8b8b8"/><path d="M0 ${y+(300-y)/2}H400" stroke="#fff" stroke-width="5" stroke-dasharray="26 18"/>`}
+function door(x,y,s,c){return tg(x,y,s,0,`<rect x="-30" y="-100" width="60" height="100" rx="4" fill="${c||'#c98b4f'}" stroke="#8a5a2c" stroke-width="4"/><circle cx="18" cy="-48" r="4" fill="#ffd34d"/>`)}
+function gate(x,y,s){return tg(x,y,s,0,`<rect x="-70" y="-120" width="22" height="120" fill="#e0604a" stroke="#a03a2a" stroke-width="4"/><rect x="48" y="-120" width="22" height="120" fill="#e0604a" stroke="#a03a2a" stroke-width="4"/><path d="M-88 -120H88L80 -138H-80Z" fill="#e0604a" stroke="#a03a2a" stroke-width="4" stroke-linejoin="round"/><rect x="-60" y="-104" width="120" height="12" fill="#e0604a" stroke="#a03a2a" stroke-width="3"/>`)}
+function flag(x,y,s,c){return tg(x,y,s,0,`<path d="M0 0V-80" stroke="#6b4a36" stroke-width="5"/><path d="M0 -80L44 -68L0 -54Z" fill="${c||'#e0604a'}" stroke="#a03a2a" stroke-width="3" stroke-linejoin="round"/>`)}
+function sword(x,y,s,r){return tg(x,y,s,r,`<path d="M-4 0V-90L0 -100L4 -90V0Z" fill="#dfe6ee" stroke="#7a8796" stroke-width="3"/><rect x="-16" y="0" width="32" height="7" rx="3" fill="#b8862a"/><rect x="-4" y="7" width="8" height="22" rx="3" fill="#8a5a2c"/>`)}
+function bed(x,y,s){return tg(x,y,s,0,`<rect x="-70" y="-30" width="140" height="22" rx="6" fill="#bfe4ff" stroke="#2f78b8" stroke-width="4"/><rect x="-78" y="-56" width="12" height="56" rx="4" fill="#c98b4f"/><rect x="66" y="-40" width="12" height="40" rx="4" fill="#c98b4f"/><ellipse cx="-50" cy="-36" rx="16" ry="8" fill="#fff" stroke="#aaa" stroke-width="3"/>`)}
+function pot(x,y,s,c){return tg(x,y,s,0,`<path d="M-36 -40H36L30 0Q0 12 -30 0Z" fill="${c||'#6b6b6b'}" stroke="#333" stroke-width="4" stroke-linejoin="round"/><rect x="-42" y="-48" width="84" height="10" rx="4" fill="${c||'#6b6b6b'}" stroke="#333" stroke-width="4"/>`)}
+function bag(x,y,s,c){return tg(x,y,s,0,`<rect x="-30" y="-40" width="60" height="44" rx="8" fill="${c||'#c98b4f'}" stroke="#8a5a2c" stroke-width="4"/><path d="M-14 -40Q-14 -56 0 -56Q14 -56 14 -40" stroke="#8a5a2c" stroke-width="4" fill="none"/>`)}
+function rain(x,y,w){let g='';for(let i=0;i<6;i++)g+=drop(x+((i*37)%w),y+((i*23)%40),.7);return g}
+function eye(x,y,s){return tg(x,y,s,0,`<path d="M-30 0Q0 -24 30 0Q0 24 -30 0Z" fill="#fff" stroke="#333" stroke-width="4"/>${ci(0,0,10,'#5a3b2a')}${ci(3,-3,3,'#fff')}`)}
+function ear(x,y,s){return tg(x,y,s,0,`<path d="M-10 -30Q20 -40 22 -4Q22 18 4 28Q-6 32 -8 22Q6 10 0 0Q-12 -6 -10 -30Z" fill="#f2c49a" stroke="#c99a6a" stroke-width="4"/>`)}
+function heartRed(x,y,s){return heart(x,y,s,'#ff4d6d')}
+function star5(x,y,r,c){return star(x,y,r,c)}
+function letter(x,y,s){return tg(x,y,s,0,`<rect x="-30" y="-20" width="60" height="40" rx="4" fill="#fff" stroke="#c9b48e" stroke-width="4"/><path d="M-30 -20L0 4L30 -20" stroke="#c9b48e" stroke-width="4" fill="none"/>`)}
+function tv(x,y,s,inner){return tg(x,y,s,0,`<rect x="-60" y="-80" width="120" height="80" rx="8" fill="#333"/><rect x="-52" y="-72" width="104" height="64" rx="4" fill="#bfe4ff"/>${inner||''}`)}
+function sign(x,y,t,c){const w=t.length*17+24;return `<path d="M${x} ${y}V${y-50}" stroke="#8a5a2c" stroke-width="6"/><rect x="${x-w/2}" y="${y-86}" width="${w}" height="38" rx="6" fill="#fff4e0" stroke="#8a5a2c" stroke-width="4"/>`+txt(x,y-60,t,17,'#6b4a36')}
+window.KSCH={svg,fr,F,bd,sun,heart,note,zz,sky,hill,plank,tree,cloud,drop,coin,coinF,flame,star,spark,moon,bolt,sprout,txt,bubble,tad,MUST,APRON,POSE,gr,bx,CB,CP,CY,CV,CO,CG,CR,ln,pa,ci,el,tg,house,mt,water,shell,arrow,knife,hand,grain,field,book,bowl,stone,spool,bird,fish,beast,car,money,clock,road,door,gate,flag,sword,bed,pot,bag,rain,eye,ear,letter,tv,sign};
 window.KSC=SC;
 })();
