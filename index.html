@@ -701,6 +701,8 @@ body[data-v=my] #kaeV .v2stats,body[data-v=my] #kaeV .v2week{display:none}
 .frbox .fg:before{content:"";position:absolute;inset:-30px;background:repeating-conic-gradient(var(--fc) 0 10deg,#fff0 10deg 30deg);border-radius:50%;opacity:.35;animation:frsp 9s linear infinite}@keyframes frsp{to{transform:rotate(360deg)}}
 .frbox small.k{display:inline-block;font-size:12px;font-weight:900;color:#fff;background:var(--fc);border-radius:20px;padding:3px 10px}.frbox h2{margin:8px 0 2px;font-size:24px;font-weight:900}.frbox p{margin:0 0 14px;font-size:14px;color:#6f6558;line-height:1.5}
 .frbox .v2btn{margin-top:8px}.frbox button.x{position:absolute;right:10px;top:10px;border:0;background:none;font-size:22px;color:#a59a8c;cursor:pointer}
+.gcgos{display:flex;gap:8px}.gcgos .v2btn{flex:1}.gc10{grid-template-columns:repeat(5,1fr)!important}.gc10 .gcit{position:relative}.gc10 .gcnew{position:absolute;top:2px;left:2px;font-size:9px;padding:1px 5px}
+.gcskl{display:grid;gap:6px;max-height:52vh;overflow:auto}.gcskl button{display:flex;align-items:center;gap:10px;border:0;background:#fff8e6;border-radius:12px;padding:8px 10px;font:inherit;text-align:left;cursor:pointer}.gcskl b{flex:none;width:28px;height:28px;border-radius:14px;background:#ffd166;display:grid;place-items:center;font-size:13px}.gcskl span{font-weight:800;font-size:14px}.gcskl small{display:block;font-weight:500;font-size:11.5px;color:#8a7f70}
 @media (prefers-reduced-motion:reduce){.gcsk.go *,.gcsk.shk{animation-duration:.01s!important}}
 @media(min-width:900px){body[data-v=my] #kaeV{display:flex}body[data-v=my] #kaeV>*{grid-area:auto!important}body[data-v=my] #kaeV .v2pond{min-height:260px}}
 </style>
@@ -14759,21 +14761,24 @@ function gcMachine(){const cap=['#ff8fb0','#7cc8ff','#ffd166','#8fe0a0','#c7a6ff
 function v2Shop(){gcWelcome();const c=coins(),ok=c>=GC_COST,ser=COSSER[gcSer-1];
   $('shopV').innerHTML='<div class="top"><button class="v2ib" id="gcbk" aria-label="뒤로">'+v2I('#6f6558','<path d="M15 5l-7 7 7 7"/>',22)+'</button><h1>카에룽 뽑기</h1>'+gcCoinChip().replace('gccoin"','gccoin" id="gccn" role="button" aria-label="코인 모으는 법"')+'</div>'+
   '<div class="gcmain"><div class="gcstage"><div class="gcpills">'+COSSER.map(x=>'<button data-v="'+x.v+'" class="'+(x.v===gcSer?'on':'')+'">Vol.'+x.v+' '+x.n+'</button>').join('')+'</div>'+gcMachine()+'</div>'+
-  '<button class="v2btn g" id="gcgo"'+(ok?'':' disabled')+'>'+(ok?'뽑기 · <i class="gcc"></i>'+(GC_ADM?'무료':GC_COST):'코인이 '+(GC_COST-c)+'개 모자라요')+'</button></div>'+
+  (gcPool().length?'<div class="gcgos"><button class="v2btn g" id="gcgo"'+(ok?'':' disabled')+'>'+(ok?'1회 · <i class="gcc"></i>'+(GC_ADM?'무료':GC_COST):'코인이 '+(GC_COST-c)+'개 모자라요')+'</button>'+
+   '<button class="v2btn g" id="gcgo10"'+(c>=GC_COST*10?'':' disabled')+'>10회 · <i class="gcc"></i>'+(GC_ADM?'무료':GC_COST*10)+'</button></div>':'<button class="v2btn g" id="gcgo" disabled>이 옷장은 모두 전설이에요 👑</button>')+'</div>'+
   '<div class="gcside v2flat"><div class="gchd"><b>옷장 Vol.'+gcSer+' '+ser.n+'</b><span>'+gcOwnN(gcSer)+' / '+serOf(gcSer).length+'</span></div><p class="gctip">같은 옷 3벌 → ✨반짝 · 반짝 3단계 → 👑전설(스킬)</p><div class="gcgrid">'+gcGrid(gcSer)+'</div>'+
-  (S.cos?'<button class="v2btn w" id="gcoff" style="min-height:44px;font-size:14px">옷 벗기</button>':'')+'</div>';
+  (S.cos?'<button class="v2btn w" id="gcoff" style="min-height:44px;font-size:14px">옷 벗기</button>':'')+(GC_ADM?'<button class="v2btn w" id="gcskall" style="min-height:44px;font-size:14px;margin-top:8px">👑 전설 스킬 모아 보기 (관리자)</button>':'')+'</div>';
   $('gcbk').onclick=()=>history.length>1?history.back():v2Show('home',1);
   $('shopV').querySelectorAll('.gcpills button').forEach(b=>b.onclick=()=>{gcSer=+b.dataset.v;v2Shop()});
-  $('gccn').onclick=gcCoinInfo;$('gcgo').onclick=gcPull;const m=$('shopV').querySelector('.gcm');if(m){m.style.cursor='pointer';m.onclick=gcPull}
+  $('gccn').onclick=gcCoinInfo;$('gcgo').onclick=gcPull;if($('gcgo10'))$('gcgo10').onclick=gcPull10;if($('gcskall'))$('gcskall').onclick=gcSkAll;const m=$('shopV').querySelector('.gcm');if(m){m.style.cursor='pointer';m.onclick=gcPull}
   $('shopV').querySelectorAll('.gcit:not(.lock)').forEach(b=>b.onclick=()=>gcShow(+b.dataset.i));
   if($('gcoff'))$('gcoff').onclick=()=>{S.cos=null;save();try{drawMochi()}catch(e){}if(typeof v2Hm==='function')v2Hm();v2Shop()}}
 function gcCoinInfo(){let o=$('gcov');if(!o){o=document.createElement('div');o.id='gcov';o.className='gcov';document.body.appendChild(o)}
   o.innerHTML='<div class="gccard gccolw"><div class="gchd"><b>내 코인 <i class="gcc" style="margin-left:6px"></i>'+coinTxt()+'</b><button class="v2ib" id="gcx" aria-label="닫기">✕</button></div>'+
   '<div class="gcrule"><h3>코인 모으는 법</h3><ul><li><span>📅 출석</span><b>'+GC_ATT+'</b></li><li><span>🎯 문제 맞히기</span><b>'+GC_OK+'</b></li><li><span>✅ 파트 처음 통과</span><b>'+GC_PART+'</b></li><li><span>⏱ 공부 10분 (하루 2시간까지)</span><b>'+GC_T+'</b></li></ul>'+
-  '<p>뽑기 1번 '+GC_COST+'코인 · 확률: 일반 66% · 레어 28% · 전설 6%<br>같은 옷 3벌이면 진화하고, 전설이 된 뒤 또 나오면 '+GC_DUP+'코인을 돌려드려요.</p></div>'+
+  '<p>뽑기 1번 '+GC_COST+'코인 · 확률: 일반 66% · 레어 28% · 전설 6%<br>같은 옷 3벌이면 진화하고, 전설이 된 옷은 더 이상 나오지 않아요.</p></div>'+
   '<button class="v2btn w" id="gcbuy" style="margin-top:12px"><i class="gcc"></i>코인 충전</button></div>';
   o.hidden=false;$('gcx').onclick=()=>{o.hidden=true};$('gcbuy').onclick=gcBuyOpen}
-function gcRoll(){const L=serOf(gcSer);let r=Math.random()*L.reduce((a,c)=>a+COSR[c.r].w,0);for(const c of L){r-=COSR[c.r].w;if(r<0)return c}return L[0]}
+/* 2026-12-13 사용자: "전설 나온 건 더 이상 안 나오게" → 전설이 된 옷은 뽑기에서 빠짐. 다 전설이면 null */
+const gcPool=v=>serOf(v||gcSer).filter(c=>!(S.cosOwn[c.id]&&cosTier(c)===2));
+function gcRoll(){const L=gcPool();if(!L.length)return null;let r=Math.random()*L.reduce((a,c)=>a+COSR[c.r].w,0);for(const c of L){r-=COSR[c.r].w;if(r<0)return c}return L[0]}
 let gcBusy=0;
 /* 뽑기 소리(2026-12-12 사용자: "띵똥 별로") — 레버 드르륵·캡슐 달그락 → 툭 떨어짐(통통) → 휘이익 → 팡 → 레어·전설은 반짝 */
 function gcSnd(r){if(S.mute)return null;try{const a=window.__gcAC||(window.__gcAC=new (window.AudioContext||window.webkitAudioContext)());if(a.state==='suspended')a.resume();
@@ -14794,7 +14799,7 @@ function gcSnd(r){if(S.mute)return null;try{const a=window.__gcAC||(window.__gcA
   if(r===2)for(let i=0;i<10;i++)tn(3.5+Math.random()*.5,2500+Math.random()*2000,3000+Math.random()*2000,.15,.05,'sine');
   return M}catch(e){return null}}
 /* 뽑기 연출(2026-12-12 사용자 요청): 화면 전체 — 레버 돌림 → 캡슐이 기계 안에서 빙글빙글 → 하나가 굴러 나옴 → 가운데로 커지며 흔들림 → 열리며 빛 → 결과 카드. 누르면 건너뛰기 */
-function gcPull(){if(gcBusy||coins()<GC_COST)return;gcBusy=1;if(!GC_ADM)S.cS=(S.cS||0)+GC_COST;const c=gcRoll(),dup=!!S.cosOwn[c.id],e0=cosTier(c),max=dup&&e0===2&&!cosNext(c);S.cosOwn[c.id]=(S.cosOwn[c.id]||0)+1;const up=dup&&cosTier(c)>e0;if(max&&!GC_ADM)coinAdd(GC_DUP);save();gcChip();
+function gcPull(){if(gcBusy||coins()<GC_COST||!gcPool().length)return;gcBusy=1;if(!GC_ADM)S.cS=(S.cS||0)+GC_COST;const c=gcRoll(),dup=!!S.cosOwn[c.id],e0=cosTier(c),max=dup&&e0===2&&!cosNext(c);S.cosOwn[c.id]=(S.cosOwn[c.id]||0)+1;const up=dup&&cosTier(c)>e0;if(max&&!GC_ADM)coinAdd(GC_DUP);save();gcChip();
   let o=$('gcfx');if(!o){o=document.createElement('div');o.id='gcfx';o.className='gcfx';document.body.appendChild(o)}
   const col=['#7cc8ff','#ff8fb0','#ffd166'][c.r];
   o.innerHTML='<div class="gcfxm">'+gcMachine()+'</div><div class="gcburst r'+c.r+'"></div><div class="gccap" style="--c1:'+col+'"><i class="t"></i><i class="b"></i></div>'+(c.r===2?'<p class="gcfxl">전설!</p>':'')+'<p class="gcfxtip">눌러서 건너뛰기</p>';
@@ -14910,7 +14915,7 @@ function gcSkSnd(t){if(S.mute)return;try{const a=window.__gcAC||(window.__gcAC=n
   tn(0,120,900,.58,.1,'sawtooth');tn(.05,180,1400,.55,.07,'triangle');tn(.6,140,40,.7,.5);tn(.6,2400,300,.35,.06,'square');
   if(t==='shake'){tn(.75,90,40,.5,.5);tn(1.15,90,40,.5,.4)}
   [1047,1319,1568,2093,2637].forEach((f,i)=>tn(.85+i*.08,f,f,.6,.12));[1568,2093,2637,3136].forEach((f,i)=>tn(1.6+i*.06,f,f,.5,.06));}catch(e){}}
-function gcSkill(id){const K=GCSK[id],c=cosBy(id);if(!K||!c)return;const st=Math.max(4,growSt(growN()));
+function gcSkill(id,onEnd,tag){const K=GCSK[id],c=cosBy(id);if(!K||!c)return;const st=Math.max(4,growSt(growN()));
   let o=$('gcsk');if(!o){o=document.createElement('div');o.id='gcsk';o.className='gcsk';document.body.appendChild(o)}
   const P=[];for(let i=0;i<46;i++){const e=K.e[i%K.e.length],a=Math.random()*360,d=30+Math.random()*45,x=Math.random()*100,dl=(Math.random()*.9).toFixed(2),sz=(22+Math.random()*30).toFixed(0);
     P.push('<i class="gcp '+K.t+'" style="--a:'+a+'deg;--d:'+d+'vmax;--x:'+x+'vw;--dl:'+dl+'s;font-size:'+sz+'px">'+e+'</i>')}
@@ -14922,15 +14927,41 @@ function gcSkill(id){const K=GCSK[id],c=cosBy(id);if(!K||!c)return;const st=Math
   o.style.setProperty('--sc',K.c);
   o.innerHTML='<div class="gcskbg" style="--sc:'+K.c+'"></div><div class="gcskray"></div>'+CH+RG+cl+'<div class="gcskf">'+cosWith(id,()=>mochiSVG(st,'wow'))+'</div>'+P.join('')+ST+
    '<div class="gcskfl"></div><div class="gccut"><i>'+K.e[0]+'</i><span class="jp">'+gcRuby(K.j)+'</span><i>'+K.e[1]+'</i></div>'+
-   '<div class="gcskn"><small>'+c.n+' · 전설 스킬</small><b>'+K.n+'!</b></div>';
+   '<div class="gcskn"><small>'+(tag?tag+' · ':'')+c.n+' · 전설 스킬</small><b>'+K.n+'!</b></div>';
   o.hidden=false;o.className='gcsk';void o.offsetWidth;o.className='gcsk go'+(K.t==='shake'?' shk':'');gcSkSnd(K.t);
-  const end=()=>{o.hidden=true;o.className='gcsk'};clearTimeout(o._t);o._t=setTimeout(end,3800);o.onclick=end}
+  const end=()=>{clearTimeout(o._t);o.hidden=true;o.className='gcsk';if(onEnd)onEnd()};clearTimeout(o._t);o._t=setTimeout(end,3800);o.onclick=end}
 const gcLegOn=()=>{const c=cosNow();return c&&S.cosOwn[c.id]&&cosTier(c)===2?c:null};
 /* 홈·마이 연못에 스킬 버튼 */
 function gcSkBtn(root){const c=gcLegOn(),p=root&&root.querySelector('.v2pond');if(!c||!p||p.querySelector('.gcskbtn'))return;
   p.insertAdjacentHTML('beforeend','<button class="gcskbtn" aria-label="스킬 쓰기">✨<b>스킬</b></button>');p.querySelector('.gcskbtn').onclick=e=>{e.stopPropagation();gcSkill(c.id)}}
 {const _h=v2Home;v2Home=function(){_h();gcSkBtn($('homeV'))}}
 {const _k=v2Kae;v2Kae=function(){_k();gcSkBtn($('kaeV'))}}
+/* 10회 연속 뽑기(2026-12-13 사용자 요청): 연출은 한 번(가장 높은 등급 기준), 결과는 10칸으로. 도중에 다 전설이 되면 남은 코인은 안 씀 */
+function gcPull10(){if(gcBusy||coins()<GC_COST*10||!gcPool().length)return;gcBusy=1;const R=[];
+  for(let k=0;k<10;k++){const c=gcRoll();if(!c)break;if(!GC_ADM)S.cS=(S.cS||0)+GC_COST;const dup=!!S.cosOwn[c.id],e0=cosTier(c);S.cosOwn[c.id]=(S.cosOwn[c.id]||0)+1;const e1=cosTier(c);
+    R.push({c,m:!dup?'new':e1>e0?'up':'dup',leg:e1===2&&(e0<2||!dup)})}
+  save();gcChip();const top=Math.max(...R.map(x=>cosTier(x.c)));
+  let o=$('gcfx');if(!o){o=document.createElement('div');o.id='gcfx';o.className='gcfx';document.body.appendChild(o)}
+  const col=['#7cc8ff','#ff8fb0','#ffd166'][top];
+  o.innerHTML='<div class="gcfxm">'+gcMachine()+'</div><div class="gcburst r'+top+'"></div><div class="gccap" style="--c1:'+col+'"><i class="t"></i><i class="b"></i></div>'+(top===2?'<p class="gcfxl">전설!</p>':'')+'<p class="gcfxtip">눌러서 건너뛰기</p>';
+  o.hidden=false;o.classList.remove('go');void o.offsetWidth;o.classList.add('go');document.body.style.overflow='hidden';
+  const SND=gcSnd(top);let done=0;const fin=()=>{if(done)return;done=1;if(SND)try{SND.gain.setTargetAtTime(0,window.__gcAC.currentTime,.03);setTimeout(()=>SND.disconnect(),300)}catch(e){}clearTimeout(tm);o.hidden=true;o.classList.remove('go');document.body.style.overflow='';gcBusy=0;gcRes10(R)};
+  const tm=setTimeout(fin,3500);o.onclick=fin}
+function gcRes10(R){const st=Math.max(4,growSt(growN()));let o=$('gcov');if(!o){o=document.createElement('div');o.id='gcov';o.className='gcov';document.body.appendChild(o)}
+  o.innerHTML='<div class="gccard gccolw pop"><div class="gchd"><b>'+R.length+'회 뽑기 결과</b><button class="v2ib" id="gcx" aria-label="닫기">✕</button></div>'+(R.length<10?'<p class="gctip">옷장이 모두 전설이 돼서 '+R.length+'번만 뽑았어요. 남은 코인은 그대로예요.</p>':'')+
+  '<div class="gcgrid gc10">'+R.map((x,j)=>{const E=cosTier(x.c),Rr=COSR[E];return '<button class="gcit'+(E===2?' leg':'')+'" data-j="'+j+'" style="--rc:'+Rr.c+';--rb:'+Rr.bg+'">'+(x.m==='new'?'<span class="gcnew">NEW</span>':x.m==='up'?'<span class="gcnew up">진화!</span>':'')+'<span class="gcth">'+cosWith(x.c.id,()=>mochiSVG(st,'base'))+'</span><b>'+x.c.n+'</b><small>'+(E>x.c.r?'✨'+GC_TN[E]:Rr.n)+'</small></button>'}).join('')+
+  '</div><button class="v2btn g" id="gcok10">확인</button></div>';
+  o.hidden=false;const close=()=>{o.hidden=true;if(V2==='shop')v2Shop()};$('gcx').onclick=close;$('gcok10').onclick=close;
+  o.querySelectorAll('.gc10 .gcit').forEach(b=>b.onclick=()=>gcShow(COS.indexOf(R[+b.dataset.j].c)));
+  const L=R.filter(x=>x.leg);if(L.length){let k=0;const nx=()=>{if(k<L.length)gcSkill(L[k++].c.id,nx)};setTimeout(nx,500)}}
+/* 전설 스킬 모아 보기(관리자, 2026-12-13 사용자: "전설 이펙트 한 번에 모아서 보여줘, 고칠 거 고치게"): 번호 목록 + 전부 차례로 보기 */
+function gcSkAll(){const ids=COS.map(c=>c.id).filter(id=>GCSK[id]);let o=$('gcov');if(!o){o=document.createElement('div');o.id='gcov';o.className='gcov';document.body.appendChild(o)}
+  const T={burst:'터짐',rain:'위에서 내림',rise:'아래서 올라감',clone:'분신',shake:'화면 흔들림'};
+  o.innerHTML='<div class="gccard gccolw"><div class="gchd"><b>전설 스킬 '+ids.length+'개</b><button class="v2ib" id="gcx" aria-label="닫기">✕</button></div><p class="gctip">번호를 누르면 그 스킬만, 아래 버튼은 1번부터 차례로 보여 줘요. 고칠 건 번호로 말해 주세요.</p>'+
+  '<button class="v2btn g" id="gcskseq" style="margin-bottom:10px">▶ 전부 차례로 보기</button><div class="gcskl">'+ids.map((id,i)=>{const K=GCSK[id],c=cosBy(id);return '<button data-i="'+i+'"><b>'+(i+1)+'</b><span>'+K.e[0]+' '+K.n+'<small>'+c.n+' · Vol.'+c.s+' · '+T[K.t]+'</small></span></button>'}).join('')+'</div></div>';
+  o.hidden=false;$('gcx').onclick=()=>{o.hidden=true};
+  const play=(i,seq)=>{o.hidden=true;gcSkill(ids[i],()=>{if(seq&&i+1<ids.length)setTimeout(()=>play(i+1,1),250);else o.hidden=false},(i+1)+'/'+ids.length)};
+  o.querySelectorAll('.gcskl button').forEach(b=>b.onclick=()=>play(+b.dataset.i,0));$('gcskseq').onclick=()=>play(0,1)}
 /* 전투 시험에서 맞히면 전설 옷의 작은 스킬 효과(보기만, 점수 그대로) */
 if(typeof btHit==='function'){const _b=btHit;btHit=function(ok,q){_b(ok,q);const c=ok&&gcLegOn();if(!c)return;const K=GCSK[c.id],bt=$('bt');if(!K||!bt)return;
   const w=document.createElement('div');w.className='gcmini';w.innerHTML=[...Array(10)].map((_,i)=>'<i style="--a:'+(i*36)+'deg">'+K.e[i%K.e.length]+'</i>').join('')+'<b>'+K.n+'!</b>';bt.appendChild(w);setTimeout(()=>w.remove(),1300)}}
