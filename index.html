@@ -676,15 +676,15 @@ body[data-v=my] #kaeV .v2stats,body[data-v=my] #kaeV .v2week{display:none}
 .gcskn small{display:block;font-size:14px;font-weight:700}.gcskn b{display:block;font-size:clamp(30px,8vw,52px);font-weight:900;line-height:1.5}.gcskn rt{font-size:.3em}.gcskn span{font-size:22px;font-weight:900}
 .gcp{position:absolute;left:50%;top:45%;font-style:normal;opacity:0;line-height:1}
 .gccl{position:absolute;left:50%;top:45%;width:min(30vw,150px);height:min(30vw,150px);margin:calc(min(30vw,150px)/-2) 0 0 calc(min(30vw,150px)/-2);opacity:0}
-.gcsk.go .gcskbg{animation:gsbg 2.9s both}@keyframes gsbg{0%{opacity:0}10%,85%{opacity:.95}100%{opacity:0}}
-.gcsk.go .gcskray{animation:gsray 2.9s linear both}@keyframes gsray{0%{opacity:0;transform:rotate(0)}15%,80%{opacity:1}100%{opacity:0;transform:rotate(120deg)}}
-.gcsk.go .gcskf{animation:gsf 2.9s cubic-bezier(.2,1.5,.4,1) both}@keyframes gsf{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-30deg)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(6deg)}26%,80%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.3)}}
-.gcsk.go .gcskn{animation:gsn 2.9s both}@keyframes gsn{0%,20%{opacity:0;transform:scale(2.2)}30%,85%{opacity:1;transform:scale(1)}100%{opacity:0}}
-.gcsk.go .gcp.burst{animation:gpb 1.6s calc(.3s + var(--dl)) ease-out both}@keyframes gpb{0%{opacity:1;transform:translate(-50%,-50%) rotate(var(--a)) translateX(0) scale(.3)}100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--a)) translateX(var(--d)) scale(1.3)}}
-.gcsk.go .gcp.rain,.gcsk.go .gcp.shake{left:var(--x);top:-10vh;animation:gpr 1.5s calc(.25s + var(--dl)) ease-in both}@keyframes gpr{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:.9;transform:translateY(125vh) rotate(260deg)}}
-.gcsk.go .gcp.rise,.gcsk.go .gcp.clone{left:var(--x);top:105vh;animation:gpu 1.7s calc(.25s + var(--dl)) ease-out both}@keyframes gpu{0%{opacity:0;transform:translateY(0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translateY(-120vh) scale(1.3)}}
-.gcsk.go .gccl{animation:gcl 2.4s .35s both}@keyframes gcl{0%{opacity:0;transform:rotate(var(--a)) translateX(0) rotate(calc(-1*var(--a)))}25%,75%{opacity:.85;transform:rotate(calc(var(--a) + 40deg)) translateX(min(34vw,230px)) rotate(calc(-1*var(--a) - 40deg))}100%{opacity:0;transform:rotate(calc(var(--a) + 90deg)) translateX(min(40vw,280px)) rotate(calc(-1*var(--a) - 90deg))}}
-.gcsk.shk{animation:gshk .12s .5s 8}@keyframes gshk{50%{transform:translate(6px,-5px)}}
+.gcsk.go .gcskbg{animation:gsbg 3.8s both}@keyframes gsbg{0%{opacity:0;filter:brightness(.25)}14%{opacity:1;filter:brightness(.25)}18%{filter:brightness(1)}88%{opacity:.95}100%{opacity:0}}
+.gcsk.go .gcskray{animation:gsray 3.8s linear both}@keyframes gsray{0%,16%{opacity:0;transform:rotate(0)}22%,82%{opacity:1}100%{opacity:0;transform:rotate(160deg)}}
+.gcsk.go .gcskf{animation:gsf 3.8s cubic-bezier(.2,1.5,.4,1) both,gsglow .5s .7s ease-in-out 5 alternate}@keyframes gsf{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}8%{opacity:1;transform:translate(-50%,-50%) scale(.55)}14%{transform:translate(-50%,-50%) scale(.5) rotate(-4deg)}16%{transform:translate(-50%,-50%) scale(.5) rotate(4deg)}24%{opacity:1;transform:translate(-50%,-50%) scale(1.2) rotate(-6deg)}32%,82%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.4)}}@keyframes gsglow{from{filter:drop-shadow(0 0 6px #fff7cc) drop-shadow(0 0 18px var(--sc,#ffd166))}to{filter:drop-shadow(0 0 14px #fff) drop-shadow(0 0 40px #ffd166)}}
+.gcsk.go .gcskn{animation:gsn 3.8s both}@keyframes gsn{0%,44%{opacity:0;transform:scale(2.4)}52%,88%{opacity:1;transform:scale(1)}100%{opacity:0}}.gcchg{position:absolute;left:50%;top:45%;font-size:22px;opacity:0;transform:translate(-50%,-50%) rotate(var(--a)) translateX(48vmax)}.gcsk.go .gcchg{animation:gcchg .55s var(--dl) ease-in both}@keyframes gcchg{0%{opacity:0}30%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--a)) translateX(0) scale(.3)}}.gcskfl{position:absolute;inset:0;background:#fff;opacity:0}.gcsk.go .gcskfl{animation:gcfl .5s .58s ease-out both}@keyframes gcfl{0%{opacity:0}15%{opacity:1}100%{opacity:0}}.gcring{position:absolute;left:50%;top:45%;width:40vmax;height:40vmax;margin:-20vmax 0 0 -20vmax;border-radius:50%;border:10px solid #fff;box-shadow:0 0 30px var(--sc),inset 0 0 30px var(--sc);opacity:0}.gcsk.go .gcring{animation:gcrg .9s var(--dl) ease-out both}@keyframes gcrg{0%{opacity:1;transform:scale(.05)}100%{opacity:0;transform:scale(2.4);border-width:1px}}.gccut{position:absolute;left:-20vw;right:-20vw;top:62%;height:clamp(64px,15vw,110px);background:linear-gradient(90deg,transparent,var(--sc) 12%,var(--sc) 88%,transparent);transform:rotate(-8deg) translateX(120%);display:flex;align-items:center;justify-content:center;gap:12px;color:#fff;font-weight:900;font-size:clamp(26px,7vw,48px);text-shadow:0 3px 0 #0005,0 0 14px #fff8;border-top:4px solid #fff;border-bottom:4px solid #fff;opacity:0}.gccut rt{font-size:.3em}.gccut i{font-style:normal;font-size:.9em}.gcsk.go .gccut{animation:gccut 1.6s .8s cubic-bezier(.2,.9,.3,1) both}@keyframes gccut{0%{opacity:1;transform:rotate(-8deg) translateX(120%)}22%,78%{opacity:1;transform:rotate(-8deg) translateX(0)}100%{opacity:0;transform:rotate(-8deg) translateX(-120%)}}.gcsk.go .gcstar{position:absolute;left:var(--x);top:var(--y);font-size:var(--z);opacity:0;animation:gcstw 1.2s var(--dl) ease-in-out 2 both}@keyframes gcstw{0%,100%{opacity:0;transform:scale(.2) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(90deg)}}
+.gcsk.go .gcp.burst{animation:gpb 1.8s calc(.65s + var(--dl)) ease-out both}@keyframes gpb{0%{opacity:1;transform:translate(-50%,-50%) rotate(var(--a)) translateX(0) scale(.3)}100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--a)) translateX(var(--d)) scale(1.3)}}
+.gcsk.go .gcp.rain,.gcsk.go .gcp.shake{left:var(--x);top:-10vh;animation:gpr 1.7s calc(.65s + var(--dl)) ease-in both}@keyframes gpr{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:.9;transform:translateY(125vh) rotate(260deg)}}
+.gcsk.go .gcp.rise,.gcsk.go .gcp.clone{left:var(--x);top:105vh;animation:gpu 1.9s calc(.65s + var(--dl)) ease-out both}@keyframes gpu{0%{opacity:0;transform:translateY(0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translateY(-120vh) scale(1.3)}}
+.gcsk.go .gccl{animation:gcl 2.6s .7s both}@keyframes gcl{0%{opacity:0;transform:rotate(var(--a)) translateX(0) rotate(calc(-1*var(--a)))}25%,75%{opacity:.85;transform:rotate(calc(var(--a) + 40deg)) translateX(min(34vw,230px)) rotate(calc(-1*var(--a) - 40deg))}100%{opacity:0;transform:rotate(calc(var(--a) + 90deg)) translateX(min(40vw,280px)) rotate(calc(-1*var(--a) - 90deg))}}
+.gcsk.shk{animation:gshk .12s .65s 10}@keyframes gshk{50%{transform:translate(6px,-5px)}}
 .gcskbtn{position:absolute;right:12px;bottom:12px;z-index:2;width:58px;height:58px;border:0;border-radius:29px;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffd166 60%,#f5b301);box-shadow:0 3px 0 #c98a00,0 0 14px #ffd166;font:inherit;font-size:18px;line-height:1;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:gsbtn 1.6s ease-in-out infinite}
 .gcskbtn b{font-size:11px;font-weight:900;color:#6b3f00}@keyframes gsbtn{50%{transform:scale(1.08)}}
 .gcmini{position:absolute;left:30%;top:50%;pointer-events:none;z-index:5}
@@ -951,11 +951,11 @@ function ttsKo(t){if(!('speechSynthesis' in window))return;try{speechSynthesis.c
 function speak(t,el,c,n){
   if(c){playFile(VOXBASE+'ja-'+vg()+'/'+vhex(c.k)+(n?'-2':'')+'.mp3'+(c.exh?'?e='+c.exh:''),el,()=>speakTTS(t,el));return}
   speakTTS(t,el)}
-function speakTTS(t,el){
+function speakTTS(t,el,kae){
   if(!('speechSynthesis' in window)){alertTip(el,'이 기기에서는 소리 듣기를 지원하지 않아요.');return}
   const kana=t.replace(/[\u4e00-\u9fff々〆ヶ]+\[([^\]]+)\]/g,'$1');
   speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(kana);u.lang='ja-JP';if(jaVoice)u.voice=jaVoice;u.rate=0.9;
+  const u=new SpeechSynthesisUtterance(kana);u.lang='ja-JP';if(jaVoice)u.voice=jaVoice;u.rate=kae?1:0.9;if(kae)u.pitch=1.9;
   el.classList.add('on');u.onend=u.onerror=()=>el.classList.remove('on');
   speechSynthesis.speak(u);
   if(!jaVoice)setTimeout(()=>{pickVoice();if(!jaVoice&&!speechSynthesis.speaking)alertTip(el,'일본어 음성이 없어요. 휴대폰 설정에서 일본어 음성(TTS)을 설치하면 들을 수 있어요.')},1200);
@@ -13460,18 +13460,19 @@ function kaeFace(cx,ey,dx,my,s,scl,ex,bdy,bdx){let g='';const L=cx-dx,R=cx+dx,w=
  else if(ex==='joy'||ex==='wow'){const k=ex==='wow'?1.25:1;g+=`<path d="M${cx-11*k*s} ${my-2*s}Q${cx} ${my-4*s} ${cx+11*k*s} ${my-2*s}Q${cx+10*k*s} ${my+15*k*s} ${cx} ${my+15*k*s}Q${cx-10*k*s} ${my+15*k*s} ${cx-11*k*s} ${my-2*s}Z" fill="#7a2836"/><ellipse cx="${cx}" cy="${my+(ex==='wow'?13:10)*s}" rx="${w(6*k)}" ry="${w(3.6*k)}" fill="#ff8a9a"/>`}
  else if(ex!=='zz')g+=`<path d="M${cx-7*s} ${my}Q${cx-3.5*s} ${my+5*s} ${cx} ${my}Q${cx+3.5*s} ${my+5*s} ${cx+7*s} ${my}" ${ln} stroke-linejoin="round"/>`;
  g+=[cx-bdx*s,cx+bdx*s].map(x=>`<ellipse cx="${x}" cy="${ey+bdy*s}" rx="${w(8)}" ry="${w(5)}" fill="#ff8fb0" opacity="${ex==='sad'?.35:.75}"/>`).join('');return g}
-function kaeArm(x,y,a){return `<ellipse cx="${x}" cy="${y}" rx="7.5" ry="11" transform="rotate(${a} ${x} ${y})" fill="${KF}" stroke="${KO}" stroke-width="4"/>`}
-function kaeArms(ex,lx,ly,rx,ry){const A={base:[[0,0,35],[0,0,-35]],joy:[[0,0,35],[8,-34,30]],sad:[[4,6,12],[-4,6,-12]],wow:[[-8,-34,-30],[8,-34,30]]}[ex]||[[0,0,35],[0,0,-35]];return kaeArm(lx+A[0][0],ly+A[0][1],A[0][2])+kaeArm(rx+A[1][0],ry+A[1][1],A[1][2])}
+function kaeArm(x,y,a,f){return `<ellipse cx="${x}" cy="${y}" rx="7.5" ry="11" transform="rotate(${a} ${x} ${y})" fill="${f||KF}" stroke="${f&&f!==KF?OL:KO}" stroke-width="4"/>`}
+function kaeArms(ex,lx,ly,rx,ry,f){const A={base:[[0,0,35],[0,0,-35]],joy:[[0,0,35],[8,-34,30]],sad:[[4,6,12],[-4,6,-12]],wow:[[-8,-34,-30],[8,-34,30]]}[ex]||[[0,0,35],[0,0,-35]];return kaeArm(lx+A[0][0],ly+A[0][1],A[0][2],f)+kaeArm(rx+A[1][0],ry+A[1][1],A[1][2],f)}
 function kaeFrog(ex,st){let s='';
  if(st===6)s+=`<ellipse cx="100" cy="178" rx="86" ry="14" fill="#7fcf8a" stroke="${KO}" stroke-width="3"/><path d="M100 178 L150 168" stroke="${KO}" stroke-width="3"/>`;
  if(st===4)s+=`<path d="M150 160 Q172 156 176 142 Q164 160 146 150Z" fill="${KF}" stroke="${KO}" stroke-width="3.5" stroke-linejoin="round"/>`;
- s+=`<ellipse cx="62" cy="172" rx="20" ry="9" fill="${KF}" stroke="${KO}" stroke-width="4"/><ellipse cx="138" cy="172" rx="20" ry="9" fill="${KF}" stroke="${KO}" stroke-width="4"/>`;
+ const af=cosBody(st,'a')||KF;
+ s+=`<ellipse cx="62" cy="172" rx="20" ry="9" fill="${af}" stroke="${KO}" stroke-width="4"/><ellipse cx="138" cy="172" rx="20" ry="9" fill="${af}" stroke="${KO}" stroke-width="4"/>`;
  s+=`<path d="M64 74A28 28 0 0 1 100 70A28 28 0 0 1 136 74C168 82 176 112 172 138C168 166 140 176 100 176C60 176 32 166 28 138C24 112 32 82 64 74Z" fill="${KF}" stroke="${KO}" stroke-width="5" stroke-linejoin="round"/>`;
  s+=`<circle cx="64" cy="80" r="27" fill="${KF}" stroke="${KO}" stroke-width="5"/><circle cx="136" cy="80" r="27" fill="${KF}" stroke="${KO}" stroke-width="5"/><path d="M40 100C40 120 160 120 160 100L160 112C150 130 50 130 40 112Z" fill="${KF}"/>`;
  s+=`<ellipse cx="100" cy="152" rx="46" ry="22" fill="#e9f8d9"/>`;
  if(st===7)s+=`<path d="M34 138 L166 160 L164 176 L30 154Z" fill="#e5383b" stroke="#a4161a" stroke-width="2.5" stroke-linejoin="round"/><text x="99" y="164" font-size="15" font-weight="900" fill="#fff" text-anchor="middle" transform="rotate(9.5 99 158)" font-family="sans-serif">合格</text>`;
  s+=cosBody(st,'b');
- s+=kaeArms(ex,32,140,168,140);
+ s+=kaeArms(ex,32,140,168,140,af);
  s+=kaeFace(100,82,36,122,1,true,ex,34,52);
  if(st===8&&!(cosNow()&&cosNow().hat))s+=`<path d="M78 48 L84 22 L94 38 L100 16 L106 38 L116 22 L122 48Z" fill="#ffc83d" stroke="#c98a00" stroke-width="3.5" stroke-linejoin="round"/><circle cx="100" cy="40" r="4" fill="#e5383b"/>`;
  return s}
@@ -14672,6 +14673,23 @@ COS.push(
  {id:'a-drg',s:2,r:2,n:'용 잠옷',j:'竜[りゅう]になって、空[そら]へ!',ko:'용이 되어 하늘로!',hat:'<path d="M-30 -30q-14 -30 -34 -36q16 14 18 38zM30 -30q14 -30 34 -36q-16 14 -18 38z" fill="#ffd166"'+ol(3)+'/>'+gcHood('#e63946','','<path d="M-64 20q-30 6 -40 30M64 20q30 6 40 30" stroke="#ffd166" stroke-width="4" fill="none" stroke-linecap="round"/>'+[-24,0,24].map(x=>`<path d="M${x-8} -30l8 -10l8 10z" fill="#ffd166"/>`).join(''),'#ffd166')},
  {id:'a-uni',s:2,r:2,n:'유니콘 잠옷',j:'一角獣[いっかくじゅう]、見[み]たことある?',ko:'유니콘 본 적 있어?',hat:'<path d="M-8 -32L0 -86L8 -32Z" fill="#ffd166"'+ol(3)+'/><path d="M-6 -44l12 -4M-4 -58l9 -3M-3 -72l6 -2" stroke="#c98a00" stroke-width="2.5"/>'+gcTri(-46,'#fff','#ffd1dc')+gcTri(46,'#fff','#ffd1dc')+gcHood('#fff','','<path d="M40 -30q26 6 34 40" stroke="#ff8fb0" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M48 -24q20 8 24 34" stroke="#7cc8ff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M54 -16q14 8 16 26" stroke="#c7a6ff" stroke-width="5" fill="none" stroke-linecap="round"/>')});
 COS.forEach(c=>{if(!c.s)c.s=1});
+/* 잠옷 몸통(2026-12-13 사용자: "잠옷이 머리에만 있는 게 이상해, 옷도 입혀줘"): 후드 + 몸통·팔·발까지 같은 잠옷. [몸 색, 배 색, 꼬리·무늬, 팔·발 색] */
+const gcPj=(c,c2,x)=>`<path d="M29 124C30 166 60 178 100 178C140 178 170 166 171 124Q100 146 29 124Z" fill="${c}"${ol()}/>`+(c2?`<ellipse cx="100" cy="160" rx="31" ry="13" fill="${c2}"/>`:'')+`<circle cx="100" cy="141" r="3.5" fill="${OL}" opacity=".35"/>`+(x||'');
+const gcTail=(d,c,w)=>`<path d="${d}" stroke="${OL}" stroke-width="${w+7}" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+const gcStr=(c)=>`<path d="M36 140l12 3M33 152l13 2M164 140l-12 3M167 152l-13 2" stroke="${c}" stroke-width="4.5" stroke-linecap="round"/>`;
+const GCPJ={'a-cat':['#f4a259','#ffe3c2',gcStr('#c46a1b')+gcTail('M168 160q26 -4 20 -30q-4 -10 -12 -4','#f4a259',8)],
+ 'a-rab':['#fff','#ffd9e5',`<circle cx="172" cy="160" r="11" fill="#fff"${ol(3)}/>`],
+ 'a-pen':['#2d3142','#fff','<path d="M88 132l12 6l12 -6l-12 9z" fill="#ffb703"/>'],
+ 'a-sqr':['#a0673b','#e9c39b','<path d="M166 168q36 -6 30 -46q-4 -26 -26 -22q-14 4 -6 18q16 6 8 30z" fill="#a0673b"'+ol(3)+'/><path d="M174 150q14 -14 6 -34" stroke="#e9c39b" stroke-width="5" fill="none" stroke-linecap="round"/>'],
+ 'a-shp':['#fffaf0','',[40,58,78,100,122,142,160].map((x,i)=>`<circle cx="${x}" cy="${168-(i%2?0:4)-(x<50||x>150?14:0)}" r="11" fill="#fffaf0"${ol(2.5)}/>`).join(''),'#b08968'],
+ 'a-dog':['#e9c46a','#fff','<ellipse cx="58" cy="150" rx="11" ry="8" fill="#8d5a2b"/>'+gcTail('M168 158q20 -6 20 -26','#e9c46a',8)],
+ 'a-fox':['#f07c28','#fff',gcTail('M166 164q34 0 30 -36','#f07c28',14)+'<circle cx="195" cy="126" r="8" fill="#fff"'+ol(2.5)+'/>'],
+ 'a-pan':['#fff','',`<ellipse cx="100" cy="160" rx="26" ry="11" fill="#f2f2f2"/>`,'#262626'],
+ 'a-tig':['#f9a03f','#fff',gcStr('#2b2b2b')+'<path d="M84 136l6 8M116 136l-6 8" stroke="#2b2b2b" stroke-width="4.5" stroke-linecap="round"/>'+gcTail('M168 162q26 -2 22 -30','#f9a03f',8)],
+ 'a-din':['#9b7fd4','#ffe9a8','<circle cx="44" cy="142" r="5" fill="#7a5fb8"/><circle cx="154" cy="150" r="5" fill="#7a5fb8"/><path d="M164 168q30 2 38 -18l-30 -2z" fill="#9b7fd4"'+ol(3)+'/>'],
+ 'a-drg':['#e63946','#ffd166','<path d="M78 154h44M76 164h48" stroke="#e8a800" stroke-width="2.5"/><path d="M36 128q-30 -20 -32 -46q14 10 30 4q-8 14 12 26z" fill="#ffd166"'+ol(3)+'/><path d="M164 128q30 -20 32 -46q-14 10 -30 4q8 14 -12 26z" fill="#ffd166"'+ol(3)+'/>'],
+ 'a-uni':['#fff','#ffe3f0',gcTail('M166 164q24 -2 26 -28','#ff8fb0',7)+'<path d="M170 158q20 -4 18 -24" stroke="#7cc8ff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M174 152q12 -4 10 -16" stroke="#c7a6ff" stroke-width="4" fill="none" stroke-linecap="round"/>']};
+Object.keys(GCPJ).forEach(id=>{const c=COS.find(x=>x.id===id),p=GCPJ[id];if(c){c.b=gcPj(p[0],p[1],p[2]);c.a=p[3]||p[0]}});
 var COSSER=[{v:1,n:'일본 여행',c:'#2b4c7e'},{v:2,n:'동물 잠옷',c:'#b5651d'}];
 let gcSer=1;const serOf=v=>COS.filter(c=>c.s===v);
 function cosBy(id){return COS.find(c=>c.id===id)}
@@ -14696,7 +14714,9 @@ function cosHat(st){const c=cosNow();if(!c||!c.hat)return '';const E=cosTier(c),
   return (E>=1?'<defs><filter id="'+u+'" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="0" stdDeviation="'+(E===2?4:2.5)+'" flood-color="'+(E===2?'#ffb703':'#fff3b0')+'" flood-opacity="1"/></filter></defs>':'')+
    `<g transform="translate(${x} ${y}) scale(${k})"${fl}>${c.hat}</g>`+cosFx(E)}
 const gcRuby=t=>t.replace(/([一-鿿々]+)\[([^\]]+)\]/g,'<ruby>$1<rt>$2</rt></ruby>');
-function gcSay(i,el){if(S.mute)return;const c=COS[i];playFile(VOXBASE+'ja-'+vg()+'/gc-'+c.id+'.mp3',el,()=>speakTTS(c.j,el))}
+/* 카에룽 목소리(2026-12-13 사용자: "목소리가 너무 성인 남자야, 개구리 목소리를 따로"): 성별 설정과 상관없이 높고 귀여운 카에룽 전용 목소리 vox/kae/ (나나미 녹음을 높이고 살짝 떨리게) */
+function kaeSay(f,t,el){if(S.mute)return;playFile(VOXBASE+'kae/'+f+'.mp3',el,()=>speakTTS(t,el,1))}
+function gcSay(i,el){const c=COS[i];kaeSay('gc-'+c.id,c.j,el)}
 
 /* 뽑기 화면 */
 function gcWelcome(){if(S.cW)return;S.cW=1;const g=100+Math.min(300,Object.keys(S.passed).filter(k=>/^(n5|n4|n3|n2|n1)-\d+$/.test(k)).length*10);coinAdd(g);save();setTimeout(()=>mpToast('🎁 첫 방문 선물 '+g+'코인! 지금까지 통과한 파트만큼 더 드렸어요'),300)}
@@ -14862,18 +14882,24 @@ const GCSK={hc:{n:'필승 기합',j:'必勝[ひっしょう]の気合[きあい]
  'a-drg':{n:'승천',j:'昇[のぼ]り竜[りゅう]',e:['🐉','🔥','✨'],t:'rise',c:'#e63946'},'a-uni':{n:'무지개',j:'虹[にじ]の橋[はし]',e:['🌈','⭐','🦄'],t:'burst',c:'#c7a6ff'}};
 function gcSkSnd(t){if(S.mute)return;try{const a=window.__gcAC||(window.__gcAC=new (window.AudioContext||window.webkitAudioContext)());if(a.state==='suspended')a.resume();const T=a.currentTime+.02;
   const tn=(d,f1,f2,du,v,ty)=>{const o=a.createOscillator(),g=a.createGain();o.type=ty||'sine';o.frequency.setValueAtTime(f1,T+d);o.frequency.exponentialRampToValueAtTime(f2,T+d+du);g.gain.setValueAtTime(.0001,T+d);g.gain.exponentialRampToValueAtTime(v,T+d+.02);g.gain.exponentialRampToValueAtTime(.0001,T+d+du);o.connect(g).connect(a.destination);o.start(T+d);o.stop(T+d+du+.05)};
-  tn(0,200,1200,.5,.12,'sawtooth');tn(.05,300,1600,.5,.08,'triangle');
-  if(t==='shake'){tn(.5,90,40,.5,.5);tn(.9,90,40,.5,.4)}
-  [1047,1319,1568,2093,2637].forEach((f,i)=>tn(.55+i*.08,f,f,.6,.12));}catch(e){}}
+  tn(0,120,900,.58,.1,'sawtooth');tn(.05,180,1400,.55,.07,'triangle');tn(.6,140,40,.7,.5);tn(.6,2400,300,.35,.06,'square');
+  if(t==='shake'){tn(.75,90,40,.5,.5);tn(1.15,90,40,.5,.4)}
+  [1047,1319,1568,2093,2637].forEach((f,i)=>tn(.85+i*.08,f,f,.6,.12));[1568,2093,2637,3136].forEach((f,i)=>tn(1.6+i*.06,f,f,.5,.06));}catch(e){}}
 function gcSkill(id){const K=GCSK[id],c=cosBy(id);if(!K||!c)return;const st=Math.max(4,growSt(growN()));
   let o=$('gcsk');if(!o){o=document.createElement('div');o.id='gcsk';o.className='gcsk';document.body.appendChild(o)}
-  const P=[];for(let i=0;i<30;i++){const e=K.e[i%K.e.length],a=Math.random()*360,d=30+Math.random()*45,x=Math.random()*100,dl=(Math.random()*.9).toFixed(2),sz=(22+Math.random()*30).toFixed(0);
+  const P=[];for(let i=0;i<46;i++){const e=K.e[i%K.e.length],a=Math.random()*360,d=30+Math.random()*45,x=Math.random()*100,dl=(Math.random()*.9).toFixed(2),sz=(22+Math.random()*30).toFixed(0);
     P.push('<i class="gcp '+K.t+'" style="--a:'+a+'deg;--d:'+d+'vmax;--x:'+x+'vw;--dl:'+dl+'s;font-size:'+sz+'px">'+e+'</i>')}
   const cl=K.t==='clone'?[0,1,2,3,4,5].map(i=>'<span class="gccl" style="--a:'+(i*60)+'deg">'+cosWith(id,()=>mochiSVG(st,'joy'))+'</span>').join(''):'';
-  o.innerHTML='<div class="gcskbg" style="--sc:'+K.c+'"></div><div class="gcskray"></div>'+cl+'<div class="gcskf">'+cosWith(id,()=>mochiSVG(st,'wow'))+'</div>'+P.join('')+
-   '<div class="gcskn"><small>'+c.n+' · 전설 스킬</small><b class="jp">'+gcRuby(K.j)+'</b><span>'+K.n+'!</span></div>';
+  /* 2026-12-13 사용자: "전설이 되면 스킬이 좀 더 멋있었으면" → 모으기(빛이 빨려 듦) → 번쩍·충격파 → 이름 띠(컷인) → 터짐·반짝이 */
+  const CH=[...Array(16)].map((_,i)=>'<i class="gcchg" style="--a:'+(i*22.5)+'deg;--dl:'+(i%4*.06).toFixed(2)+'s">'+K.e[i%K.e.length]+'</i>').join(''),
+   RG=[0,.14,.3].map(d=>'<i class="gcring" style="--dl:'+(.6+d)+'s"></i>').join(''),
+   ST=[...Array(14)].map(()=>'<i class="gcstar" style="--x:'+(Math.random()*94).toFixed(0)+'vw;--y:'+(Math.random()*90).toFixed(0)+'vh;--z:'+(14+Math.random()*22).toFixed(0)+'px;--dl:'+(.9+Math.random()*1.4).toFixed(2)+'s">✨</i>').join('');
+  o.style.setProperty('--sc',K.c);
+  o.innerHTML='<div class="gcskbg" style="--sc:'+K.c+'"></div><div class="gcskray"></div>'+CH+RG+cl+'<div class="gcskf">'+cosWith(id,()=>mochiSVG(st,'wow'))+'</div>'+P.join('')+ST+
+   '<div class="gcskfl"></div><div class="gccut"><i>'+K.e[0]+'</i><span class="jp">'+gcRuby(K.j)+'</span><i>'+K.e[1]+'</i></div>'+
+   '<div class="gcskn"><small>'+c.n+' · 전설 스킬</small><b>'+K.n+'!</b></div>';
   o.hidden=false;o.className='gcsk';void o.offsetWidth;o.className='gcsk go'+(K.t==='shake'?' shk':'');gcSkSnd(K.t);
-  const end=()=>{o.hidden=true;o.className='gcsk'};clearTimeout(o._t);o._t=setTimeout(end,2900);o.onclick=end}
+  const end=()=>{o.hidden=true;o.className='gcsk'};clearTimeout(o._t);o._t=setTimeout(end,3800);o.onclick=end}
 const gcLegOn=()=>{const c=cosNow();return c&&S.cosOwn[c.id]&&cosTier(c)===2?c:null};
 /* 홈·마이 연못에 스킬 버튼 */
 function gcSkBtn(root){const c=gcLegOn(),p=root&&root.querySelector('.v2pond');if(!c||!p||p.querySelector('.gcskbtn'))return;
