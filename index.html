@@ -493,6 +493,8 @@ body.v2cv #cov{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
  #homeV .v2pond .v2bub,#homeV .v2pond>div:last-child{left:240px!important}#homeV .v2bub p:last-child{font-size:20px!important}
  #homeV .v2lv{padding:16px 4px 14px}#homeV .v2lv b{font-size:21px}
  .v2tile{min-height:92px;padding:0 18px}.v2tile b{font-size:17px}
+ /* 컴퓨터 홈(2026-12-13 사용자 요청): 전투 시험 빼고 시험·회화·오답노트·단어 퀴즈를 한 줄로 */
+ #homeV>.v2tiles{grid-column:1/-1;grid-area:auto;grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}#homeV #v2b{display:none}#homeV #v2q{order:0}#homeV #v2cv{order:1}#homeV #v2w{order:2}#homeV #v2d{order:3}#homeV .v2tile{min-height:80px}
  #kaeV{grid-template-areas:"top top" "pond stats" "track week"}
  #kaeV>:nth-child(2){grid-area:pond;height:auto!important;min-height:260px}#kaeV>:nth-child(3){grid-area:track;align-self:start}#kaeV>:nth-child(4){grid-area:stats}#kaeV>:nth-child(5){grid-area:week}
  #kaeV .v2pond .kae{width:200px!important;height:200px!important}#kaeV .v2pond>div:not(.pad):not(.kae){left:240px!important}
