@@ -876,13 +876,13 @@ body[data-v=my] #kaeV .v2stats,body[data-v=my] #kaeV .v2week{display:none}
 @media (min-width:900px){.kc{flex-direction:row;align-items:stretch}.kcs{width:54%;flex:none;max-height:none;aspect-ratio:4/3;align-self:flex-start}.kcm{flex:1;min-width:0;padding:18px 20px}}
 #kcSh.inl{position:static;transform:none;visibility:visible;width:auto;max-width:none;max-height:none;overflow:visible;border-radius:0;padding:0;margin-top:4px;transition:none;z-index:auto;background:none}
 #kcSh.inl .grab,#kcSh.inl .shh{display:none}
-.kcm:has(#kcSh.inl) .kcy,.kcm:has(#kcSh.inl) .kcf,#kcSh.inl .kpt{display:none}
+.kc.wd .kcy,.kc.wd .kcf,#kcSh.inl .kpt{display:none}
 /* 컴퓨터(2026-12-13 세 번째 요청): 왼쪽 한자 칸, 오른쪽 연상 그림, 아래에 음독·훈독·예문을 카드 전체 너비로 */
 .kc.wd{flex-wrap:wrap}.kc.wd .kcm{order:1}.kc.wd .kcs{order:2}/* 컴퓨터(2026-12-13 다섯 번째 요청): 잠깐! 제목은 빼고 잠깐만요 메모를 작게 한 줄로 */#kcSh.inl h4:has(+.note){display:none}#kcSh.inl .note{padding:7px 12px;margin-top:14px;font-size:14px;line-height:1.6;border-radius:10px}#kcSh.inl .note::before{position:static;display:inline;background:none;border:0;padding:0;margin-right:8px;font-size:13px}
 /* 컴퓨터(2026-12-13 네 번째 요청): 한자를 크게, 왼쪽 칸 내용을 그림 높이에 맞춰 가운데로 */
 .kc.wd .kcm{display:flex;flex-direction:column;justify-content:center;padding:20px 24px}.kc.wd .kch{gap:18px;padding-bottom:18px}.kc.wd .kch .kbox{width:clamp(112px,9vw,150px);border-radius:18px}.kc.wd .kch .kbox .big{font-size:clamp(86px,7vw,118px)}.kc.wd .kch .hun{font-size:clamp(28px,2.2vw,38px)}.kc.wd .kch .kmeta{font-size:15px;margin-top:8px}
 .kc.wd .story{font-size:18.5px;margin-top:18px}.kc.wd .kpl{margin-top:18px;font-size:15px;gap:6px 10px}.kc.wd .kpl .kpb{padding:6px 12px;border-radius:12px}.kc.wd .kpl .kpb .jp{font-size:22px}.kc.wd .kpl .kpb small{font-size:14px}
-.kc.wd .kcrx{order:3;flex:0 0 100%;padding:16px 20px 20px;border-top:1.5px dashed var(--line)}.kc.wd .rd{margin-top:0}.kc.wd .exs{background:#fff}
+.kc.wd .kcrx{order:3;flex:0 0 100%;padding:16px 20px 20px;border-top:1.5px dashed var(--line)}.kc.wd .rd{margin-top:0}/* 컴퓨터(2026-12-13 여섯 번째 요청): 왼쪽 칸은 부수까지만, 잠깐만요·비슷한 한자는 아래로 */.kc.wd #kcSh.inl{order:4;flex:0 0 100%;margin:0;padding:0 20px 20px}.kc.wd #kcSh.inl .note{margin-top:0}.kc.wd .exs{background:#fff}
 .kpl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:12px 0 0;font-size:13px;color:var(--mute)}
 .kpl .lb{font-weight:700;margin-right:4px}.kpl i{font-style:normal;color:var(--mute)}
 .kpl .kpb{display:inline-flex;align-items:baseline;gap:4px;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:2px 8px;font:inherit;color:var(--ink)}
@@ -1020,7 +1020,7 @@ function renderPage(){
   (sims.length?'<h4>헷갈리는 비슷한 한자</h4><div class="box">'+simHtml(c)+'</div>':'');
   $('kcX').onclick=kcClose;$('kcMore').onclick=kcOpen;
   /* 컴퓨터(2026-12-13 두 번째 요청): 부수는 '뭐 + 뭐' 작은 글자 한 줄, 음독·훈독·예문은 왼쪽 그림 아래로 */
-  if(wide){const pg=$('page'),kc0=pg.querySelector('.kc');kc0.classList.add('wd');kc0.appendChild(sh.querySelector('.kcrx'));
+  if(wide){const pg=$('page'),kc0=pg.querySelector('.kc');kc0.classList.add('wd');kc0.appendChild(sh.querySelector('.kcrx'));kc0.appendChild(sh);
     const pl=document.createElement('p');pl.className='kpl';pl.innerHTML='<span class="lb">부수</span>'+c.parts.map(([p,m])=>{const x=p!==c.k&&X[p];return (x?'<button class="kpb" data-k="'+p+'">':'<span class="kpb">')+'<span class="jp">'+p+'</span><small>'+(x?x.c.hun:m)+'</small>'+(x?'</button>':'</span>')}).join('<i>+</i>');
     pg.querySelector('.story').after(pl)}
   const ks=$('kcKs');
