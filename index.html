@@ -362,6 +362,7 @@ header .tabs{background:var(--soft);border-radius:8px}header .tabs button{border
 .rkme b{display:block;font-size:18px;text-align:left}.rkme span{display:block;font-size:13px;color:var(--mute);text-align:left}.rkme strong{display:block;font-size:30px;color:var(--red);text-align:left}
 .rkt{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}.rkt td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}.rkt td:first-child{text-align:left}.rkt td:nth-child(3){color:var(--mute)}
 .rkbox{background:var(--soft);border-radius:12px;padding:12px;margin:12px 0;text-align:left;font-size:14px}.rkbox p{margin:4px 0 0}
+.gbw{display:flex;gap:8px;margin-top:8px;align-items:stretch}.gbw textarea{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;resize:vertical;background:#fff}.gbw .next{flex:none;margin:0;padding:0 14px}.gbm{display:block;margin-top:6px;font-size:12px;color:var(--mute)}.gbl{list-style:none;margin:10px 0 0;padding:0;max-height:40vh;overflow:auto}.gbl li{padding:8px 4px;border-top:1px solid var(--line)}.gbl li div{display:flex;align-items:center;gap:8px}.gbl li b{font-size:13px}.gbl li i{font-style:normal;font-size:12px;color:var(--mute)}.gbl li p{margin:3px 0 0;white-space:pre-wrap;word-break:break-word;font-size:14px}.gbl li.me b{color:#1f6fae}.gbdel{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:8px;font:inherit;font-size:12px;padding:2px 8px;cursor:pointer}
 .rknick{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;justify-content:center;font-size:14px;margin:8px 0}.rknick input{border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit;width:130px;background:var(--paper);color:var(--ink)}.rknick button{border:1px solid var(--ind);background:var(--ind);color:#fff;border-radius:8px;padding:6px 12px;font:inherit;font-weight:700;cursor:pointer}.rknick .nkm{flex-basis:100%;text-align:center;font-size:12.5px;color:var(--mute);min-height:1em}.rknick.ask{background:#fff7d6;border:1px solid #ffd96a;border-radius:12px;padding:10px}.rknick.ask>b{flex-basis:100%;text-align:center}.rkme b.nk{cursor:pointer}.rkl li.me{cursor:pointer}#rankBtn{position:relative}#rankBtn.nkdot::after{content:'';position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--red)}
 .rkl{list-style:none;margin:8px 0 0;padding:0;max-height:46vh;overflow:auto}.rkl li{display:flex;align-items:center;gap:10px;padding:6px 4px;border-bottom:1px solid var(--line)}.rkl li span{width:28px;text-align:center;font-weight:700}.rkl li b{flex:1;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rkl li em{font-style:normal;font-weight:700;color:var(--red);white-space:nowrap}.rkl li.me{background:color-mix(in srgb,var(--ind) 10%,transparent);border-radius:8px}
 .rkrule{background:#fff7d6;border:1px solid #ffe08a;border-radius:12px;padding:8px 12px;margin:0 0 10px;text-align:left;font-size:13px;line-height:1.5;color:#5a4630}.rkrule>b{display:block;font-size:13.5px;color:#b45309}.rkrule summary{cursor:pointer;font-weight:700;color:#3d2b20}.rkrule ul{margin:4px 0 0;padding-left:18px}.rkrule li{margin:1px 0}.rktoday{font-size:12.5px;color:var(--mute);margin-top:2px;text-align:left}.rkg{font-style:normal;font-size:12px;opacity:.85}.rkhof{font-size:12.5px;margin:6px 0 0;padding-top:6px;border-top:1px dashed var(--line);color:var(--mute)}.rkhof b{color:var(--ink);font-weight:700}.mptoast{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top,0px));transform:translate(-50%,-140%);z-index:90;background:#3d2b20;color:#fff;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700;pointer-events:none;transition:transform .35s;white-space:nowrap}.mptoast.on{transform:translate(-50%,0)}
@@ -14382,6 +14383,32 @@ const NKBAD=['시발','씨발','씨빨','시빨','씨팔','ㅅㅂ','ㅆㅂ','병
 function nkCheck(t){t=String(t||'').replace(/[\u0000-\u001f]/g,'').replace(/\s+/g,' ').trim();const n=[...t].length;
   if(!n)return{v:''};if(n<2)return{e:'두 글자 이상으로 지어 주세요.'};if(n>10)return{e:'열 글자까지만 쓸 수 있어요.'};
   const z=t.toLowerCase().replace(/[^0-9a-z가-힣ㄱ-ㅎㅏ-ㅣ]/g,'');if(NKBAD.some(w=>z.includes(w)))return{e:'그 이름은 쓸 수 없어요. 다른 이름으로 지어 주세요.'};return{v:t}}
+/* ---------- 방명록 (사용자 요청 2026-12-13) ----------
+   새 컬렉션은 규칙상 못 쓰니, 각자 자기 scores/{uid} 문서에 gb(글)·gbAt(시각)를 적어요(한 사람당 한 글, 다시 쓰면 바뀜).
+   글은 100자까지, 글자로만 보여 줘요(링크도 누를 수 없게). 내 글은 지울 수 있고, 남의 글은 GB_HIDE에 uid를 넣어 숨겨요. */
+const GB_MAX=100,GB_HIDE=[];
+function gbCheck(t){t=String(t||'').replace(/[\u0000-\u0009\u000b-\u001f]/g,'').replace(/\n{3,}/g,'\n\n').trim();const n=[...t].length;
+  if(!n)return{e:'내용을 적어 주세요.'};if(n>GB_MAX)return{e:GB_MAX+'자까지만 쓸 수 있어요.'};
+  const z=t.toLowerCase().replace(/[^0-9a-z가-힣ㄱ-ㅎㅏ-ㅣ]/g,'');if(NKBAD.some(w=>z.includes(w)))return{e:'쓸 수 없는 말이 들어 있어요.'};
+  if(/https?:|www\.|\.(com|net|kr|io|me|ly)\b/i.test(t))return{e:'방명록에는 링크를 남길 수 없어요.'};return{v:t}}
+function gbList(){return fetch(FSB+':runQuery',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'scores'}],orderBy:[{field:{fieldPath:'gbAt'},direction:'DESCENDING'}],limit:40}})})
+  .then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(a=>a.filter(x=>x.document&&x.document.fields&&x.document.fields.gb&&x.document.fields.gb.stringValue).map(x=>{const f=x.document.fields,id=x.document.name.split('/').pop();
+    return{id,name:rkName((f.name||{}).stringValue,id),t:[...f.gb.stringValue].slice(0,GB_MAX).join(''),at:(f.gbAt||{}).timestampValue||''}}).filter(x=>!GB_HIDE.includes(x.id)))}
+function gbPut(t){const f=t?{gb:{stringValue:t},gbAt:{timestampValue:new Date().toISOString()},name:{stringValue:(S.nick||'모찌').slice(0,10)}}:{};
+  const q=['gb','gbAt'].concat(t?['name']:[]).map(k=>'updateMask.fieldPaths='+k).join('&');
+  return fbTok().then(()=>fs('/scores/'+FA.uid+'?'+q,{method:'PATCH',body:JSON.stringify({fields:f})}))}
+function gbDraw(){const e=$('gbk');if(!e)return;const me=FA&&FA.uid;
+  const dt=a=>{const d=new Date(a);return isNaN(d)?'':(d.getMonth()+1)+'/'+d.getDate()};
+  e.innerHTML='<b>📝 방명록</b><div class="gbw"><textarea id="gbt" maxlength="'+GB_MAX+'" rows="2" placeholder="응원·후기·바라는 점을 남겨 주세요 ('+GB_MAX+'자까지)"></textarea><button class="next" id="gbok">남기기</button></div><small class="gbm" id="gbm">한 사람당 한 글이 보여요. 다시 남기면 새 글로 바뀌어요.</small><ul class="gbl" id="gbl"><li>불러오는 중…</li></ul>';
+  const msg=(t,bad)=>{const m=$('gbm');if(m){m.textContent=t;m.style.color=bad?'var(--red)':''}};
+  const draw=()=>gbList().then(L=>{const u=$('gbl');if(!u)return;const mine=L.find(x=>x.id===me);
+    u.innerHTML=L.length?L.map(x=>'<li'+(x.id===me?' class="me"':'')+'><div><b>'+escH(x.name)+'</b><i>'+dt(x.at)+'</i>'+(x.id===me?'<button class="gbdel" id="gbdel">지우기</button>':'')+'</div><p>'+escH(x.t)+'</p></li>').join(''):'<li><p>아직 글이 없어요. 첫 글을 남겨 주세요!</p></li>';
+    if(mine&&!$('gbt').value)$('gbt').value=mine.t;
+    const d=$('gbdel');if(d)d.onclick=()=>{d.disabled=true;gbPut('').then(()=>{$('gbt').value='';msg('내 글을 지웠어요.');draw()}).catch(()=>{d.disabled=false;msg('지우지 못했어요. 인터넷 연결을 확인해 주세요.',1)})}})
+    .catch(()=>{const u=$('gbl');if(u)u.innerHTML='<li><p>방명록을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p></li>'});
+  $('gbok').onclick=()=>{const r=gbCheck($('gbt').value);if(r.e){msg(r.e,1);return}const b=$('gbok');b.disabled=true;msg('남기는 중…');
+    gbPut(r.v).then(()=>{msg('남겼어요. 고마워요!');draw()}).catch(()=>msg('남기지 못했어요. 인터넷 연결을 확인해 주세요.',1)).then(()=>{b.disabled=false})};
+  draw()}
 function nkDot(){const b=$('rankBtn');if(b)b.classList.toggle('nkdot',!S.nick&&(S.ok||0)>0)}
 function rankPush(force){const sc=myScore(),mk='m'+monN();if(!sc.total||(!force&&sc.total===rkSent))return Promise.resolve();
   const f={name:{stringValue:(S.nick||'모찌').slice(0,10)},score:fsI(sc.total),st:fsI(growSt(growN())),at:{timestampValue:new Date().toISOString()},g:{booleanValue:fbG()}};f[mk]=fsI(sc.total);
@@ -14435,8 +14462,8 @@ function openRank(){
     (S.nick?'':NKH())+'<div class="rkbox" id="rkall"><b>전체 순위</b><p>불러오는 중…</p></div>'+
     (S.nick?NKH():'')+
 
-    fbBox('fbr')+'</div>';
-  $('cvx').onclick=closeConv;fbBind('fbr',openRank);
+    '<div class="rkbox gbk" id="gbk"></div>'+fbBox('fbr')+'</div>';
+  $('cvx').onclick=closeConv;fbBind('fbr',openRank);gbDraw();
   const drawTop=()=>rankTop().then(L=>{const me=FA&&FA.uid,i=L.findIndex(x=>x.id===me);const e=$('rkall');if(!e)return;
     e.innerHTML='<b>전체 순위'+(i>=0?' · 나는 '+(i+1)+'등':'')+'</b>'+(L.length?'<ol class="rkl">'+L.map((x,j)=>'<li class="'+(x.id===me?'me':'')+'"><span>'+(j<3?['🥇','🥈','🥉'][j]:(j+1))+'</span><b>'+escH(x.name)+(x.g?' <i class="rkg" title="구글 연동 · 쿠폰 대상">🔗</i>':'')+'</b><em>'+x.score.toLocaleString()+'점</em></li>').join('')+'</ol>':'<p>이번 달은 아직 아무도 없어요. 문제를 맞혀서 첫 번째로 올라가 보세요!</p>');if(!S.nick&&me&&$('rkmyn'))$('rkmyn').textContent=rkName('',me)+' ✏️';
     const pm=prevMon(monN());rankTop(pm,3).then(H=>{H=H.filter(x=>x.score>0);const e=$('rkall');if(!H.length||!e)return;e.insertAdjacentHTML('beforeend','<div class="rkhof">🏅 '+(pm%100)+'월 명예의 전당 '+H.map((x,j)=>['🥇','🥈','🥉'][j]+' <b>'+escH(x.name)+'</b> '+x.score.toLocaleString()+'점').join(' · ')+'</div>')}).catch(()=>{})})
