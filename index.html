@@ -877,8 +877,9 @@ body[data-v=my] #kaeV .v2stats,body[data-v=my] #kaeV .v2week{display:none}
 #kcSh.inl{position:static;transform:none;visibility:visible;width:auto;max-width:none;max-height:none;overflow:visible;border-radius:0;padding:0;margin-top:4px;transition:none;z-index:auto;background:none}
 #kcSh.inl .grab,#kcSh.inl .shh{display:none}
 .kcm:has(#kcSh.inl) .kcy,.kcm:has(#kcSh.inl) .kcf,#kcSh.inl .kpt{display:none}
-.kcL{width:54%;flex:none;display:flex;flex-direction:column}.kc .kcL .kcs{width:100%}
-.kcL .kcrx{padding:16px 18px 18px}#kcSh.inl .note{padding:16px 12px 10px;margin-top:12px}.kcL .rd{margin-top:0}.kcL .exs{background:#fff}
+/* 컴퓨터(2026-12-13 세 번째 요청): 왼쪽 한자 칸, 오른쪽 연상 그림, 아래에 음독·훈독·예문을 카드 전체 너비로 */
+.kc.wd{flex-wrap:wrap}.kc.wd .kcm{order:1}.kc.wd .kcs{order:2}#kcSh.inl .note{padding:16px 12px 10px;margin-top:12px}
+.kc.wd .kcrx{order:3;flex:0 0 100%;padding:16px 20px 20px;border-top:1.5px dashed var(--line)}.kc.wd .rd{margin-top:0}.kc.wd .exs{background:#fff}
 .kpl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:12px 0 0;font-size:13px;color:var(--mute)}
 .kpl .lb{font-weight:700;margin-right:4px}.kpl i{font-style:normal;color:var(--mute)}
 .kpl .kpb{display:inline-flex;align-items:baseline;gap:4px;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:2px 8px;font:inherit;color:var(--ink)}
@@ -1016,7 +1017,7 @@ function renderPage(){
   (sims.length?'<h4>헷갈리는 비슷한 한자</h4><div class="box">'+simHtml(c)+'</div>':'');
   $('kcX').onclick=kcClose;$('kcMore').onclick=kcOpen;
   /* 컴퓨터(2026-12-13 두 번째 요청): 부수는 '뭐 + 뭐' 작은 글자 한 줄, 음독·훈독·예문은 왼쪽 그림 아래로 */
-  if(wide){const pg=$('page'),kcs0=$('kcs'),L0=document.createElement('div');L0.className='kcL';kcs0.parentNode.insertBefore(L0,kcs0);L0.appendChild(kcs0);L0.appendChild(sh.querySelector('.kcrx'));
+  if(wide){const pg=$('page'),kc0=pg.querySelector('.kc');kc0.classList.add('wd');kc0.appendChild(sh.querySelector('.kcrx'));
     const pl=document.createElement('p');pl.className='kpl';pl.innerHTML='<span class="lb">부수</span>'+c.parts.map(([p,m])=>{const x=p!==c.k&&X[p];return (x?'<button class="kpb" data-k="'+p+'">':'<span class="kpb">')+'<span class="jp">'+p+'</span><small>'+(x?x.c.hun:m)+'</small>'+(x?'</button>':'</span>')}).join('<i>+</i>');
     pg.querySelector('.story').after(pl)}
   const ks=$('kcKs');
