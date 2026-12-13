@@ -421,4 +421,78 @@ bd(60,80,'九','#e0604a')+bd(60,220,'木','#8a5a2c')+bd(340,100,'隹','#2f78b8')
 精:()=>svg(sky('#e3f4ff','#fbfdff')+gr(256)+bowl(160,220,1.2)+pa('M118 212Q160 170 202 212Z','#fff','#bfe4ff',3)+spark(160,140,16)+F(300,262,.5,'joy','up')+txt(160,90,'반짝반짝',18,'#2f78b8')+bd(60,170,'米','#c9a27a')+bd(340,120,'青','#2f78b8')),
 窓:()=>svg(sky('#fff6e6','#fffaf2')+bx(0,0,400,300,'#f0e0c8','none',0)+ci(200,130,90,'#bfe4ff','#8a5a2c',8)+sun(240,100,20)+cloud(170,140,.5)+ln('M110 130H290M200 40V220','#8a5a2c',5)+F(200,290,.5,'joy','up')+heart(320,240,.8)+bd(60,60,'穴','#8a5a2c')+bd(60,180,'厶','#a03a2a')+bd(340,180,'心','#e0604a'))
 });
+const boat=(x,y,s,c)=>tg(x,y,s,0,'<path d="M-80 0H80L56 34H-56Z" fill="'+(c||'#c98b4f')+'" stroke="#8a5a2c" stroke-width="4"/><path d="M0 0V-80L50 -10Z" fill="#fff" stroke="#999" stroke-width="3"/>');
+const cane=(x,y)=>ln('M'+x+' '+y+'V'+(y-90)+'q0 -16 -16 -16','#8a5a2c',6);
+const path2=(y)=>pa('M0 '+y+'Q200 '+(y-40)+' 400 '+y+'V300H0Z','#e8d6b0');
+/* N3 Part 26 (痛部歯面馬鳴飛雪冷静) — 2026-12-13 */
+Object.assign(S,{
+痛:()=>svg(sky('#eef3f8','#fbfdff')+gr(256)+F(200,262,.66,'sad','down',{over:'<rect x="70" y="30" width="60" height="14" rx="6" fill="#fff" stroke="#ccc" stroke-width="2"/>'})+bolt(300,100,.6)+txt(100,90,'아야야…',20,'#e5383b')+bd(60,170,'疒','#777')+bd(340,200,'甬','#e5383b')),
+部:()=>svg(sky('#eef7ee','#fbfdfb')+gr(240,'#bfe7a6')+ln('M200 70V250M40 160H360','#8a5a2c',5)+house(110,150,.4)+house(290,150,.4,'#fff','#5aa0e0')+house(110,240,.4,'#fff','#7ac06a')+house(290,240,.4,'#fff','#b48ad8')+F(200,262,.26,'joy','up')+bd(60,60,'咅','#8a5a2c')+bd(340,60,'阝','#3e8a3a')),
+歯:()=>svg(sky('#e3f4ff','#fbfdff')+gr(256)+F(200,280,1.1,'joy','down',{over:'<rect x="70" y="70" width="60" height="30" rx="8" fill="#fff" stroke="#e05" stroke-width="3"/><path d="M85 70V100M100 70V100M115 70V100" stroke="#ccc" stroke-width="2"/>'})+tg(330,120,1,30,'<rect x="-4" y="-40" width="8" height="70" rx="3" fill="#7cc8ff"/><rect x="-8" y="-52" width="16" height="16" fill="#fff" stroke="#999"/>')+
+bd(60,60,'止','#2c8a45')+bd(60,140,'米','#c9a27a')+bd(340,220,'凵','#e05')),
+面:()=>svg(sky('#f3eaff','#fbf8ff')+gr(256)+tg(150,150,1,0,'<rect x="-60" y="-70" width="120" height="140" rx="40" fill="#fff" stroke="#7a4fc0" stroke-width="6"/><circle cx="-22" cy="-14" r="10"/><circle cx="22" cy="-14" r="10"/><path d="M-20 30q20 16 40 0" stroke="#e05" stroke-width="5" fill="none"/>')+F(300,262,.46,'wow','reachL')+bd(150,270,'面','#7a4fc0')),
+馬:()=>svg(sky('#e3f4ff','#fbfdff')+gr(256,'#bfe7a6')+beast(180,240,1.1,'horse')+F(170,150,.3,'joy','up')+ln('M300 200h40M310 220h40','#999',3)+bd(60,90,'馬','#8a5a2c')+bd(340,140,'灬','#8a5a2c')),
+鳴:()=>svg(sky('#fff6dd','#fffaf2')+sun(70,60,26)+gr(256)+tree(130,256,1)+bird(150,110,1.2,'#ffd34d')+note(200,80,30,'#e0604a')+note(240,60,24,'#e0604a','♫')+F(320,262,.42,'joy','up')+bd(60,180,'口','#d9302c')+bd(240,170,'鳥','#b8862a')),
+飛:()=>svg(sky('#5fb0f0','#bfe4ff')+cloud(80,220,.7)+cloud(300,240,.6)+bird(200,120,2,'#fff')+F(200,110,.26,'joy','up')+txt(320,60,'훨훨~',20,'#fff')+bd(60,80,'飛','#2f78b8')),
+雪:()=>svg(sky('#cfe0f0','#eef4fa')+snow(30)+gr(240,'#fff')+F(200,262,.6,'joy','reachR',{over:SCARF})+ci(290,236,24,'#fff','#bcd',3)+txt(80,100,'손으로 쓸어 담기',15,'#4a6a9a')+bd(60,180,'雨','#4a6a9a')+bd(340,140,'ヨ','#2c8a45')),
+冷:()=>svg(sky('#cfe6ff','#eef6ff')+gr(256,'#dbeeff')+bx(80,180,80,70,'#e0f4ff','#7cc8ff',6)+F(240,262,.6,'sad','wide',{col:['#bfe0ff','#6aa0d0'],over:'<path d="M50 120L60 130M150 120L140 130" stroke="#6aa0d0" stroke-width="3"/>'})+txt(240,80,'차가운 명령',17,'#2f78b8')+bd(120,140,'冫','#2f78b8')+bd(360,180,'令','#4a6a9a')),
+静:()=>svg(sky('#cfe8ff','#eef6ff')+gr(240,'#bfe7a6')+water(250,'#9fd2ff')+F(200,238,.5,'zz','down')+txt(200,70,'쉿… 고요',18,'#2f78b8')+bd(70,140,'青','#2f78b8')+bd(330,140,'争','#999'))
+});
+/* N3 Part 27 (登船予余美良要老夢存) — 2026-12-13 */
+Object.assign(S,{
+登:()=>svg(sky('#e3f4ff','#fbfdff')+pa('M0 300V260H100V210H180V160H260V110H400V300Z','#c9a27a','#8a6a3a')+F(220,160,.36,'joy','up')+bowl(220,80,.6)+temple(340,110,.4)+bd(60,170,'癶','#8a6a3a')+bd(140,90,'豆','#8a5a2c')),
+船:()=>svg(sky('#bfe4ff','#e8f6ff',150)+water(190,'#7cc8ff')+boat(200,190,1.3)+F(170,190,.3,'joy','waveR')+[60,340].map(x=>el(x,250,30,6,'#7a9a5a')).join('')+bd(60,80,'舟','#8a5a2c')+bd(340,80,'㕣','#5a8a4a')),
+予:()=>svg(sky('#fff6e6','#fffaf2')+gr(256)+bx(80,140,240,100,'none','#8a5a2c')+[100,120,140,160,180,200,220,240,260,280,300].map(x=>ln('M'+x+' 144V236','#ffb27a',2)).join('')+tg(150,190,1,0,'<path d="M-30 0Q0 -14 30 0Q0 14 -30 0Z" fill="#c98b4f" stroke="#8a5a2c" stroke-width="3"/>')+arrow(190,190,260,190,'#e0604a')+F(350,262,.32,'joy','reachL')+bd(200,100,'予','#8a5a2c')),
+余:()=>svg(sky('#fff6e6','#fffaf2')+gr(256)+pa('M80 120L200 60L320 120Z','#c98b4f','#8a5a2c')+ln('M200 120V256','#8a5a2c',10)+F(300,262,.42,'wow','down')+txt(120,200,'기둥만 남았네',15,'#8a5a2c')+bd(200,40,'人','#8a5a2c')+bd(240,200,'禾','#8a5a2c')),
+美:()=>svg(sky('#fff0f5','#fffafc')+gr(256)+tg(170,190,1.5,0,'<ellipse rx="56" ry="40" fill="#fff" stroke="#ccc" stroke-width="4"/><circle cx="-40" cy="-20" r="20" fill="#fff" stroke="#ccc" stroke-width="4"/><circle cx="40" cy="-24" r="22" fill="#fff" stroke="#ccc" stroke-width="4"/><circle cx="0" cy="-36" r="22" fill="#fff" stroke="#ccc" stroke-width="4"/><ellipse cx="60" cy="0" rx="14" ry="12" fill="#555"/><path d="M-30 36v20M30 36v20" stroke="#555" stroke-width="6"/>')+spark(300,80,14)+F(330,262,.36,'joy','up')+
+bd(60,80,'羊','#999')+bd(60,230,'大','#e0604a')),
+良:()=>svg(sky('#fff6dd','#fffaf2')+gr(256)+el(170,170,80,24,'#e8c058','#a8723e',4)+[[150,166],[170,160],[190,170]].map(p=>ci(p[0],p[1],7,'#fff8e0','#c9a27a',2)).join('')+[150,170,190].map(x=>ln('M'+x+' 200v20','#ccc',2)).join('')+F(310,262,.5,'joy','reachL')+bd(60,110,'丶','#b8862a')+bd(170,250,'艮','#a8723e')),
+要:()=>svg(sky('#fff0f5','#fffafc')+gr(256)+F(200,262,.7,'joy','down',{col:CP,over:'<path d="M40 130H160" stroke="#e0604a" stroke-width="12"/><circle cx="100" cy="130" r="10" fill="#ffd34d"/>'})+txt(320,90,'여기가 중요!',16,'#d64f80')+bd(60,100,'襾','#e0604a')+bd(60,200,'女','#d64f80')),
+老:()=>svg(sky('#f2ece0','#faf6ee')+gr(256)+F(190,262,.6,'joy','down',{col:['#c8d8b8','#7a8a6a'],over:'<path d="M60 40Q100 0 140 40" stroke="#fff" stroke-width="14" fill="none"/><path d="M70 80h20M110 80h20" stroke="#fff" stroke-width="6"/>'})+cane(280,256)+bd(60,140,'耂','#8a8a6a')+bd(330,140,'匕','#8a5a2c')),
+夢:()=>svg(sky('#2a2a5a','#5a4a8a')+moon(330,50,24)+gr(256,'#3a3a6a')+bx(90,210,220,30,'#7cc8ff','#2f78b8',8)+F(200,222,.46,'zz','down')+ci(90,100,50,'#fff8','#fff',3)+star(80,100,14)+heart(110,90,.6)+
+bd(40,40,'艹','#b48ad8')+bd(160,40,'罒','#b48ad8')+bd(240,170,'冖','#b48ad8')+bd(340,150,'夕','#ffd34d')),
+存:()=>svg(sky('#eef7ee','#fbfdfb')+gr(240,'#bfe7a6')+sprout(100,244,1.6)+F(230,262,.4,'joy','up',{col:CY})+F(310,262,.26,'joy','up')+txt(260,100,'무럭무럭 살아 있어',15,'#3e8a3a')+bd(100,140,'才','#3f9a52')+bd(360,180,'子','#d64f80'))
+});
+/* N3 Part 28 (争対断危疑解非形表号) — 2026-12-13 */
+Object.assign(S,{
+争:()=>svg(sky('#ffe0d0','#fff4ee')+gr(256)+F(110,262,.5,'base','reachR',{over:BAND})+F(290,262,.5,'base','reachL',{col:CB,over:BAND})+ln('M150 200H250','#8a5a2c',8)+txt(200,100,'내 거야!',20,'#e5383b')+bd(60,140,'⺈','#2c8a45')+bd(340,140,'⺕','#2f78b8')+bd(200,240,'亅','#8a5a2c')),
+対:()=>svg(sky('#eef3f8','#fbfdff')+gr(256)+F(110,262,.5,'base','reachR')+book(200,170,.9)+F(290,262,.5,'base','reachL',{col:CB})+txt(200,80,'마주 보고 대화',17,'#2f78b8')+bd(60,140,'文','#2f78b8')+bd(340,140,'寸','#2c8a45')),
+断:()=>svg(sky('#eef7ee','#fbfdfb')+gr(256)+ln('M40 180H180M220 180H360','#e0604a',6)+axe(200,140,1.1,0)+F(320,262,.4,'wow','reachL')+txt(200,90,'싹둑!',20,'#777')+bd(60,120,'㡭','#e0604a')+bd(260,90,'斤','#777')),
+危:()=>svg(sky('#e6e6ee','#f6f6fa')+pa('M0 300V120H220V300Z','#8a8aa0','#5a5a70')+F(200,124,.36,'wow','wide',{rot:15})+F(320,262,.3,'sad','down',{col:CB})+txt(310,90,'조심해!',18,'#e5383b')+bd(60,80,'⺈','#2c8a45')+bd(60,200,'厂','#5a5a70')+bd(360,190,'㔾','#2f78b8')),
+疑:()=>svg(sky('#f3f3ff','#fbfbff')+gr(256)+F(200,262,.6,'base','reachR',{over:GLS})+arrow(250,190,320,190,'#8a5a2c')+txt(200,90,'???',26,'#7a4fc0')+bd(60,100,'匕','#2c8a45')+bd(340,140,'矢','#8a5a2c')+bd(60,220,'疋','#7a4fc0')),
+解:()=>svg(sky('#fff6e6','#fffaf2')+gr(256)+beast(150,240,.9,'cow')+tg(140,110,1,0,'<path d="M-20 0Q-30 -30 -10 -40M20 0Q30 -30 10 -40" stroke="#c9b48e" stroke-width="10" fill="none"/>')+knife(220,110,1,-30)+F(320,262,.42,'joy','reachL')+txt(320,120,'풀었다!',18,'#e0604a')+
+bd(60,70,'角','#c9b48e')+bd(250,60,'刀','#777')+bd(60,200,'牛','#555')),
+非:()=>svg(sky('#e3f4ff','#fbfdff')+gr(256)+tg(200,140,1,0,'<path d="M-10 0L-90 -40L-80 0L-90 40Z" fill="#fff" stroke="#999" stroke-width="4"/><path d="M10 0L90 -40L80 0L90 40Z" fill="#fff" stroke="#999" stroke-width="4"/><path d="M-10 -60V60M10 -60V60" stroke="#555" stroke-width="5"/>')+F(320,262,.42,'base','wide')+ln('M60 220L100 260M100 220L60 260','#e5383b',6)+bd(200,250,'非','#e5383b')),
+形:()=>svg(sky('#f3eaff','#fbf8ff')+gr(256)+bx(90,110,140,130,'#fff','#7a4fc0',6)+star(160,175,40,'#b48ad8')+[[260,120],[270,150],[280,180]].map(p=>ln('M'+p[0]+' '+p[1]+'l30 -10','#7a4fc0',4)).join('')+F(330,262,.36,'joy','reachL')+bd(160,80,'开','#7a4fc0')+bd(360,110,'彡','#7a4fc0')),
+表:()=>svg(sky('#eef7ee','#fbfdfb')+gr(256)+F(200,262,.7,'joy','down',{over:WOOL})+txt(320,80,'털이 밖으로',16,'#8a5a2c')+bd(60,80,'龶','#c9a27a')+bd(60,200,'衣','#2f78b8')),
+号:()=>svg(sky('#fff1e0','#fffaf2')+gr(256)+F(150,262,.66,'wow','reachR')+ln('M240 150q20 20 0 40M260 130q34 40 0 80M280 110q50 60 0 120','#e0604a',5)+txt(320,60,'야호~!',22,'#e0604a')+bd(60,160,'口','#d9302c')+bd(340,240,'丂','#e0604a'))
+});
+/* N3 Part 29 (点路参処残欠差化原術) — 2026-12-13 */
+Object.assign(S,{
+点:()=>svg(sky('#fff1e0','#fffaf2')+gr(256)+tg(170,170,1,0,'<ellipse rx="70" ry="44" fill="#d8b890" stroke="#8a6a3a" stroke-width="4"/><circle cx="-20" cy="-6" r="8" fill="#3a2a1a"/><circle cx="20" cy="10" r="8" fill="#3a2a1a"/><circle cx="10" cy="-20" r="6" fill="#3a2a1a"/>')+flame(170,256,.6)+F(320,262,.42,'wow','reachL')+bd(60,90,'占','#8a6a3a')+bd(250,250,'灬','#ff7a2e')),
+路:()=>svg(sky('#e3f4ff','#fbfdff')+gr(240,'#bfe7a6')+pa('M150 300L190 140H210L250 300Z','#e8d6b0')+[[180,280],[215,250],[195,210],[210,175]].map(p=>el(p[0],p[1],8,5,'#8a6a3a')).join('')+F(110,262,.36,'joy','waveR')+F(300,262,.36,'joy','waveL',{col:CB})+bd(60,120,'足','#8a6a3a')+bd(340,120,'各','#e0604a')),
+参:()=>svg(sky('#2a2a5a','#5a5a9a')+star(200,60,20)+ln('M200 80L170 120M200 80L230 120M200 80V130','#ffd34d',3)+gr(256,'#3a3a6a')+F(200,262,.6,'joy','up')+txt(320,200,'저도 참가!',16,'#ffd34d')+bd(60,60,'厶','#ffd34d')+bd(60,200,'大','#e0604a')+bd(340,80,'彡','#ffd34d')),
+処:()=>svg(sky('#eef7ee','#fbfdfb')+gr(256)+bx(150,190,100,14,'#c98b4f','#8a5a2c',3)+ln('M160 204V256M240 204V256','#8a5a2c',6)+F(200,192,.4,'joy','down')+txt(200,80,'여기서 쉬어 가자',16,'#2c8a45')+bd(60,180,'夂','#2c8a45')+bd(340,200,'几','#8a5a2c')),
+残:()=>svg(sky('#eef0e6','#f8faf2')+gr(256)+bowl(170,220,1.2)+tg(170,196,1,0,'<path d="M-40 0H40M-20 -10L-20 10M0 -12V12M20 -10V10" stroke="#999" stroke-width="4"/><circle cx="-44" cy="0" r="8" fill="#ccc"/><path d="M40 0l14 -10v20Z" fill="#ccc"/>')+F(310,262,.46,'sad','down')+txt(170,100,'남은 건 뼈뿐…',16,'#777')+bd(60,120,'歹','#777')+bd(330,120,'戋','#777')),
+欠:()=>svg(sky('#eef3f8','#fbfdff')+gr(256)+F(200,262,.72,'zz','down',{over:'<ellipse cx="100" cy="90" rx="22" ry="26" fill="#a03a2a"/>'})+txt(320,100,'하아아암~',18,'#777')+bd(60,140,'欠','#777')),
+差:()=>svg(sky('#eef7ee','#fbfdfb')+gr(256)+tg(110,210,1,0,'<ellipse rx="40" ry="28" fill="#fff" stroke="#ccc" stroke-width="4"/><circle cx="36" cy="-10" r="12" fill="#555"/>')+tg(270,210,1,0,'<ellipse rx="40" ry="18" fill="#fff" stroke="#ccc" stroke-width="4"/><circle cx="36" cy="-6" r="12" fill="#555"/>')+txt(190,120,'≠',40,'#e5383b')+F(200,262,.3,'wow','down')+
+bd(60,80,'羊','#999')+bd(340,80,'工','#777')),
+化:()=>svg(sky('#f3eaff','#fbf8ff')+gr(256)+F(110,262,.5,'joy','down')+arrow(170,190,220,190,'#7a4fc0')+F(300,150,.5,'wow','down',{col:CV,rot:180})+spark(300,240,14)+bd(60,140,'亻','#2c8a45')+bd(340,240,'匕','#7a4fc0')),
+原:()=>svg(sky('#e3f4ff','#fbfdff')+pa('M0 300V60H160V300Z','#a8956a','#6b5a3a')+gr(256,'#bfe7a6')+ci(220,240,30,'#bfe4ff','#2f78b8',4)+ln('M220 230q-10 -30 0 -50q10 -20 0 -40','#7cc8ff',5)+F(330,262,.4,'wow','up')+bd(80,120,'厂','#6b5a3a')+bd(220,100,'泉','#2f78b8')),
+術:()=>svg(sky('#fff6dd','#fffaf2')+road(240)+F(200,262,.6,'joy','up')+[[120,90],[160,60],[240,60],[280,90]].map(p=>ci(p[0],p[1],10,['#ff6b5a','#ffd34d','#7ac06a','#7cc8ff'][p[0]%4]||'#ffd34d','#0003',2)).join('')+txt(200,30,'짜잔~ 재주!',16,'#e0604a')+bd(60,180,'行','#555')+bd(340,180,'朮','#b8862a'))
+});
+/* N3 Part 30 (式辞支倒違迎込途遅逃) — 2026-12-13 */
+Object.assign(S,{
+式:()=>svg(sky('#fff6e6','#fffaf2')+gr(256)+[100,200,300].map(x=>ln('M'+x+' 256V180','#8a5a2c',8)).join('')+ln('M100 190H300','#e0604a',4)+F(200,180,.3,'base','down',{over:OHAT})+txt(200,90,'반듯하게 법대로',16,'#8a5a2c')+bd(50,140,'弋','#8a5a2c')+bd(350,140,'工','#777')),
+辞:()=>svg(sky('#ffe0d0','#fff4ee')+gr(256)+F(150,262,.56,'base','down',{over:'<path d="M90 110q10 20 20 0" fill="#e05"/>'})+tg(140,180,1,0,'<path d="M-6 0Q0 20 6 0" fill="#e05"/>')+door(320,256,.9)+arrow(210,220,280,220,'#e5383b')+txt(150,80,'그만두겠습니다!',15,'#e5383b')+bd(60,200,'舌','#e05')+bd(250,140,'辛','#e5383b')),
+支:()=>svg(sky('#eef3f8','#fbfdff')+gr(256)+bx(100,110,200,30,'#c98b4f','#8a5a2c',6)+ln('M200 140V256M180 180L200 160L220 180','#7a4f28',8)+F(290,262,.44,'base','reachL',{over:BAND})+bd(60,200,'十','#7a4f28')+bd(340,140,'又','#2c8a45')),
+倒:()=>svg(sky('#e3f4ff','#fbfdff')+gr(256)+flag(100,256,1,'#e0604a')+F(240,250,.56,'wow','wide',{rot:80})+txt(250,100,'도착하자마자 쿵!',15,'#2f78b8')+bd(60,120,'亻','#2c8a45')+bd(360,190,'到','#e0604a')),
+違:()=>svg(sky('#eef3f8','#fbfdff')+road(240)+F(120,262,.4,'base','waveR')+F(280,262,.4,'base','waveL',{col:CB,flip:true})+arrow(150,140,60,140,'#2f78b8')+arrow(250,140,340,140,'#e0604a')+txt(200,90,'엇갈렸다',17,'#555')+bd(200,200,'辶','#555')+bd(340,200,'韋','#e0604a')),
+迎:()=>svg(sky('#fff6dd','#fffaf2')+road(240)+F(120,262,.5,'joy','up')+F(300,262,.36,'joy','waveL',{col:CB,hat:true})+bubble(130,140,'어서 와~!',15)+bd(200,200,'辶','#555')+bd(340,120,'卬','#e0604a')),
+込:()=>svg(sky('#eef3f8','#fbfdff')+gr(256)+bx(180,140,180,116,'#c98b4f','#8a5a2c',6)+[220,260,300,330].map((x,i)=>F(x,250,.24,'joy','down',{col:[0,CB,CP,CY][i]||undefined})).join('')+F(130,262,.3,'wow','reachR')+arrow(140,170,190,190,'#2f78b8')+bd(60,120,'辶','#555')+bd(270,110,'入','#2f78b8')),
+途:()=>svg(sky('#e3f4ff','#fbfdff')+path2(230)+flag(360,240,1,'#e0604a')+F(170,236,.4,'joy','waveR',{hat:true})+ln('M60 280H170','#2f78b8',4)+ln('M170 280H350','#999',4)+txt(200,100,'아직 가는 중~',17,'#2f78b8')+bd(60,140,'辶','#555')+bd(270,170,'余','#8a5a2c')),
+遅:()=>svg(sky('#eef3f8','#fbfdff')+road(240)+tg(200,220,1,0,'<ellipse rx="70" ry="40" fill="#9a9aa8" stroke="#5a5a70" stroke-width="4"/><path d="M60 -20L90 -50L80 -10Z" fill="#fff" stroke="#5a5a70" stroke-width="3"/><circle cx="50" cy="-10" r="4"/><path d="M-50 36v14M-20 36v14M20 36v14M50 36v14" stroke="#5a5a70" stroke-width="8"/>')+F(200,184,.3,'zz','down')+clock(70,80,24)+
+bd(60,170,'辶','#555')+bd(330,80,'犀','#5a5a70')),
+逃:()=>svg(sky('#e6e6ee','#f6f6fa')+road(240)+F(280,262,.5,'wow','wide',{rot:-10})+ln('M180 220h40M170 240h40','#999',3)+cloud(90,90,.6,'#777')+bolt(90,110,.5)+txt(280,90,'도망쳐!',20,'#555')+bd(60,200,'辶','#555')+bd(160,60,'兆','#e5383b'))
+});
 }})();
