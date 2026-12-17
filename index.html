@@ -15162,8 +15162,8 @@ function gcSkill(id,onEnd,tag){const K=GCSK[id],c=cosBy(id),F=GSC[id];if(!K||!c|
   tt.push(setTimeout(()=>gsSay(id,D.sh),D.st*1000));
   const end=()=>{tt.forEach(clearTimeout);clearTimeout(o._t);if(A)try{A.G.gain.setTargetAtTime(0,A.a.currentTime,.04);setTimeout(()=>A.G.disconnect(),400)}catch(e){}stopAud();o.hidden=true;o.innerHTML='';if(onEnd)onEnd()};
   clearTimeout(o._t);o._t=setTimeout(end,T*1000);o.onclick=end}
-/* 전설 장면의 카에룽 목소리: 지금은 녹음된 옷 대사. (외침 대사 음성은 사용자 결정 뒤) */
-function gsSay(id,sh){const i=COS.findIndex(c=>c.id===id);if(i>=0)gcSay(i,null)}
+/* 전설 장면의 카에룽 외침(2026-12-16 Azure 녹음 vox/ja-f/sh-*.mp3 → 카에룽 목소리 vox/kae/sh-*.mp3). 파일이 안 열리면 옷 대사 */
+function gsSay(id,sh){if(S.mute)return;const i=COS.findIndex(c=>c.id===id);playFile(VOXBASE+'kae/sh-'+id+'.mp3?v=1',null,()=>{if(i>=0)gcSay(i,null)})}
 const gcLegOn=()=>{const c=cosNow();return c&&S.cosOwn[c.id]&&cosTier(c)===2?c:null};
 /* 홈·마이 연못에 스킬 버튼 */
 function gcSkBtn(root){const c=gcLegOn(),p=root&&root.querySelector('.v2pond');if(!c||!p||p.querySelector('.gcskbtn'))return;
