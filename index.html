@@ -14856,8 +14856,16 @@ function cosHat(st){const c=cosNow();if(!c||!c.hat)return '';const E=cosTier(c),
    `<g transform="translate(${x} ${y}) scale(${k})"${fl}>${c.hat}</g>`+cosFx(E)}
 const gcRuby=t=>t.replace(/([一-鿿々]+)\[([^\]]+)\]/g,'<ruby>$1<rt>$2</rt></ruby>');
 /* 카에룽 목소리(2026-12-13 사용자: "목소리가 너무 성인 남자야, 개구리 목소리를 따로"): 성별 설정과 상관없이 높고 귀여운 카에룽 전용 목소리 vox/kae/ (나나미 녹음을 높이고 살짝 떨리게) */
-function kaeSay(f,t,el){if(S.mute)return;playFile(VOXBASE+'kae/'+f+'.mp3?v=2',el,()=>speakTTS(t,el,1))}
-function gcSay(i,el){const c=COS[i];kaeSay('gc-'+c.id,c.j,el)}
+/* 2026-12-17: 카에룽 목소리는 Web Audio로 재생(사파리는 잠시 뒤에 Audio.play()를 막아서 소리가 안 났음). w초 뒤에 예약 가능 */
+const kaeBuf={};let kaeSrc=null;
+function kaeStop(){try{kaeSrc&&kaeSrc.stop()}catch(e){}kaeSrc=null}
+function kaeWA(url,el,fail,w){try{const a=window.__gcAC||(window.__gcAC=new (window.AudioContext||window.webkitAudioContext)());if(a.state==='suspended')a.resume();const t0=a.currentTime+(w||0);
+  const go=b=>{kaeStop();stopAud();const s=a.createBufferSource();s.buffer=b;s.connect(a.destination);const at=Math.max(t0,a.currentTime);s.start(at);kaeSrc=s;
+    if(el){setTimeout(()=>el.classList.add('on'),(at-a.currentTime)*1000);s.onended=()=>el.classList.remove('on')}};
+  if(kaeBuf[url])return go(kaeBuf[url]);
+  fetch(url).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(x=>new Promise((ok,no)=>a.decodeAudioData(x,ok,no))).then(b=>{kaeBuf[url]=b;go(b)}).catch(()=>fail&&fail())}catch(e){fail&&fail()}}
+function kaeSay(f,t,el,w){if(S.mute)return;kaeWA(VOXBASE+'kae/'+f+'.mp3?v=3',el,()=>speakTTS(t,el,1),w)}
+function gcSay(i,el,w){const c=COS[i];kaeSay('gc-'+c.id,c.j,el,w)}
 
 /* 뽑기 화면 */
 function gcWelcome(){if(S.cW)return;S.cW=1;const g=100+Math.min(300,Object.keys(S.passed).filter(k=>/^(n5|n4|n3|n2|n1)-\d+$/.test(k)).length*10);coinAdd(g);save();setTimeout(()=>mpToast('🎁 첫 방문 선물 '+g+'코인! 지금까지 통과한 파트만큼 더 드렸어요'),300)}
@@ -15159,11 +15167,11 @@ function gcSkill(id,onEnd,tag){const K=GCSK[id],c=cosBy(id),F=GSC[id];if(!K||!c|
    '<div class="gsn" style="--d:3.9s"><small>'+(tag?tag+' · ':'')+c.n+' · 전설 스킬</small><b>'+K.n+'!</b><span class="jp">'+gcRuby(K.j)+'</span></div><p class="gstip">눌러서 건너뛰기</p>';
   o.hidden=false;const A=gsAud();if(A)try{D.s(A)}catch(e){}
   const w=o.querySelector('.gsw'),tt=[];(D.sk||[]).forEach(t=>tt.push(setTimeout(()=>{w.classList.remove('sk');void w.offsetWidth;w.classList.add('sk')},t*1000)));
-  tt.push(setTimeout(()=>gsSay(id,D.sh),D.st*1000));
-  const end=()=>{tt.forEach(clearTimeout);clearTimeout(o._t);if(A)try{A.G.gain.setTargetAtTime(0,A.a.currentTime,.04);setTimeout(()=>A.G.disconnect(),400)}catch(e){}stopAud();o.hidden=true;o.innerHTML='';if(onEnd)onEnd()};
+  gsSay(id,D.sh,D.st);
+  const end=()=>{tt.forEach(clearTimeout);clearTimeout(o._t);if(A)try{A.G.gain.setTargetAtTime(0,A.a.currentTime,.04);setTimeout(()=>A.G.disconnect(),400)}catch(e){}stopAud();kaeStop();o.hidden=true;o.innerHTML='';if(onEnd)onEnd()};
   clearTimeout(o._t);o._t=setTimeout(end,T*1000);o.onclick=end}
-/* 전설 장면의 카에룽 목소리: 지금은 녹음된 옷 대사. (외침 대사 음성은 사용자 결정 뒤) */
-function gsSay(id,sh){const i=COS.findIndex(c=>c.id===id);if(i>=0)gcSay(i,null)}
+/* 전설 장면의 카에룽 외침(2026-12-16 Azure 녹음 vox/ja-f/sh-*.mp3 → 카에룽 목소리 vox/kae/sh-*.mp3). 파일이 안 열리면 옷 대사 */
+function gsSay(id,sh,w){if(S.mute)return;const i=COS.findIndex(c=>c.id===id);kaeWA(VOXBASE+'kae/sh-'+id+'.mp3?v=3',null,()=>{if(i>=0)gcSay(i,null,w)},w)}
 const gcLegOn=()=>{const c=cosNow();return c&&S.cosOwn[c.id]&&cosTier(c)===2?c:null};
 /* 홈·마이 연못에 스킬 버튼 */
 function gcSkBtn(root){const c=gcLegOn(),p=root&&root.querySelector('.v2pond');if(!c||!p||p.querySelector('.gcskbtn'))return;
