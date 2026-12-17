@@ -14864,7 +14864,7 @@ function kaeWA(url,el,fail,w){try{const a=window.__gcAC||(window.__gcAC=new (win
     if(el){setTimeout(()=>el.classList.add('on'),(at-a.currentTime)*1000);s.onended=()=>el.classList.remove('on')}};
   if(kaeBuf[url])return go(kaeBuf[url]);
   fetch(url).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(x=>new Promise((ok,no)=>a.decodeAudioData(x,ok,no))).then(b=>{kaeBuf[url]=b;go(b)}).catch(()=>fail&&fail())}catch(e){fail&&fail()}}
-function kaeSay(f,t,el,w){if(S.mute)return;kaeWA(VOXBASE+'kae/'+f+'.mp3?v=3',el,()=>speakTTS(t,el,1),w)}
+function kaeSay(f,t,el,w){if(S.mute)return;kaeWA(VOXBASE+'kae/'+f+'.mp3?v=4',el,()=>speakTTS(t,el,1),w)}
 function gcSay(i,el,w){const c=COS[i];kaeSay('gc-'+c.id,c.j,el,w)}
 
 /* 뽑기 화면 */
@@ -15171,7 +15171,7 @@ function gcSkill(id,onEnd,tag){const K=GCSK[id],c=cosBy(id),F=GSC[id];if(!K||!c|
   const end=()=>{tt.forEach(clearTimeout);clearTimeout(o._t);if(A)try{A.G.gain.setTargetAtTime(0,A.a.currentTime,.04);setTimeout(()=>A.G.disconnect(),400)}catch(e){}stopAud();kaeStop();o.hidden=true;o.innerHTML='';if(onEnd)onEnd()};
   clearTimeout(o._t);o._t=setTimeout(end,T*1000);o.onclick=end}
 /* 전설 장면의 카에룽 외침(2026-12-16 Azure 녹음 vox/ja-f/sh-*.mp3 → 카에룽 목소리 vox/kae/sh-*.mp3). 파일이 안 열리면 옷 대사 */
-function gsSay(id,sh,w){if(S.mute)return;const i=COS.findIndex(c=>c.id===id);kaeWA(VOXBASE+'kae/sh-'+id+'.mp3?v=3',null,()=>{if(i>=0)gcSay(i,null,w)},w)}
+function gsSay(id,sh,w){if(S.mute)return;const i=COS.findIndex(c=>c.id===id);kaeWA(VOXBASE+'kae/sh-'+id+'.mp3?v=4',null,()=>{if(i>=0)gcSay(i,null,w)},w)}
 const gcLegOn=()=>{const c=cosNow();return c&&S.cosOwn[c.id]&&cosTier(c)===2?c:null};
 /* 홈·마이 연못에 스킬 버튼 */
 function gcSkBtn(root){const c=gcLegOn(),p=root&&root.querySelector('.v2pond');if(!c||!p||p.querySelector('.gcskbtn'))return;
