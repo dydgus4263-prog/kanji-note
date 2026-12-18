@@ -825,6 +825,7 @@ body[data-v=my] #kaeV .v2stats,body[data-v=my] #kaeV .v2week{display:none}
 #homeV>.hmpath{order:4}#homeV>.hmsum{order:5}#homeV>#v2gc{order:6!important}
 .hmpath{position:relative;border-radius:28px;background:#9fd3ee;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:0 -4px;height:max(340px,calc(100dvh - 410px));scrollbar-width:none}
 .hmpath::-webkit-scrollbar{display:none}
+.hmpath{cursor:grab;user-select:none;-webkit-user-select:none}.hmpath.drag{cursor:grabbing}.hmpath.drag *{pointer-events:none}
 .hmin{position:relative;background:linear-gradient(#cfe8f7,#9fd3ee 260px,#8fcbe9)}
 .hmin::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60px 10px at 20% 120px,#ffffff55 60%,transparent 62%),radial-gradient(ellipse 80px 12px at 80% 420px,#ffffff44 60%,transparent 62%),radial-gradient(ellipse 50px 8px at 30% 760px,#ffffff44 60%,transparent 62%);background-size:100% 900px}
 .hmpath.hmload{height:auto;display:grid;place-items:center;min-height:240px}.hmpath.hmload p{color:#1d4a68;font-weight:800}
@@ -14820,6 +14821,11 @@ function hmBind(sp,st){
   $('v2q').onclick=chooseQuiz;$('v2w').onclick=()=>{$('ov').hidden=false;document.body.style.overflow='hidden';openWrong()};
   $('v2d').onclick=()=>{const LW=learnedWords();$('ov').hidden=false;document.body.style.overflow='hidden';LW.length>=4?pickWord(LW,'단어'):noWords()};
   const k=$('hmkae');if(k)k.onclick=()=>v2Show('kae',1);
+  /* 마우스로 꾹 눌러 끌면 연못이 위아래로 움직임(폰은 손가락으로 원래 됨). 끈 뒤엔 연잎 클릭 무시 */
+  const B=$('hmpath');if(B){let d=null;B.onpointerdown=e=>{if(e.pointerType!=='mouse'||e.button)return;d={y:e.clientY,t:B.scrollTop,m:0}};
+    B.onpointermove=e=>{if(!d)return;const dy=e.clientY-d.y;if(Math.abs(dy)>4){d.m=1;B.classList.add('drag')}if(d.m)B.scrollTop=d.t-dy};
+    const up=()=>{if(d&&d.m)B.dataset.nc=Date.now();d=null;B.classList.remove('drag')};B.onpointerup=up;B.onpointerleave=up;
+    B.addEventListener('click',e=>{if(Date.now()-(+B.dataset.nc||0)<300){e.stopPropagation();e.preventDefault()}},true)}
   $('homeV').querySelectorAll('.hmst').forEach(b=>b.onclick=()=>{if(b.classList.contains('hmp')&&!pOpen(hmL,+b.dataset.p)){pLock();return}hmSheet(b,sp)})}
 function hmStudy(l,p,i){v2Show('study',1);if(l!==lv||p!==part||i!==cur)go(l,p,i);else setHash()}
 function hmQuiz(l,p){lv=l;part=p;cur=0;S.lv=l;S.part=p;save();render();startQuiz()}
