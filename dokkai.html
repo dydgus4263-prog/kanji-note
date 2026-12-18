@@ -157,31 +157,59 @@ body.touch .ch button{user-select:none;-webkit-user-select:none}
  .tm{top:6px}
  .pop{left:12px!important;right:12px;width:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));top:auto!important;max-height:58vh}
 }
+
+.fold{flex:none;margin-left:auto;width:34px;height:34px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--mute);font-size:18px;line-height:1;padding:0 0 2px}
+.sh{display:flex;align-items:center;gap:8px;margin-bottom:4px}.sh h3{margin:0!important}
+.unfold{display:none;width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:12px;color:var(--mute);font-weight:700;font-size:18px;padding:10px 0;box-shadow:0 3px 0 var(--line)}
+.unfold span{display:block;font-size:12.5px;writing-mode:vertical-rl;margin:8px auto 0;letter-spacing:.1em}
+body.noL aside>*:not(.unfold):not(.brand){display:none}
+body.noL aside .brand .frog,body.noL aside .brand .bt,body.noL aside .brand .fold{display:none}
+body.noL aside .unfold{display:block}body.noL aside{padding:12px 8px}
+body.noR .side>*:not(.unfold){display:none}body.noR .side .unfold{display:block}body.noR .side{padding:12px 8px}
+.app{transition:grid-template-columns .2s}
+body.noL .app{grid-template-columns:60px minmax(0,1fr) 290px}
+body.noR .app{grid-template-columns:250px minmax(0,1fr) 60px}
+body.noL.noR .app{grid-template-columns:60px minmax(0,1fr) 60px}
+@media(max-width:1180px){body.noL .app{grid-template-columns:60px minmax(0,1fr)}body.noR .app,body.noL.noR .app{grid-template-columns:240px minmax(0,1fr)}body.noL.noR .app{grid-template-columns:60px minmax(0,1fr)}body.noR .side .unfold{writing-mode:horizontal-tb}body.noR .side .unfold span{writing-mode:horizontal-tb;display:inline;margin-left:6px}}
+@media(max-width:760px){body.noL .app,body.noR .app{display:block}body.noL aside .unfold span,body.noR .side .unfold span{writing-mode:horizontal-tb;display:inline;margin-left:6px}body.noL aside .brand .bt{display:block}body.noL aside .unfold{margin-top:4px}}
+.pop textarea{min-height:64px;margin-top:8px}
+.pop .tools{border-top:0;padding-top:0;margin-top:8px}
+.pop .tools .sv{margin:0 0 0 auto;width:auto;height:40px;padding:0 16px}
+.pop .tools .del{margin-left:0}
+.detb{display:block;width:100%;margin-top:10px;height:40px;border-radius:12px;border:1.5px solid #cfe9d5;background:#e9f6ec;color:#2c8a45;font-weight:800;font-size:14px}
+.detb.open{background:var(--soft);border-color:var(--line);color:var(--mute)}
+.gl{display:grid;gap:2px;margin-top:10px;background:var(--bluel);border-radius:12px;padding:8px 12px}
+.gl div{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:3px 0;border-bottom:1px dashed #cfe2f2}.gl div:last-child{border:0}
+.gl b{font:700 16px "Noto Sans JP",sans-serif}.gl i{font:700 14px "Noto Sans JP",sans-serif;font-style:normal;color:var(--blued)}.gl span{flex-basis:100%;font-size:14.5px;color:var(--ink)}
+.kr strong .lv{font-style:normal;font:800 11px/1 "Noto Sans KR";color:#fff;background:#58c46e;border-radius:6px;padding:3px 6px;margin-left:8px;vertical-align:2px}
+.brand .bt{flex:1}.brand h1{white-space:nowrap;font-size:18px}.brand small{white-space:nowrap;font-size:11.5px}.brand .frog,.brand .frog svg{width:40px;height:40px}
 </style></head><body><div class="app">
 <aside>
  <div class="brand"><button class="back" id="dkx" aria-label="닫고 홈으로">‹</button><span class="frog" id="frog"><svg viewBox="0 0 200 190" aria-hidden="true"><ellipse cx="62" cy="172" rx="20" ry="9" fill="#58c46e" stroke="#2c8a45" stroke-width="4"/><ellipse cx="138" cy="172" rx="20" ry="9" fill="#58c46e" stroke="#2c8a45" stroke-width="4"/><path d="M64 74A28 28 0 0 1 100 70A28 28 0 0 1 136 74C168 82 176 112 172 138C168 166 140 176 100 176C60 176 32 166 28 138C24 112 32 82 64 74Z" fill="#58c46e" stroke="#2c8a45" stroke-width="5"/><circle cx="64" cy="80" r="27" fill="#58c46e" stroke="#2c8a45" stroke-width="5"/><circle cx="136" cy="80" r="27" fill="#58c46e" stroke="#2c8a45" stroke-width="5"/><ellipse cx="100" cy="152" rx="46" ry="22" fill="#e9f8d9"/><circle cx="64" cy="82" r="15" fill="#fff"/><circle cx="136" cy="82" r="15" fill="#fff"/><ellipse cx="66" cy="84" rx="9" ry="10.5" fill="#1d2b1f"/><ellipse cx="138" cy="84" rx="9" ry="10.5" fill="#1d2b1f"/><circle cx="69" cy="80" r="3.6" fill="#fff"/><circle cx="141" cy="80" r="3.6" fill="#fff"/><path d="M93 122Q96.5 127 100 122Q103.5 127 107 122" fill="none" stroke="#1d2b1f" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="48" cy="116" rx="8" ry="5" fill="#ff8fb0" opacity=".75"/><ellipse cx="152" cy="116" rx="8" ry="5" fill="#ff8fb0" opacity=".75"/></svg></span>
- <div><h1>JLPT 독해</h1><small>N1 실전·연습 지문</small></div></div>
+ <div class="bt"><h1>JLPT 독해</h1><small>N1~N3 지문·문제</small></div><button class="fold" data-fold="L" aria-label="지문 목록 접기" title="지문 목록 접기">«</button></div>
+ <button class="unfold" data-fold="L" aria-label="지문 목록 펼치기">»<span>지문 목록</span></button>
  <div class="plist" id="plist"><p class="loading">지문을 불러오는 중…</p></div>
- <div class="howto"><b>시작을 누르고 풀어 보세요.</b> 권장 시간을 넘기면 초시계가 빨갛게 바뀌고, 마지막 문제를 고르면 저절로 멈춰요.<br><br><b>모르는 곳을 긁거나 길게 눌러 고르면</b> 한자 훈음과 요미가나가 떠요. 같은 창에서 형광펜, 별표, 메모를 남길 수 있어요.<br><br>실제 N1은 언어지식(문자·어휘·문법)과 독해를 합쳐 110분이에요. 지문마다 정해진 시간은 없어서, 위 시간은 흔히 권하는 기준이에요.</div>
+ <div class="howto"><b>시작을 누르고 풀어 보세요.</b> 권장 시간을 넘기면 초시계가 빨갛게 바뀌고, 마지막 문제를 고르면 저절로 멈춰요.<br><br><b>모르는 곳을 긁거나 길게 눌러 고르면</b> 한자 훈음과 요미가나가 떠요. 같은 창에서 형광펜, 별표, 메모를 남길 수 있어요.<br><br>실제 시험은 지문마다 정해진 시간이 없어서, 위 시간은 흔히 권하는 기준이에요.</div>
 </aside>
 <main><div class="wrap" id="main"></div></main>
 <div class="side">
- <h3>내 표시·메모</h3>
+ <button class="unfold" data-fold="R" aria-label="내 표시·메모 펼치기">«<span>내 표시·메모</span></button>
+ <div class="sh"><h3>내 표시·메모</h3><button class="fold" data-fold="R" aria-label="내 표시·메모 접기" title="접기">»</button></div>
  <p id="sideNote">이 지문에서 긁어서 남긴 것들이에요. 누르면 지문의 그 자리로 가요. 앱 진도와 함께 저장되고, 구글 로그인하면 다른 기기에서도 보여요.</p>
  <div id="marks"></div>
  <button class="cp" id="cp">메모 전체 복사</button>
- <p class="src">지문과 문제는 JLPT N1 독해 형식에 맞춰 새로 쓴 연습용이에요. 한자 음독·훈독은 KANJIDIC2(EDRDG, CC BY-SA 4.0) 기반의 kanji-data를 썼어요.</p>
+ <p class="src">지문과 문제는 JLPT 독해 형식에 맞춰 새로 쓴 연습용이에요. 한자 음독·훈독은 KANJIDIC2(EDRDG, CC BY-SA 4.0) 기반의 kanji-data를 썼어요.</p>
 </div>
 </div>
 <div class="pop" id="pop" role="dialog" aria-label="읽기와 표시"></div>
 <script>
 {
 /* JLPT 독해: 데이터는 data/dokkai.json (p 지문 · t 요미가나 토큰 · k 한자 음훈). 지문을 늘릴 때는 그 파일만 고치면 돼요. */
-const DATA_URL='data/dokkai.json?v=fa0cb441';
+const DATA_URL='data/dokkai.json?v=0e498604';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KJ=/[一-鿿々]/;
-let P=[],T={},K={};
+let P=[],T={},K={},W={},G={},LV={};
 
 /* 저장: 앱 안에서 열면 앱 진도(S.dk)에 같이 저장 → 구글 로그인 동기화·백업에 들어가요.
    기기끼리 합칠 때(mergeIn) 숫자는 큰 값, 글자는 이 기기 값, 참/거짓은 '참'이 이겨요.
@@ -190,8 +218,9 @@ let host=null;try{if(parent!==window&&parent.dkStore)host=parent.dkStore}catch(e
 let st;
 if(host)st=host.get();
 else{try{st=JSON.parse(localStorage.getItem('kanji-note-dokkai')||'{}')}catch(e){st={}}}
-for(const k of['m','a','r','tg','tm','tr'])if(!st[k]||typeof st[k]!=='object')st[k]={};
+for(const k of['m','a','r','tg','tm','tr','ui'])if(!st[k]||typeof st[k]!=='object')st[k]={};
 const save=()=>{if(host)host.save();else try{localStorage.setItem('kanji-note-dokkai',JSON.stringify(st))}catch(e){}};
+const JLS=['N1','N2','N3','N4','N5'];const jl=p=>p.level==='hard'?'N1':p.level==='easy'?'N2':p.level||'N1';
 let ci=0;const cur=()=>P[ci];
 const mobj=()=>st.m[cur().id]||(st.m[cur().id]={});
 const marks=()=>Object.entries(mobj()).filter(([k,m])=>m&&!m.x).sort((a,b)=>a[1].s-b[1].s||a[1].e-b[1].e);
@@ -233,10 +262,10 @@ function renderMarks(){
 function item(q,k){const a=ans(q),done=q.qs.every((x,j)=>a[j]!=null),sc=q.qs.filter((x,j)=>a[j]===x.a).length;return `<button class="${k===ci?'on':''}" data-p="${k}"><span class="n">${k+1}</span><span><b>${esc(q.title)}</b><small>${esc(q.kind)}</small></span>${done?`<i>${sc}/${q.qs.length}</i>`:''}</button>`}
 function render(){
  const p=cur(),a0=ans(p),t=tm(),open=st.tr[p.id]==='1';
- $('plist').innerHTML='<div class="grp">N1 실전 난이도</div>'+P.map((q,k)=>q.level==='hard'?item(q,k):'').join('')+'<div class="grp">연습 지문 (쉬움)</div>'+P.map((q,k)=>q.level!=='hard'?item(q,k):'').join('');
+ $('plist').innerHTML=JLS.map(l=>P.some(q=>jl(q)===l)?`<div class="grp">${l}</div>`+P.map((q,k)=>jl(q)===l?item(q,k):'').join(''):'').join('');
  const info=p.info?' info':'';
  $('main').innerHTML=`<div class="tm" id="tmw"><div class="tml"><small>권장 시간</small><b>${fmt(p.time)}</b></div><div class="tmc"><div class="tmn"><span id="tmv">0:00</span><em id="tmd">${t.done!=null?'다 푼 시간 '+fmt(t.done):''}</em></div><div class="tmt"><i id="tmbar"></i></div></div><button id="tmb" class="tmb">시작</button><button id="tmr" class="tmx" aria-label="초시계 처음부터">↺</button></div>
- <div class="meta"><span>${p.level==='hard'?'実戦':'練習'} ${ci+1}</span>${esc(p.kind)}</div><h2>${esc(p.title)}</h2>
+ <div class="meta"><span>${jl(p)} · ${ci+1}</span>${esc(p.kind)}</div><h2>${esc(p.title)}</h2>
  <p class="inst">${p.info?'次のページは、ある市の講座の案内である。これをよく読んで、下の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。':p.kind.startsWith('統合')?'次のAとBの文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。':'次の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。'}</p>
  <div class="paper${info}"><div class="txt" id="txt" data-z="t"></div></div>
  <div class="qs">${p.qs.map((q,j)=>{const a=a0[j];return `<div class="q"><h3><em>問${j+1}</em><span data-z="${j}:-1"><span data-o="0">${esc(q.q)}</span></span></h3><div class="ch">${q.c.map((c,k)=>{let cl='';if(a!=null){if(k===q.a)cl='ok';else if(k===a)cl='no';else cl='dim'}return `<button class="${cl}" data-q="${j}" data-c="${k}"><b>${k+1}</b><span data-z="${j}:${k}"><span data-o="0">${esc(c)}</span></span></button>`}).join('')}</div>${a!=null?`<div class="res ${a===q.a?'ok':'no'}">${a===q.a?'정답이에요':'정답은 '+(q.a+1)+'번이에요'}</div>`:''}</div>`}).join('')}</div>
@@ -251,6 +280,8 @@ function posIn(zone,node,off){
  const ch=node.childNodes[off];
  if(ch){const sp=ch.nodeType===1?(ch.matches('[data-o]')?ch:ch.querySelector('[data-o]')):null;if(sp&&zone.contains(sp))return +sp.dataset.o}
  const all=[...zone.querySelectorAll('[data-o]')].filter(e=>node.contains(e)||node===zone);const last=all[all.length-1];return last?+last.dataset.o+last.textContent.length:null}
+function zW(z){const w=W[cur().id];if(!w)return[];if(z==='t')return w.text;const[a,b]=z.split(":").map(Number);return(w.qs[a]||[])[b+1]||[]}
+function glossOf(z,s,e){const tx=zText(z),out=[],seen=new Set();for(const[a,b,k]of zW(z)){if(a<e&&b>s&&!seen.has(k)&&G[k]){seen.add(k);out.push([tx.slice(a,b),k,G[k][0],G[k][1]])}}return out}
 function readings(z,s,e){
  const tx=zText(z),tk=zTok(z)||[];
  const words=tk.filter(t=>t[0]<e&&t[1]>s&&t[2]).map(t=>[tx.slice(t[0],t[1]),t[2]]);
@@ -258,30 +289,37 @@ function readings(z,s,e){
  return {words:[...new Map(words.map(w=>[w.join('|'),w])).values()],ks};
 }
 function openPop(z,s,e,id,rect){
- pop={z,s,e,id};
+ memoAuto();pop={z,s,e,id};
  const tx=zText(z),sel=tx.slice(s,e).replace(/\n/g,' '),r=readings(z,s,e),m=id!=null?mget(id):null;
  let h=`<div class="ph"><q>${esc(sel.length>40?sel.slice(0,40)+'…':sel)}</q><button id="px" aria-label="닫기">✕</button></div>`;
- if(r.ks.length)h+=`<div class="kj">${r.ks.slice(0,8).map(c=>{const k=K[c];return `<div class="kr"><b>${c}</b><div><strong>${esc(k[2]||'')}</strong><small>${k[0].length?`<span class="on-r"><em>음</em>${esc(k[0].join('・'))}</span>`:''}${k[1].length?`<span class="kn-r"><em>훈</em>${esc(k[1].join('・'))}</span>`:''}</small></div></div>`}).join('')}</div>`;
- if(r.words.length)h+=`<div class="wd">${r.words.slice(0,10).map(w=>`<span><b>${esc(w[0])}</b><i>${esc(w[1])}</i></span>`).join('')}</div>`;
- if(!r.words.length&&!r.ks.length)h+=`<div class="wd" style="color:var(--faint)">한자가 없는 부분이에요.</div>`;
  if(z==='t'){
   const c=m?m.c:null;
-  h+=`<div class="tools">${['y','g','p'].map(k=>`<button class="dot${c===k?' on':''}" data-col="${k}" aria-label="${{y:'노랑',g:'초록',p:'분홍'}[k]} 형광펜"><i class="c-${k}"></i></button>`).join('')}
-  <button data-star class="${m&&m.st?'on':''}">★ 별표</button><button data-memo>✎ 메모</button>${m?'<button class="del" data-del>지우기</button>':''}</div>
-  <div id="memoBox" ${m&&m.n?'':'hidden'}><textarea id="memo" placeholder="모르는 점, 선생님께 물어볼 것, 설명을 적어 두세요">${m?esc(m.n||''):''}</textarea><button class="sv" data-save>메모 저장</button></div>`}
+  h+=`<textarea id="memo" placeholder="바로 메모를 적어 보세요">${m?esc(m.n||''):''}</textarea>
+  <div class="tools">${['y','g','p'].map(k=>`<button class="dot${c===k?' on':''}" data-col="${k}" aria-label="${{y:'노랑',g:'초록',p:'분홍'}[k]} 형광펜"><i class="c-${k}"></i></button>`).join('')}
+  <button data-star class="${m&&m.st?'on':''}">★</button>${m?'<button class="del" data-del>지우기</button>':''}<button class="sv" data-save>저장</button></div>`}
+ const det=z!=='t'||st.ui.det==='1';
+ if(z==='t')h+=`<button class="detb${det?' open':''}" data-det>${det?'뜻·읽기 접기 ▲':'뜻·읽기·한자 보기 ▼'}</button>`;
+ if(det){
+  const gl=glossOf(z,s,e);
+  if(gl.length)h+=`<div class="gl">${gl.slice(0,12).map(([sf,k,rd,mn])=>`<div><b>${esc(k)}</b><i>${esc(rd)}</i><span>${esc(mn)}</span></div>`).join('')}</div>`;
+  if(r.ks.length)h+=`<div class="kj">${r.ks.slice(0,8).map(c=>{const k=K[c],l=LV[c];return `<div class="kr"><b>${c}</b><div><strong>${esc(l?l[1]:(k[2]||''))}${l?`<em class="lv">${l[0]}</em>`:''}</strong><small>${k[0].length?`<span class="on-r"><em>음</em>${esc(k[0].join('・'))}</span>`:''}${k[1].length?`<span class="kn-r"><em>훈</em>${esc(k[1].join('・'))}</span>`:''}</small></div></div>`}).join('')}</div>`;
+  if(r.words.length&&!gl.length)h+=`<div class="wd">${r.words.slice(0,10).map(w=>`<span><b>${esc(w[0])}</b><i>${esc(w[1])}</i></span>`).join('')}</div>`;
+  if(!gl.length&&!r.ks.length&&!r.words.length)h+=`<div class="wd" style="color:var(--faint)">뜻을 찾을 단어가 없어요.</div>`}
  const el=$('pop');el.innerHTML=h;el.classList.add('on');
  if(innerWidth<=760){el.style.left='';el.style.top='';return}
  const W=el.offsetWidth,H=el.offsetHeight,vw=innerWidth,vh=innerHeight;
  let x=Math.min(Math.max(12,rect.left+rect.width/2-W/2),vw-W-12),y=rect.bottom+10;
  if(y+H>vh-12)y=Math.max(12,rect.top-H-10);
  el.style.left=x+'px';el.style.top=y+'px';
+ if(!TOUCH&&$('memo')&&!pop.keep)$('memo').focus({preventScroll:true});
 }
-function closePop(){pop=null;$('pop').classList.remove('on')}
+function memoAuto(){const t=$('memo');if(!pop||!t||pop.z!=='t')return;const v=t.value.trim(),m=pop.id!=null?mget(pop.id):null;if(m?v!==(m.n||''):v){const mm=ensureMark();mm.n=v;renderText();renderMarks();save()}}
+function closePop(){memoAuto();pop=null;$('pop').classList.remove('on')}
 function ensureMark(){
  if(pop.id!=null&&mget(pop.id))return mget(pop.id);
  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6),m={s:pop.s,e:pop.e,c:'',st:'',n:''};mobj()[id]=m;pop.id=id;return m}
 function rectOf(id){const els=[...document.querySelectorAll(`#txt [data-id="${id}"]`)];return els.length?els[els.length-1].getBoundingClientRect():null}
-function refresh(){const p={...pop};renderText();renderMarks();save();window.getSelection().removeAllRanges();const r=p.id!=null?rectOf(p.id):null;if(r)openPop(p.z,p.s,p.e,p.id,r);else closePop()}
+function refresh(){memoAuto();const p={...pop};renderText();renderMarks();save();window.getSelection().removeAllRanges();const r=p.id!=null?rectOf(p.id):null;if(r)openPop(p.z,p.s,p.e,p.id,r);else closePop()}
 function fromSel(){
  if(!P.length)return;
  const sel=window.getSelection();if(!sel||sel.isCollapsed||!sel.rangeCount)return;
@@ -307,13 +345,14 @@ function closeApp(){stopT();closePop();if(host&&host.close)host.close();else his
 document.addEventListener('click',e=>{
  const t=e.target;
  if(t.closest('#dkx')){closeApp();return}
+ {const f=t.closest('[data-fold]');if(f){const k=f.dataset.fold;st.ui[k]=st.ui[k]==='0'?'1':'0';save();layout();closePop();return}}
  if(!P.length)return;
  if(t.closest('#pop')){
   const b=t.closest('button');if(!b||!pop)return;
   if(b.id==='px'){closePop();window.getSelection().removeAllRanges();return}
   if(b.dataset.col){const m=ensureMark();m.c=m.c===b.dataset.col?'':b.dataset.col;refresh();return}
   if(b.hasAttribute('data-star')){const m=ensureMark();m.st=m.st?'':'1';refresh();return}
-  if(b.hasAttribute('data-memo')){const mb=$('memoBox');mb.hidden=!mb.hidden;if(!mb.hidden)$('memo').focus();return}
+  if(b.hasAttribute('data-det')){memoAuto();st.ui.det=st.ui.det==='1'?'':'1';save();const p={...pop},r=p.id!=null?rectOf(p.id):null;openPop(p.z,p.s,p.e,p.id,r||$('pop').getBoundingClientRect());return}
   if(b.hasAttribute('data-save')){const v=$('memo').value.trim();if(!v&&pop.id==null)return;const m=ensureMark();m.n=v;refresh();const sv=$('pop').querySelector('[data-save]');if(sv)sv.textContent='저장했어요';return}
   if(b.hasAttribute('data-del')){const m=mget(pop.id);if(m){m.x=true;m.c='';m.st='';m.n=''}closePop();renderText();renderMarks();save();return}
   return}
@@ -336,18 +375,20 @@ document.addEventListener('click',e=>{
   const done=ok=>{b.textContent=ok?'복사했어요':'복사가 막혔어요';setTimeout(()=>{b.textContent='메모 전체 복사'},1800)};
   try{navigator.clipboard.writeText(out).then(()=>done(1),()=>done(0))}catch(e){done(0)}}
 });
+function layout(){document.body.classList.toggle('noL',st.ui.L==='0');document.body.classList.toggle('noR',st.ui.R==='0')}
 function go(k){ci=k;st.cur=P[k].id;closePop();render();save();$('main').parentElement.scrollTop=0;scrollTo(0,0)}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(pop)closePop();else if(host)closeApp()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)&&e.target.id==='memo'){const b=$('pop').querySelector('[data-save]');b&&b.click();e.preventDefault();return}if(e.key==='Escape'){if(pop)closePop();else if(host)closeApp()}});
 addEventListener('resize',()=>{if(innerWidth>760)closePop()});
 addEventListener('pagehide',stopT);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopT()});
 window.dkPause=stopT;
 fetch(DATA_URL).then(r=>{if(!r.ok)throw 0;return r.json()}).then(D=>{
- P=D.p;T=D.t||{};K=D.k||{};
+ P=D.p.slice().sort((a,b)=>JLS.indexOf(jl(a))-JLS.indexOf(jl(b)));T=D.t||{};K=D.k||{};W=D.w||{};G=D.g||{};LV=D.lv||{};
  ci=Math.max(0,P.findIndex(p=>p.id===st.cur));
  render();
 }).catch(()=>{$('plist').innerHTML='<p class="loading">지문을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.</p>'});
 {const f=frogHTML();if(f)$('frog').innerHTML=f}
+layout();
 }
 
 </script>

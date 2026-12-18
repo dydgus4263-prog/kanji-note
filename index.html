@@ -15288,7 +15288,7 @@ Promise.all(LEVELS.map(L=>fetch(L.file).then(r=>r.ok?r.json():[]).catch(()=>[]).
 });
 /* JLPT 독해 열기(2026-12-18) */
 {
-const DKV='5852042a';
+const DKV='68702d0b';
 window.dkStore={
  get(){if(!S.dk||typeof S.dk!=='object')S.dk={};return S.dk},
  save(){save()},
@@ -15306,7 +15306,7 @@ window.dkClose=function(viaBtn){const o=$('dkov');if(o.hidden)return;
  if(viaBtn&&dkPushed){dkPushed=false;history.back()}else dkPushed=false};
 addEventListener('popstate',()=>{if(!$('dkov').hidden){dkPushed=false;dkClose(false)}});
 function dkTile(){const tl=$('homeV')&&$('homeV').querySelector('.v2tiles');if(!tl||$('v2dk'))return;
- tl.insertAdjacentHTML('beforeend','<button class="v2tile" id="v2dk"><span class="ic" style="background:#e9f6ec">'+v2I('#2c8a45','<path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/>')+'</span><span><b>JLPT 독해</b><small>N1 지문·문제</small></span></button>');
+ tl.insertAdjacentHTML('beforeend','<button class="v2tile" id="v2dk"><span class="ic" style="background:#e9f6ec">'+v2I('#2c8a45','<path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/>')+'</span><span><b>JLPT 독해</b><small>N1~N3 지문·문제</small></span></button>');
  $('v2dk').onclick=dkOpen}
 {const _h=v2Home;v2Home=function(){_h.apply(this,arguments);dkTile()}}
 dkTile();
