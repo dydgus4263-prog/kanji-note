@@ -13547,8 +13547,8 @@ $('gVox').onclick=()=>{$('gov').hidden=true;openVox()};
 /* 카에룽(합격 개구리) 그림: 단계 st(0~8), 표정 ex(base/joy/sad/wow) — 2026-12-11 사용자 결정, 의사 모찌 대신 */
 const GROW=[
  {n:'알',p:0,t:'꼬물꼬물, 알 속에서 꿈꾸는 중'},
- {n:'올챙이',p:11,t:'꼬리 흔들며 첫 헤엄!'},
- {n:'뒷다리 올챙이',p:30,t:'뒷다리가 쏙!'},
+ {n:'올챙이',p:1,t:'꼬리 흔들며 첫 헤엄!'},
+ {n:'뒷다리 올챙이',p:15,t:'뒷다리가 쏙!'},
  {n:'앞다리 올챙이',p:56,t:'앞다리도 쏙!'},
  {n:'아기 개구리',p:82,t:'꼬리가 사라지고 첫 폴짝!'},
  {n:'꼬마 개구리',p:119,t:'연못 밖으로 폴짝폴짝'},
@@ -14547,9 +14547,9 @@ const NKH=()=>'<div class="rknick'+(S.nick?'':' ask')+'">'+(S.nick?'':'<b>✏️
 function openRank(){
   const sc=myScore();$('cov').hidden=false;document.body.style.overflow='hidden';
   $('cbox').innerHTML='<div class="qhead"><b>🏆 '+(monN()%100)+'월 랭킹</b><div class="meter"></div><button id="cvx">닫기</button></div><div class="qcard done"><div class="rkme"><div class="gi">'+mochiSVG(growSt(growN()))+'</div><div><b class="nk" id="rkmyn" title="닉네임 바꾸기">'+escH(rkName(S.nick,FA&&FA.uid))+' ✏️</b><span>이번 달 내 점수</span><strong>'+sc.total.toLocaleString()+'점</strong><div class="rktoday">오늘 '+dayPts()+' / '+MP_CAP+'점 · ⏱ '+tMin()+'분'+(streakNow()>1?' · 🔥 '+streakNow()+'일 연속':'')+'</div></div></div>'+
+    /* 2026-12-18 정리: 내 점수 → 전체 순위 → 닉네임 → 쿠폰·점수 규칙 → 방명록 순서 */
+    '<div class="rkbox" id="rkall"><b>전체 순위</b><p>불러오는 중…</p></div>'+NKH()+
     '<div class="rkrule"><b>🎁 1월 앱 출시 이후부터 매달 1등에게 스타벅스 쿠폰!</b><small style="display:block;margin-top:1px">구글 로그인한 분(순위표 🔗 표시)만 받을 수 있어요 (연락드릴 수 있도록)</small><details><summary>점수 얻는 방법 · 매달 1일 0시 초기화</summary><ul><li>🎯 문제 맞히기 '+MP_OK+'점 (같은 한자·단어·문장은 하루 한 번)</li><li>✅ 파트 시험 처음 통과 '+MP_PART+'점 (월반 통과는 0점)</li><li>📅 출석: 첫날 20점, 다음 날 25점… 7일 연속부터 매일 50점 (하루 빠지면 20점부터). 그날 첫 문제를 맞히면 출석</li><li>⏱ 공부 시간 10분에 '+MP_TPTS+'점 (하루 최대 2시간 = 60점, 2분 넘게 손대지 않으면 시간이 멈춰요)</li><li>⏳ 문제·파트·공부 시간 점수는 합쳐서 하루 최대 '+MP_CAP+'점 (출석 점수는 따로)</li></ul></details></div>'+
-    (S.nick?'':NKH())+'<div class="rkbox" id="rkall"><b>전체 순위</b><p>불러오는 중…</p></div>'+
-    (S.nick?NKH():'')+
 
     '<div class="rkbox gbk" id="gbk"></div>'+fbBox('fbr')+'</div>';
   $('cvx').onclick=closeConv;fbBind('fbr',openRank);gbDraw();
@@ -15301,9 +15301,10 @@ function frDex(){S.frogs=S.frogs||{};const m=(LEVELS.every(L=>(DATA[L.id]||[]).l
 }
 /* JLPT 독해 열기(2026-12-18) */
 {
-const DKV='24680c38';
+const DKV='24680c39';
 window.dkStore={
  get(){if(!S.dk||typeof S.dk!=='object')S.dk={};return S.dk},
+ lv(){return lv},
  save(){save()},
  close(){dkClose(true)},
  frog(){try{return cosWith(S.cos||'hc',()=>mochiSVG(Math.max(4,growSt(growN())),'base'))}catch(e){return''}}
@@ -15357,6 +15358,18 @@ dkTile();
 .qmore{border-radius:16px;background:#fff;box-shadow:0 0 0 1.5px var(--line)}.qmore summary{padding:12px 14px;font-weight:700;font-size:14px;cursor:pointer;color:#6f6558}
 .qmore .g3{padding:0 10px 12px}
 .qwdb{width:100%;margin-top:10px;display:flex;flex-direction:column;align-items:center;gap:2px}.qwdb small{font-weight:500;opacity:.9}
+.qmenu .pick{margin-top:0}
+/* 2026-12-18 한국어는 단어 단위로 줄바꿈(글자 하나만 넘어가지 않게). 일본어(.jp)는 그대로 */
+body{word-break:keep-all;overflow-wrap:break-word}.jp,.jp *,[lang=ja],ruby,rt{word-break:normal}
+/* 2026-12-18 랭킹·회화 등 팝업을 새 화면 스타일로: 흰 카드, 큰 제목, 3D 테두리 */
+#cov,#ov{background:var(--v2bg,#fbf8f3)}
+#cov .qhead b,#ov .qhead b{font-size:20px;font-weight:900;letter-spacing:-.3px}
+#cov .qhead #cvx,#ov .qhead #qx{border:0;border-radius:14px;background:#fff;box-shadow:0 0 0 1px var(--v2line,#eadfce),0 3px 0 var(--v2line,#eadfce);padding:8px 14px;font-weight:700}
+#cov .qcard,#ov .qcard{background:#fff!important;border:0!important;border-radius:22px!important;box-shadow:0 0 0 1px var(--v2line,#eadfce),0 4px 0 var(--v2line,#eadfce)!important}
+#cov .rkbox,#cov .rkrule,#cov .rknick{border-radius:16px}
+.qcard.cvcard{min-height:calc(100dvh - 250px);display:flex;flex-direction:column;justify-content:center;gap:6px}
+.qcard.cvcard .cvq{font-size:24px;line-height:1.45;margin:10px 0 6px}
+.qcard.cvcard #cva{margin-top:auto;padding-top:14px}
 </style>
 
 <script data-goatcounter="https://hanjarx.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

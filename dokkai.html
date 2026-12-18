@@ -384,7 +384,9 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopT()});
 window.dkPause=stopT;
 fetch(DATA_URL).then(r=>{if(!r.ok)throw 0;return r.json()}).then(D=>{
  P=D.p.slice().sort((a,b)=>JLS.indexOf(jl(a))-JLS.indexOf(jl(b)));T=D.t||{};K=D.k||{};W=D.w||{};G=D.g||{};LV=D.lv||{};
- ci=Math.max(0,P.findIndex(p=>p.id===st.cur));
+ ci=P.findIndex(p=>p.id===st.cur);
+ /* 처음 열면 공부 중인 레벨 지문부터(2026-12-18): N1→N1, N2→N2, 그 아래는 N3 */
+ if(ci<0){let w='N3';try{const l=host&&host.lv&&host.lv();w=l==='n1'?'N1':l==='n2'?'N2':'N3'}catch(e){}ci=Math.max(0,P.findIndex(p=>jl(p)===w))}
  render();
 }).catch(()=>{$('plist').innerHTML='<p class="loading">지문을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.</p>'});
 {const f=frogHTML();if(f)$('frog').innerHTML=f}
