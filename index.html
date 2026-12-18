@@ -15286,9 +15286,43 @@ Promise.all(LEVELS.map(L=>fetch(L.file).then(r=>r.ok?r.json():[]).catch(()=>[]).
   render();v2Start();
   if(!S.vg&&!S.onb)v2Onb();
 });
+/* JLPT 독해 열기(2026-12-18) */
+{
+const DKV='5852042a';
+window.dkStore={
+ get(){if(!S.dk||typeof S.dk!=='object')S.dk={};return S.dk},
+ save(){save()},
+ close(){dkClose(true)},
+ frog(){try{return cosWith(S.cos||'hc',()=>mochiSVG(Math.max(4,growSt(growN())),'base'))}catch(e){return''}}
+};
+let dkPushed=false;
+window.dkOpen=function(){const o=$('dkov');if(!o.hidden)return;
+ if(!o.firstChild)o.innerHTML='<iframe src="dokkai.html?v='+DKV+'" title="JLPT 독해"></iframe>';
+ o.hidden=false;document.body.style.overflow='hidden';
+ try{history.pushState({dk:1},'');dkPushed=true}catch(e){dkPushed=false}};
+window.dkClose=function(viaBtn){const o=$('dkov');if(o.hidden)return;
+ try{const f=o.querySelector('iframe');f&&f.contentWindow.dkPause&&f.contentWindow.dkPause()}catch(e){}
+ o.hidden=true;document.body.style.overflow='';
+ if(viaBtn&&dkPushed){dkPushed=false;history.back()}else dkPushed=false};
+addEventListener('popstate',()=>{if(!$('dkov').hidden){dkPushed=false;dkClose(false)}});
+function dkTile(){const tl=$('homeV')&&$('homeV').querySelector('.v2tiles');if(!tl||$('v2dk'))return;
+ tl.insertAdjacentHTML('beforeend','<button class="v2tile" id="v2dk"><span class="ic" style="background:#e9f6ec">'+v2I('#2c8a45','<path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/>')+'</span><span><b>JLPT 독해</b><small>N1 지문·문제</small></span></button>');
+ $('v2dk').onclick=dkOpen}
+{const _h=v2Home;v2Home=function(){_h.apply(this,arguments);dkTile()}}
+dkTile();
+}
+/* JLPT 독해 끝 */
 }
 </script>
 
+<!-- JLPT 독해(2026-12-18): 홈 타일 → dokkai.html을 전체 화면 iframe으로 열어요. 기록은 S.dk(앱 진도·구글 동기화에 포함) -->
+<style>
+#dkov{position:fixed;inset:0;z-index:40;background:#fbf8f3;padding-top:env(safe-area-inset-top,0px)}
+#dkov[hidden]{display:none}
+#dkov iframe{display:block;width:100%;height:100%;border:0;background:#fbf8f3}
+@media(min-width:900px){#homeV>.v2tiles{grid-template-columns:repeat(5,minmax(0,1fr))!important}#homeV #v2dk{order:4}}
+</style>
+<div id="dkov" hidden></div>
 <script data-goatcounter="https://hanjarx.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
 </html>
