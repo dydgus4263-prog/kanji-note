@@ -863,7 +863,7 @@ body[data-v=my] #kaeV .v2stats,body[data-v=my] #kaeV .v2week{display:none}
 .hmsh .in{width:100%;max-width:480px;background:#fff;border-radius:24px 24px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:transform .22s}
 .hmsh.on .in{transform:none}
 .hmsh h3{margin:0 0 10px;font-size:19px;font-weight:900}.hmsh h3 em{font-style:normal;font-size:12px;color:#fff;background:#e889a8;border-radius:10px;padding:2px 8px;vertical-align:3px;margin-left:6px}
-.hmsh .ks{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.hmsh .ks span{width:40px;height:40px;border-radius:10px;background:var(--v2soft);display:grid;place-items:center;font-size:22px;color:#9a8f80}.hmsh .ks span.s{background:#e9f6ec;color:#2c5a33}
+.hmsh .ks{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.hmsh .ks span{width:40px;height:40px;border-radius:10px;background:var(--v2soft);display:grid;place-items:center;font-size:22px;color:#9a8f80}.hmsh .ks span.s{background:#e9f6ec;color:#2c5a33}.hmsh .ks span.w{background:#fdecea;color:#c62828}
 .hmsh .t{margin:0 0 14px;font-size:14px;color:var(--v2mute);line-height:1.5}
 .hmsh .hmbt{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hmsh .hmbt .v2btn:only-child{grid-column:1/-1}
 .hmg.sd{margin-left:-128px}
@@ -882,7 +882,7 @@ body[data-v=my] #kaeV .v2stats,body[data-v=my] #kaeV .v2week{display:none}
 .hmskp{position:absolute;z-index:4;font-style:normal;font-size:24px;pointer-events:none;opacity:0;animation:hmskp 1.6s ease-out forwards}
 @keyframes hmskp{0%{opacity:0;transform:scale(.3)}25%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:translateY(-60px) scale(.8) rotate(40deg)}}
 #homeV>#v2gc,#homeV>.hmsum{display:none!important}
-#pNext.lk,#pnum button.lk{opacity:.45}.pcard.lk{opacity:.5}.pcard.lk b::after{content:" 🔒"}
+#pNext.lk,#pnum button.lk,.v2lv.lk{opacity:.45}.pcard.lk{opacity:.5}.pcard.lk b::after{content:" 🔒"}
 @media(min-width:900px){body[data-v=home] #homeV{display:flex!important;max-width:560px;padding-top:30px}#homeV>*{grid-area:auto!important;min-height:0!important}#homeV>.hmgoal{height:auto!important}}
 </style>
 <div id="homeV" class="v2v"></div>
@@ -1053,6 +1053,15 @@ body[data-v=my] #kaeV .v2stats,body[data-v=my] #kaeV .v2week{display:none}
 const LEVELS=['n5','n4','n3','n2','n1'].map(id=>({id,name:id.toUpperCase(),file:'data/'+id+'.json?v=e792ffc9'}));
 const DATA={};
 const PER=10;
+/* 2026-12-18 사용자: 마지막 파트가 7자 이하면 바로 앞 파트들에 1자씩 붙여 없앰(8·9자면 그대로). 파트 경계는 글자 수만으로 정해짐 */
+const PBC={};function pBnd(n){if(PBC[n])return PBC[n];const f=Math.floor(n/PER),r=n%PER,b=[0];
+  if(!f||!r||r>7||r>f){for(let p=1;p<=f;p++)b.push(p*PER);if(r)b.push(n)}else{let t=0;for(let p=1;p<=f;p++){t+=PER+(p>f-r?1:0);b.push(t)}}return PBC[n]=b}
+const pLen=l=>((typeof DATA!=='undefined'&&DATA[l]&&DATA[l].length)||LVN0[l]||0),LVN0={n5:103,n4:181,n3:515,n2:368,n1:969};
+const pCnt=l=>pBnd(pLen(l)).length-1;
+const pSl=(l,p)=>{const b=pBnd(pLen(l));return (DATA[l]||[]).slice(b[p-1],b[p])};
+const pAll=l=>{const n=pCnt(l),a=[];for(let p=1;p<=n;p++)a.push(pSl(l,p));return a};
+const pOf=(l,i)=>{const b=pBnd(pLen(l));let p=1;while(p<b.length-1&&i>=b[p])p++;return p};
+const pIx=(l,i)=>i-pBnd(pLen(l))[pOf(l,i)-1];
 const LVNAME={5:'N5',4:'N4',3:'N3',2:'N2',1:'N1'};
 const GRADE=g=>g<=6?'초'+g:'중학';
 const pad=n=>String(n).padStart(2,'0');
@@ -1066,20 +1075,24 @@ function save(q){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(!q
 const $=id=>document.getElementById(id);
 if(S.lv==='n5n3'){S.lv='n5';S.part=1}if(!S.lvv5){S.passed={};S.mst=0;delete S.gs;S.lvv5=1}
 let lv=S.lv||'n5',part=S.part||1,cur=0;
-const parts=()=>{const d=DATA[lv]||[],a=[];for(let i=0;i<d.length;i+=PER)a.push(d.slice(i,i+PER));return a};
+const parts=()=>pAll(lv);
 const list=()=>parts()[part-1]||[];
 /* 2026-12-18 사용자: 통과한 파트 + 지금 공부할 파트까지만 열고 그 뒤는 잠금(통과하면 계속 열림, 월반 통과도 포함) */
-const pFirst=l=>{const n=Math.ceil(((typeof DATA!=='undefined'&&DATA[l])||[]).length/PER);for(let p=1;p<=n;p++)if(!S.passed[pkey(l,p)])return p;return n+1};
-const pOpen=(l,p)=>p<=1||!!S.passed[pkey(l,p)]||p<=pFirst(l);
-function pLock(){try{mpToast('🔒 앞 파트 시험을 통과하면 열려요')}catch(e){}}
+const pFirst=l=>{const n=pCnt(l);for(let p=1;p<=n;p++)if(!S.passed[pkey(l,p)])return p;return n+1};
+/* 레벨도 순서대로(사용자 2026-12-18 "N5를 다 해야 N4"): 앞 레벨을 다 통과했거나, 그 레벨에 통과 기록(월반 포함)이 있거나, 첫 설정에서 고른 시작 레벨이면 열림 */
+const LVO=['n5','n4','n3','n2','n1'],lvDone=l=>pFirst(l)>pCnt(l);
+const lvOpen=l=>{const i=LVO.indexOf(l);return i<=0||S.lvStart===l||Object.keys(S.passed).some(k=>k.startsWith(l+'-'))||LVO.slice(0,i).every(lvDone)};
+const pOpen=(l,p)=>lvOpen(l)&&(!!S.passed[pkey(l,p)]||p<=pFirst(l));
+function pLock(l){try{mpToast(l&&!lvOpen(l)?'🔒 '+lvName(LVO[LVO.indexOf(l)-1])+'를 다 끝내면 열려요 · 월반 시험으로 넘어갈 수도 있어요':'🔒 앞 파트 시험을 통과하면 열려요')}catch(e){}}
+function openSpot(){for(const l of LVO)if(lvOpen(l)&&!lvDone(l))return {l,p:pFirst(l)};return {l:'n1',p:pCnt('n1')}}
 const pkey=(l,p)=>l+'-'+p;
 function setHash(){try{history.replaceState(history.state,'','#'+lv+'-'+part+(cur?'-'+cur:''))}catch(e){}}
-function go(l,p,i){lv=l;part=Math.max(1,Math.min(p,parts().length||1));cur=i||0;S.lv=lv;S.part=part;save();setHash();render();scrollTo(0,0)}
+function go(l,p,i){if(!pOpen(l,p)){pLock(l);const o=openSpot();if(o.l!==l||o.p!==p)i=0;l=o.l;p=o.p}lv=l;part=Math.max(1,Math.min(p,parts().length||1));cur=i||0;S.lv=lv;S.part=part;save();setHash();render();scrollTo(0,0)}
 /* 다른 한자로 건너뛰기: 기록을 남겨 뒤로가기로 돌아올 수 있게 */
 function jump(l,p,i){setHash();const o=list()[cur];try{history.pushState({bk:o?o.k:''},'','#'+l+'-'+p+(i?'-'+i:''))}catch(e){}go(l,p,i)}
 /* 부품·비슷한 한자로 건너온 경우: 원래 한자로 돌아가기 버튼 (폰 뒤로가기와 같은 기록) */
 function bkHtml(){const b=history.state&&history.state.bk;return b?'<button class="bkbtn" id="bkBtn">← <span class="jp">'+b+'</span> 로 돌아가기</button>':''}
-function jumpK(k){const x=kidx()[k];if(x)jump(x.l,Math.floor(x.i/PER)+1,x.i%PER)}
+function jumpK(k){const x=kidx()[k];if(x)jump(x.l,pOf(x.l,x.i),pIx(x.l,x.i))}
 function renderTabs(){
   $('tabs').innerHTML=LEVELS.map(L=>'<button data-l="'+L.id+'" class="'+(L.id===lv?'on':'')+'"'+((DATA[L.id]||[]).length?'':' disabled title="준비 중"')+'>'+L.name+'</button>').join('');
   $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.l,1));
@@ -1215,7 +1228,7 @@ function kcLines(){const K=$('kcKs');if(K){const a=K.firstElementChild,b=K.lastE
 function kcClose(q){const sh=$('kcSh');if(!sh||sh.classList.contains('inl'))return;if(q===1){sh.style.transition='none';$('kcDim').style.transition='none';requestAnimationFrame(()=>{sh.style.transition='';$('kcDim').style.transition=''})}sh.classList.remove('on');$('kcDim').classList.remove('on')}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('kcSh')&&$('kcSh').classList.contains('on'))kcClose()});
 function render(){renderTabs();renderSide();renderPage();$('qLbl').textContent='시험'}
-$('prev').onclick=()=>{if(cur>0){cur--;render();scrollTo(0,0)}else if(part>1)go(lv,part-1,PER-1)};
+$('prev').onclick=()=>{if(cur>0){cur--;render();scrollTo(0,0)}else if(part>1)go(lv,part-1,(parts()[part-2]||[]).length-1)};
 $('nextK').onclick=()=>{if(cur<list().length-1){cur++;markLast();render();scrollTo(0,0)}else startQuiz()};
 /* 이어서 공부하기 위치(2026-12-13): 다음 한자로 넘기거나 목록에서 고르거나 파트를 통과할 때만 기록. 검색·부품 이동·레벨 둘러보기는 기록 안 함 */
 function markLast(l,p,i){S.last={l:l||lv,p:p||part,i:i==null?cur:i};save(1)}
@@ -13584,11 +13597,11 @@ function drawParts(q){
     $('pq').oninput=e=>drawParts(e.target.value.trim());$('pClose').onclick=closeParts}
   let html='';
   LEVELS.forEach(L=>{const d=DATA[L.id]||[];if(!d.length)return;let cards='';
-    for(let i=0;i<d.length;i+=PER){const p=i/PER+1,ch=d.slice(i,i+PER);
+    for(let p=1;p<=pCnt(L.id);p++){const ch=pSl(L.id,p);
       const hit=q?ch.filter(c=>c.k===q||c.hun.includes(q)||c.sub.includes(q)):[];if(q&&!hit.length)continue;
       cards+='<button class="pcard'+(L.id===lv&&p===part?' on':'')+(S.passed[pkey(L.id,p)]?' pass':'')+(pOpen(L.id,p)?'':' lk')+'" data-l="'+L.id+'" data-p="'+p+'" data-i="'+(hit.length?ch.indexOf(hit[0]):0)+'"><b>Part '+p+(S.passed[pkey(L.id,p)]?'<small>✓ 통과</small>':'')+'</b><span class="ks jp">'+ch.map(c=>hit.includes(c)?'<em>'+c.k+'</em>':c.k).join('')+'</span></button>'}
     let rq='';
-    if(!q){const np=Math.ceil(d.length/PER);
+    if(!q){const np=pCnt(L.id);
       rq='<div class="rq"><button class="all" data-l="'+L.id+'" data-a="1" data-b="'+np+'">'+L.name+' 전체 시험'+(S.passed[rkey(L.id,1,np)]?'<small>✓</small>':'')+'</button>';
       for(let a=1;a<=np;a+=10){const b=Math.min(a+9,np);if(b===a&&np>1&&a!==1)continue;rq+='<button data-l="'+L.id+'" data-a="'+a+'" data-b="'+b+'">Part '+a+'~'+b+(S.passed[rkey(L.id,a,b)]?'<small>✓</small>':'')+'</button>'}
       rq+='</div>'}
@@ -13611,7 +13624,7 @@ function drawSnd(l,ci){const d=DATA[l]||[],gs=sndGroups(l),has=new Set(gs.map(g=
   $('pbody').innerHTML=h;$('pbody').scrollTop=0;$('plist').scrollTop=0;
   $('sBack').onclick=()=>{$('pbody').innerHTML='';drawParts('')};
   $('pbody').querySelectorAll('.sndch button').forEach(b=>b.onclick=()=>drawSnd(l,+b.dataset.c));
-  $('pbody').querySelectorAll('.sndk button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;closeParts();go(l,Math.floor(i/PER)+1,i%PER)});
+  $('pbody').querySelectorAll('.sndk button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;closeParts();go(l,pOf(l,i),pIx(l,i))});
   $('pbody').querySelectorAll('.sndq').forEach(b=>b.onclick=()=>{const g=gs.find(x=>x.w===b.dataset.w);closeParts();
     const pick=g.ix.map(i=>d[i]);Q={type:'wrong',snd:1,queue0:pick,label:lvName(l)+' 음 「'+g.w+'」',pool:d,queue:shuffle(pick.slice()).map(c=>({c,miss:false})),total:pick.length,cleared:0,first:0,wrong:new Set(),answered:false};
     $('ov').hidden=false;document.body.style.overflow='hidden';showQ()})}
@@ -13629,11 +13642,11 @@ const GROW=[
  {n:'올챙이',p:1,t:'꼬리 흔들며 첫 헤엄!'},
  {n:'뒷다리 올챙이',p:15,t:'뒷다리가 쏙!'},
  {n:'앞다리 올챙이',p:56,t:'앞다리도 쏙!'},
- {n:'아기 개구리',p:82,t:'꼬리가 사라지고 첫 폴짝!'},
- {n:'꼬마 개구리',p:119,t:'연못 밖으로 폴짝폴짝'},
- {n:'노래하는 개구리',p:151,t:'개굴개굴 목청 자랑'},
- {n:'합격 개구리',p:183,t:'合格 어깨띠 질끈!'},
- {n:'개구리 왕',p:215,t:'상용한자 2136자 정복!'}];
+ {n:'아기 개구리',p:79,t:'꼬리가 사라지고 첫 폴짝!'},
+ {n:'꼬마 개구리',p:116,t:'연못 밖으로 폴짝폴짝'},
+ {n:'노래하는 개구리',p:148,t:'개굴개굴 목청 자랑'},
+ {n:'합격 개구리',p:180,t:'合格 어깨띠 질끈!'},
+ {n:'개구리 왕',p:212,t:'상용한자 2136자 정복!'}];
 const KF='#58c46e',KO='#2c8a45',KI='#1d2b1f';
 function kaeStar(cx,cy,r,ir){let p='';for(let i=0;i<10;i++){const rr=i%2?ir:r,a=(-90+i*36)*Math.PI/180;p+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+' '+(cy+rr*Math.sin(a)).toFixed(1)}return p+'Z'}
 function kaeSpk(x,y,r,c){const q=r*.18;return `<path d="M${x} ${y-r}Q${x+q} ${y-q} ${x+r} ${y}Q${x+q} ${y+q} ${x} ${y+r}Q${x-q} ${y+q} ${x-r} ${y}Q${x-q} ${y-q} ${x} ${y-r}Z" fill="${c}"/>`}
@@ -13736,7 +13749,7 @@ function openGrow(sel){const n=growN(),st=growSt(n),nx=GROW[st+1],v=typeof sel!=
 if(S.mst==null){S.mst=growSt(growN());save()}
 /* 레벨업 이야기: 공부 시간·날짜 기록, 변신 애니메이션, 단계별 일본어 이야기 */
 const LVN={n5:103,n4:181,n3:515,n2:368,n1:969};
-const kanjiN=()=>Object.keys(S.passed).reduce((s,k)=>{const m=k.match(/^(n5|n4|n3|n2|n1)-(\d+)$/);return m?s+Math.max(0,Math.min(PER,LVN[m[1]]-(m[2]-1)*PER)):s},0);
+const kanjiN=()=>Object.keys(S.passed).reduce((s,k)=>{const m=k.match(/^(n5|n4|n3|n2|n1)-(\d+)$/);if(!m)return s;const b=pBnd(LVN[m[1]]);return s+Math.max(0,(b[+m[2]]||0)-(b[m[2]-1]||0))},0);
 if(!S.tm)S.tm=0;if(!S.gh)S.gh={};
 if(!S.gs){S.gs={d0:today(),tm:S.tm,k:(S.mst||0)>0?kanjiN():0};save()}
 let lastAct=Date.now();['pointerdown','keydown','wheel','touchstart'].forEach(e=>addEventListener(e,()=>{lastAct=Date.now()},{passive:true,capture:true}));
@@ -13844,8 +13857,8 @@ function makeQ(c,keep){
 }
 const rkey=(l,a,b)=>l+'-r'+a+'-'+b;
 const lvName=l=>(LEVELS.find(L=>L.id===l)||{}).name||l;
-function rangeKanji(l,a,b){return (DATA[l]||[]).slice((a-1)*PER,b*PER)}
-function rangeLabel(l,a,b){const np=Math.ceil((DATA[l]||[]).length/PER);return a===1&&b===np?lvName(l)+' 전체':lvName(l)+' Part '+a+'~'+b}
+function rangeKanji(l,a,b){const B=pBnd(pLen(l));return (DATA[l]||[]).slice(B[a-1]||0,B[Math.min(b,B.length-1)])}
+function rangeLabel(l,a,b){const np=pCnt(l);return a===1&&b===np?lvName(l)+' 전체':lvName(l)+' Part '+a+'~'+b}
 function startQuiz(){
   const L=list();if(!L.length)return;
   Q={type:'part',lv,part,label:'Part '+part,pool:L,queue:shuffle(L.slice()).map(c=>({c,miss:false})),total:L.length,cleared:0,first:0,wrong:new Set(),answered:false};
@@ -13855,7 +13868,7 @@ function pickRange(l,a,b){
   const K=rangeKanji(l,a,b);if(!K.length)return;
   const label=rangeLabel(l,a,b);
   $('ov').hidden=false;document.body.style.overflow='hidden';
-  const ns=[20,50].filter(n=>n<K.length),NP=Math.ceil((DATA[l]||[]).length/PER),opt=v=>{let o='';for(let i=1;i<=NP;i++)o+='<option'+(i===v?' selected':'')+'>'+i+'</option>';return o};
+  const ns=[20,50].filter(n=>n<K.length),NP=pCnt(l),opt=v=>{let o='';for(let i=1;i<=NP;i++)o+='<option'+(i===v?' selected':'')+'>'+i+'</option>';return o};
   $('quiz').innerHTML='<div class="qhead"><b>'+label+' 시험</b><div class="meter"></div><button id="qx">닫기</button></div><div class="qcard done"><p class="ask">'+label+' · '+K.length+'자</p><h2>몇 문제 풀까요?</h2><p>틀린 한자는 맞힐 때까지 조금 뒤에 다시 나와요.<br><b>전체 문제</b>를 통과하면 이 안의 파트를 모두 통과한 걸로 쳐요.'+(K.length>100?'<br>전체 시험은 시간이 꽤 걸려요. 처음엔 20문제부터 추천해요.':'')+'</p><div class="pick">'+
     ns.map(n=>'<button class="next alt" data-n="'+n+'">랜덤 '+n+'문제</button>').join('')+'<button class="next" data-n="'+K.length+'">전체 '+K.length+'문제</button></div>'+
     '<div class="rsel"><span>범위 직접 고르기</span> Part <select id="ra">'+opt(a)+'</select> ~ Part <select id="rb">'+opt(b)+'</select></div></div>';
@@ -13863,7 +13876,7 @@ function pickRange(l,a,b){
   $('quiz').querySelectorAll('.pick button').forEach(x=>x.onclick=()=>startRange(l,a,b,+x.dataset.n));
   const rs=()=>{let A=+$('ra').value,B=+$('rb').value;if(A>B)[A,B]=[B,A];pickRange(l,A,B)};$('ra').onchange=rs;$('rb').onchange=rs;
 }
-const RPASSN=20,RPASSOK=18,wholeLv=(l,a,b)=>a===1&&b===Math.ceil((DATA[l]||[]).length/PER);
+const RPASSN=20,RPASSOK=18,wholeLv=(l,a,b)=>a===1&&b===pCnt(l);
 function startRange(l,a,b,n,pass){
   const K=rangeKanji(l,a,b),pick=shuffle(K.slice()).slice(0,n);if(pass){S.skipTry['r'+l]=today();save()}
   Q={type:'range',lv:l,a,b,n,pass,all:!pass&&n>=K.length,label:rangeLabel(l,a,b),pool:K,queue:pick.map(c=>({c,miss:false})),total:pick.length,cleared:0,first:0,wrong:new Set(),answered:false};
@@ -13894,7 +13907,7 @@ function showQ0(){
   const box=$('quiz');
   if(!Q.queue.length&&Q.type==='skip'){
     const sc=Q.first,ok=sc>=SKIPOK;let up=null;
-    if(ok){Q.need.forEach(l=>{const np=Math.ceil((DATA[l]||[]).length/PER);for(let p=1;p<=np;p++)if(!S.passed[pkey(l,p)])S.passed[pkey(l,p)]=today()});save();const gs=growSt(growN());if(gs>(S.mst||0))up=gs;drawMochi()}
+    if(ok){Q.need.forEach(l=>{const np=pCnt(l);for(let p=1;p<=np;p++)if(!S.passed[pkey(l,p)])S.passed[pkey(l,p)]=today()});save();const gs=growSt(growN());if(gs>(S.mst||0))up=gs;drawMochi()}
     box.innerHTML=head()+'<div class="qcard done"><p class="ask">월반 시험 '+(ok?'통과':'결과')+'</p><h2>'+Q.total+'문제 중 '+sc+'개 맞혔어요'+(ok?'! 🎉':'')+'</h2>'+
     (ok?'<p>'+lvNm(Q.need)+' 파트를 모두 통과한 걸로 기록했어요.</p>':'<p>'+SKIPOK+'개 이상 맞혀야 통과예요. 바로 다시 도전할 수 있어요.<br>그동안 N1 공부는 그대로 이어서 하면 돼요.</p>')+
     (Q.wrong.size?'<p>틀린 한자: <span class="jp" style="font-size:22px">'+[...Q.wrong].join(' ')+'</span></p>':'')+
@@ -13936,7 +13949,7 @@ function showQ0(){
     (Q.wrong.size?'<p>헷갈렸던 한자: <span class="jp" style="font-size:22px">'+[...Q.wrong].join(' ')+'</span></p>':'')+
     (PW.length>=4?'<button class="next qwdb" id="qwd"><b>📝 방금 외운 한자로 단어 익히기</b><small>'+PW.slice(0,4).map(w=>w.w).join(' · ')+' 등 '+PW.length+'개 · JLPT 단어 실력이 같이 늘어요</small></button>':'')+
     (SKIPPRE[Q.lv]?skipBox(Q.lv):'')+
-    (Q.part%10===0?'<button class="next alt" id="qrg" style="width:100%;margin-top:10px">Part '+(Q.part-9)+'~'+Q.part+' 묶음 시험 보기</button>':'')+
+    (Q.part%10===0?'<button class="next alt" id="qrg" style="width:100%;margin-top:10px">Part '+(Q.part-9)+'~'+Q.part+' 월반 시험 보기</button>':'')+
     '<div class="btns"><button class="next alt" id="qre">다시 시험 보기</button><button class="next" id="qgo">'+(hasNext?'Part '+(Q.part+1)+'로 폴짝':'책으로 돌아가기')+'</button></div></div>';
     if(Q.part%10===0){const P=Q.part,L=Q.lv;$('qrg').onclick=()=>pickRange(L,P-9,P)}
     if(PW.length>=4){const lb='Part '+Q.part+' 단어';$('qwd').onclick=()=>pickWord(PW,lb)}
@@ -13964,7 +13977,7 @@ function btTime(id){return 15-(btLv(id)-1)*5/12}
 function btVil(){
   const t=Q.type;let id;
   if(t==='wrong')id='ghost';else if(t==='word')id='thief';else if(t==='skip')id='judge';
-  else{const P=BTPOOL[Q.lv]||BTPOOL.n3,np=Math.max(1,Math.ceil(((DATA[Q.lv]||[]).length||1)/PER)),pt=Q.part||Q.b||np;id=P[Math.min(P.length-1,Math.floor((pt-1)*P.length/np))]}
+  else{const P=BTPOOL[Q.lv]||BTPOOL.n3,np=Math.max(1,pCnt(Q.lv)),pt=Q.part||Q.b||np;id=P[Math.min(P.length-1,Math.floor((pt-1)*P.length/np))]}
   return [id,BTNAME[id]]}
 const BTSTORY={
   bully:['놀이터에 동네 골목대장 형이 나타났다.','"한자 하나도 못 읽지? 메롱~" 한자 주문으로 코를 납작하게 해 주자.'],
@@ -14299,7 +14312,7 @@ function openWrong(){
   $('qx').onclick=closeQuiz;
   if(!ks.length){$('qgo').onclick=closeQuiz;return}
   $('wgo').onclick=startWrong;
-  $('quiz').querySelectorAll('.wgrid button').forEach(b=>b.onclick=()=>{const h=X[b.dataset.k];closeQuiz();go(h.l,Math.floor(h.i/PER)+1,h.i%PER)});
+  $('quiz').querySelectorAll('.wgrid button').forEach(b=>b.onclick=()=>{const h=X[b.dataset.k];closeQuiz();go(h.l,pOf(h.l,h.i),pIx(h.l,h.i))});
 }
 function startWrong(){
   const X=kidx(),ks=wrongList();if(!ks.length)return openWrong();
@@ -14309,7 +14322,7 @@ function startWrong(){
 }
 /* 월반 시험: N1 공부하는 사람이 N5~N3·N2를 한 번에 인정받는 시험 (20문제, 18개 이상, 하루 한 번) */
 const SKIPN=20,SKIPOK=18,SKIPPRE={n4:['n5'],n3:['n5','n4'],n2:['n5','n4','n3'],n1:['n5','n4','n3','n2']},LVORD=['n5','n4','n3','n2','n1'];
-const lvTodo=l=>{const np=Math.ceil((DATA[l]||[]).length/PER),a=[];for(let p=1;p<=np;p++)if(!S.passed[pkey(l,p)])a.push(p);return a};
+const lvTodo=l=>{const np=pCnt(l),a=[];for(let p=1;p<=np;p++)if(!S.passed[pkey(l,p)])a.push(p);return a};
 const skipNeed=x=>SKIPPRE[x].filter(l=>lvTodo(l).length);
 const skipOn=x=>!!SKIPPRE[x]&&Object.keys(S.passed).some(k=>k.startsWith(x+'-')&&/-\d+$/.test(k))&&skipNeed(x).length>0;
 const skipLv=()=>['n1','n2','n3','n4'].find(skipOn);
@@ -14326,7 +14339,7 @@ function startSkip(x){if(skipToday(x))return;const need=skipNeed(x);let pick=[];
   S.skipTry[x]=today();save();$('ov').hidden=false;document.body.style.overflow='hidden';showQ()}
 function skipOpts(){const o=[];
   ['n4','n3','n2','n1'].forEach(x=>{if(skipOn(x)&&skipNeed(x).length>1){const need=skipNeed(x);o.push({k:'p'+x,t:lvNm(need)+' 한꺼번에',d:lvNm([x])+' 공부 중 · '+SKIPN+'문제 중 '+SKIPOK+'개 → '+lvNm(need)+' 모두 통과',go:()=>startSkip(x)})}});
-  LVORD.forEach(l=>{const n=(DATA[l]||[]).length,np=Math.ceil(n/PER);if(n>RPASSN&&lvTodo(l).length)o.push({k:l,t:lvName(l)+' 월반',d:RPASSN+'문제 중 '+RPASSOK+'개 → '+lvName(l)+' 파트 모두 통과 (남은 '+lvTodo(l).length+'파트)',go:()=>startRange(l,1,np,RPASSN,true)})});
+  LVORD.forEach(l=>{const n=(DATA[l]||[]).length,np=pCnt(l);if(n>RPASSN&&lvTodo(l).length)o.push({k:l,t:lvName(l)+' 월반',d:RPASSN+'문제 중 '+RPASSOK+'개 → '+lvName(l)+' 파트 모두 통과 (남은 '+lvTodo(l).length+'파트)',go:()=>startRange(l,1,np,RPASSN,true)})});
   return o}
 function openSkipMenu(){const o=skipOpts();
   $('quiz').innerHTML='<div class="qhead"><b>월반 시험</b><div class="meter"></div><button id="qx">닫기</button></div><div class="qcard done"><h2>🚀 어느 레벨을 넘을까요?</h2><p>한자를 보고 뜻·음을 고르는 문제만 나와요. 이미 통과한 레벨은 안 보여요.</p><div class="pick">'+
@@ -14342,7 +14355,7 @@ function chooseQuiz(){
   h+='<div class="g2"><button class="next alt" data-t="wrong">📕 오답 노트<small>틀린 한자 '+nw+'자</small></button><button class="next alt" data-t="word">📝 단어 퀴즈<small>'+(LW.length>=4?'배운 한자 단어 '+LW.length+'개':'파트 통과하면 열려요')+'</small></button></div>';
   if(skipOpts().length)h+='<button class="next alt skipbtn" id="qskipm">🚀 월반 시험<small>이미 아는 레벨은 시험 한 번으로 넘어가요</small></button>';
   h+='<details class="qmore"><summary>레벨 전체에서 무작위 시험</summary><div class="g3">';
-  LEVELS.forEach(X=>{const n=(DATA[X.id]||[]).length;if(!n)return;const np=Math.ceil(n/PER);h+='<button class="next alt" data-l="'+X.id+'" data-b="'+np+'">'+X.name+(S.passed[rkey(X.id,1,np)]?' ✓':'')+'<small>'+n+'자</small></button>'});
+  LEVELS.forEach(X=>{const n=(DATA[X.id]||[]).length;if(!n)return;const np=pCnt(X.id);h+='<button class="next alt" data-l="'+X.id+'" data-b="'+np+'">'+X.name+(S.passed[rkey(X.id,1,np)]?' ✓':'')+'<small>'+n+'자</small></button>'});
   $('quiz').innerHTML=h+'</div></details></div><button class="linkb" id="qbak">학습 기록 백업 · 불러오기</button></div>';$('qx').onclick=closeQuiz;$('qbak').onclick=openBackup;
   if($('qskipm'))$('qskipm').onclick=openSkipMenu;
   $('quiz').querySelectorAll('.qmode button').forEach(b=>b.onclick=()=>{const m=b.dataset.m,q=S.qmode||'k';let n=q.includes(m)?q.replace(m,''):q+m;if(!n)n=m==='k'?'r':'k';S.qmode=['k','r'].filter(x=>n.includes(x)).join('');save();chooseQuiz()});
@@ -14704,11 +14717,11 @@ function drawS(){
   const q=$('sq').value,box=$('sres');
   if(!q.trim()){box.hidden=true;return}
   sHits=searchK(q);sSel=Math.min(sSel,Math.max(0,sHits.length-1));
-  box.innerHTML=sHits.length?sHits.map((h,n)=>'<button data-n="'+n+'" class="'+(n===sSel?'on':'')+'"><span class="k jp">'+h.c.k+'</span><span>'+h.c.hun+'</span><small>'+lvName(h.l)+' · Part '+(Math.floor(h.idx/PER)+1)+'</small></button>').join(''):'<p>찾는 한자가 없어요.</p>';
+  box.innerHTML=sHits.length?sHits.map((h,n)=>'<button data-n="'+n+'" class="'+(n===sSel?'on':'')+'"><span class="k jp">'+h.c.k+'</span><span>'+h.c.hun+'</span><small>'+lvName(h.l)+' · Part '+pOf(h.l,h.idx)+'</small></button>').join(''):'<p>찾는 한자가 없어요.</p>';
   box.hidden=false;
   box.querySelectorAll('button').forEach(b=>b.onmousedown=e=>{e.preventDefault();pickS(+b.dataset.n)});
 }
-function pickS(n){const h=sHits[n];if(!h)return;$('sq').value='';$('sres').hidden=true;$('sq').blur();jump(h.l,Math.floor(h.idx/PER)+1,h.idx%PER)}
+function pickS(n){const h=sHits[n];if(!h)return;$('sq').value='';$('sres').hidden=true;$('sq').blur();jump(h.l,pOf(h.l,h.idx),pIx(h.l,h.idx))}
 $('sq').addEventListener('input',()=>{sSel=0;drawS()});
 $('sq').addEventListener('focus',drawS);
 $('sq').addEventListener('blur',()=>setTimeout(()=>{$('sres').hidden=true},150));
@@ -14725,13 +14738,25 @@ function migrate6(){if(S.lvv6)return;const n0=growN(),OLD={n2:'党的協総領�
     ['n3','n2','n1'].forEach(l=>{const d=DATA[l]||[];for(let p=1;p<=Math.ceil(d.length/PER);p++){const ch=d.slice((p-1)*PER,p*PER);if(ch.length&&ch.every(c=>got[c.k])&&!S.passed[pkey(l,p)])S.passed[pkey(l,p)]=got[ch[0].k]||dt}})}
   {const OT=[0,11,30,47,64,104,141,179,215];let os=0;OT.forEach((t,i)=>{if(n0>=t)os=i});const n1=growN();S.pbonus=Math.max(0,n0-n1,GROW[os].p-n1)}/* 옮기면서 파트 수가 줄어도 모찌 단계는 그대로 */
   S.lvv6=1;save()}
+/* 2026-12-18 파트 다시 나누기(마지막 짧은 파트를 앞에 붙임): 옛 10자 파트 기록을 새 파트로. 같은 번호가 통과였거나 새 파트 한자를 옛 기록에서 다 통과했으면 통과. 개구리 단계는 내려가지 않게 S.pbonus로 보전. 매번 돌려도 안전(옛 기기에서 합쳐 온 기록 정리) */
+function migrate7(){const first=!S.lvv7,n0=growN(),OT=[0,1,15,56,82,119,151,183,215];let os=0;OT.forEach((t,i)=>{if(n0>=t)os=i});let ch=0;
+  Object.keys(LVN0).forEach(l=>{const n=LVN0[l],B=pBnd(n),NP=B.length-1,NO=Math.ceil(n/PER);if(NP===NO)return;
+    const got=new Set();for(let p=1;p<=NO;p++)if(S.passed[pkey(l,p)])for(let i=(p-1)*PER;i<Math.min(n,p*PER);i++)got.add(i);
+    const dt=k=>S.passed[k];
+    for(let p=NP+1;p<=NO;p++){const k=pkey(l,p);if(k in S.passed){const v=S.passed[k];delete S.passed[k];ch=1;
+      for(let q=1;q<=NP;q++){let all=true;for(let i=B[q-1];i<B[q];i++)if(!got.has(i)){all=false;break}if(all&&!S.passed[pkey(l,q)])S.passed[pkey(l,q)]=v}}}
+    Object.keys(S.passed).forEach(k=>{const m=k.match(new RegExp('^'+l+'-r(\\d+)-(\\d+)$'));if(m&&+m[2]>NP){const v=S.passed[k];delete S.passed[k];S.passed[rkey(l,Math.min(+m[1],NP),NP)]=v;ch=1}})});
+  if(S.last&&S.last.l&&LVN0[S.last.l]){const np=pBnd(LVN0[S.last.l]).length-1;if(S.last.p>np){S.last.p=np;S.last.i=0;ch=1}}
+  if(S.lv&&LVN0[S.lv]){const np=pBnd(LVN0[S.lv]).length-1;if(S.part>np){S.part=np;ch=1}}
+  if(first){const n1=growN();if(growSt(n1)<os)S.pbonus=(S.pbonus||0)+GROW[os].p-n1;S.lvv7=1;ch=1}
+  if(ch)save(1)}
 /* ---------- 2026-12-11 새 화면: 아래 탭 바(홈·회화·랭킹·카에룽·마이)와 홈·카에룽·마이 화면 (시안 JeTscYteumJSwH1KYD6Tnh) ---------- */
 let V2='home';
 const v2E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const v2I=(c,p,s)=>'<svg width="'+(s||22)+'" height="'+(s||22)+'" viewBox="0 0 24 24" fill="none" stroke="'+c+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
 const V2IC={home:'<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',rank:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/>',kae:'<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M5 11c-1 5 2 9 7 9s8-4 7-9"/><path d="M9 15c2 1.5 4 1.5 6 0"/>',my:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'};
 const V2T=[['home','홈'],['chat','회화'],['rank','랭킹'],['kae','카에룽'],['my','마이']];
-const v2P=l=>{const d=DATA[l]||[],a=[];for(let i=0;i<d.length;i+=PER)a.push(d.slice(i,i+PER));return a};
+const v2P=l=>pAll(l);
 const v2Done=l=>{const P=v2P(l);return P.length?P.filter((_,i)=>S.passed[pkey(l,i+1)]).length/P.length:0};
 function v2Tabs(){const on=V2OV||(V2==='study'?'home':V2);if(typeof v2Hm==='function')v2Hm();$('v2tabs').innerHTML=V2T.map(([k,n])=>'<button data-v="'+k+'" class="'+(k===on?'on':'')+(k==='rank'&&!S.nick&&(S.ok||0)>0?' dot':'')+'"'+(k===on?' aria-current="page"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true">'+V2IC[k]+'</svg>'+n+'</button>').join('');
   $('v2tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;v2Tab(v)})}
@@ -14747,7 +14772,7 @@ function v2Spot(){const T=S.last,ok=T&&(DATA[T.l]||[]).length&&v2P(T.l)[T.p-1];
   for(const X of LEVELS){const P=v2P(X.id);for(let i=1;i<=P.length;i++)if(!S.passed[pkey(X.id,i)])return {l:X.id,p:i,i:0}}
   return {l:lv,p:part,i:cur}}
 /* 2026-12-18 홈 = 연못 길(사용자 요청 "길 따라 이동하면서 다음 공부"): 파트 하나 = 연잎 하나, 통과하면 카에룽이 다음 연잎으로 뜀.
-   10파트마다 묶음 시험 돌다리, 개구리 성장 지점 표시, 레벨 끝은 급수 개구리 섬. 지나온 연잎도 눌러서 다시 공부. 생김새는 우리 것(연잎·연꽃·돌다리). */
+   10파트마다 월반 시험 돌다리, 개구리 성장 지점 표시, 레벨 끝은 급수 개구리 섬. 지나온 연잎도 눌러서 다시 공부. 생김새는 우리 것(연잎·연꽃·돌다리). */
 let hmL=null;
 const HMX=[0,62,92,62,0,-62,-92,-62];
 function hmPad(c){return '<svg viewBox="0 0 100 86" aria-hidden="true"><path d="M50 48L75.7 21.9A40 34 0 1 1 60.4 15.2Z" transform="translate(0 6)" fill="'+c[1]+'"/><path d="M50 48L75.7 21.9A40 34 0 1 1 60.4 15.2Z" fill="'+c[0]+'"/><path d="M50 48L24 34M50 48L22 58M50 48L44 81M50 48L72 75M50 48L88 52M50 48L33 18" stroke="'+c[2]+'" stroke-width="2" stroke-linecap="round" fill="none"/></svg>'}
@@ -14756,16 +14781,16 @@ function hmItems(l){const P=v2P(l),NP=P.length,it=[];
   for(let p=1;p<=NP;p++){it.push({t:'p',p});if(p%10===0&&p<NP)it.push({t:'g',a:p-9,b:p})}
   it.push({t:'f',a:1,b:NP});return it}
 function v2Home(){const st=growSt(growN()),stk=streakNow(),sp=v2Spot(),m=tMin(),goal=S.goal||30,tot=LEVELS.reduce((a,X)=>a+(DATA[X.id]||[]).length,0),nw=wrongList().length;
-  if(!hmL||!LEVELS.some(X=>X.id===hmL))hmL=sp.l;const l=hmL,P=v2P(l),NP=P.length;
+  if(!hmL||!LEVELS.some(X=>X.id===hmL))hmL=lvOpen(sp.l)?sp.l:openSpot().l;const l=hmL,P=v2P(l),NP=P.length;
   let h='<div class="top"><h1>카에룽 <span>일본어 한자</span></h1><span class="v2chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="#f59e0b" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg>'+stk+'일</span><button class="v2ib" id="v2s" aria-label="한자 찾기">'+v2I('#6f6558','<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>',20)+'</button></div>'+
   '<div class="v2pond hmgoal"><p>오늘 공부 <b>'+m+'분</b> / 목표 '+goal+'분</p><div class="v2bar"><i style="width:'+Math.min(100,m/goal*100)+'%"></i></div></div>'+
-  '<div class="v2lvs">'+LEVELS.map(X=>'<button class="v2lv'+(X.id===l?' on':'')+'" data-l="'+X.id+'"><b>'+X.name+'</b><small>'+(DATA[X.id]||[]).length+'자</small><div class="m"><i style="width:'+Math.round(v2Done(X.id)*100)+'%"></i></div></button>').join('')+'</div>'+
+  '<div class="v2lvs">'+LEVELS.map(X=>'<button class="v2lv'+(X.id===l?' on':'')+(lvOpen(X.id)?'':' lk')+'" data-l="'+X.id+'"><b>'+(lvOpen(X.id)?'':'🔒')+X.name+'</b><small>'+(DATA[X.id]||[]).length+'자</small><div class="m"><i style="width:'+Math.round(v2Done(X.id)*100)+'%"></i></div></button>').join('')+'</div>'+
   '<div class="v2tiles"><button class="v2tile" id="v2q"><span class="ic" style="background:var(--v2bluel)">'+v2I('#2f8fd6','<path d="M6 3h9l4 4v14H6z"/><path d="M9 12l2 2 4-4"/>')+'</span><span><b>시험</b><small>파트·레벨·월반</small></span></button>'+
   '<button class="v2tile" id="v2w"><span class="ic" style="background:var(--v2yel)">'+v2I('#c27a0e','<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9l5 5M14 9l-5 5"/>')+'</span><span><b>오답노트'+(nw?' <span style="color:var(--red)">'+nw+'</span>':'')+'</b><small>틀린 한자만 다시</small></span></button>'+
   '<button class="v2tile" id="v2d"><span class="ic" style="background:var(--v2greenl)">'+v2I('#2c8a45','<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8M8 14h5"/>')+'</span><span><b>단어 퀴즈</b><small>배운 한자로 단어</small></span></button></div>';
   if(!NP){$('homeV').innerHTML=h+'<div class="hmpath hmload"><p>'+lvName(l)+' 한자를 불러오는 중이에요</p></div>';hmBind(sp,st);if(window.LVP)LVP.then(()=>{if(V2==='home'&&hmL===l)v2Home()});return}
   /* 지금 칸: 이 레벨의 첫 미통과 파트(이어서 공부 중인 파트가 이 레벨이면 그 파트) */
-  let cp=0;if(sp.l===l&&!S.passed[pkey(l,sp.p)])cp=sp.p;else for(let p=1;p<=NP;p++)if(!S.passed[pkey(l,p)]){cp=p;break}
+  let cp=0;if(lvOpen(l))for(let p=1;p<=NP;p++)if(!S.passed[pkey(l,p)]){cp=p;break}
   /* 성장 지점: 남은 파트 수만큼 앞의 미통과 연잎에 다음 단계 개구리 */
   const gn=growN(),GM={},GD={},todo=[];for(let p=1;p<=NP;p++)if(!S.passed[pkey(l,p)])todo.push(p);
   /* 성장은 N5→N1 한 줄로 이어짐: 모든 레벨의 남은 파트를 순서대로 세어 이 레벨에 떨어지는 성장 지점만 표시. 이미 지난 단계는 지나온 연잎에 표시 */
@@ -14778,11 +14803,11 @@ function v2Home(){const st=growSt(growN()),stk=streakNow(),sp=v2Spot(),m=tMin(),
       const sz=now?96:76,cy0=y+sz/2;pts.push([x,cy0]);if(now){cx=x;cy=cy0}
       s='<button class="hmst hmp'+(ok?' ok':'')+(now?' now':'')+'" data-p="'+o.p+'" style="left:calc(50% + '+(x-sz/2)+'px);top:'+y+'px;width:'+sz+'px;height:'+sz+'px" aria-label="Part '+o.p+(ok?' 통과':'')+'">'+hmPad(c)+(ok?HMLOT:'')+'<b>'+o.p+'</b>'+(L[0]?'<i class="jp">'+L[0].k+'</i>':'')+'</button>';
       const gi=GM[o.p]!=null?GM[o.p]:GD[o.p];if(gi!=null&&!now){const dn=GM[o.p]==null;s+='<div class="hmgr'+(dn?' dn':'')+'" style="left:calc(50% + '+(x>0?x-sz/2-96:x+sz/2+6)+'px);top:'+(y+4)+'px"><span>'+mochiSVG(gi)+'</span></div>'}
-      if(now)s+='<div class="hmbub" style="left:calc(50% + '+(x>20?x-sz/2-150:x+sz/2-4)+'px);top:'+(y-30)+'px">'+(ok?'':(seen?'Part '+o.p+' · '+seen+' / '+L.length+'자':'Part '+o.p+' 시작'))+'</div>';
+      if(now)s+='<div class="hmbub" style="left:calc(50% + '+(x>=0?Math.max(-172,x-sz/2-146):x+sz/2-4)+'px);top:'+(y-30)+'px">'+(ok?'':(seen?'Part '+o.p+' · '+seen+' / '+L.length+'자':'Part '+o.p+' 시작'))+'</div>';
       y+=sz+22}
     else if(o.t==='g'){const ok=!!S.passed[rkey(l,o.a,o.b)],dp=hmDk(l,o.b/10-1);pts.push([0,y+38]);
       if(dp)s='<button class="hmst hmdk'+(hmDkDone(dp.id)?' ok':'')+'" data-pid="'+dp.id+'" style="top:'+(y-14)+'px" aria-label="독해 정자: '+dp.title+'">'+HMPAV+'<small>독해</small></button>';
-      s+='<button class="hmst hmg'+(ok?' ok':'')+(dp?' sd':'')+'" data-a="'+o.a+'" data-b="'+o.b+'" style="top:'+y+'px"><span class="ic">'+(ok?'★':'📜')+'</span><span><b>묶음 시험</b><small>Part '+o.a+'~'+o.b+'</small></span></button>';y+=100}
+      s+='<button class="hmst hmg'+(ok?' ok':'')+(dp?' sd':'')+'" data-a="'+o.a+'" data-b="'+o.b+'" style="top:'+y+'px"><span class="ic">'+(ok?'★':'📜')+'</span><span><b>월반 시험</b><small>Part '+o.a+'~'+o.b+'</small></span></button>';y+=100}
     else{const ok=frLvDoneS(l);pts.push([0,y+60]);const fg='<span class="fr'+(ok||lvEnd<=st?'':' lock')+'">'+mochiSVG(lvEnd,ok?'joy':'base')+'</span>';
       s='<button class="hmst hmf'+(ok?' ok':'')+'" data-a="1" data-b="'+NP+'" style="top:'+y+'px">'+fg+'<b>'+lvName(l)+' 끝</b>'+(hmDkL(l).length?'<em>📖 JLPT 독해 도전</em>':'')+'</button>';y+=190}
     return s}).join('');
@@ -14814,10 +14839,10 @@ function hmDk(l,k){const L=hmDkL(l);return L.length?L[k%L.length]:null}
 function hmDkDone(id){const a=S.dk&&S.dk.a;return !!a&&Object.keys(a).some(x=>x.startsWith(id+'.'))}
 function hmDkOpen(pid){const d=window.dkStore.get();d.cur=pid;save();const f=$('dkov').querySelector('iframe');try{f&&f.contentWindow.dkGoId&&f.contentWindow.dkGoId(pid)}catch(e){}dkOpen()}
 const HMPAV='<svg viewBox="0 0 90 84" aria-hidden="true"><ellipse cx="45" cy="74" rx="40" ry="9" fill="#b98a5a"/><ellipse cx="45" cy="71" rx="40" ry="9" fill="#d9ad7c"/><rect x="20" y="34" width="6" height="38" rx="2" fill="#a0442c"/><rect x="64" y="34" width="6" height="38" rx="2" fill="#a0442c"/><rect x="24" y="56" width="42" height="5" rx="2" fill="#c98a5a"/><path d="M4 36Q22 30 45 12Q68 30 86 36Q66 34 45 34Q24 34 4 36Z" fill="#3d6b5a"/><path d="M4 36Q24 33 45 33Q66 33 86 36L84 40Q64 37 45 37Q26 37 6 40Z" fill="#2c4f42"/><circle cx="45" cy="11" r="4" fill="#ffd166"/></svg>';
-function frLvDoneS(l){const d=DATA[l]||[];if(!d.length)return false;for(let p=1;p<=Math.ceil(d.length/PER);p++)if(!S.passed[pkey(l,p)])return false;return true}
+function frLvDoneS(l){const d=DATA[l]||[];if(!d.length)return false;for(let p=1;p<=pCnt(l);p++)if(!S.passed[pkey(l,p)])return false;return true}
 function hmBind(sp,st){
   $('v2s').onclick=()=>{v2Show('study',1);setTimeout(()=>$('sq').focus(),50)};
-  $('homeV').querySelectorAll('.v2lv').forEach(b=>b.onclick=()=>{hmL=b.dataset.l;v2Home()});
+  $('homeV').querySelectorAll('.v2lv').forEach(b=>b.onclick=()=>{if(!lvOpen(b.dataset.l)){pLock(b.dataset.l);return}hmL=b.dataset.l;v2Home()});
   $('v2q').onclick=chooseQuiz;$('v2w').onclick=()=>{$('ov').hidden=false;document.body.style.overflow='hidden';openWrong()};
   $('v2d').onclick=()=>{const LW=learnedWords();$('ov').hidden=false;document.body.style.overflow='hidden';LW.length>=4?pickWord(LW,'단어'):noWords()};
   const k=$('hmkae');if(k)k.onclick=()=>v2Show('kae',1);
@@ -14826,7 +14851,7 @@ function hmBind(sp,st){
     B.onpointermove=e=>{if(!d)return;const dy=e.clientY-d.y;if(Math.abs(dy)>4){d.m=1;B.classList.add('drag')}if(d.m)B.scrollTop=d.t-dy};
     const up=()=>{if(d&&d.m)B.dataset.nc=Date.now();d=null;B.classList.remove('drag')};B.onpointerup=up;B.onpointerleave=up;
     B.addEventListener('click',e=>{if(Date.now()-(+B.dataset.nc||0)<300){e.stopPropagation();e.preventDefault()}},true)}
-  $('homeV').querySelectorAll('.hmst').forEach(b=>b.onclick=()=>{if(b.classList.contains('hmp')&&!pOpen(hmL,+b.dataset.p)){pLock();return}hmSheet(b,sp)})}
+  $('homeV').querySelectorAll('.hmst').forEach(b=>b.onclick=()=>{if(b.classList.contains('hmp')&&!pOpen(hmL,+b.dataset.p)){pLock(hmL);return}hmSheet(b,sp)})}
 function hmStudy(l,p,i){v2Show('study',1);if(l!==lv||p!==part||i!==cur)go(l,p,i);else setHash()}
 function hmQuiz(l,p){lv=l;part=p;cur=0;S.lv=l;S.part=p;save();render();startQuiz()}
 function hmSheet(b,sp){const l=hmL,o=$('hmsh')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'hmsh',className:'hmsh'}));let h='';
@@ -14834,11 +14859,11 @@ function hmSheet(b,sp){const l=hmL,o=$('hmsh')||document.body.appendChild(Object
     o.innerHTML='<div class="in"><h3>독해 정자'+(hmDkDone(pid)?' <em>풀었음</em>':'')+'</h3><p class="t"><b class="jp">'+p.title+'</b><br>'+(p.level||'')+' · '+(p.kind||'')+(p.time?' · '+Math.round(p.time/60)+'분':'')+'<br>한자 공부 중간에 쉬어 가며 JLPT 지문 하나 읽어 봐요.</p><div class="hmbt"><button class="v2btn" data-a="d">지문 읽기</button></div></div>';
     o.querySelector('[data-a=d]').onclick=()=>{hmClose();hmDkOpen(pid)}}
   else if(b.classList.contains('hmp')){const p=+b.dataset.p,L=v2P(l)[p-1]||[],ok=!!S.passed[pkey(l,p)],i=sp.l===l&&sp.p===p?sp.i:0;
-    h='<h3>'+lvName(l)+' Part '+p+(ok?' <em>통과</em>':'')+'</h3><p class="ks jp">'+L.map(z=>'<span class="'+(S.seen[z.k]?'s':'')+'">'+z.k+'</span>').join('')+'</p>'+
+    h='<h3>'+lvName(l)+' Part '+p+(ok?' <em>통과</em>':'')+'</h3><p class="ks jp">'+L.map(z=>'<span class="'+(S.wrong&&S.wrong[z.k]?'w':ok||S.seen[z.k]?'s':'')+'">'+z.k+'</span>').join('')+'</p>'+
       '<div class="hmbt"><button class="v2btn" data-a="go">'+(ok?'다시 보기':i?'이어서 공부하기':'공부 시작')+'</button><button class="v2btn g" data-a="q">'+(ok?'시험 다시 보기':'시험 보고 통과')+'</button></div>';
     o.innerHTML='<div class="in">'+h+'</div>';o.querySelector('[data-a=go]').onclick=()=>{hmClose();hmStudy(l,p,i)};o.querySelector('[data-a=q]').onclick=()=>{hmClose();hmQuiz(l,p)}}
   else{const a=+b.dataset.a,bb=+b.dataset.b,fin=b.classList.contains('hmf'),ok=!!S.passed[rkey(l,a,bb)],n=rangeKanji(l,a,bb).length;let fr=null;try{fr=fin&&FROGS.find(z=>z.id===l)}catch(e){}
-    h='<h3>'+(fin?lvName(l)+' 전체 시험':'묶음 시험 · Part '+a+'~'+bb)+(ok?' <em>통과</em>':'')+'</h3><p class="t">'+n+'자 중에서 나와요. 전체 문제를 통과하면 이 안의 파트를 모두 통과한 걸로 쳐요.'+(fin&&fr?'<br>'+lvName(l)+' 파트를 모두 통과하면 <b>'+(S.frogs&&S.frogs[l]?fr.n:'급수 개구리')+'</b>를 만나요.':'')+'</p>'+
+    h='<h3>'+(fin?lvName(l)+' 전체 시험':'월반 시험 · Part '+a+'~'+bb)+(ok?' <em>통과</em>':'')+'</h3><p class="t">'+n+'자 중에서 나와요. 전체 문제를 통과하면 이 안의 파트를 모두 통과한 걸로 쳐요.'+(fin&&fr?'<br>'+lvName(l)+' 파트를 모두 통과하면 <b>'+(S.frogs&&S.frogs[l]?fr.n:'급수 개구리')+'</b>를 만나요.':'')+'</p>'+
       '<div class="hmbt"><button class="v2btn g" data-a="r">시험 보기</button>'+(fin&&fr&&S.frogs&&S.frogs[l]?'<button class="v2btn" data-a="f">개구리 보기</button>':'')+'</div>'+
       (fin&&hmDkL(l).length?'<div class="hmbt" style="margin-top:10px"><button class="v2btn" data-a="dk" style="grid-column:1/-1">📖 '+lvName(l)+' JLPT 독해 도전</button></div>':'');
     o.innerHTML='<div class="in">'+h+'</div>';o.querySelector('[data-a=r]').onclick=()=>{hmClose();pickRange(l,a,bb)};const f=o.querySelector('[data-a=f]');if(f)f.onclick=()=>{hmClose();frShow(l)};const dk=o.querySelector('[data-a=dk]');if(dk)dk.onclick=()=>{hmClose();const L=hmDkL(l),p=L.find(z=>!hmDkDone(z.id))||L[L.length-1];hmDkOpen(p.id)}}
@@ -14892,7 +14917,7 @@ function v2OnbDraw(){const N=4,i=ONB.i,o=$('onbV');let q='',ops='',btn='계속�
   o.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{ONB.vg=b.dataset.v;S.vg=ONB.vg;v2OnbDraw();try{playFile(VOXBASE+'ja-'+ONB.vg+'/'+vhex('日')+'.mp3',null,()=>{})}catch(e){}});
   $('ogo').onclick=()=>{if(i===3&&!ONB.vg)return;if(i<3){ONB.i++;v2OnbDraw();o.scrollTop=0;return}
     S.vg=ONB.vg;S.goal=ONB.goal;S.onb=1;S.guided=true;save();o.remove();document.body.style.overflow='';
-    if((DATA[ONB.lv]||[]).length)go(ONB.lv,1,0);v2Show('home')}}
+    S.lvStart=ONB.lv;if((DATA[ONB.lv]||[]).length)go(ONB.lv,1,0);v2Show('home')}}
 /* v3(2026-12-11 사용자 피드백): 회화·랭킹을 열어도 아래 탭 바 유지, 공부 화면 왼쪽 위 카에룽 = 홈 */
 let V2OV='';
 function v2Tab(v){const open=!$('cov').hidden;
@@ -15160,7 +15185,7 @@ function v2Stat(){const d=dayN(),h=S.hist[d]||{},goal=S.goal||30,m=tMin(),pd=stP
      return '<button class="stt-b'+(x===d?' td':'')+'" data-t="'+(dt.getUTCMonth()+1)+'/'+dt.getUTCDate()+' · '+(v==null?'-':v+stUnit())+'"><i style="height:'+hp+'%"></i><small>'+(stP==='w'?wk[i]:(dt.getUTCDate()%5===1||x===d?dt.getUTCDate():''))+'</small></button>'}).join('')+'</div></div>'+
    '<p class="stt-tip" id="sttTip">막대를 누르면 그날 기록이 보여요</p>'+
    '<div class="stt-sum"><p><small>합계</small><b>'+tot.toLocaleString()+stUnit()+'</b></p><p><small>하루 평균</small><b>'+(Math.round(tot/nd*10)/10)+stUnit()+'</b></p></div></div>'+
-  '<div class="v2flat stt-lv"><h3>레벨별 진도</h3>'+LEVELS.map(X=>{const n=(DATA[X.id]||[]).length,Pn=Math.ceil(n/PER),pp=[...Array(Pn)].filter((_,i)=>S.passed[pkey(X.id,i+1)]).length,kk=Math.min(n,pp*PER);
+  '<div class="v2flat stt-lv"><h3>레벨별 진도</h3>'+LEVELS.map(X=>{const n=(DATA[X.id]||[]).length,Pn=pCnt(X.id),pp=[...Array(Pn)].filter((_,i)=>S.passed[pkey(X.id,i+1)]).length,kk=[...Array(Pn)].reduce((a,_,i)=>a+(S.passed[pkey(X.id,i+1)]?pSl(X.id,i+1).length:0),0);
      return '<div class="stt-row"><b>'+X.name+'</b><div class="m"><i style="width:'+(Pn?pp/Pn*100:0)+'%"></i></div><span>'+kk+' / '+n+'자</span></div>'}).join('')+'</div>'+
   '<div class="v2stats"><div class="v2flat"><p>외운 한자</p><b>'+kanjiN()+'</b></div><div class="v2flat"><p>총 공부 시간</p><b>'+fmtTm(S.tm||0)+'</b></div><div class="v2flat"><p>맞힌 문제 (누적)</p><b>'+(S.ok||0).toLocaleString()+'</b></div><div class="v2flat"><p>통과 파트</p><b>'+growN()+'</b></div></div>';
   const V_=$('statV');V_.querySelectorAll('.stt-seg button').forEach(b=>b.onclick=()=>{stP=b.dataset.p;stOff=0;v2Stat()});
@@ -15406,9 +15431,9 @@ function frogSVG(f){const u='fr'+(++frU),[b,o,be]=f.c;let v=cosWith('',()=>mochi
   v=v.split('#58c46e').join(b==='url(#RB)'?'url(#'+u+'rb)':b).split('#2c8a45').join(o).split('#e9f8d9').join(be);
   const df='<defs><linearGradient id="'+u+'rb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8fb0"/><stop offset=".3" stop-color="#ffd166"/><stop offset=".55" stop-color="#8fe0a0"/><stop offset=".8" stop-color="#7cc8ff"/><stop offset="1" stop-color="#c7a6ff"/></linearGradient></defs>';
   return v.replace(/(<svg[^>]*>)/,'$1'+df+(f.o?'<g opacity="'+f.o+'">':'')).replace(/<\/svg>$/,(f.o?'</g>':'')+(f.x||'')+'</svg>')}
-const kPass=k=>{const X=kidx()[k];return X&&!!S.passed[pkey(X.l,Math.floor(X.i/PER)+1)]};
+const kPass=k=>{const X=kidx()[k];return X&&!!S.passed[pkey(X.l,pOf(X.l,X.i))]};
 function frSim(){const X=kidx(),G=SIM.filter(g=>[...g[0]].some(k=>X[k]));return {all:G.length,done:G.filter(g=>[...g[0]].filter(k=>X[k]).every(kPass)).length}}
-function frLvDone(l){const d=DATA[l]||[];if(!d.length)return false;for(let p=1;p<=Math.ceil(d.length/PER);p++)if(!S.passed[pkey(l,p)])return false;return true}
+function frLvDone(l){const d=DATA[l]||[];if(!d.length)return false;for(let p=1;p<=pCnt(l);p++)if(!S.passed[pkey(l,p)])return false;return true}
 function frEarned(){if(LEVELS.some(L=>!(DATA[L.id]||[]).length))return null;const m=frSim();
   return FROGS.filter(f=>f.s===undefined?frLvDone(f.id):f.s?m.done>=f.s:m.all&&m.done>=m.all).map(f=>f.id)}
 let frQ=[];
@@ -15452,9 +15477,10 @@ function frDex(){S.frogs=S.frogs||{};const m=(LEVELS.every(L=>(DATA[L.id]||[]).l
  const scn=f=>new Promise(ok=>{const e=document.createElement('script');e.src=f+'?v=kc39';e.onload=e.onerror=()=>ok();document.head.appendChild(e)});
  const pageOk=()=>{if(V2==='study'&&!($('kcSh')&&$('kcSh').classList.contains('on'))&&document.querySelector('#page .kc'))renderPage()};
  window.LVP=Promise.all(first.map(ld)).then(()=>{
-  migrate6();
+  migrate6();migrate7();
   fromHash();
   if(!(DATA[lv]||[]).length)lv='n5';
+  if(!pOpen(lv,part)){const o=openSpot();lv=o.l;part=o.p;cur=0}
   part=Math.max(1,Math.min(part,parts().length||1));
   render();v2Start();
   if(!S.vg&&!S.onb)v2Onb();
