@@ -14768,13 +14768,13 @@ function v2Home(){const st=growSt(growN()),stk=streakNow(),sp=v2Spot(),m=tMin(),
     if(o.t==='p'){const x=HMX[k++%8],ok=!!S.passed[pkey(l,o.p)],now=o.p===cp,L=P[o.p-1]||[],seen=L.filter(z=>S.seen[z.k]).length,c=ok||now?['#58b765','#3f8f48','#4aa257']:['#b6dcae','#97c48e','#a6d29d'];
       const sz=now?96:76,cy0=y+sz/2;pts.push([x,cy0]);if(now){cx=x;cy=cy0}
       s='<button class="hmst hmp'+(ok?' ok':'')+(now?' now':'')+'" data-p="'+o.p+'" style="left:calc(50% + '+(x-sz/2)+'px);top:'+y+'px;width:'+sz+'px;height:'+sz+'px" aria-label="Part '+o.p+(ok?' 통과':'')+'">'+hmPad(c)+(ok?HMLOT:'')+'<b>'+o.p+'</b>'+(L[0]?'<i class="jp">'+L[0].k+'</i>':'')+'</button>';
-      const gi=GM[o.p]!=null?GM[o.p]:GD[o.p];if(gi!=null&&!now){const dn=GM[o.p]==null;s+='<div class="hmgr'+(dn?' dn':'')+'" style="left:calc(50% + '+(x>0?x-sz/2-96:x+sz/2+6)+'px);top:'+(y+4)+'px"><span>'+mochiSVG(gi)+'</span><small>'+(dn?'여기서 된<br>':'여기서<br>')+'<b>'+GROW[gi].n+'</b></small></div>'}
+      const gi=GM[o.p]!=null?GM[o.p]:GD[o.p];if(gi!=null&&!now){const dn=GM[o.p]==null;s+='<div class="hmgr'+(dn?' dn':'')+'" style="left:calc(50% + '+(x>0?x-sz/2-96:x+sz/2+6)+'px);top:'+(y+4)+'px"><span>'+mochiSVG(gi)+'</span></div>'}
       if(now)s+='<div class="hmbub" style="left:calc(50% + '+(x>20?x-sz/2-150:x+sz/2-4)+'px);top:'+(y-30)+'px">'+(ok?'':(seen?'Part '+o.p+' · '+seen+' / '+L.length+'자':'Part '+o.p+' 시작'))+'</div>';
       y+=sz+22}
     else if(o.t==='g'){const ok=!!S.passed[rkey(l,o.a,o.b)],dp=hmDk(l,o.b/10-1);pts.push([0,y+38]);
       if(dp)s='<button class="hmst hmdk'+(hmDkDone(dp.id)?' ok':'')+'" data-pid="'+dp.id+'" style="top:'+(y-14)+'px" aria-label="독해 정자: '+dp.title+'">'+HMPAV+'<small>독해</small></button>';
       s+='<button class="hmst hmg'+(ok?' ok':'')+(dp?' sd':'')+'" data-a="'+o.a+'" data-b="'+o.b+'" style="top:'+y+'px"><span class="ic">'+(ok?'★':'📜')+'</span><span><b>묶음 시험</b><small>Part '+o.a+'~'+o.b+'</small></span></button>';y+=100}
-    else{const ok=frLvDoneS(l);pts.push([0,y+60]);const fg='<span class="fr'+(ok||lvEnd<=st?'':' lock')+'">'+mochiSVG(lvEnd,ok?'joy':'base')+'</span><small>'+(ok?GROW[lvEnd].n+' 됐어요':'끝내면 '+GROW[lvEnd].n)+'</small>';
+    else{const ok=frLvDoneS(l);pts.push([0,y+60]);const fg='<span class="fr'+(ok||lvEnd<=st?'':' lock')+'">'+mochiSVG(lvEnd,ok?'joy':'base')+'</span>';
       s='<button class="hmst hmf'+(ok?' ok':'')+'" data-a="1" data-b="'+NP+'" style="top:'+y+'px">'+fg+'<b>'+lvName(l)+' 끝</b>'+(hmDkL(l).length?'<em>📖 JLPT 독해 도전</em>':'')+'</button>';y+=190}
     return s}).join('');
   /* 물결 점선: 칸 가운데를 잇는 곡선 */
