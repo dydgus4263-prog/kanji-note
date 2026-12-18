@@ -14068,7 +14068,7 @@ function btIntro(go){const bt=$('bt');if(!bt){go();return}const [id,vn]=btVil(),
   d.innerHTML='<div class="who">'+btVilSVG(id,'cast')+'</div><div class="tx"><small>Lv.'+btLv(id)+' · '+vn+'</small><p>'+st[0]+'</p><p>'+st[1]+'</p><button class="next" id="btgo">싸우기 ⚔️</button></div>';
   bt.appendChild(d);const b=$('btgo');b.focus({preventScroll:true});b.onclick=e=>{e.stopPropagation();d.remove();go()}}
 const BTTIME=15;/* 주문이 날아와 닿기까지 걸리는 초 */
-const btOn=()=>S.battle!==false;
+const btOn=()=>false;/* 2026-12-18 사용자: 전투 모드 자체를 없앰(유치함). 코드는 남겨 둠 */
 function btInit(){
   if(Q.btInit)return;Q.btInit=1;Q.battle=btOn();Q.max=Math.max(2,Math.ceil(Q.total/4));Q.hp=Q.max;Q.dead=false}
 function btHearts(pop){let h='';for(let i=0;i<Q.max;i++)h+='<span class="'+(i>=Q.hp?'lost':'')+(pop&&i===Q.hp?' pop':'')+'">'+(i>=Q.hp?'🖤':'❤️')+'</span>';return h}
@@ -14261,13 +14261,11 @@ function chooseQuiz(){
   let h='<div class="qhead"><b>시험</b><div class="meter"></div><button id="qx">닫기</button></div><div class="qcard done qmenu"><div class="pick">';
   h+=L.length?'<p class="ask">지금 공부 중</p><h2>'+lvName(lv)+' Part '+part+'</h2><button class="next" data-t="part">이 파트 시험 보기 · '+L.length+'자</button>':'<h2>어떤 시험을 볼까요?</h2>';
   h+='<p class="plab">문제 종류 · 둘 다 고르면 섞여요</p><div class="qmode"><button data-m="k"'+((S.qmode||'k').includes('k')?' class="on"':'')+'>🀄 한자 시험<small>뜻·음 ↔ 한자</small></button><button data-m="r"'+((S.qmode||'k').includes('r')?' class="on"':'')+'>🗣 발음 시험<small>훈독·음독</small></button></div>';
-  h+='<button class="qsw'+(btOn()?' on':'')+'" id="qbt" role="switch" aria-checked="'+btOn()+'"><span><b>⚔️ 전투 모드</b><small>악당의 한자 주문을 막아요 · 4분의 1 틀리면 쓰러져요</small></span><i></i></button>';
   h+='<div class="g2"><button class="next alt" data-t="wrong">📕 오답 노트<small>틀린 한자 '+nw+'자</small></button><button class="next alt" data-t="word">📝 단어 퀴즈<small>'+(LW.length>=4?'배운 한자 단어 '+LW.length+'개':'파트 통과하면 열려요')+'</small></button></div>';
   if(skipOpts().length)h+='<button class="next alt skipbtn" id="qskipm">🚀 월반 시험<small>이미 아는 레벨은 시험 한 번으로 넘어가요</small></button>';
   h+='<details class="qmore"><summary>레벨 전체에서 무작위 시험</summary><div class="g3">';
   LEVELS.forEach(X=>{const n=(DATA[X.id]||[]).length;if(!n)return;const np=Math.ceil(n/PER);h+='<button class="next alt" data-l="'+X.id+'" data-b="'+np+'">'+X.name+(S.passed[rkey(X.id,1,np)]?' ✓':'')+'<small>'+n+'자</small></button>'});
   $('quiz').innerHTML=h+'</div></details></div><button class="linkb" id="qbak">학습 기록 백업 · 불러오기</button></div>';$('qx').onclick=closeQuiz;$('qbak').onclick=openBackup;
-  $('qbt').onclick=()=>{S.battle=!btOn();save();chooseQuiz()};
   if($('qskipm'))$('qskipm').onclick=openSkipMenu;
   $('quiz').querySelectorAll('.qmode button').forEach(b=>b.onclick=()=>{const m=b.dataset.m,q=S.qmode||'k';let n=q.includes(m)?q.replace(m,''):q+m;if(!n)n=m==='k'?'r':'k';S.qmode=['k','r'].filter(x=>n.includes(x)).join('');save();chooseQuiz()});
   $('quiz').querySelectorAll('.pick button[data-t],.pick button[data-l]').forEach(x=>x.onclick=()=>{const t=x.dataset.t;
