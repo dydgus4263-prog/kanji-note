@@ -810,6 +810,61 @@ body[data-v=my] #kaeV .v2stats,body[data-v=my] #kaeV .v2week{display:none}
     <div class="nav"><button id="prev">← 이전 한자</button><button id="nextK">다음 한자 →</button></div>
   </section>
 </main>
+<style id="hmcss">
+/* 홈 연못 길 (2026-12-18) */
+#homeV .hmgoal{padding:12px 16px;min-height:0;order:1}
+#homeV .hmgoal::before{display:none}
+#homeV .hmgoal p{margin:0 0 6px;font-size:13px;font-weight:800;color:#1d4a68}#homeV .hmgoal p b{color:#0f3550}
+#homeV .hmgoal .gcskbtn{width:46px;height:46px;top:50%;bottom:auto;transform:translateY(-50%);animation:none}
+#homeV .hmgoal:has(.gcskbtn){padding-right:70px}
+#homeV>.v2lvs{order:2}
+#homeV>.v2tiles{order:3;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px}
+#homeV>.v2tiles .v2tile{flex-direction:column;justify-content:center;gap:4px;min-height:74px;padding:8px 2px;text-align:center;border-radius:16px;grid-column:auto!important}
+#homeV>.v2tiles .v2tile .ic{width:34px;height:34px;border-radius:11px}
+#homeV>.v2tiles .v2tile b{font-size:12px;letter-spacing:-.3px;white-space:nowrap}#homeV>.v2tiles .v2tile small{display:none}
+#homeV>.hmpath{order:4}#homeV>.hmsum{order:5}#homeV>#v2gc{order:6!important}
+.hmpath{position:relative;border-radius:28px;background:linear-gradient(#cfe8f7,#9fd3ee 260px,#8fcbe9);overflow:hidden;margin:0 -4px}
+.hmpath::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60px 10px at 20% 120px,#ffffff55 60%,transparent 62%),radial-gradient(ellipse 80px 12px at 80% 420px,#ffffff44 60%,transparent 62%),radial-gradient(ellipse 50px 8px at 30% 760px,#ffffff44 60%,transparent 62%);background-size:100% 900px}
+.hmpath.hmload{display:grid;place-items:center;min-height:240px}.hmpath.hmload p{color:#1d4a68;font-weight:800}
+.hmline{position:absolute;left:50%;top:0;width:400px;margin-left:-200px}
+.hmline path{fill:none;stroke:#ffffffcc;stroke-width:5;stroke-linecap:round;stroke-dasharray:.1 16}
+.hmst{position:absolute;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hmp svg{display:block;width:100%;height:auto}
+.hmp b{position:absolute;left:0;right:0;top:22%;text-align:center;font-size:21px;font-weight:900;color:#5d8a56;line-height:1}
+.hmp.ok b,.hmp.now b{color:#fff;text-shadow:0 1px 0 #2f7438}
+.hmp i{position:absolute;left:0;right:0;top:55%;text-align:center;font-style:normal;font-size:13px;color:#ffffffd9;line-height:1}
+.hmp:not(.ok):not(.now) i{color:#6f9a67}
+.hmp .lot{position:absolute;right:-6px;top:-8px;width:34px;height:auto}
+.hmp.now{z-index:2}.hmp.now svg{filter:drop-shadow(0 0 0 #fff) drop-shadow(0 0 6px #ffffffcc)}
+.hmp.now b{top:34%;font-size:24px}.hmp.now i{display:none}
+.hmp:active svg{transform:translateY(3px)}
+.hmkae{position:absolute;width:84px;height:84px;z-index:3;cursor:pointer;transition:left .55s cubic-bezier(.3,0,.3,1),top .55s cubic-bezier(.3,0,.3,1);pointer-events:auto}
+.hmkae svg{display:block;width:100%;height:100%}
+.hmkae.hop svg{animation:hmhop .55s ease-out}
+@keyframes hmhop{0%{transform:translateY(0)}45%{transform:translateY(-46px) scale(1.04)}100%{transform:translateY(0)}}
+.hmbub{position:absolute;z-index:3;width:140px;padding:7px 10px;border-radius:14px;background:#fff;color:#1d4a68;font-size:13px;font-weight:900;text-align:center;box-shadow:0 2px 0 #00000014;pointer-events:none}
+.hmbub:empty{display:none}
+.hmgr{position:absolute;width:92px;display:flex;flex-direction:column;align-items:center;gap:0;pointer-events:none;opacity:.92}
+.hmgr span{width:52px;height:52px;border-radius:26px;background:#ffffffa6;display:grid;place-items:center;overflow:hidden}.hmgr span svg{width:56px;height:56px;filter:grayscale(.35)}
+.hmgr small{font-size:11px;line-height:1.25;color:#1d4a68;text-align:center;font-weight:600}.hmgr small b{font-weight:900}
+.hmg{left:50%;width:186px;margin-left:-93px;height:72px;display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:36px 30px 38px 28px;background:linear-gradient(#eee4d4,#d8c9b2);box-shadow:inset 0 -6px 0 #c2b096,0 4px 0 #7fb5d0;text-align:left}
+.hmg .ic{width:40px;height:40px;border-radius:20px;background:#fff8ea;display:grid;place-items:center;font-size:20px;flex:none}
+.hmg b{display:block;font-size:15px;font-weight:900;color:#5a4a36}.hmg small{font-size:12px;color:#7a6850;font-weight:700}
+.hmg.ok .ic{background:#ffd166;color:#8a5a00}
+.hmf{left:50%;width:220px;margin-left:-110px;height:170px;border-radius:50% 50% 46% 54%/40% 40% 60% 60%;background:radial-gradient(ellipse at 50% 85%,#e9d6ae 0 46%,transparent 47%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:22px}
+.hmf .fr{width:100px;height:100px;display:block}.hmf .fr svg{width:100%;height:100%}.hmf .fr.lock{filter:grayscale(1) brightness(1.1);opacity:.45}
+.hmf small{font-size:12px;font-weight:800;color:#6a5638}.hmf b{font-size:16px;font-weight:900;color:#4a3f33}
+.hmsum{margin:-4px 0 0;text-align:center;font-size:12px;color:var(--v2mute);font-weight:600}
+.hmsh{position:fixed;inset:0;z-index:40;background:#0003;display:flex;align-items:flex-end;justify-content:center}
+.hmsh[hidden]{display:none}
+.hmsh .in{width:100%;max-width:480px;background:#fff;border-radius:24px 24px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:transform .22s}
+.hmsh.on .in{transform:none}
+.hmsh h3{margin:0 0 10px;font-size:19px;font-weight:900}.hmsh h3 em{font-style:normal;font-size:12px;color:#fff;background:#e889a8;border-radius:10px;padding:2px 8px;vertical-align:3px;margin-left:6px}
+.hmsh .ks{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.hmsh .ks span{width:40px;height:40px;border-radius:10px;background:var(--v2soft);display:grid;place-items:center;font-size:22px;color:#9a8f80}.hmsh .ks span.s{background:#e9f6ec;color:#2c5a33}
+.hmsh .t{margin:0 0 14px;font-size:14px;color:var(--v2mute);line-height:1.5}
+.hmsh .hmbt{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hmsh .hmbt .v2btn:only-child{grid-column:1/-1}
+@media(min-width:900px){#homeV{display:flex!important;max-width:560px;padding-top:30px}#homeV>*{grid-area:auto!important;min-height:0!important}#homeV>.hmgoal{height:auto!important}}
+</style>
 <div id="homeV" class="v2v"></div>
 <div id="kaeV" class="v2v"></div>
 <div id="myV" class="v2v"></div>
@@ -14667,23 +14722,78 @@ function v2Spot(){const T=S.last,ok=T&&(DATA[T.l]||[]).length&&v2P(T.l)[T.p-1];
   /* 기록이 없거나 그 레벨을 다 끝냈으면: 아래 레벨부터 아직 통과 안 한 첫 파트 */
   for(const X of LEVELS){const P=v2P(X.id);for(let i=1;i<=P.length;i++)if(!S.passed[pkey(X.id,i)])return {l:X.id,p:i,i:0}}
   return {l:lv,p:part,i:cur}}
-function v2Home(){const st=growSt(growN()),stk=streakNow(),sp=v2Spot(),p=sp.p,L=v2P(sp.l)[p-1]||[],c=L[sp.i]||L[0],nw=wrongList().length,tot=LEVELS.reduce((a,X)=>a+(DATA[X.id]||[]).length,0),m=tMin(),goal=S.goal||30;
-  const seen=L.filter(x=>S.seen[x.k]).length;
-  $('homeV').innerHTML='<div class="top"><h1>카에룽 <span>일본어 한자</span></h1><span class="v2chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="#f59e0b" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg>'+stk+'일</span><button class="v2ib" id="v2s" aria-label="한자 찾기">'+v2I('#6f6558','<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>',20)+'</button></div>'+
-  '<div class="v2pond" style="height:172px"><div class="pad" style="left:-20px;bottom:28px;width:150px;height:34px"></div><div class="pad" style="right:18px;bottom:16px;width:56px;height:18px;background:#7fca82"></div><button class="kae" id="v2k" aria-label="내 카에룽 보기" style="left:4px;bottom:20px;width:132px;height:132px;border:0;background:none;padding:0;cursor:pointer">'+mochiSVG(st,'joy')+'</button>'+
-  '<div class="v2bub" style="left:142px;top:20px;right:14px"><p style="margin:0;font-size:12px;color:var(--v2mute);font-weight:600">'+v2E(mname())+'</p><p style="margin:2px 0 0;font-size:16px;font-weight:900;line-height:1.3">'+(stk?'오늘도 カエル!<br>'+stk+'일째 출석이에요':'반가워요!<br>오늘 한 문제만 풀어 볼까요')+'</p></div>'+
-  '<div style="position:absolute;left:142px;right:14px;bottom:14px"><p style="margin:0 0 5px;font-size:12px;font-weight:800;color:#1d4a68">오늘 공부 '+m+'분 / 목표 '+goal+'분</p><div class="v2bar"><i style="width:'+Math.min(100,m/goal*100)+'%"></i></div></div></div>'+
-  '<button class="v2btn" id="v2go" style="justify-content:flex-start;padding:0 18px;min-height:72px;text-align:left"><span class="jp" style="font-size:34px;line-height:1;font-weight:700">'+(c?c.k:'一')+'</span><span style="flex:1;display:flex;flex-direction:column"><b style="font-size:19px">'+(growN()||Object.keys(S.seen).length?'이어서 공부하기':'첫 한자 시작하기')+'</b><span style="font-size:13px;font-weight:600;opacity:.9">'+lvName(sp.l)+' · Part '+p+' · '+seen+' / '+L.length+'자</span></span>'+v2I('#fff','<path d="M9 5l7 7-7 7"/>',26)+'</button>'+
-  '<div class="v2sec"><h2>레벨<span>'+kanjiN()+' / '+tot+'자</span></h2><div class="v2lvs">'+LEVELS.map(X=>'<button class="v2lv'+(X.id===lv?' on':'')+'" data-l="'+X.id+'"><b>'+X.name+'</b><small>'+(DATA[X.id]||[]).length+'자</small><div class="m"><i style="width:'+Math.round(v2Done(X.id)*100)+'%"></i></div></button>').join('')+'</div></div>'+
+/* 2026-12-18 홈 = 연못 길(사용자 요청 "길 따라 이동하면서 다음 공부"): 파트 하나 = 연잎 하나, 통과하면 카에룽이 다음 연잎으로 뜀.
+   10파트마다 묶음 시험 돌다리, 개구리 성장 지점 표시, 레벨 끝은 급수 개구리 섬. 지나온 연잎도 눌러서 다시 공부. 생김새는 우리 것(연잎·연꽃·돌다리). */
+let hmL=null;
+const HMX=[0,62,92,62,0,-62,-92,-62];
+function hmPad(c){return '<svg viewBox="0 0 100 86" aria-hidden="true"><path d="M50 48L75.7 21.9A40 34 0 1 1 60.4 15.2Z" transform="translate(0 6)" fill="'+c[1]+'"/><path d="M50 48L75.7 21.9A40 34 0 1 1 60.4 15.2Z" fill="'+c[0]+'"/><path d="M50 48L24 34M50 48L22 58M50 48L44 81M50 48L72 75M50 48L88 52M50 48L33 18" stroke="'+c[2]+'" stroke-width="2" stroke-linecap="round" fill="none"/></svg>'}
+const HMLOT='<svg class="lot" viewBox="0 0 40 30" aria-hidden="true"><ellipse cx="20" cy="22" rx="15" ry="5" fill="#3f8f48"/><path d="M20 24C10 22 6 14 8 8c5 2 9 7 12 16zM20 24c10-2 14-10 12-16-5 2-9 7-12 16z" fill="#f59ab9"/><path d="M20 24c-5-6-5-14 0-21 5 7 5 15 0 21z" fill="#fbc3d6"/></svg>';
+function hmItems(l){const P=v2P(l),NP=P.length,it=[];
+  for(let p=1;p<=NP;p++){it.push({t:'p',p});if(p%10===0&&p<NP)it.push({t:'g',a:p-9,b:p})}
+  it.push({t:'f',a:1,b:NP});return it}
+function v2Home(){const st=growSt(growN()),stk=streakNow(),sp=v2Spot(),m=tMin(),goal=S.goal||30,tot=LEVELS.reduce((a,X)=>a+(DATA[X.id]||[]).length,0),nw=wrongList().length;
+  if(!hmL||!LEVELS.some(X=>X.id===hmL))hmL=sp.l;const l=hmL,P=v2P(l),NP=P.length;
+  let h='<div class="top"><h1>카에룽 <span>일본어 한자</span></h1><span class="v2chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="#f59e0b" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg>'+stk+'일</span><button class="v2ib" id="v2s" aria-label="한자 찾기">'+v2I('#6f6558','<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>',20)+'</button></div>'+
+  '<div class="v2pond hmgoal"><p>오늘 공부 <b>'+m+'분</b> / 목표 '+goal+'분</p><div class="v2bar"><i style="width:'+Math.min(100,m/goal*100)+'%"></i></div></div>'+
+  '<div class="v2lvs">'+LEVELS.map(X=>'<button class="v2lv'+(X.id===l?' on':'')+'" data-l="'+X.id+'"><b>'+X.name+'</b><small>'+(DATA[X.id]||[]).length+'자</small><div class="m"><i style="width:'+Math.round(v2Done(X.id)*100)+'%"></i></div></button>').join('')+'</div>'+
   '<div class="v2tiles"><button class="v2tile" id="v2q"><span class="ic" style="background:var(--v2bluel)">'+v2I('#2f8fd6','<path d="M6 3h9l4 4v14H6z"/><path d="M9 12l2 2 4-4"/>')+'</span><span><b>시험</b><small>파트·레벨·월반</small></span></button>'+
-  '<button class="v2tile" id="v2w"><span class="ic" style="background:var(--v2yel)">'+v2I('#c27a0e','<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9l5 5M14 9l-5 5"/>')+'</span><span><b>오답노트 <span style="color:var(--red)">'+nw+'</span></b><small>틀린 한자만 다시</small></span></button>'+
+  '<button class="v2tile" id="v2w"><span class="ic" style="background:var(--v2yel)">'+v2I('#c27a0e','<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9l5 5M14 9l-5 5"/>')+'</span><span><b>오답노트'+(nw?' <span style="color:var(--red)">'+nw+'</span>':'')+'</b><small>틀린 한자만 다시</small></span></button>'+
   '<button class="v2tile" id="v2d"><span class="ic" style="background:var(--v2greenl)">'+v2I('#2c8a45','<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8M8 14h5"/>')+'</span><span><b>단어 퀴즈</b><small>배운 한자로 단어</small></span></button></div>';
-  $('v2go').onclick=()=>{v2Show('study',1);if(sp.l!==lv||p!==part||sp.i!==cur)go(sp.l,p,sp.i);else setHash()};
-  $('v2k').onclick=()=>v2Show('kae',1);
+  if(!NP){$('homeV').innerHTML=h+'<div class="hmpath hmload"><p>'+lvName(l)+' 한자를 불러오는 중이에요</p></div>';hmBind(sp,st);if(window.LVP)LVP.then(()=>{if(V2==='home'&&hmL===l)v2Home()});return}
+  /* 지금 칸: 이 레벨의 첫 미통과 파트(이어서 공부 중인 파트가 이 레벨이면 그 파트) */
+  let cp=0;if(sp.l===l&&!S.passed[pkey(l,sp.p)])cp=sp.p;else for(let p=1;p<=NP;p++)if(!S.passed[pkey(l,p)]){cp=p;break}
+  /* 성장 지점: 남은 파트 수만큼 앞의 미통과 연잎에 다음 단계 개구리 */
+  const gn=growN(),GM={},todo=[];for(let p=1;p<=NP;p++)if(!S.passed[pkey(l,p)])todo.push(p);
+  GROW.forEach((g,i)=>{const need=g.p-gn;if(need>0&&need<=todo.length)GM[todo[need-1]]=i});
+  const it=hmItems(l);let y=40,k=0,cx=0,cy=0,svgp='';const pts=[];
+  const body=it.map(o=>{let s='';
+    if(o.t==='p'){const x=HMX[k++%8],ok=!!S.passed[pkey(l,o.p)],now=o.p===cp,L=P[o.p-1]||[],seen=L.filter(z=>S.seen[z.k]).length,c=ok||now?['#58b765','#3f8f48','#4aa257']:['#b6dcae','#97c48e','#a6d29d'];
+      const sz=now?96:76,cy0=y+sz/2;pts.push([x,cy0]);if(now){cx=x;cy=cy0}
+      s='<button class="hmst hmp'+(ok?' ok':'')+(now?' now':'')+'" data-p="'+o.p+'" style="left:calc(50% + '+(x-sz/2)+'px);top:'+y+'px;width:'+sz+'px;height:'+sz+'px" aria-label="Part '+o.p+(ok?' 통과':'')+'">'+hmPad(c)+(ok?HMLOT:'')+'<b>'+o.p+'</b>'+(L[0]?'<i class="jp">'+L[0].k+'</i>':'')+'</button>';
+      if(GM[o.p]!=null){const i=GM[o.p];s+='<div class="hmgr" style="left:calc(50% + '+(x>0?x-sz/2-96:x+sz/2+6)+'px);top:'+(y+4)+'px"><span>'+mochiSVG(i)+'</span><small>여기서<br><b>'+GROW[i].n+'</b></small></div>'}
+      if(now)s+='<div class="hmbub" style="left:calc(50% + '+(x>20?x-sz/2-150:x+sz/2-4)+'px);top:'+(y-30)+'px">'+(ok?'':(seen?'Part '+o.p+' · '+seen+' / '+L.length+'자':'Part '+o.p+' 시작'))+'</div>';
+      y+=sz+22}
+    else if(o.t==='g'){const ok=!!S.passed[rkey(l,o.a,o.b)];pts.push([0,y+38]);
+      s='<button class="hmst hmg'+(ok?' ok':'')+'" data-a="'+o.a+'" data-b="'+o.b+'" style="top:'+y+'px"><span class="ic">'+(ok?'★':'📜')+'</span><span><b>묶음 시험</b><small>Part '+o.a+'~'+o.b+'</small></span></button>';y+=100}
+    else{const ok=frLvDoneS(l);pts.push([0,y+60]);let fg='';try{const f=FROGS.find(z=>z.id===l);fg=f?'<span class="fr'+(S.frogs&&S.frogs[l]?'':' lock')+'">'+frogSVG(f)+'</span><small>'+(S.frogs&&S.frogs[l]?f.n:'??? 개구리')+'</small>':''}catch(e){}
+      s='<button class="hmst hmf'+(ok?' ok':'')+'" data-a="1" data-b="'+NP+'" style="top:'+y+'px">'+fg+'<b>'+lvName(l)+' 끝</b></button>';y+=190}
+    return s}).join('');
+  /* 물결 점선: 칸 가운데를 잇는 곡선 */
+  pts.forEach((q,i)=>{svgp+=i?' S'+((pts[i-1][0]+q[0])/2+200)+' '+(q[1]-30)+' '+(q[0]+200)+' '+q[1]:'M'+(q[0]+200)+' '+q[1]});
+  const frog=cp?'<div class="hmkae" id="hmkae" style="left:calc(50% + '+(cx-42)+'px);top:'+(cy-92)+'px">'+mochiSVG(st,'joy')+'</div>':'';
+  h+='<div class="hmpath" id="hmpath" style="height:'+(y+10)+'px"><svg class="hmline" viewBox="0 0 400 '+(y+10)+'" style="height:'+(y+10)+'px" preserveAspectRatio="none" aria-hidden="true"><path d="'+svgp+'"/></svg>'+body+frog+'</div>';
+  h+='<p class="hmsum">'+lvName(l)+' 통과 '+(NP-todo.length)+' / '+NP+'파트 · 전체 '+kanjiN()+' / '+tot+'자</p>';
+  $('homeV').innerHTML=h;hmBind(sp,st);
+  /* 통과해서 칸이 바뀌었으면 카에룽이 이전 연잎에서 폴짝 */
+  const key=l+'-'+cp,pk=S.hmAt;if(cp&&pk&&pk!==key&&pk.startsWith(l+'-')&&+pk.split('-')[1]===cp-1){const pb=$('homeV').querySelector('.hmp[data-p="'+(cp-1)+'"]'),f=$('hmkae');
+    if(pb&&f){const nl=f.style.left,nt=f.style.top;f.style.transition='none';f.style.left='calc('+pb.style.left+' + '+(parseFloat(pb.style.width)/2-42)+'px)';f.style.top=(parseFloat(pb.style.top)+parseFloat(pb.style.height)/2-92)+'px';
+      setTimeout(()=>{f.style.transition='';f.classList.add('hop');f.style.left=nl;f.style.top=nt},450)}}
+  clearTimeout(hmT);if(cp&&S.hmAt!==key)hmT=setTimeout(()=>{S.hmAt=key;save()},1400)}
+let hmT=0;
+function frLvDoneS(l){const d=DATA[l]||[];if(!d.length)return false;for(let p=1;p<=Math.ceil(d.length/PER);p++)if(!S.passed[pkey(l,p)])return false;return true}
+function hmBind(sp,st){
   $('v2s').onclick=()=>{v2Show('study',1);setTimeout(()=>$('sq').focus(),50)};
-  $('homeV').querySelectorAll('.v2lv').forEach(b=>b.onclick=()=>{const l=b.dataset.l;if(!(DATA[l]||[]).length){if(window.LVP&&!b.dataset.w){b.dataset.w=1;mpToast('불러오는 중이에요');LVP.then(()=>{if((DATA[l]||[]).length)b.click()})}return}let q=1;const P=v2P(l);for(let i=1;i<=P.length;i++)if(!S.passed[pkey(l,i)]){q=i;break}v2Show('study',1);go(l,q,0)});
+  $('homeV').querySelectorAll('.v2lv').forEach(b=>b.onclick=()=>{hmL=b.dataset.l;v2Home();hmScroll(1)});
   $('v2q').onclick=chooseQuiz;$('v2w').onclick=()=>{$('ov').hidden=false;document.body.style.overflow='hidden';openWrong()};
-  $('v2d').onclick=()=>{const LW=learnedWords();$('ov').hidden=false;document.body.style.overflow='hidden';LW.length>=4?pickWord(LW,'단어'):noWords()}}
+  $('v2d').onclick=()=>{const LW=learnedWords();$('ov').hidden=false;document.body.style.overflow='hidden';LW.length>=4?pickWord(LW,'단어'):noWords()};
+  const k=$('hmkae');if(k)k.onclick=()=>v2Show('kae',1);
+  $('homeV').querySelectorAll('.hmst').forEach(b=>b.onclick=()=>hmSheet(b,sp))}
+function hmStudy(l,p,i){v2Show('study',1);if(l!==lv||p!==part||i!==cur)go(l,p,i);else setHash()}
+function hmQuiz(l,p){lv=l;part=p;cur=0;S.lv=l;S.part=p;save();render();startQuiz()}
+function hmSheet(b,sp){const l=hmL,o=$('hmsh')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'hmsh',className:'hmsh'}));let h='';
+  if(b.classList.contains('hmp')){const p=+b.dataset.p,L=v2P(l)[p-1]||[],ok=!!S.passed[pkey(l,p)],i=sp.l===l&&sp.p===p?sp.i:0;
+    h='<h3>'+lvName(l)+' Part '+p+(ok?' <em>통과</em>':'')+'</h3><p class="ks jp">'+L.map(z=>'<span class="'+(S.seen[z.k]?'s':'')+'">'+z.k+'</span>').join('')+'</p>'+
+      '<div class="hmbt"><button class="v2btn" data-a="go">'+(ok?'다시 보기':i?'이어서 공부하기':'공부 시작')+'</button><button class="v2btn g" data-a="q">'+(ok?'시험 다시 보기':'시험 보고 통과')+'</button></div>';
+    o.innerHTML='<div class="in">'+h+'</div>';o.querySelector('[data-a=go]').onclick=()=>{hmClose();hmStudy(l,p,i)};o.querySelector('[data-a=q]').onclick=()=>{hmClose();hmQuiz(l,p)}}
+  else{const a=+b.dataset.a,bb=+b.dataset.b,fin=b.classList.contains('hmf'),ok=!!S.passed[rkey(l,a,bb)],n=rangeKanji(l,a,bb).length;let fr=null;try{fr=fin&&FROGS.find(z=>z.id===l)}catch(e){}
+    h='<h3>'+(fin?lvName(l)+' 전체 시험':'묶음 시험 · Part '+a+'~'+bb)+(ok?' <em>통과</em>':'')+'</h3><p class="t">'+n+'자 중에서 나와요. 전체 문제를 통과하면 이 안의 파트를 모두 통과한 걸로 쳐요.'+(fin&&fr?'<br>'+lvName(l)+' 파트를 모두 통과하면 <b>'+(S.frogs&&S.frogs[l]?fr.n:'급수 개구리')+'</b>를 만나요.':'')+'</p>'+
+      '<div class="hmbt"><button class="v2btn g" data-a="r">시험 보기</button>'+(fin&&fr&&S.frogs&&S.frogs[l]?'<button class="v2btn" data-a="f">개구리 보기</button>':'')+'</div>';
+    o.innerHTML='<div class="in">'+h+'</div>';o.querySelector('[data-a=r]').onclick=()=>{hmClose();pickRange(l,a,bb)};const f=o.querySelector('[data-a=f]');if(f)f.onclick=()=>{hmClose();frShow(l)}}
+  o.hidden=false;o.onclick=e=>{if(e.target===o)hmClose()};requestAnimationFrame(()=>o.classList.add('on'))}
+function hmClose(){const o=$('hmsh');if(o){o.classList.remove('on');o.hidden=true}}
+function hmScroll(force){const k=$('hmkae')||$('homeV').querySelector('.hmp.now');if(!k)return;const r=k.getBoundingClientRect(),vh=innerHeight;if(!force&&r.top>0&&r.bottom<vh*.8)return;scrollTo({top:Math.max(0,scrollY+r.top-vh*.38),behavior:force?'smooth':'auto'})}
+{const _s=v2Show;v2Show=function(v,p){_s(v,p);if(v!=='home')hmClose();else setTimeout(()=>hmScroll(),0)}}
+{const _c=closeQuiz;closeQuiz=function(){_c.apply(this,arguments);if(V2==='home')v2Home()}}
 let v2Sel=null;
 function v2Kae(){const n=growN(),st=growSt(n),v=v2Sel==null||v2Sel>st?st:v2Sel,nx=GROW[st+1],P=S.mp||{},d=dayN(),dow=(kstD().getUTCDay()+6)%7,att=x=>(P.la&&x<=P.la&&x>P.la-(P.st||0))||(P.dd&&P.dd[x]!=null);
   $('kaeV').innerHTML='<div class="top"><h1>내 카에룽</h1><button class="v2ib" id="v2pf" aria-label="프로필 자세히">'+v2I('#6f6558','<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/>',20)+'</button></div>'+
