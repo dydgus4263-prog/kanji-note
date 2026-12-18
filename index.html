@@ -881,6 +881,7 @@ body[data-v=my] #kaeV .v2stats,body[data-v=my] #kaeV .v2week{display:none}
 .hmskp{position:absolute;z-index:4;font-style:normal;font-size:24px;pointer-events:none;opacity:0;animation:hmskp 1.6s ease-out forwards}
 @keyframes hmskp{0%{opacity:0;transform:scale(.3)}25%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:translateY(-60px) scale(.8) rotate(40deg)}}
 #homeV>#v2gc,#homeV>.hmsum{display:none!important}
+#pNext.lk,#pnum button.lk{opacity:.45}.pcard.lk{opacity:.5}.pcard.lk b::after{content:" 🔒"}
 @media(min-width:900px){body[data-v=home] #homeV{display:flex!important;max-width:560px;padding-top:30px}#homeV>*{grid-area:auto!important;min-height:0!important}#homeV>.hmgoal{height:auto!important}}
 </style>
 <div id="homeV" class="v2v"></div>
@@ -1066,6 +1067,10 @@ if(S.lv==='n5n3'){S.lv='n5';S.part=1}if(!S.lvv5){S.passed={};S.mst=0;delete S.gs
 let lv=S.lv||'n5',part=S.part||1,cur=0;
 const parts=()=>{const d=DATA[lv]||[],a=[];for(let i=0;i<d.length;i+=PER)a.push(d.slice(i,i+PER));return a};
 const list=()=>parts()[part-1]||[];
+/* 2026-12-18 사용자: 통과한 파트 + 지금 공부할 파트까지만 열고 그 뒤는 잠금(통과하면 계속 열림, 월반 통과도 포함) */
+const pFirst=l=>{const n=Math.ceil(((typeof DATA!=='undefined'&&DATA[l])||[]).length/PER);for(let p=1;p<=n;p++)if(!S.passed[pkey(l,p)])return p;return n+1};
+const pOpen=(l,p)=>p<=1||!!S.passed[pkey(l,p)]||p<=pFirst(l);
+function pLock(){try{mpToast('🔒 앞 파트 시험을 통과하면 열려요')}catch(e){}}
 const pkey=(l,p)=>l+'-'+p;
 function setHash(){try{history.replaceState(history.state,'','#'+lv+'-'+part+(cur?'-'+cur:''))}catch(e){}}
 function go(l,p,i){lv=l;part=Math.max(1,Math.min(p,parts().length||1));cur=i||0;S.lv=lv;S.part=part;save();setHash();render();scrollTo(0,0)}
@@ -1081,7 +1086,7 @@ function renderTabs(){
 function renderSide(){
   const P=parts(),L=list();
   $('pCur').innerHTML='Part '+part+' <small class="pdd" id="pDD">/ '+P.length+' ▾</small>';
-  $('pPrev').disabled=part<=1;$('pNext').disabled=part>=P.length;
+  $('pPrev').disabled=part<=1;$('pNext').disabled=part>=P.length;$('pNext').classList.toggle('lk',part<P.length&&!pOpen(lv,part+1));
   const ps=S.passed[pkey(lv,part)];const seen=L.filter(c=>S.seen[c.k]).length;
   $('pStat').className='pstat'+(ps?' pass':'');
   $('pStat').textContent=(ps?'✓ 시험 통과 ('+ps.slice(5).replace('-','/')+')':'시험 전')+' · '+seen+'/'+L.length+'자 공부함';
@@ -1213,10 +1218,10 @@ $('prev').onclick=()=>{if(cur>0){cur--;render();scrollTo(0,0)}else if(part>1)go(
 $('nextK').onclick=()=>{if(cur<list().length-1){cur++;markLast();render();scrollTo(0,0)}else startQuiz()};
 /* 이어서 공부하기 위치(2026-12-13): 다음 한자로 넘기거나 목록에서 고르거나 파트를 통과할 때만 기록. 검색·부품 이동·레벨 둘러보기는 기록 안 함 */
 function markLast(l,p,i){S.last={l:l||lv,p:p||part,i:i==null?cur:i};save(1)}
-$('pPrev').onclick=()=>go(lv,part-1);$('pNext').onclick=()=>go(lv,part+1);
+$('pPrev').onclick=()=>go(lv,part-1);$('pNext').onclick=()=>pOpen(lv,part+1)?go(lv,part+1):pLock();
 $('pCur').onclick=e=>{if(e.target.closest('#pDD'))togglePN();else openParts()};
 /* ▾ 누르면 파트 번호 목록 */
-function togglePN(){let d=$('pnum');if(d){d.remove();return}const P=parts();d=document.createElement('div');d.id='pnum';d.innerHTML=P.map((_,i)=>'<button data-p="'+(i+1)+'" class="'+(i+1===part?'on ':'')+(S.passed[pkey(lv,i+1)]?'pass':'')+'">'+(i+1)+'</button>').join('');document.querySelector('.psw').appendChild(d);d.onclick=e=>{const b=e.target.closest('button');if(b){d.remove();go(lv,+b.dataset.p)}};const o=d.querySelector('.on');if(o)d.scrollTop=o.offsetTop-d.clientHeight/2}
+function togglePN(){let d=$('pnum');if(d){d.remove();return}const P=parts();d=document.createElement('div');d.id='pnum';d.innerHTML=P.map((_,i)=>'<button data-p="'+(i+1)+'" class="'+(i+1===part?'on ':'')+(S.passed[pkey(lv,i+1)]?'pass':'')+(pOpen(lv,i+1)?'':' lk')+'">'+(pOpen(lv,i+1)?i+1:'🔒')+'</button>').join('');document.querySelector('.psw').appendChild(d);d.onclick=e=>{const b=e.target.closest('button');if(b){if(b.classList.contains('lk')){pLock();return}d.remove();go(lv,+b.dataset.p)}};const o=d.querySelector('.on');if(o)d.scrollTop=o.offsetTop-d.clientHeight/2}
 document.addEventListener('click',e=>{const d=$('pnum');if(d&&!e.target.closest('#pnum,#pDD'))d.remove()});
 
 /* ---------- story animations (a few kanji): parts act out the mnemonic, then turn into the kanji ---------- */
@@ -13580,7 +13585,7 @@ function drawParts(q){
   LEVELS.forEach(L=>{const d=DATA[L.id]||[];if(!d.length)return;let cards='';
     for(let i=0;i<d.length;i+=PER){const p=i/PER+1,ch=d.slice(i,i+PER);
       const hit=q?ch.filter(c=>c.k===q||c.hun.includes(q)||c.sub.includes(q)):[];if(q&&!hit.length)continue;
-      cards+='<button class="pcard'+(L.id===lv&&p===part?' on':'')+(S.passed[pkey(L.id,p)]?' pass':'')+'" data-l="'+L.id+'" data-p="'+p+'" data-i="'+(hit.length?ch.indexOf(hit[0]):0)+'"><b>Part '+p+(S.passed[pkey(L.id,p)]?'<small>✓ 통과</small>':'')+'</b><span class="ks jp">'+ch.map(c=>hit.includes(c)?'<em>'+c.k+'</em>':c.k).join('')+'</span></button>'}
+      cards+='<button class="pcard'+(L.id===lv&&p===part?' on':'')+(S.passed[pkey(L.id,p)]?' pass':'')+(pOpen(L.id,p)?'':' lk')+'" data-l="'+L.id+'" data-p="'+p+'" data-i="'+(hit.length?ch.indexOf(hit[0]):0)+'"><b>Part '+p+(S.passed[pkey(L.id,p)]?'<small>✓ 통과</small>':'')+'</b><span class="ks jp">'+ch.map(c=>hit.includes(c)?'<em>'+c.k+'</em>':c.k).join('')+'</span></button>'}
     let rq='';
     if(!q){const np=Math.ceil(d.length/PER);
       rq='<div class="rq"><button class="all" data-l="'+L.id+'" data-a="1" data-b="'+np+'">'+L.name+' 전체 시험'+(S.passed[rkey(L.id,1,np)]?'<small>✓</small>':'')+'</button>';
@@ -13588,7 +13593,7 @@ function drawParts(q){
       rq+='</div>'}
     if(cards)html+='<p class="lvh">'+L.name+' · '+d.length+'자</p>'+rq+'<div class="pgrid">'+cards+'</div>'});
   $('pbody').innerHTML=html||'<p class="loading">찾는 한자가 없어요.</p>';
-  $('pbody').querySelectorAll('.pcard').forEach(b=>b.onclick=()=>{closeParts();go(b.dataset.l,+b.dataset.p,+b.dataset.i)});
+  $('pbody').querySelectorAll('.pcard').forEach(b=>b.onclick=()=>{if(b.classList.contains('lk')){pLock();return}closeParts();go(b.dataset.l,+b.dataset.p,+b.dataset.i)});
   $('pbody').querySelectorAll('.rq button[data-l]').forEach(b=>b.onclick=()=>{closeParts();pickRange(b.dataset.l,+b.dataset.a,+b.dataset.b)});
   $('pbody').querySelectorAll('.rq button[data-s]').forEach(b=>b.onclick=()=>drawSnd(b.dataset.s,0));
 }
@@ -14815,7 +14820,7 @@ function hmBind(sp,st){
   $('v2q').onclick=chooseQuiz;$('v2w').onclick=()=>{$('ov').hidden=false;document.body.style.overflow='hidden';openWrong()};
   $('v2d').onclick=()=>{const LW=learnedWords();$('ov').hidden=false;document.body.style.overflow='hidden';LW.length>=4?pickWord(LW,'단어'):noWords()};
   const k=$('hmkae');if(k)k.onclick=()=>v2Show('kae',1);
-  $('homeV').querySelectorAll('.hmst').forEach(b=>b.onclick=()=>hmSheet(b,sp))}
+  $('homeV').querySelectorAll('.hmst').forEach(b=>b.onclick=()=>{if(b.classList.contains('hmp')&&!pOpen(hmL,+b.dataset.p)){pLock();return}hmSheet(b,sp)})}
 function hmStudy(l,p,i){v2Show('study',1);if(l!==lv||p!==part||i!==cur)go(l,p,i);else setHash()}
 function hmQuiz(l,p){lv=l;part=p;cur=0;S.lv=l;S.part=p;save();render();startQuiz()}
 function hmSheet(b,sp){const l=hmL,o=$('hmsh')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'hmsh',className:'hmsh'}));let h='';
