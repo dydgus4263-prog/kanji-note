@@ -14858,9 +14858,15 @@ const gcRuby=t=>t.replace(/([一-鿿々]+)\[([^\]]+)\]/g,'<ruby>$1<rt>$2</rt></r
 /* 카에룽 목소리(2026-12-13 사용자: "목소리가 너무 성인 남자야, 개구리 목소리를 따로"): 성별 설정과 상관없이 높고 귀여운 카에룽 전용 목소리 vox/kae/ (나나미 녹음을 높이고 살짝 떨리게) */
 /* 2026-12-17: 카에룽 목소리는 Web Audio로 재생(사파리는 잠시 뒤에 Audio.play()를 막아서 소리가 안 났음). w초 뒤에 예약 가능 */
 const kaeBuf={};let kaeSrc=null;
+/* 2026-12-17 사용자: "전설 외침 말이 안 들려" → 아이폰은 무음 스위치가 켜져 있으면 Web Audio 소리를 통째로 끔. 미디어 재생으로 설정해 무음 모드에서도 들리게(사파리 16.4+) */
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+/* 첫 터치 때 소리 장치를 미리 깨워 둠(나중에 예약 재생이 막히지 않게) */
+{const un=()=>{try{const a=window.__gcAC||(window.__gcAC=new (window.AudioContext||window.webkitAudioContext)());if(a.state!=='running')a.resume();const s=a.createBufferSource();s.buffer=a.createBuffer(1,1,22050);s.connect(a.destination);s.start(0)}catch(e){}
+  if(window.__gcAC&&window.__gcAC.state==='running')['pointerdown','touchend','keydown'].forEach(e=>removeEventListener(e,un,true))};
+ ['pointerdown','touchend','keydown'].forEach(e=>addEventListener(e,un,true))}
 function kaeStop(){try{kaeSrc&&kaeSrc.stop()}catch(e){}kaeSrc=null}
 function kaeWA(url,el,fail,w){try{const a=window.__gcAC||(window.__gcAC=new (window.AudioContext||window.webkitAudioContext)());if(a.state==='suspended')a.resume();const t0=a.currentTime+(w||0);
-  const go=b=>{kaeStop();stopAud();const s=a.createBufferSource();s.buffer=b;s.connect(a.destination);const at=Math.max(t0,a.currentTime);s.start(at);kaeSrc=s;
+  const go=b=>{kaeStop();stopAud();const s=a.createBufferSource(),vg=a.createGain();vg.gain.value=1.35;s.buffer=b;s.connect(vg).connect(a.destination);const at=Math.max(t0,a.currentTime);s.start(at);kaeSrc=s;
     if(el){setTimeout(()=>el.classList.add('on'),(at-a.currentTime)*1000);s.onended=()=>el.classList.remove('on')}};
   if(kaeBuf[url])return go(kaeBuf[url]);
   fetch(url).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(x=>new Promise((ok,no)=>a.decodeAudioData(x,ok,no))).then(b=>{kaeBuf[url]=b;go(b)}).catch(()=>fail&&fail())}catch(e){fail&&fail()}}
@@ -15041,12 +15047,17 @@ const gsHz=m=>440*Math.pow(2,(m-69)/12),gsR=(a,b)=>(a+Math.random()*(b-a)).toFix
  gsTx=(t,x,y,d,z,v)=>gP('popo','<b class="gstx">'+t+'</b>',x,y,d,z||40,'--t:.7s;'+(v||'')),
  gsBurst=(e,x,y,d,n,r,z)=>gsN(n,i=>gP('burst',e,x,y,d,z||26,'--a:'+(i*360/n)+'deg;--r:'+(r||30)+'vmin;--t:.9s'));
 function gsAud(){if(S.mute)return null;try{const a=window.__gcAC||(window.__gcAC=new (window.AudioContext||window.webkitAudioContext)());if(a.state==='suspended')a.resume();
-  const T=a.currentTime+.03,G=a.createGain();G.gain.value=.9;G.connect(a.destination);let nb=null;
+  /* 2026-12-17 사용자: "북치는 소리가 안 들려" → 폰 스피커는 100Hz 아래를 거의 못 냄. 압축기+키우기로 효과음 전체를 크게, 낮은 쿵 소리엔 위쪽 배음·때리는 소리를 더함 */
+  const T=a.currentTime+.03,G=a.createGain(),Cp=a.createDynamicsCompressor(),O=a.createGain();G.gain.value=.9;
+  Cp.threshold.value=-26;Cp.knee.value=8;Cp.ratio.value=8;Cp.attack.value=.002;Cp.release.value=.18;O.gain.value=2.2;const W=a.createWaveShaper(),cv=new Float32Array(1024);for(let i=0;i<1024;i++){const x=i/511.5-1;cv[i]=Math.tanh(1.3*x)/Math.tanh(1.3)}W.curve=cv;G.connect(Cp).connect(O).connect(W).connect(a.destination);let nb=null;
   const env=(g,d,du,v,at)=>{g.gain.setValueAtTime(.0001,T+d);g.gain.exponentialRampToValueAtTime(v,T+d+(at||.012));g.gain.exponentialRampToValueAtTime(.0001,T+d+du)};
   const A={G,a,
-   t(d,f1,f2,du,v,ty,at){const o=a.createOscillator(),g=a.createGain();o.type=ty||'sine';o.frequency.setValueAtTime(f1,T+d);if(f2!==f1)o.frequency.exponentialRampToValueAtTime(f2,T+d+du);env(g,d,du,v,at);o.connect(g).connect(G);o.start(T+d);o.stop(T+d+du+.05)},
+   t(d,f1,f2,du,v,ty,at){if(f1<=140&&!ty&&v>=.3&&du<=1.3)A.k(d,f1,f2,du,v);const o=a.createOscillator(),g=a.createGain();o.type=ty||'sine';o.frequency.setValueAtTime(f1,T+d);if(f2!==f1)o.frequency.exponentialRampToValueAtTime(f2,T+d+du);env(g,d,du,v,at);o.connect(g).connect(G);o.start(T+d);o.stop(T+d+du+.05)},
    n(d,du,v,f1,f2,ty,q,at){if(!nb){const L=a.sampleRate*2;nb=a.createBuffer(1,L,a.sampleRate);const c=nb.getChannelData(0);for(let i=0;i<L;i++)c[i]=Math.random()*2-1}
      const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=nb;s.loop=true;f.type=ty||'bandpass';f.Q.value=q||1;f.frequency.setValueAtTime(f1,T+d);if(f2&&f2!==f1)f.frequency.exponentialRampToValueAtTime(f2,T+d+du);env(g,d,du,v,at);s.connect(f).connect(g).connect(G);s.start(T+d);s.stop(T+d+du+.05)},
+   /* 북·쿵 소리 몸통: 배음(삼각파 2.3배·3.6배) + 북 가죽 때리는 소리(잡음) → 폰 스피커에서도 '둥' 하고 들림 */
+   k(d,f1,f2,du,v){const h=(m,w,ty)=>{const o=a.createOscillator(),g=a.createGain();o.type=ty;o.frequency.setValueAtTime(f1*m,T+d);o.frequency.exponentialRampToValueAtTime(Math.max(f2*m,20),T+d+du*.8);env(g,d,du*.8,v*w,.004);o.connect(g).connect(G);o.start(T+d);o.stop(T+d+du+.05)};
+     h(2.3,.6,'triangle');h(3.6,.3,'sine');h(5.1,.15,'sine');A.n(d,.07,v*.7,900,350,'bandpass',1.2,.002);A.n(d,.02,v*.25,3500,2500,'bandpass',1,.001)},
    m(d,ns,st,du,v,ty){ns.forEach((x,i)=>{if(x)A.t(d+i*st,gsHz(x),gsHz(x),du,v,ty)})},
    v(d,ns,st,du,v){ns.forEach((x,i)=>{if(!x)return;const o=a.createOscillator(),l=a.createOscillator(),lg=a.createGain(),g=a.createGain(),t0=T+d+i*st,f=gsHz(x);o.frequency.value=f;l.frequency.value=5.5;lg.gain.value=f*.012;l.connect(lg).connect(o.frequency);
      g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(v,t0+.06);g.gain.setValueAtTime(v,t0+du*.7);g.gain.exponentialRampToValueAtTime(.0001,t0+du);o.connect(g).connect(G);o.start(t0);l.start(t0);o.stop(t0+du+.05);l.stop(t0+du+.05)})}};
@@ -15098,7 +15109,7 @@ const GSC={
  hp:()=>{const H=[.5,.9,1.3,1.5,1.7,2.2,2.6,3,3.2];return {bg:'radial-gradient(circle at 50% 62%,#ffd166,#e85d04 50%,#6a040f)',ex:'fire',mv:'drum',kb:'24%',sh:'わっしょいケロ!',st:2.3,sk:H,
   b:gsN(6,i=>gP('sway','🏮',8+i*17,8,0,36,'--t:.8s;--n:7'))+gsN(16,i=>gP('fall',['🎊','✨'][i%2],gsR(0,100),-6,gsR(.5,3.5),24,'--t:2s')),
   f:gP('pop','🥁',50,82,0,150,'--t:.3s')+H.map((d,i)=>gsTx(i%3===2?'ドドン':'ドン',[24,76,30,70,50,22,78,35,65][i],[30,38,48,26,40,52,30,44,24][i],d,40)+'<i class="gp zoom gsring" style="left:50%;top:80%;--d:'+d+'s;--t:.6s"></i>').join(''),
-  s:A=>{H.forEach((d,i)=>{A.t(d,95,50,.35,.8);A.n(d,.08,.25,2000,800,'bandpass');if(i%2)A.n(d+.2,.03,.18,4000,4000,'highpass')});A.n(2.3,.5,.12,1200,900,'bandpass',.6)}}},
+  s:A=>{H.forEach((d,i)=>{A.t(d,150,80,.4,.85);A.n(d,.08,.25,2000,800,'bandpass');if(i%2)A.n(d+.2,.04,.3,2500,2500,'bandpass',3)});A.n(2.3,.5,.12,1200,900,'bandpass',.6)}}},
  fj:()=>({bg:'linear-gradient(#ffcf8b,#ff7b54 50%,#5e1f1a)',ex:'base',ex2:'roar',t2:1.25,mv:'rumble',sh:'噴火だケロ!!',st:1.6,fl:[1.3],sk:[.3,.7,1.3,1.6],
   b:'<i class="gssun up"></i>'+gsN(10,i=>gP('rise','☁️',gsR(38,62),40,(1.2+i*.12).toFixed(2),gsR(60,100),'--t:2.3s;filter:grayscale(.6)')),
   f:gsN(20,i=>gP('shoot',i%4?'<i class="gslava"></i>':'🪨',50,44,gsR(1.3,2.2),i%4?10:30,'--x2:'+gsR(-46,46)+'vw;--h:'+gsR(-42,-22)+'vh;--t:1.4s;--e:linear')),
@@ -15165,7 +15176,7 @@ function gcSkill(id,onEnd,tag){const K=GCSK[id],c=cosBy(id),F=GSC[id];if(!K||!c|
   o.innerHTML='<div class="gsw">'+(D.b||'')+f+'</div>'+(D.fl||[]).map(d=>'<i class="gsfl" style="--d:'+d+'s"></i>').join('')+
    '<div class="gssh" style="--d:'+D.st+'s;top:'+(D.sy||'20%')+'">'+D.sh+'</div>'+
    '<div class="gsn" style="--d:3.9s"><small>'+(tag?tag+' · ':'')+c.n+' · 전설 스킬</small><b>'+K.n+'!</b><span class="jp">'+gcRuby(K.j)+'</span></div><p class="gstip">눌러서 건너뛰기</p>';
-  o.hidden=false;const A=gsAud();if(A)try{D.s(A)}catch(e){}
+  o.hidden=false;const A=gsAud();if(A)try{D.s(A);const g=A.G.gain,t=A.a.currentTime+.03+D.st;g.setValueAtTime(.9,t);g.linearRampToValueAtTime(.4,t+.08);g.setValueAtTime(.4,t+1.9);g.linearRampToValueAtTime(.9,t+2.3)}catch(e){}
   const w=o.querySelector('.gsw'),tt=[];(D.sk||[]).forEach(t=>tt.push(setTimeout(()=>{w.classList.remove('sk');void w.offsetWidth;w.classList.add('sk')},t*1000)));
   gsSay(id,D.sh,D.st);
   const end=()=>{tt.forEach(clearTimeout);clearTimeout(o._t);if(A)try{A.G.gain.setTargetAtTime(0,A.a.currentTime,.04);setTimeout(()=>A.G.disconnect(),400)}catch(e){}stopAud();kaeStop();o.hidden=true;o.innerHTML='';if(onEnd)onEnd()};
