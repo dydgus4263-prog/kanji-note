@@ -377,6 +377,7 @@ document.addEventListener('click',e=>{
 });
 function layout(){document.body.classList.toggle('noL',st.ui.L==='0');document.body.classList.toggle('noR',st.ui.R==='0')}
 function go(k){ci=k;st.cur=P[k].id;closePop();render();save();$('main').parentElement.scrollTop=0;scrollTo(0,0)}
+window.dkGoId=id=>{const k=P.findIndex(p=>p.id===id);if(k>=0)go(k)};
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)&&e.target.id==='memo'){const b=$('pop').querySelector('[data-save]');b&&b.click();e.preventDefault();return}if(e.key==='Escape'){if(pop)closePop();else if(host)closeApp()}});
 addEventListener('resize',()=>{if(innerWidth>760)closePop()});
 addEventListener('pagehide',stopT);
