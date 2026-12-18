@@ -863,6 +863,21 @@ body[data-v=my] #kaeV .v2stats,body[data-v=my] #kaeV .v2week{display:none}
 .hmsh .ks{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.hmsh .ks span{width:40px;height:40px;border-radius:10px;background:var(--v2soft);display:grid;place-items:center;font-size:22px;color:#9a8f80}.hmsh .ks span.s{background:#e9f6ec;color:#2c5a33}
 .hmsh .t{margin:0 0 14px;font-size:14px;color:var(--v2mute);line-height:1.5}
 .hmsh .hmbt{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hmsh .hmbt .v2btn:only-child{grid-column:1/-1}
+.hmg.sd{margin-left:-128px}
+.hmdk{left:50%;margin-left:64px;width:84px;height:96px;z-index:1;display:flex;flex-direction:column;align-items:center}
+.hmdk svg{width:84px;height:78px;display:block}.hmdk small{margin-top:-4px;font-size:12px;font-weight:900;color:#fff;background:#3d6b5a;border-radius:10px;padding:1px 9px}
+.hmdk.ok small::after{content:" ✓"}
+.hmf em{font-style:normal;margin-top:4px;font-size:12px;font-weight:900;color:#fff;background:#3d6b5a;border-radius:10px;padding:2px 9px}
+.hmgr.dn{opacity:.75}.hmgr.dn span{background:#ffffff70}.hmgr.dn span svg{filter:none}
+.hmkae.skhop{transition:left 1.1s cubic-bezier(.3,0,.3,1),top 1.1s cubic-bezier(.3,0,.3,1)}
+.hmkae.skhop svg{animation:hmskj 1.1s ease-out;filter:drop-shadow(0 0 10px #ffd166) drop-shadow(0 0 4px #fff)}
+@keyframes hmskj{0%{transform:translateY(0) rotate(0)}40%{transform:translateY(-90px) scale(1.25) rotate(-8deg)}70%{transform:translateY(-40px) scale(1.1) rotate(6deg)}100%{transform:translateY(0) scale(1)}}
+.hmskn{position:absolute;z-index:5;transform:translateX(-50%);text-align:center;white-space:nowrap;pointer-events:none;animation:hmskn 2.4s ease-out forwards}
+.hmskn b{display:block;font-size:24px;font-weight:900;color:#fff;-webkit-text-stroke:5px var(--c);paint-order:stroke fill;letter-spacing:-.5px}
+.hmskn span{display:inline-block;margin-top:2px;font-size:12px;font-weight:700;color:#fff;background:var(--c);border-radius:10px;padding:2px 8px}
+@keyframes hmskn{0%{opacity:0;transform:translateX(-50%) scale(.4)}15%{opacity:1;transform:translateX(-50%) scale(1.15)}25%{transform:translateX(-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-20px)}}
+.hmskp{position:absolute;z-index:4;font-style:normal;font-size:24px;pointer-events:none;opacity:0;animation:hmskp 1.6s ease-out forwards}
+@keyframes hmskp{0%{opacity:0;transform:scale(.3)}25%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:translateY(-60px) scale(.8) rotate(40deg)}}
 @media(min-width:900px){#homeV{display:flex!important;max-width:560px;padding-top:30px}#homeV>*{grid-area:auto!important;min-height:0!important}#homeV>.hmgoal{height:auto!important}}
 </style>
 <div id="homeV" class="v2v"></div>
@@ -14743,20 +14758,24 @@ function v2Home(){const st=growSt(growN()),stk=streakNow(),sp=v2Spot(),m=tMin(),
   /* 지금 칸: 이 레벨의 첫 미통과 파트(이어서 공부 중인 파트가 이 레벨이면 그 파트) */
   let cp=0;if(sp.l===l&&!S.passed[pkey(l,sp.p)])cp=sp.p;else for(let p=1;p<=NP;p++)if(!S.passed[pkey(l,p)]){cp=p;break}
   /* 성장 지점: 남은 파트 수만큼 앞의 미통과 연잎에 다음 단계 개구리 */
-  const gn=growN(),GM={},todo=[];for(let p=1;p<=NP;p++)if(!S.passed[pkey(l,p)])todo.push(p);
-  GROW.forEach((g,i)=>{const need=g.p-gn;if(need>0&&need<=todo.length)GM[todo[need-1]]=i});
+  const gn=growN(),GM={},GD={},todo=[];for(let p=1;p<=NP;p++)if(!S.passed[pkey(l,p)])todo.push(p);
+  /* 성장은 N5→N1 한 줄로 이어짐: 모든 레벨의 남은 파트를 순서대로 세어 이 레벨에 떨어지는 성장 지점만 표시. 이미 지난 단계는 지나온 연잎에 표시 */
+  const ALLT=[],ALLD=[];LEVELS.forEach(X=>{const n=v2P(X.id).length;for(let p=1;p<=n;p++)(S.passed[pkey(X.id,p)]?ALLD:ALLT).push([X.id,p])});
+  GROW.forEach((g,i)=>{if(!i)return;const need=g.p-gn;if(need>0){const t=ALLT[need-1];if(t&&t[0]===l&&t[1]<NP)GM[t[1]]=i}else if(!S.pbonus){const t=ALLD[g.p-1];if(t&&t[0]===l)GD[t[1]]=i}});
+  const lvEnd=(()=>{let k=0;for(const X of LEVELS){k+=v2P(X.id).filter((_,j)=>!S.passed[pkey(X.id,j+1)]).length;if(X.id===l)return growSt(gn+k)}return growSt(gn)})();
   const it=hmItems(l);let y=40,k=0,cx=0,cy=0,svgp='';const pts=[];
   const body=it.map(o=>{let s='';
     if(o.t==='p'){const x=HMX[k++%8],ok=!!S.passed[pkey(l,o.p)],now=o.p===cp,L=P[o.p-1]||[],seen=L.filter(z=>S.seen[z.k]).length,c=ok||now?['#58b765','#3f8f48','#4aa257']:['#b6dcae','#97c48e','#a6d29d'];
       const sz=now?96:76,cy0=y+sz/2;pts.push([x,cy0]);if(now){cx=x;cy=cy0}
       s='<button class="hmst hmp'+(ok?' ok':'')+(now?' now':'')+'" data-p="'+o.p+'" style="left:calc(50% + '+(x-sz/2)+'px);top:'+y+'px;width:'+sz+'px;height:'+sz+'px" aria-label="Part '+o.p+(ok?' 통과':'')+'">'+hmPad(c)+(ok?HMLOT:'')+'<b>'+o.p+'</b>'+(L[0]?'<i class="jp">'+L[0].k+'</i>':'')+'</button>';
-      if(GM[o.p]!=null){const i=GM[o.p];s+='<div class="hmgr" style="left:calc(50% + '+(x>0?x-sz/2-96:x+sz/2+6)+'px);top:'+(y+4)+'px"><span>'+mochiSVG(i)+'</span><small>여기서<br><b>'+GROW[i].n+'</b></small></div>'}
+      const gi=GM[o.p]!=null?GM[o.p]:GD[o.p];if(gi!=null&&!now){const dn=GM[o.p]==null;s+='<div class="hmgr'+(dn?' dn':'')+'" style="left:calc(50% + '+(x>0?x-sz/2-96:x+sz/2+6)+'px);top:'+(y+4)+'px"><span>'+mochiSVG(gi)+'</span><small>'+(dn?'여기서 된<br>':'여기서<br>')+'<b>'+GROW[gi].n+'</b></small></div>'}
       if(now)s+='<div class="hmbub" style="left:calc(50% + '+(x>20?x-sz/2-150:x+sz/2-4)+'px);top:'+(y-30)+'px">'+(ok?'':(seen?'Part '+o.p+' · '+seen+' / '+L.length+'자':'Part '+o.p+' 시작'))+'</div>';
       y+=sz+22}
-    else if(o.t==='g'){const ok=!!S.passed[rkey(l,o.a,o.b)];pts.push([0,y+38]);
-      s='<button class="hmst hmg'+(ok?' ok':'')+'" data-a="'+o.a+'" data-b="'+o.b+'" style="top:'+y+'px"><span class="ic">'+(ok?'★':'📜')+'</span><span><b>묶음 시험</b><small>Part '+o.a+'~'+o.b+'</small></span></button>';y+=100}
-    else{const ok=frLvDoneS(l);pts.push([0,y+60]);let fg='';try{const f=FROGS.find(z=>z.id===l);fg=f?'<span class="fr'+(S.frogs&&S.frogs[l]?'':' lock')+'">'+frogSVG(f)+'</span><small>'+(S.frogs&&S.frogs[l]?f.n:'??? 개구리')+'</small>':''}catch(e){}
-      s='<button class="hmst hmf'+(ok?' ok':'')+'" data-a="1" data-b="'+NP+'" style="top:'+y+'px">'+fg+'<b>'+lvName(l)+' 끝</b></button>';y+=190}
+    else if(o.t==='g'){const ok=!!S.passed[rkey(l,o.a,o.b)],dp=hmDk(l,o.b/10-1);pts.push([0,y+38]);
+      if(dp)s='<button class="hmst hmdk'+(hmDkDone(dp.id)?' ok':'')+'" data-pid="'+dp.id+'" style="top:'+(y-14)+'px" aria-label="독해 정자: '+dp.title+'">'+HMPAV+'<small>독해</small></button>';
+      s+='<button class="hmst hmg'+(ok?' ok':'')+(dp?' sd':'')+'" data-a="'+o.a+'" data-b="'+o.b+'" style="top:'+y+'px"><span class="ic">'+(ok?'★':'📜')+'</span><span><b>묶음 시험</b><small>Part '+o.a+'~'+o.b+'</small></span></button>';y+=100}
+    else{const ok=frLvDoneS(l);pts.push([0,y+60]);const fg='<span class="fr'+(ok||lvEnd<=st?'':' lock')+'">'+mochiSVG(lvEnd,ok?'joy':'base')+'</span><small>'+(ok?GROW[lvEnd].n+' 됐어요':'끝내면 '+GROW[lvEnd].n)+'</small>';
+      s='<button class="hmst hmf'+(ok?' ok':'')+'" data-a="1" data-b="'+NP+'" style="top:'+y+'px">'+fg+'<b>'+lvName(l)+' 끝</b>'+(hmDkL(l).length?'<em>📖 JLPT 독해 도전</em>':'')+'</button>';y+=190}
     return s}).join('');
   /* 물결 점선: 칸 가운데를 잇는 곡선 */
   pts.forEach((q,i)=>{svgp+=i?' S'+((pts[i-1][0]+q[0])/2+200)+' '+(q[1]-30)+' '+(q[0]+200)+' '+q[1]:'M'+(q[0]+200)+' '+q[1]});
@@ -14767,9 +14786,24 @@ function v2Home(){const st=growSt(growN()),stk=streakNow(),sp=v2Spot(),m=tMin(),
   /* 통과해서 칸이 바뀌었으면 카에룽이 이전 연잎에서 폴짝 */
   const key=l+'-'+cp,pk=S.hmAt;if(cp&&pk&&pk!==key&&pk.startsWith(l+'-')&&+pk.split('-')[1]===cp-1){const pb=$('homeV').querySelector('.hmp[data-p="'+(cp-1)+'"]'),f=$('hmkae');
     if(pb&&f){const nl=f.style.left,nt=f.style.top;f.style.transition='none';f.style.left='calc('+pb.style.left+' + '+(parseFloat(pb.style.width)/2-42)+'px)';f.style.top=(parseFloat(pb.style.top)+parseFloat(pb.style.height)/2-92)+'px';
-      setTimeout(()=>{f.style.transition='';f.classList.add('hop');f.style.left=nl;f.style.top=nt},450)}}
+      const lg=typeof gcLegOn==='function'&&gcLegOn(),K=lg&&typeof GCSK!=='undefined'&&GCSK[lg.id];
+      setTimeout(()=>{f.style.transition='';f.classList.add(K?'skhop':'hop');if(K)hmSkFx(f,pb,K);f.style.left=nl;f.style.top=nt},450)}}
   clearTimeout(hmT);if(cp&&S.hmAt!==key)hmT=setTimeout(()=>{S.hmAt=key;save()},1400)}
 let hmT=0;
+/* 전설 옷을 입었으면 그 스킬을 쓰면서 다음 연잎으로 (사용자 2026-12-18 "스킬을 쓰면서 이동") */
+function hmSkFx(f,pb,K){const P=$('hmpath');if(!P)return;const x0=pb.offsetLeft+pb.offsetWidth/2,y0=pb.offsetTop+pb.offsetHeight/2,e=K.e||['✨'];
+  const n=document.createElement('div');n.className='hmskn';n.style.setProperty('--c',K.c||'#f5b301');n.innerHTML='<b>'+K.n+'!</b><span class="jp">'+(K.j||'').replace(/\[[^\]]*\]/g,'')+'</span>';
+  n.style.left=x0+'px';n.style.top=(y0-150)+'px';P.appendChild(n);
+  for(let i=0;i<12;i++){const t=document.createElement('i');t.className='hmskp';t.textContent=e[i%e.length];t.style.left=(x0+(Math.random()-.5)*120)+'px';t.style.top=(y0-40+(Math.random()-.2)*140)+'px';t.style.animationDelay=(i*.06)+'s';P.appendChild(t)}
+  setTimeout(()=>{P.querySelectorAll('.hmskn,.hmskp').forEach(z=>z.remove())},2600)}
+/* 연못 길 독해 정자(2026-12-18 사용자 "jlpt도 연못 안에"): 10파트 돌다리 옆, 그 레벨 지문을 차례로. 지문은 N3·N2·N1만 */
+let HMDK=null;
+function hmDkLoad(){if(HMDK||hmDkLoad.p)return;const v=window.DKV_;if(!v){if((hmDkLoad.n=(hmDkLoad.n||0)+1)<20)setTimeout(hmDkLoad,300);return}hmDkLoad.p=fetch('data/dokkai.json?v='+v).then(r=>r.json()).then(D=>{HMDK=(D.p||[]).map(p=>({id:p.id,title:p.title,kind:p.kind,time:p.time,level:p.level==='hard'?'N1':p.level==='easy'?'N2':p.level||'N1'}));if(V2==='home')v2Home()}).catch(()=>{hmDkLoad.p=null})}
+function hmDkL(l){if(!HMDK){hmDkLoad();return []}const L=l.toUpperCase();return HMDK.filter(p=>p.level===L)}
+function hmDk(l,k){const L=hmDkL(l);return L.length?L[k%L.length]:null}
+function hmDkDone(id){const a=S.dk&&S.dk.a;return !!a&&Object.keys(a).some(x=>x.startsWith(id+'.'))}
+function hmDkOpen(pid){const d=window.dkStore.get();d.cur=pid;save();const f=$('dkov').querySelector('iframe');try{f&&f.contentWindow.dkGoId&&f.contentWindow.dkGoId(pid)}catch(e){}dkOpen()}
+const HMPAV='<svg viewBox="0 0 90 84" aria-hidden="true"><ellipse cx="45" cy="74" rx="40" ry="9" fill="#b98a5a"/><ellipse cx="45" cy="71" rx="40" ry="9" fill="#d9ad7c"/><rect x="20" y="34" width="6" height="38" rx="2" fill="#a0442c"/><rect x="64" y="34" width="6" height="38" rx="2" fill="#a0442c"/><rect x="24" y="56" width="42" height="5" rx="2" fill="#c98a5a"/><path d="M4 36Q22 30 45 12Q68 30 86 36Q66 34 45 34Q24 34 4 36Z" fill="#3d6b5a"/><path d="M4 36Q24 33 45 33Q66 33 86 36L84 40Q64 37 45 37Q26 37 6 40Z" fill="#2c4f42"/><circle cx="45" cy="11" r="4" fill="#ffd166"/></svg>';
 function frLvDoneS(l){const d=DATA[l]||[];if(!d.length)return false;for(let p=1;p<=Math.ceil(d.length/PER);p++)if(!S.passed[pkey(l,p)])return false;return true}
 function hmBind(sp,st){
   $('v2s').onclick=()=>{v2Show('study',1);setTimeout(()=>$('sq').focus(),50)};
@@ -14781,14 +14815,18 @@ function hmBind(sp,st){
 function hmStudy(l,p,i){v2Show('study',1);if(l!==lv||p!==part||i!==cur)go(l,p,i);else setHash()}
 function hmQuiz(l,p){lv=l;part=p;cur=0;S.lv=l;S.part=p;save();render();startQuiz()}
 function hmSheet(b,sp){const l=hmL,o=$('hmsh')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'hmsh',className:'hmsh'}));let h='';
-  if(b.classList.contains('hmp')){const p=+b.dataset.p,L=v2P(l)[p-1]||[],ok=!!S.passed[pkey(l,p)],i=sp.l===l&&sp.p===p?sp.i:0;
+  if(b.classList.contains('hmdk')){const pid=b.dataset.pid,p=hmDkL(l).find(z=>z.id===pid);if(!p)return;
+    o.innerHTML='<div class="in"><h3>독해 정자'+(hmDkDone(pid)?' <em>풀었음</em>':'')+'</h3><p class="t"><b class="jp">'+p.title+'</b><br>'+(p.level||'')+' · '+(p.kind||'')+(p.time?' · '+Math.round(p.time/60)+'분':'')+'<br>한자 공부 중간에 쉬어 가며 JLPT 지문 하나 읽어 봐요.</p><div class="hmbt"><button class="v2btn" data-a="d">지문 읽기</button></div></div>';
+    o.querySelector('[data-a=d]').onclick=()=>{hmClose();hmDkOpen(pid)}}
+  else if(b.classList.contains('hmp')){const p=+b.dataset.p,L=v2P(l)[p-1]||[],ok=!!S.passed[pkey(l,p)],i=sp.l===l&&sp.p===p?sp.i:0;
     h='<h3>'+lvName(l)+' Part '+p+(ok?' <em>통과</em>':'')+'</h3><p class="ks jp">'+L.map(z=>'<span class="'+(S.seen[z.k]?'s':'')+'">'+z.k+'</span>').join('')+'</p>'+
       '<div class="hmbt"><button class="v2btn" data-a="go">'+(ok?'다시 보기':i?'이어서 공부하기':'공부 시작')+'</button><button class="v2btn g" data-a="q">'+(ok?'시험 다시 보기':'시험 보고 통과')+'</button></div>';
     o.innerHTML='<div class="in">'+h+'</div>';o.querySelector('[data-a=go]').onclick=()=>{hmClose();hmStudy(l,p,i)};o.querySelector('[data-a=q]').onclick=()=>{hmClose();hmQuiz(l,p)}}
   else{const a=+b.dataset.a,bb=+b.dataset.b,fin=b.classList.contains('hmf'),ok=!!S.passed[rkey(l,a,bb)],n=rangeKanji(l,a,bb).length;let fr=null;try{fr=fin&&FROGS.find(z=>z.id===l)}catch(e){}
     h='<h3>'+(fin?lvName(l)+' 전체 시험':'묶음 시험 · Part '+a+'~'+bb)+(ok?' <em>통과</em>':'')+'</h3><p class="t">'+n+'자 중에서 나와요. 전체 문제를 통과하면 이 안의 파트를 모두 통과한 걸로 쳐요.'+(fin&&fr?'<br>'+lvName(l)+' 파트를 모두 통과하면 <b>'+(S.frogs&&S.frogs[l]?fr.n:'급수 개구리')+'</b>를 만나요.':'')+'</p>'+
-      '<div class="hmbt"><button class="v2btn g" data-a="r">시험 보기</button>'+(fin&&fr&&S.frogs&&S.frogs[l]?'<button class="v2btn" data-a="f">개구리 보기</button>':'')+'</div>';
-    o.innerHTML='<div class="in">'+h+'</div>';o.querySelector('[data-a=r]').onclick=()=>{hmClose();pickRange(l,a,bb)};const f=o.querySelector('[data-a=f]');if(f)f.onclick=()=>{hmClose();frShow(l)}}
+      '<div class="hmbt"><button class="v2btn g" data-a="r">시험 보기</button>'+(fin&&fr&&S.frogs&&S.frogs[l]?'<button class="v2btn" data-a="f">개구리 보기</button>':'')+'</div>'+
+      (fin&&hmDkL(l).length?'<div class="hmbt" style="margin-top:10px"><button class="v2btn" data-a="dk" style="grid-column:1/-1">📖 '+lvName(l)+' JLPT 독해 도전</button></div>':'');
+    o.innerHTML='<div class="in">'+h+'</div>';o.querySelector('[data-a=r]').onclick=()=>{hmClose();pickRange(l,a,bb)};const f=o.querySelector('[data-a=f]');if(f)f.onclick=()=>{hmClose();frShow(l)};const dk=o.querySelector('[data-a=dk]');if(dk)dk.onclick=()=>{hmClose();const L=hmDkL(l),p=L.find(z=>!hmDkDone(z.id))||L[L.length-1];hmDkOpen(p.id)}}
   o.hidden=false;o.onclick=e=>{if(e.target===o)hmClose()};requestAnimationFrame(()=>o.classList.add('on'))}
 function hmClose(){const o=$('hmsh');if(o){o.classList.remove('on');o.hidden=true}}
 function hmScroll(force){const k=$('hmkae')||$('homeV').querySelector('.hmp.now');if(!k)return;const r=k.getBoundingClientRect(),vh=innerHeight;if(!force&&r.top>0&&r.bottom<vh*.8)return;scrollTo({top:Math.max(0,scrollY+r.top-vh*.38),behavior:force?'smooth':'auto'})}
@@ -15411,7 +15449,7 @@ function frDex(){S.frogs=S.frogs||{};const m=(LEVELS.every(L=>(DATA[L.id]||[]).l
 }
 /* JLPT 독해 열기(2026-12-18) */
 {
-const DKV='24680c39';
+const DKV='e0b94cad';window.DKV_=DKV;
 window.dkStore={
  get(){if(!S.dk||typeof S.dk!=='object')S.dk={};return S.dk},
  lv(){return lv},
