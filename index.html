@@ -14995,31 +14995,32 @@ function planShow(first){const P=S.svy||{},C=planCalc(),box=$('quiz'),f=d=>d.get
    '<div class="btns"><button class="next" id="plgo" style="grid-column:1/-1">'+(first?'이 계획으로 시작하기':'확인')+'</button></div></div>';
   PLBUSY=true;const fin=()=>{PLBUSY=false;if(C.need&&C.need>C.pd0){S.goal=Math.min(120,Math.round(C.need*15/5)*5);save()}Q=null;$('ov').hidden=true;document.body.style.overflow='';v2Show(V2==='my'?'my':'home');if(PLUP!=null){const u=PLUP;PLUP=null;setTimeout(()=>growUp(u),400)}};
   $('qx').onclick=fin;$('plgo').onclick=fin}
-/* 실력 진단 시험(2026-12-18 사용자 요청): N5부터 레벨마다 8문제, 3번 틀리면 그 레벨에서 끝, 통과한 레벨은 모두 열리고 통과 처리. 첫 실행·마이에서 */
+/* 실력 진단 시험(2026-12-18, 12-20 변경: 사용자 요청으로 N5~N1 40문제 섞어 내고 다 푼 뒤 정답률로 판정), 통과한 레벨은 모두 열리고 통과 처리. 첫 실행·마이에서 */
 const PLN=8,PLX=3,PLK=['hun','hun','hun','read','read','read','kanji','kanji'];let PL=null;
 const plLoad=l=>(DATA[l]||[]).length?Promise.resolve():fetch(LEVELS.find(L=>L.id===l).file).then(r=>r.ok?r.json():[]).catch(()=>[]).then(d=>{if(!(DATA[l]||[]).length)DATA[l]=d});
 function plStart(fromOnb){PLBUSY=true;PL={onb:fromOnb,t0:Date.now(),li:0,r:{},wrong:[],n:0};$('ov').hidden=false;document.body.style.overflow='hidden';plIntro()}
 function plIntro(){const box=$('quiz');
-  box.innerHTML='<div class="qhead"><b>실력 진단</b><div class="meter"></div><button id="qx">'+(PL.onb?'건너뛰기':'닫기')+'</button></div><div class="qcard done plc"><p class="ask">한자 실력 진단 시험</p><h2>어디까지 알고 있는지<br>확인해 볼게요</h2>'+
+  box.innerHTML='<div class="qhead"><b>실력 진단</b><div class="meter"></div><button id="qx">'+(PL.onb?'N5부터 할게요':'닫기')+'</button></div><div class="qcard done plc"><p class="ask">한자 실력 진단 시험</p><h2>어디까지 알고 있는지<br>확인해 볼게요</h2>'+
   '<div class="plst">'+LVO.map(l=>'<span>'+lvName(l)+'</span>').join('<i></i>')+'</div>'+
-  '<ul class="plrule"><li>N5부터 레벨마다 <b>'+PLN+'문제</b>씩, 최대 <b>'+PLN*LVO.length+'문제</b> · 약 5분</li><li>한 레벨에서 <b>'+PLX+'번 틀리면</b> 거기서 끝나요</li><li>통과한 레벨은 <b>모두 열리고 통과</b>로 기록돼요</li><li>모르는 문제는 찍지 말고 <b>모르겠어요</b>를 눌러 주세요</li></ul>'+
+  '<ul class="plrule"><li>N5부터 N1까지 섞어서 <b>'+PLN*LVO.length+'문제</b> · 약 5분</li><li>중간에 끝나지 않고, 다 풀면 <b>레벨별 정답률</b>로 실력을 판단해요</li><li>통과한 레벨은 <b>모두 열리고 통과</b>로 기록돼요</li><li>모르는 문제는 찍지 말고 <b>모르겠어요</b>를 눌러 주세요</li></ul>'+
   '<div class="btns"><button class="next" id="plgo" style="grid-column:1/-1">진단 시작</button></div></div>';
-  $('qx').onclick=()=>plEnd(false);$('plgo').onclick=()=>{$('plgo').disabled=true;$('plgo').textContent='문제 준비 중…';plLevel()}}
-function plLevel(){const l=LVO[PL.li];plLoad(l).then(()=>{const D=DATA[l]||[];if(D.length<8){plResult();return}
-  const K=shuffle(D.slice()).slice(0,PLN),ks=shuffle(PLK.slice());Q={type:'place',pool:D,answered:false};
-  PL.items=K.map((c,i)=>({c,t:ks[i]}));PL.k=0;PL.r[l]={ok:0,n:0,x:0};plQ()})}
-function plHead(){const l=LVO[PL.li],R=PL.r[l]||{n:0};return '<div class="qhead"><b>실력 진단</b><div class="plmt">'+LVO.map((x,i)=>'<i class="'+(i<PL.li?'d':i===PL.li?'c':'')+'">'+lvName(x)+'</i>').join('')+'</div><span>'+(R.n+1)+' / '+PLN+'</span><button id="qx">그만두기</button></div>'}
-function plQ(){const box=$('quiz'),it=PL.items[PL.k],q=makeQ(it.c,{t:it.t});Q.answered=false;
-  box.innerHTML=plHead()+'<div class="qcard"><p class="ask">'+lvName(LVO[PL.li])+' · '+q.ask+'</p><div class="q '+(q.qjp?'jp':'txt')+'">'+q.q+'</div>'+
+  $('qx').onclick=()=>plEnd(false);$('plgo').onclick=()=>{$('plgo').disabled=true;$('plgo').textContent='문제 준비 중…';plBuild()}}
+function plBuild(){Promise.all(LVO.map(plLoad)).then(()=>{let it=[];
+  LVO.forEach(l=>{const D=DATA[l]||[];if(D.length<PLN)return;const ks=shuffle(PLK.slice());PL.r[l]={ok:0,n:0,x:0};it=it.concat(shuffle(D.slice()).slice(0,PLN).map((c,i)=>({c,t:ks[i],l})))});
+  /* 섞되 앞쪽은 조금 쉬운 문제부터: 레벨 순서 + 무작위 흔들기 */
+  PL.items=it.map(x=>({x,s:LVO.indexOf(x.l)*1.2+Math.random()*3.5})).sort((a,b)=>a.s-b.s).map(o=>o.x);PL.k=0;Q={type:'place',pool:[],answered:false};plQ()})}
+function plHead(){const N=PL.items.length;return '<div class="qhead"><b>실력 진단</b><div class="meter"><i style="width:'+(PL.k/N*100)+'%"></i></div><span>'+(PL.k+1)+' / '+N+'</span><button id="qx">그만두기</button></div>'}
+function plQ(){const box=$('quiz'),it=PL.items[PL.k];Q.pool=DATA[it.l];const q=makeQ(it.c,{t:it.t});Q.answered=false;
+  box.innerHTML=plHead()+'<div class="qcard"><p class="ask">'+q.ask+'</p><div class="q '+(q.qjp?'jp':'txt')+'">'+q.q+'</div>'+
     '<div class="opts">'+q.opts.map((o,i)=>'<button class="'+(q.cls||'')+'" data-i="'+i+'"><span class="kn">'+(i+1)+'</span>'+o+'</button>').join('')+'</div><button class="plidk" id="plidk">모르겠어요</button></div>';
   $('qx').onclick=()=>plResult(true);
-  const pick=(b,ok)=>{if(Q.answered)return;Q.answered=true;if(b)b.classList.add('plon');const l=LVO[PL.li],R=PL.r[l];R.n++;PL.n++;if(ok)R.ok++;else{R.x++;PL.wrong.push(it.c.k)}
-    setTimeout(()=>{PL.k++;if(R.x>=PLX){R.end=1;plResult();return}if(PL.k<PLN){plQ();return}R.pass=1;PL.li++;if(PL.li>=LVO.length){plResult();return}plMid(l)},260)};
+  const pick=(b,ok)=>{if(Q.answered)return;Q.answered=true;if(b)b.classList.add('plon');const R=PL.r[it.l];R.n++;PL.n++;if(ok)R.ok++;else{R.x++;PL.wrong.push(it.c.k)}
+    setTimeout(()=>{PL.k++;if(PL.k<PL.items.length)plQ();else plResult()},260)};
   box.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>pick(b,q.opts[+b.dataset.i]===q.ans));$('plidk').onclick=()=>pick(null,false)}
-function plMid(l){const R=PL.r[l],nx=LVO[PL.li],box=$('quiz');
-  box.innerHTML=plHead()+'<div class="qcard done plc"><div class="kae" style="width:96px;margin:0 auto">'+mochiSVG(Math.min(8,2+PL.li*1.5|0),'joy')+'</div><p class="ask">'+lvName(l)+' 통과</p><h2>'+PLN+'문제 중 '+R.ok+'개 맞혔어요</h2><p>다음은 <b>'+lvName(nx)+'</b>예요. 조금 더 어려워져요.</p><div class="btns"><button class="next" id="plgo" style="grid-column:1/-1">'+lvName(nx)+' 계속</button></div></div>';
-  $('qx').onclick=()=>plResult(true);$('plgo').onclick=()=>{$('plgo').disabled=true;plLevel()}}
-function plResult(quit){const box=$('quiz'),pass=LVO.filter(l=>PL.r[l]&&PL.r[l].pass),top=pass.length?pass[pass.length-1]:'',nx=LVO.find(l=>!PL.r[l]||!PL.r[l].pass)||'n1';
+/* 판정: 그 레벨 정답률 75% 이상 + 그 레벨까지 합친 정답률 75% 이상인 가장 높은 레벨(4문제 이상 푼 레벨만). 아래 레벨은 모두 통과로 침 */
+function plJudge(){let top='',so=0,sn=0;LVO.forEach(l=>{const R=PL.r[l];if(!R||!R.n)return;so+=R.ok;sn+=R.n;if(R.n>=4&&R.ok/R.n>=.75&&so/sn>=.75)top=l});
+  const ti=LVO.indexOf(top);LVO.forEach((l,i)=>{if(PL.r[l])PL.r[l].pass=top&&i<=ti?1:0});return top}
+function plResult(quit){plJudge();const box=$('quiz'),pass=LVO.filter(l=>PL.r[l]&&PL.r[l].pass),top=pass.length?pass[pass.length-1]:'',nx=LVO.find(l=>!PL.r[l]||!PL.r[l].pass)||'n1';
   let cr=0;pass.forEach(l=>{const np=pCnt(l);for(let p=1;p<=np;p++)if(!S.passed[pkey(l,p)]){S.passed[pkey(l,p)]=today();cr++}S.passed[rkey(l,1,np)]=S.passed[rkey(l,1,np)]||today()});
   const sec=Math.round((Date.now()-PL.t0)/1000),tot=LVO.reduce((s,l)=>s+(PL.r[l]?PL.r[l].n:0),0),ok=LVO.reduce((s,l)=>s+(PL.r[l]?PL.r[l].ok:0),0);
   PL.wrong.forEach(k=>{S.wrong[k]=(S.wrong[k]||0)+1});
