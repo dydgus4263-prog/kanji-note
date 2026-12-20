@@ -507,7 +507,8 @@ body[data-v=prem] header,body[data-v=prem] main,body[data-v=stat] header,body[da
 body:not([data-v=prem]) #premV,body:not([data-v=stat]) #statV,body:not([data-v=shop]) #shopV{display:none}
 body[data-v=prem],body[data-v=stat],body[data-v=shop]{background:var(--v2bg)}
 .gcc{display:inline-block;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe58a,#f5b301 70%);box-shadow:inset 0 0 0 2px #d99a00;vertical-align:-2px;margin-right:4px;font-style:normal}
-.gccoin{cursor:pointer}
+.gccoin{cursor:pointer;transition:transform .25s}.gccoin.bump{transform:scale(1.18)}
+.tmpop{position:fixed;top:calc(max(12px,env(safe-area-inset-top,0px)) + 62px);right:12px;z-index:80;display:flex;align-items:center;gap:10px;background:#fff6dc;color:#7a4a00;border:2px solid #f2c94c;border-radius:18px;padding:9px 16px 9px 12px;box-shadow:0 8px 24px rgba(120,80,0,.18);transform:translateY(-140%);opacity:0;transition:transform .35s cubic-bezier(.2,1.4,.4,1),opacity .25s;pointer-events:none}.tmpop.on{transform:none;opacity:1}.tmpop .gcc{width:30px;height:30px}.tmpop small{display:block;font-size:12.5px;font-weight:800;color:#9a6a10}.tmpop b{font-size:24px;font-weight:900;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:6px}.tmpop em{font-style:normal;font-size:15px;color:#3aa557;animation:tmup 1.2s ease-out}@keyframes tmup{0%{opacity:0;transform:translateY(8px)}40%{opacity:1;transform:none}}
 #homeV .top h1{font-size:18px;white-space:nowrap}#homeV .top .v2chip{padding:0 9px}
 .gcban{display:flex;align-items:center;gap:12px;border:0;border-radius:20px;padding:8px 14px 8px 8px;background:linear-gradient(100deg,#fff3d6,#ffe1ec);box-shadow:0 0 0 1px #f3dcc0,0 4px 0 #efcfae;font:inherit;color:inherit;text-align:left;cursor:pointer}
 .gcbk{width:66px;height:66px;flex:none;border-radius:18px;background:#fff8;display:grid;place-items:center}.gcbk svg{width:64px;height:64px}
@@ -14518,23 +14519,26 @@ function convQuiz(){
 }
 /* ---------- 월간 점수 (사용자 결정 2026-12-10) ----------
    매달 1일 0시(한국 시간) 초기화. 맞힌 문제 2점(같은 한자·단어·문장은 하루 한 번), 파트를 직접 시험 봐서 처음 통과 30점(월반 0점),
-   출석 첫날 20 → 25 → … → 7일 연속부터 매일 50점(하루 빠지면 20부터). 하루 최대 200점은 문제·파트 점수에만(출석은 따로, 2026-12-11 사용자 변경).
+   출석 첫날 20 → 25 → … → 7일 연속부터 매일 50점(하루 빠지면 20부터). 하루 상한 없음(2026-12-20 사용자 변경). 대신 그날 공부 시간이 1시간 넘으면 문제·파트·시간 점수 절반, 2시간 넘으면 1/4(mpMul).
    기기끼리 합칠 때(mergeIn) 날짜를 숫자로 둬야 큰 값이 남아요. 누적 기록(S.ok·S.passed·성장 단계)은 그대로 둬요. */
-const MP_CAP=200,MP_OK=2,MP_PART=30,MP_ATT=20,MP_STEP=5,MP_MAXB=30;
+const MP_CAP=200,MP_OK=2,MP_MULT=[[7200,.25],[3600,.5],[0,1]],MP_PART=30,MP_ATT=20,MP_STEP=5,MP_MAXB=30;
 const kstD=()=>new Date(Date.now()+9*3600e3),dayN=()=>Math.floor((Date.now()+9*3600e3)/864e5);
 const monN=()=>{const d=kstD();return d.getUTCFullYear()*100+d.getUTCMonth()+1},prevMon=m=>m%100===1?m-89:m-1;
 function mpS(){if(!S.mp||typeof S.mp!=='object')S.mp={};const P=S.mp,d=dayN(),m=monN();P.p=P.p||{};P.dd=P.dd||{};P.k=P.k||{};P.ts=P.ts||{};for(const x in P.ts)if(+x<d-1)delete P.ts[x];
   for(const x in P.dd)if(+x<d-1)delete P.dd[x];for(const x in P.k)if(+x<d)delete P.k[x];for(const x in P.p)if(+x<prevMon(prevMon(m)))delete P.p[x];return P}
+const mpMul=()=>{const a=((S.mp&&S.mp.ts)||{})[dayN()]||0;return MP_MULT.find(x=>a>=x[0])[1]};
+/* 소수점은 모아 뒀다 1점이 되면 줘요(P.fr, 이 기기 안에서만) */
+function mpGive(P,d,m,v){const t=(P.fr&&P.fr.d===d?P.fr.v:0)+v,g=Math.floor(t+1e-9);P.fr={d,v:t-g};if(g>0){P.dd[d]=(P.dd[d]||0)+g;P.p[m]=(P.p[m]||0)+g}return g}
 const attB=n=>Math.min(MP_MAXB,MP_STEP*Math.max(0,n-1));
 function mpAdd(n,key){const P=mpS(),d=dayN(),m=monN();
   if(key){const K=P.k[d]||(P.k[d]={});if(K[key])return 0;K[key]=1}
-  let got=0;const add=v=>{const g=Math.max(0,Math.min(v,MP_CAP-(P.dd[d]||0)));P.dd[d]=(P.dd[d]||0)+g;P.p[m]=(P.p[m]||0)+g;got+=g;return g};
+  let got=0;const add=v=>{const g=mpGive(P,d,m,Math.max(0,v)*mpMul());got+=g;return g};
   if((P.la||0)<d){P.st=P.la===d-1?(P.st||0)+1:1;P.la=d;const g=MP_ATT+attB(P.st);P.p[m]=(P.p[m]||0)+g;got+=g;mpToast('🐸 오늘도 カエル! 출석 +'+g+'점'+(P.st>1?' · '+P.st+'일 연속!':''))}
   add(n);return got}
-/* 공부 시간 점수(2026-12-11 사용자 결정): 10분에 5점, 하루 최대 2시간(60점), 하루 200점 안. 2분 넘게 안 건드리면 시간이 멈춰요(위 setInterval). 출석은 안 줘요. */
+/* 공부 시간 점수: 10분에 5점(2026-12-11), 2026-12-20부터 상한 없이 mpMul 적용. 2분 넘게 안 건드리면 시간이 멈춰요(위 setInterval). 출석은 안 줘요. */
 const MP_TBLK=600,MP_TPTS=5,MP_TMAX=7200;
-function mpTime(sec){const P=mpS(),d=dayN(),m=monN(),b=P.ts[d]||0;if(b>=MP_TMAX)return;const a=Math.min(MP_TMAX,b+sec);P.ts[d]=a;
-  const n=Math.floor(a/MP_TBLK)-Math.floor(b/MP_TBLK);if(n<=0)return;const g=Math.max(0,Math.min(n*MP_TPTS,MP_CAP-(P.dd[d]||0)));P.dd[d]=(P.dd[d]||0)+g;P.p[m]=(P.p[m]||0)+g}
+function mpTime(sec){const P=mpS(),d=dayN(),m=monN(),b=P.ts[d]||0,a=b+sec;
+  const n=Math.floor(a/MP_TBLK)-Math.floor(b/MP_TBLK);if(n>0)mpGive(P,d,m,n*MP_TPTS*mpMul());P.ts[d]=a;}
 const tMin=()=>Math.floor((((S.mp&&S.mp.ts)||{})[dayN()]||0)/60);
 const monPts=()=>((S.mp&&S.mp.p)||{})[monN()]||0,dayPts=()=>((S.mp&&S.mp.dd)||{})[dayN()]||0;
 const streakNow=()=>{const P=S.mp||{},d=dayN();return P.la===d||P.la===d-1?(P.st||0):0};
@@ -14671,10 +14675,10 @@ try{if(localStorage.getItem('kanji-note-fbr')){localStorage.removeItem('kanji-no
 const NKH=()=>'<div class="rknick'+(S.nick?'':' ask')+'">'+(S.nick?'':'<b>✏️ 랭킹에 보일 닉네임을 정해 주세요</b>')+'<span>닉네임</span><input id="rknick" maxlength="10" value="'+escH(S.nick||'')+'" placeholder="2~10글자" enterkeyhint="done"><button id="rknok">'+(S.nick?'바꾸기':'정하기')+'</button><span class="nkm" id="rknm">'+(S.nick?'':'안 정하면 위의 랜덤 이름으로 보여요')+'</span></div>';
 function openRank(){
   const sc=myScore();$('cov').hidden=false;document.body.style.overflow='hidden';
-  $('cbox').innerHTML='<div class="qhead"><b>🏆 '+(monN()%100)+'월 랭킹</b><div class="meter"></div><button id="cvx">닫기</button></div><div class="qcard done"><div class="rkme"><div class="gi">'+mochiSVG(growSt(growN()))+'</div><div><b class="nk" id="rkmyn" title="닉네임 바꾸기">'+escH(rkName(S.nick,FA&&FA.uid))+' ✏️</b><span>이번 달 내 점수</span><strong>'+sc.total.toLocaleString()+'점</strong><div class="rktoday">오늘 '+dayPts()+' / '+MP_CAP+'점 · ⏱ '+tMin()+'분'+(streakNow()>1?' · 🔥 '+streakNow()+'일 연속':'')+'</div></div></div>'+
+  $('cbox').innerHTML='<div class="qhead"><b>🏆 '+(monN()%100)+'월 랭킹</b><div class="meter"></div><button id="cvx">닫기</button></div><div class="qcard done"><div class="rkme"><div class="gi">'+mochiSVG(growSt(growN()))+'</div><div><b class="nk" id="rkmyn" title="닉네임 바꾸기">'+escH(rkName(S.nick,FA&&FA.uid))+' ✏️</b><span>이번 달 내 점수</span><strong>'+sc.total.toLocaleString()+'점</strong><div class="rktoday">오늘 '+dayPts()+'점 · ⏱ '+tMin()+'분'+(streakNow()>1?' · 🔥 '+streakNow()+'일 연속':'')+'</div></div></div>'+
     /* 2026-12-18 정리: 내 점수 → 전체 순위 → 닉네임 → 쿠폰·점수 규칙 → 방명록 순서 */
     '<div class="rkbox" id="rkall"><b>전체 순위</b><p>불러오는 중…</p></div>'+NKH()+
-    '<div class="rkrule"><b>🎁 1월 앱 출시 이후부터 매달 1등에게 스타벅스 쿠폰!</b><small style="display:block;margin-top:1px">구글 로그인한 분(순위표 🔗 표시)만 받을 수 있어요 (연락드릴 수 있도록)</small><details><summary>점수 얻는 방법 · 매달 1일 0시 초기화</summary><ul><li>🎯 문제 맞히기 '+MP_OK+'점 (같은 한자·단어·문장은 하루 한 번)</li><li>✅ 파트 시험 처음 통과 '+MP_PART+'점 (월반 통과는 0점)</li><li>📅 출석: 첫날 20점, 다음 날 25점… 7일 연속부터 매일 50점 (하루 빠지면 20점부터). 그날 첫 문제를 맞히면 출석</li><li>⏱ 공부 시간 10분에 '+MP_TPTS+'점 (하루 최대 2시간 = 60점, 2분 넘게 손대지 않으면 시간이 멈춰요)</li><li>⏳ 문제·파트·공부 시간 점수는 합쳐서 하루 최대 '+MP_CAP+'점 (출석 점수는 따로)</li></ul></details></div>'+
+    '<div class="rkrule"><b>🎁 1월 앱 출시 이후부터 매달 1등에게 스타벅스 쿠폰!</b><small style="display:block;margin-top:1px">구글 로그인한 분(순위표 🔗 표시)만 받을 수 있어요 (연락드릴 수 있도록)</small></div>'+
 
     '<div class="rkbox gbk" id="gbk"></div>'+fbBox('fbr')+'</div>';
   $('cvx').onclick=closeConv;fbBind('fbr',openRank);gbDraw();
@@ -15070,7 +15074,18 @@ const hDay=d=>S.hist[d]||(S.hist[d]={t:0,q:0,k:0,p:0});
 {const _t=mpTime;mpTime=function(sec){const d=dayN(),h=hDay(d),b=h.t;h.t=b+sec;
   const n=Math.floor(Math.min(h.t,7200)/600)-Math.floor(Math.min(b,7200)/600);if(n>0)coinAdd(n*GC_T);
   const sk=Object.keys(S.seen||{}).length;if(sk>S.skc){h.k+=sk-S.skc;S.skc=sk}
-  gcChip();return _t(sec)}}
+  const ms=GC_TMS.find(x=>b<x[0]&&h.t>=x[0]);let r;
+  if(ms){const c0=coins();coinAdd(ms[1]);const P=mpS();mpGive(P,dayN(),monN(),ms[1]);r=_t(sec);tmPop(ms,c0)}else r=_t(sec);
+  gcChip();return r}}
+/* 공부 시간 보너스(2026-12-20 사용자 요청): 오늘 15분·30분·1시간 넘을 때 코인과 랭킹 점수를 주고, 오른쪽 위에 살짝 띄우며 숫자가 차라락 올라가요 */
+const GC_TMS=[[900,10,'15분'],[1800,20,'30분'],[3600,30,'1시간']];
+function tmPop([,n,lab],c0){if(GC_ADM)return;let e=$('tmpop');if(!e){e=document.createElement('div');e.id='tmpop';e.className='tmpop';e.setAttribute('role','status');document.body.appendChild(e)}
+  e.innerHTML='<i class="gcc"></i><div><small>⏱ 오늘 '+lab+' 공부!</small><b><span id="tmpn">'+c0.toLocaleString()+'</span><em>+'+n+'</em></b></div>';
+  e.classList.remove('on');void e.offsetWidth;e.classList.add('on');
+  const t0=performance.now(),D=1100,c1=c0+n,ch=[...document.querySelectorAll('.gccoin b')];ch.forEach(x=>x.closest('.gccoin').classList.add('bump'));
+  const step=t=>{const k=Math.min(1,(t-t0)/D),v=Math.round(c0+(c1-c0)*(1-Math.pow(1-k,3))),tx=v.toLocaleString();const sp=$('tmpn');if(sp)sp.textContent=tx;ch.forEach(x=>x.textContent=tx);if(k<1)requestAnimationFrame(step);else setTimeout(()=>ch.forEach(x=>x.closest('.gccoin').classList.remove('bump')),300)};
+  setTimeout(()=>requestAnimationFrame(step),350);try{if(!S.mute)sfx(true)}catch(_){}
+  clearTimeout(tmPop.t);tmPop.t=setTimeout(()=>e.classList.remove('on'),3200)}
 function gcChip(){document.querySelectorAll('.gccoin b').forEach(e=>e.textContent=coinTxt())}
 
 /* 옷 12벌 — 옷장 Vol.1 「일본 여행」. hat: 머리 꼭대기 가운데가 (0,0)인 좌표(개구리 크기), b: 몸(개구리 단계만, 팔 아래), f: 얼굴 위(개구리 단계만) */
