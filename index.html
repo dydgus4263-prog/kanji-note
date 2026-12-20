@@ -13857,7 +13857,7 @@ function ksim(a,b){if(a===b)return -99;let s=(a.length===b.length?3:Math.abs(a.l
   const p=a.slice(1),q=b.slice(1);if(p&&p===q)s+=2;return s}
 function makeQ(c,keep){
   const pool=(Q&&Q.pool&&Q.pool.length>=4)?Q.pool:(list().length>=4?list():DATA[lv]);
-  const qm=S.qmode||'k',tp=(qm.includes('k')?['hun','kanji']:[]).concat(qm.includes('r')?(qm.includes('k')?['read','read']:['read']):[]);let t=keep&&keep.t||tp[Math.floor(Math.random()*tp.length)]||'hun';
+  const qm='k'/* 2026-12-20 사용자: 음독·훈독 문제 안 냄(뜻·음↔한자만). 예전 설정 S.qmode는 무시 */,tp=(qm.includes('k')?['hun','kanji']:[]).concat(qm.includes('r')?(qm.includes('k')?['read','read']:['read']):[]);let t=keep&&keep.t||tp[Math.floor(Math.random()*tp.length)]||'hun';
   if(Q&&(Q.type==='skip'||Q.pass))t='hun';/* 월반 시험: 한자 보고 뜻·음 고르기만(사용자 요청 2026-12-08) */
   if(t==='kanji'&&btOn())t='hun';/* 전투 시험: 악당은 한자만 보여 줘요 */
   if(t==='read'&&!mainReading(c))t='hun';
@@ -14367,7 +14367,7 @@ function chooseQuiz(){
   /* 2026-12-18 정리: 이 파트 시험을 맨 위 큰 버튼으로, 문제 종류·전투 모드는 그 아래, 레벨 무작위는 접어 둠 */
   let h='<div class="qhead"><b>시험</b><div class="meter"></div><button id="qx">닫기</button></div><div class="qcard done qmenu"><div class="pick">';
   h+=L.length?'<p class="ask">지금 공부 중</p><h2>'+lvName(lv)+' Part '+part+'</h2><button class="next" data-t="part">이 파트 시험 보기 · '+L.length+'자</button>':'<h2>어떤 시험을 볼까요?</h2>';
-  h+='<p class="plab">문제 종류 · 둘 다 고르면 섞여요</p><div class="qmode"><button data-m="k"'+((S.qmode||'k').includes('k')?' class="on"':'')+'>🀄 한자 시험<small>뜻·음 ↔ 한자</small></button><button data-m="r"'+((S.qmode||'k').includes('r')?' class="on"':'')+'>🗣 발음 시험<small>훈독·음독</small></button></div>';
+  if(0)h+='<p class="plab">문제 종류 · 둘 다 고르면 섞여요</p><div class="qmode"><button data-m="k"'+((S.qmode||'k').includes('k')?' class="on"':'')+'>🀄 한자 시험<small>뜻·음 ↔ 한자</small></button><button data-m="r"'+((S.qmode||'k').includes('r')?' class="on"':'')+'>🗣 발음 시험<small>훈독·음독</small></button></div>';
   h+='<div class="g2"><button class="next alt" data-t="wrong">📕 오답 노트<small>틀린 한자 '+nw+'자</small></button><button class="next alt" data-t="word">📝 단어 퀴즈<small>'+(LW.length>=4?'배운 한자 단어 '+LW.length+'개':'파트 통과하면 열려요')+'</small></button></div>';
   if(skipOpts().length)h+='<button class="next alt skipbtn" id="qskipm">🚀 월반 시험<small>이미 아는 레벨은 시험 한 번으로 넘어가요</small></button>';
   h+='<details class="qmore"><summary>레벨 전체에서 무작위 시험</summary><div class="g3">';
@@ -15000,7 +15000,7 @@ function planShow(first){const P=S.svy||{},C=planCalc(),box=$('quiz'),f=d=>d.get
   PLBUSY=true;const fin=()=>{PLBUSY=false;if(C.need&&C.need>C.pd0){S.goal=Math.min(120,Math.round(C.need*15/5)*5);save()}Q=null;$('ov').hidden=true;document.body.style.overflow='';v2Show(V2==='my'?'my':'home');if(PLUP!=null){const u=PLUP;PLUP=null;setTimeout(()=>growUp(u),400)}};
   $('qx').onclick=fin;$('plgo').onclick=fin}
 /* 실력 진단 시험(2026-12-18, 12-20 변경: 사용자 요청으로 N5~N1 40문제 섞어 내고 다 푼 뒤 정답률로 판정), 통과한 레벨은 모두 열리고 통과 처리. 첫 실행·마이에서 */
-const PLN=8,PLX=3,PLK=['hun','hun','hun','read','read','read','kanji','kanji'];let PL=null;
+const PLN=8,PLX=3,PLK=['hun','hun','hun','hun','kanji','kanji','kanji','kanji'];/* 2026-12-20 사용자: 한자 앱이니 음독·훈독은 묻지 않음 */let PL=null;
 const plLoad=l=>(DATA[l]||[]).length?Promise.resolve():fetch(LEVELS.find(L=>L.id===l).file).then(r=>r.ok?r.json():[]).catch(()=>[]).then(d=>{if(!(DATA[l]||[]).length)DATA[l]=d});
 function plStart(fromOnb){PLBUSY=true;PL={onb:fromOnb,t0:Date.now(),li:0,r:{},wrong:[],n:0};$('ov').hidden=false;document.body.style.overflow='hidden';plIntro()}
 function plIntro(){const box=$('quiz');
