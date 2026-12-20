@@ -14411,6 +14411,7 @@ function delAcc(){
     .then(r=>{if(!r||!r.user)throw new Error('cancel');if(r.user.uid!==uid){Promise.resolve(r.user.delete&&firebase.auth().signOut()).catch(()=>{});throw new Error('other')}return r.user.delete()});
   const job=!A?Promise.resolve():
     (g?fs('/users/'+uid,{method:'DELETE'}):Promise.resolve())
+    .then(()=>fs('/st/'+uid,{method:'DELETE'}).catch(()=>{}))
     .then(()=>fs('/scores/'+uid,{method:'DELETE'}))
     .then(r=>{if(r&&r.ok===false&&r.status!==404)throw new Error('del '+r.status)})
     .then(()=>authDel().catch(e=>{
@@ -14628,11 +14629,28 @@ function userPush(){if(!fbG())return Promise.resolve();return fs('/users/'+FA.ui
 function fbSync(){if(fbSyncing)return fbSyncing;if(!navigator.onLine)return Promise.resolve();
   fbSyncing=(fbG()?userPull().then(userPush):Promise.resolve()).then(()=>rankPush()).catch(()=>{}).finally(()=>{fbSyncing=null});return fbSyncing}
 var fbTm=0;function fbSched(){clearTimeout(fbTm);fbTm=setTimeout(()=>{fbG()?userPush().then(()=>rankPush()).catch(()=>{}):rankPush().catch(()=>{})},15000)}
+/* 관리자 통계(2026-12-20 사용자 요청): 사용자별 요약을 st/{uid}에 남김. 규칙상 본인만 쓰고 관리자만 읽음. 이름·이메일·정확한 나이는 안 보냄 */
+let stLast='',stAt=0;
+function stPush(){if(!S.onb&&!Object.keys(S.hist||{}).length)return Promise.resolve();
+  const H=S.hist||{},ds=Object.keys(H).map(Number).filter(d=>{const h=H[d];return h&&(h.t||h.q||h.k||h.p)}).sort((a,b)=>a-b),
+    d2s=n=>{const d=new Date(n*864e5);return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate())},
+    V=S.svy||{},P=S.place||null,str=v=>({stringValue:String(v==null?'':v)}),
+    np=Object.keys(S.passed||{}).filter(k=>/^(n5|n4|n3|n2|n1)-\d+$/.test(k)).length;
+  const d0c=[V.d,ds.length?d2s(ds[0]):'',...Object.values(S.passed||{}).filter(v=>typeof v==='string'&&/^\d{4}-\d\d-\d\d$/.test(v))].filter(Boolean).sort()[0]||today();
+  const f={d0:str(d0c),days:fsI(ds.length),dl:{arrayValue:{values:ds.slice(-90).map(fsI)}},tm:fsI((S.tm||0)/60),
+    np:fsI(np),kn:fsI(kanjiN()),st:fsI(growSt(growN())),lv:str(S.lv||'n5'),goal:fsI(S.goal||0),g:{booleanValue:fbG()},nick:str((S.nick||'').slice(0,10)),
+    svy:{mapValue:{fields:Object.fromEntries(Object.entries(V).map(([k,v])=>[k,str(v)]))}},
+    pl:P?{mapValue:{fields:{top:str(P.top),ok:fsI(P.ok),n:fsI(P.n),d:str(P.d)}}}:{nullValue:null}};
+  const key=JSON.stringify(f);if(key===stLast||Date.now()-stAt<120000)return Promise.resolve();
+  f.at={timestampValue:new Date().toISOString()};stAt=Date.now();
+  return fbTok().then(()=>fs('/st/'+FA.uid,{method:'PATCH',body:JSON.stringify({fields:f})})).then(()=>{stLast=key}).catch(()=>{})}
+{const _f=fbSched;fbSched=function(){_f();clearTimeout(stTm);stTm=setTimeout(stPush,20000)}}
+var stTm=0;setTimeout(stPush,8000);
 /* 구글 로그인: 이때만 Firebase SDK를 불러와요 */
 function loadJs(u){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 let fbSdk=null;function fbLoad(){return fbSdk||(fbSdk=loadJs('https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js').then(()=>loadJs('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js')).then(()=>{if(!firebase.apps.length)firebase.initializeApp(FB);return firebase.auth()}).catch(e=>{fbSdk=null;throw e}))}
 function fbAfterGoogle(u){if(!u)return Promise.resolve();const old=FA&&!FA.g&&FA.uid!==u.uid?FA:null;
-  const del=old?fs('/scores/'+old.uid,{method:'DELETE'}).catch(()=>{}):Promise.resolve();
+  const del=old?fs('/scores/'+old.uid,{method:'DELETE'}).catch(()=>{}).then(()=>fs('/st/'+old.uid,{method:'DELETE'}).catch(()=>{})):Promise.resolve();
   return del.then(()=>u.getIdToken()).then(t=>{FA={uid:u.uid,t,rt:u.refreshToken,exp:Date.now()+50*60000,g:1,em:u.email||''};fbSaveA();rkSent=-1;return userPull()}).then(userPush).then(()=>rankPush(true))}
 function fbLogin(msg){msg('구글 로그인 창을 여는 중…');return fbLoad().then(A=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
     return A.signInWithPopup(p).catch(e=>{if(/popup-blocked|operation-not-supported/.test(e.code||'')){try{localStorage.setItem('kanji-note-fbr','1')}catch(x){}return A.signInWithRedirect(p)}throw e})})
