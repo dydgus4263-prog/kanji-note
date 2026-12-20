@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="only light">
+<title>카에룽 관리자</title>
+<style>
+:root{--bg:#faf7f2;--card:#fff;--line:#ebe4d8;--ink:#2a241d;--mute:#7a6f61;--blue:#2e8fd6;--blueL:#d8ecf8;--green:#3aa557}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all}
+header{display:flex;align-items:center;gap:12px;padding:16px 20px;max-width:1180px;margin:0 auto}header h1{font-size:20px;margin:0;flex:1}header h1 b{color:#d9302c}
+button{font:inherit;border:0;border-radius:12px;padding:9px 16px;background:var(--blue);color:#fff;font-weight:800;cursor:pointer}button.alt{background:#efe9df;color:var(--ink)}
+main{max-width:1180px;margin:0 auto;padding:0 20px 40px}.msg{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;text-align:center;color:var(--mute)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}.kpi div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}.kpi small{display:block;color:var(--mute);font-size:13px;font-weight:700}.kpi b{font-size:28px;font-variant-numeric:tabular-nums}.kpi span{font-size:12px;color:var(--mute);display:block}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}.card h2{font-size:16px;margin:0 0 2px}.card p.s{margin:0 0 10px;color:var(--mute);font-size:13px}
+.cols{display:flex;align-items:flex-end;gap:2px;height:140px;border-bottom:1px solid var(--line);position:relative}.cols i{flex:1;background:var(--blue);border-radius:4px 4px 0 0;min-height:0;position:relative}.cols i:hover{background:#1f6fae}.cols i[data-v="0"]{background:transparent}
+.ax{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:4px}
+.tip{position:fixed;pointer-events:none;background:#2a241d;color:#fff;font-size:12px;padding:5px 8px;border-radius:8px;z-index:9;display:none;white-space:nowrap}
+.bars{display:grid;gap:7px}.bars div{display:grid;grid-template-columns:110px 1fr 74px;gap:8px;align-items:center;font-size:13.5px}.bars .bar{height:14px;background:#f1ece3;border-radius:7px;overflow:hidden}.bars .bar i{display:block;height:100%;background:var(--blue);border-radius:7px}.bars em{font-style:normal;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.sv{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}.sv .card h2{font-size:15px}.sv .bars div{grid-template-columns:1fr auto;gap:2px 8px}.sv .bars .bar{grid-column:1/-1;order:3}.na{color:var(--mute);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{color:var(--mute);font-size:12.5px;cursor:pointer;user-select:none;position:sticky;top:0;background:var(--card)}th:hover{color:var(--ink)}td.n{text-align:right;font-variant-numeric:tabular-nums}.tw{overflow:auto;max-height:560px}
+.g{display:inline-block;font-size:11px;background:#e8f6ea;color:#22663a;border-radius:6px;padding:0 5px;margin-left:4px}
+.demo{background:#fff1e6;color:#8a4b14;border-radius:10px;padding:6px 12px;font-size:13px;margin-bottom:12px}
+</style></head><body>
+<header><h1>카에룽 <b>관리자</b></h1><span id="who" class="na"></span><button id="login">구글로 로그인</button><button id="out" class="alt" hidden>로그아웃</button></header>
+<main id="m"><div class="msg">관리자 구글 계정으로 로그인하면 통계가 보여요.</div></main>
+<div class="tip" id="tip"></div>
+<script>
+const FB={apiKey:'AIzaSyBwFee_EMS-dmPdUPvKaff1cUjf-0PtZR8',authDomain:'kanji-note-14c87.firebaseapp.com',projectId:'kanji-note-14c87',appId:'1:216466913499:web:74d0d3f89092604b6274fe'};
+const FSB='https://firestore.googleapis.com/v1/projects/'+FB.projectId+'/databases/(default)/documents';
+const $=id=>document.getElementById(id),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0'),dayN=()=>Math.floor((Date.now()+9*3600e3)/864e5),d2s=n=>{const d=new Date(n*864e5);return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate())},s2d=s=>Math.floor(Date.parse(s+'T00:00:00Z')/864e5);
+const Q=[['src','알게 된 경로',{insta:'인스타그램',yt:'유튜브',fr:'친구·지인',srch:'검색',et:'기타'}],['age','나이대',{10:'10대',20:'20대',30:'30대',40:'40대 이상'}],['job','하는 일',{st:'중고생',un:'대학생',wk:'직장인',jh:'취업 준비',et:'기타'}],['dur','공부 기간',{0:'처음',1:'6개월 미만',2:'1~2년',3:'3년 이상'}],
+ ['why','공부 이유',{jlpt:'JLPT 합격',job:'취업·이직',trip:'일본 여행',ani:'애니·드라마',ryu:'유학·워홀'}],['tgt','목표 급수',{n5:'N5',n4:'N4',n3:'N3',n2:'N2',n1:'N1',x:'모름'}],['exam','시험 날짜',null],['kana','가나',{ok:'다 읽음',mid:'조금 헷갈림',no:'아직 모름'}],
+ ['kf','한자 느낌',{ok:'자신 있음',mid:'보통',hard:'제일 어려움'}],['goal','하루 목표',{5:'5분',15:'15분',30:'30분',45:'45분'}],['when','공부 시간대',{am:'아침',noon:'점심',pm:'저녁',bed:'자기 전'}],['ntf','알림',{y:'받음',n:'안 받음'}]];
+function val(v){if(!v)return null;if('stringValue'in v)return v.stringValue;if('integerValue'in v)return +v.integerValue;if('booleanValue'in v)return v.booleanValue;if('timestampValue'in v)return v.timestampValue;if('nullValue'in v)return null;
+ if('arrayValue'in v)return (v.arrayValue.values||[]).map(val);if('mapValue'in v){const o={};for(const k in (v.mapValue.fields||{}))o[k]=val(v.mapValue.fields[k]);return o}return null}
+function docs(col,tok){const out=[];const go=pt=>fetch(FSB+'/'+col+'?pageSize=300'+(pt?'&pageToken='+encodeURIComponent(pt):'')+(tok?'':'&key='+FB.apiKey),{headers:tok?{Authorization:'Bearer '+tok}:{}})
+  .then(r=>{if(!r.ok)throw new Error(col+' '+r.status);return r.json()}).then(j=>{(j.documents||[]).forEach(d=>{const o={id:d.name.split('/').pop(),ct:d.createTime};for(const k in (d.fields||{}))o[k]=val(d.fields[k]);out.push(o)});return j.nextPageToken?go(j.nextPageToken):out});return go()}
+function loadJs(u){return new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.appendChild(e)})}
+let auth=null;
+function sdk(){return auth?Promise.resolve(auth):loadJs('https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js').then(()=>loadJs('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js')).then(()=>{firebase.initializeApp(FB);auth=firebase.auth();return auth})}
+$('login').onclick=()=>sdk().then(A=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});return A.signInWithPopup(p)}).catch(e=>msg('로그인하지 못했어요: '+esc(e.message)));
+$('out').onclick=()=>auth&&auth.signOut();
+function msg(h){$('m').innerHTML='<div class="msg">'+h+'</div>'}
+if(/demo/.test(location.search))run(demo(),demoSc(),1);
+else sdk().then(A=>A.onAuthStateChanged(u=>{$('login').hidden=!!u;$('out').hidden=!u;$('who').textContent=u?u.email:'';if(!u){msg('관리자 구글 계정으로 로그인하면 통계가 보여요.');return}
+  msg('불러오는 중…');u.getIdToken().then(t=>Promise.all([docs('st',t),docs('scores').catch(()=>[])])).then(([st,sc])=>run(st,sc))
+  .catch(e=>msg(/403/.test(e.message)?'이 계정은 통계를 볼 권한이 없어요.<br>Firebase 규칙에 관리자 이메일이 들어 있는지 확인해 주세요.':'불러오지 못했어요: '+esc(e.message)))})).catch(()=>msg('로그인 도구를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'));
+function run(U,SC,isDemo){const T=dayN(),N=30,act=new Array(N).fill(0),nu=new Array(N).fill(0);
+  U.forEach(u=>{u.d0n=u.d0?s2d(u.d0):T;u.dl=u.dl||[];u.lastN=u.at?Math.floor((Date.parse(u.at)+9*3600e3)/864e5):(u.dl.length?u.dl[u.dl.length-1]:u.d0n);
+    u.dl.forEach(d=>{const i=d-(T-N+1);if(i>=0&&i<N)act[i]++});const j=u.d0n-(T-N+1);if(j>=0&&j<N)nu[j]++});
+  const dau=U.filter(u=>u.lastN===T).length,wau=U.filter(u=>u.lastN>T-7).length,new7=U.filter(u=>u.d0n>T-7).length,sv=U.filter(u=>u.svy&&u.svy.src),
+    tmA=U.length?Math.round(U.reduce((s,u)=>s+(u.tm||0),0)/U.length):0,ret=U.filter(u=>u.d0n<=T-1),ret1=ret.filter(u=>u.dl.some(d=>d>u.d0n)).length;
+  const kp=(t,v,s)=>'<div><small>'+t+'</small><b>'+v+'</b><span>'+(s||'')+'</span></div>';
+  const cols=(a,lbl)=>'<div class="cols">'+a.map((v,i)=>'<i data-v="'+v+'" data-t="'+d2s(T-N+1+i).slice(5)+' · '+lbl+' '+v+'명" style="height:'+(Math.max(...a)?v/Math.max(...a)*100:0)+'%"></i>').join('')+'</div><div class="ax"><span>'+d2s(T-N+1).slice(5)+'</span><span>최대 '+Math.max(...a)+'명</span><span>오늘</span></div>';
+  const bars=(cnt,lab,tot,ord)=>{const ks=ord?ord.filter(k=>cnt[k]).concat(Object.keys(cnt).filter(k=>!ord.includes(k))):Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);if(!ks.length)return '<p class="na">아직 답이 없어요</p>';return '<div class="bars">'+ks.map(k=>'<div><span>'+esc(lab?lab[k]||k:k)+'</span><span class="bar"><i style="width:'+(cnt[k]/tot*100)+'%"></i></span><em>'+cnt[k]+'명 · '+Math.round(cnt[k]/tot*100)+'%</em></div>').join('')+'</div>'};
+  const cntOf=f=>{const c={};U.forEach(u=>{const v=f(u);if(v!=null&&v!=='')c[v]=(c[v]||0)+1});return c};
+  const ORD=['age','dur','tgt','exam','kana','kf','goal','ntf'];const svCards=Q.map(([k,t,lab])=>{const c=cntOf(u=>u.svy&&u.svy[k]),tot=Object.values(c).reduce((a,b)=>a+b,0);return '<div class="card"><h2>'+t+'</h2><p class="s">'+tot+'명 응답</p>'+bars(c,lab||Object.fromEntries(Object.keys(c).map(x=>[x,x==='x'?'안 정함':x])),tot||1,ORD.includes(k)?(lab?Object.keys(lab):Object.keys(c).sort()):null)+'</div>'}).join('');
+  const plC=cntOf(u=>u.pl?(u.pl.top?u.pl.top.toUpperCase():'입문'):null),plT=Object.values(plC).reduce((a,b)=>a+b,0);
+  const lvC=cntOf(u=>(u.lv||'').toUpperCase()),lvT=Object.values(lvC).reduce((a,b)=>a+b,0);
+  const TL={n5:'N5',n4:'N4',n3:'N3',n2:'N2',n1:'N1',x:'모름'},LB={};Q.forEach(([k,,l])=>LB[k]=l);
+  $('m').innerHTML=(isDemo?'<p class="demo">예시 데이터로 보여 주는 화면이에요.</p>':'')+
+   '<div class="kpi">'+kp('통계를 보낸 사용자',U.length+'명','랭킹 기록 '+SC.length+'명')+kp('오늘 접속',dau+'명')+kp('최근 7일 접속',wau+'명')+kp('최근 7일 새 사용자',new7+'명')+kp('다음 날 다시 온 비율',ret.length?Math.round(ret1/ret.length*100)+'%':'-','첫날 이후 하루라도 다시 온 사람')+kp('1인 평균 공부',tmA+'분')+kp('설문 완료',sv.length+'명')+'</div>'+
+   '<div class="row"><div class="card"><h2>하루 접속자</h2><p class="s">최근 30일, 공부 기록이 있는 날 기준</p>'+cols(act,'접속')+'</div><div class="card"><h2>하루 새 사용자</h2><p class="s">최근 30일, 처음 쓴 날 기준</p>'+cols(nu,'새 사용자')+'</div></div>'+
+   '<div class="row"><div class="card"><h2>실력 진단 결과</h2><p class="s">'+plT+'명 응시</p>'+bars(plC,null,plT||1,['입문','N5','N4','N3','N2','N1'])+'</div><div class="card"><h2>지금 공부 중인 레벨</h2><p class="s">'+lvT+'명</p>'+bars(lvC,null,lvT||1,['N5','N4','N3','N2','N1'])+'</div></div>'+
+   '<h2 style="font-size:17px;margin:20px 0 10px">설문 결과</h2><div class="sv">'+svCards+'</div>'+
+   '<h2 style="font-size:17px;margin:24px 0 10px">사용자 목록 <span class="na">· 제목을 누르면 정렬돼요</span></h2><div class="card tw"><table id="tb"></table></div>';
+  const C=[['닉네임',u=>u.nick||'(없음)',0],['시작일',u=>u.d0,0],['며칠째',u=>T-u.d0n+1,1],['공부한 날',u=>u.days||0,1],['총 공부(분)',u=>u.tm||0,1],['통과 파트',u=>u.np||0,1],['외운 한자',u=>u.kn||0,1],['레벨',u=>(u.lv||'').toUpperCase(),0],['목표',u=>u.svy&&u.svy.tgt?TL[u.svy.tgt]:'',0],['진단',u=>u.pl?(u.pl.top?u.pl.top.toUpperCase():'입문'):'',0],['경로',u=>u.svy&&u.svy.src?LB.src[u.svy.src]:'',0],['나이대',u=>u.svy&&u.svy.age?LB.age[u.svy.age]:'',0],['하는 일',u=>u.svy&&u.svy.job?LB.job[u.svy.job]:'',0],['마지막 접속',u=>u.at?new Date(u.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'',0]];
+  let sk=13,sd=-1;const draw=()=>{const R=U.slice().sort((a,b)=>{const f=sk===13?(u=>u.at||''):C[sk][1];const x=f(a),y=f(b);return (x>y?1:x<y?-1:0)*sd});
+    $('tb').innerHTML='<thead><tr>'+C.map((c,i)=>'<th data-i="'+i+'">'+c[0]+(i===sk?(sd>0?' ▲':' ▼'):'')+'</th>').join('')+'</tr></thead><tbody>'+R.map(u=>'<tr>'+C.map((c,i)=>'<td'+(c[2]?' class="n"':'')+'>'+esc(c[1](u))+(i===0&&u.g?'<span class="g">구글</span>':'')+'</td>').join('')+'</tr>').join('')+'</tbody>';
+    $('tb').querySelectorAll('th').forEach(th=>th.onclick=()=>{const i=+th.dataset.i;if(i===sk)sd=-sd;else{sk=i;sd=-1}draw()})};draw();
+  const tip=$('tip');document.querySelectorAll('.cols i').forEach(b=>{b.onmousemove=e=>{tip.textContent=b.dataset.t;tip.style.display='block';tip.style.left=Math.min(innerWidth-160,e.clientX+12)+'px';tip.style.top=(e.clientY-30)+'px'};b.onmouseleave=()=>tip.style.display='none'})}
+function demo(){const T=dayN(),R=(a)=>a[Math.floor(Math.random()*a.length)],out=[];
+  for(let i=0;i<64;i++){const d0=T-Math.floor(Math.random()*28),dl=[];for(let d=d0;d<=T;d++)if(d===d0||Math.random()<.45)dl.push(d);const sv=Math.random()<.8;
+    out.push({nick:R(['','','N2목표','하루한자','공부중','도쿄가자','']),d0:d2s(d0),dl,days:dl.length,tm:dl.length*Math.floor(5+Math.random()*30),np:Math.floor(Math.random()*90),kn:Math.floor(Math.random()*800),lv:R(['n5','n5','n4','n3','n2']),g:Math.random()<.3,
+     at:new Date((dl[dl.length-1]*864e5)-9*3600e3+Math.random()*864e5*.9).toISOString(),
+     svy:sv?{src:R(['insta','insta','yt','fr','srch','et']),age:R(['10','20','20','20','30','40']),job:R(['st','un','un','wk','jh','et']),dur:R(['0','1','2','3']),why:R(['jlpt','jlpt','job','trip','ani','ryu']),tgt:R(['n5','n4','n3','n2','n2','n1','x']),exam:R(['2027-07-04','2027-12-05','x']),kana:R(['ok','ok','mid','no']),kf:R(['ok','mid','hard','hard']),goal:R(['5','15','15','30','45']),when:R(['am','noon','pm','bed']),ntf:R(['y','n'])}:{},
+     pl:sv&&Math.random()<.7?{top:R(['','n5','n4','n3','n2']),ok:20,n:24}:null})}return out}
+function demoSc(){return new Array(86).fill(0)}
+</script></body></html>
