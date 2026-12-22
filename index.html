@@ -1063,7 +1063,7 @@ body[data-v=my] #kaeV .v2stats,body[data-v=my] #kaeV .v2week{display:none}
 .kpl .kpb .jp{font-size:17px}.kpl .kpb small{font-size:12px;color:var(--mute)}.kpl button.kpb{cursor:pointer}.kpl button.kpb small:after{content:' ›';color:#2f8fd6;font-weight:700}
 @media (prefers-reduced-motion:reduce){#kcSh,#kcDim{transition:none}.kcs .bdg.hot{animation:none}}
 </style>
-<script src="scenes.js?v=kc39"></script>
+<script src="scenes.js?v=kc40"></script>
 <script>
 {
 const LEVELS=['n5','n4','n3','n2','n1'].map(id=>({id,name:id.toUpperCase(),file:'data/'+id+'.json?v=e792ffc9'}));
@@ -13593,7 +13593,10 @@ function openAnim(c){
   playAnim(c);$('aRe').onclick=()=>playAnim(c);
 }
 function playAnim(c){
-  const st=$('stage');animRun.forEach(a=>a.cancel());st.innerHTML='';
+  const st=$('stage');animRun.forEach(a=>a.cancel());if(window.KTAKEP)KTAKEP.stop();st.innerHTML='';
+  const tk=!!(window.KTAKEP&&KTAKEP.has(c.k));$('acap').classList.toggle('tkc',tk);
+  if(tk){animT.forEach(clearTimeout);animT=[];animRun=[];let a=null;if(!S.mute)try{a=ac()}catch(e){}KTAKEP.play(st,$('acap'),c,a);return}
+  st.setAttribute('viewBox','0 0 300 300');
   mk('rect',{x:0,y:0,width:300,height:300,rx:24,fill:'var(--soft)'},st);
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   animT.forEach(clearTimeout);animT=[];animAud.forEach(a=>{try{a.pause()}catch(e){}});animAud=[];if('speechSynthesis' in window)speechSynthesis.cancel();
@@ -13602,7 +13605,7 @@ function playAnim(c){
   animRun=st.getAnimations?st.getAnimations({subtree:true}):document.getAnimations();
   if(reduce)animRun.forEach(a=>{a.currentTime=end*1000});
 }
-function closeAnim(){animT.forEach(clearTimeout);animT=[];animAud.forEach(a=>{try{a.pause()}catch(e){}});animAud=[];if('speechSynthesis' in window)speechSynthesis.cancel();animRun.forEach(a=>a.cancel());animRun=[];$('aov').hidden=true;document.body.style.overflow=''}
+function closeAnim(){if(window.KTAKEP)KTAKEP.stop();animT.forEach(clearTimeout);animT=[];animAud.forEach(a=>{try{a.pause()}catch(e){}});animAud=[];if('speechSynthesis' in window)speechSynthesis.cancel();animRun.forEach(a=>a.cancel());animRun=[];$('aov').hidden=true;document.body.style.overflow=''}
 
 /* ---------- part list + search ---------- */
 function openParts(){$('pov').hidden=false;document.body.style.overflow='hidden';drawParts('')}
@@ -15664,7 +15667,7 @@ function frDex(){S.frogs=S.frogs||{};const m=(LEVELS.every(L=>(DATA[L.id]||[]).l
 {const ld=L=>fetch(L.file).then(r=>r.ok?r.json():[]).catch(()=>[]).then(d=>{DATA[L.id]=d});
  const want=new Set(['n5',S.lv||'n5']),hm=location.hash.match(/^#(n5|n4|n3|n2|n1)-/);if(hm)want.add(hm[1]);if(S.last&&S.last.l)want.add(S.last.l);
  const mig=!S.lvv6&&Object.keys(S.passed||{}).length>0,first=mig?LEVELS:LEVELS.filter(L=>want.has(L.id)),rest=LEVELS.filter(L=>!first.includes(L));
- const scn=f=>new Promise(ok=>{const e=document.createElement('script');e.src=f+'?v=kc39';e.onload=e.onerror=()=>ok();document.head.appendChild(e)});
+ const scn=f=>new Promise(ok=>{const e=document.createElement('script');e.src=f+'?v=kc40';e.onload=e.onerror=()=>ok();document.head.appendChild(e)});
  const pageOk=()=>{if(V2==='study'&&!($('kcSh')&&$('kcSh').classList.contains('on'))&&document.querySelector('#page .kc'))renderPage()};
  window.LVP=Promise.all(first.map(ld)).then(()=>{
   migrate6();migrate7();
@@ -15676,7 +15679,7 @@ function frDex(){S.frogs=S.frogs||{};const m=(LEVELS.every(L=>(DATA[L.id]||[]).l
   if(!S.vg&&!S.onb)v2Onb();
   const sc=['scenes-n4.js','scenes-n3.js','scenes-n2.js','scenes-n1.js'],li=['n4','n3','n2','n1'];
   const nx=sc.slice().sort((a,b)=>(li[sc.indexOf(b)]===lv)-(li[sc.indexOf(a)]===lv));
-  return Promise.all(nx.map(scn)).then(pageOk).then(()=>rest.reduce((q,L)=>q.then(()=>ld(L)),Promise.resolve()))
+  return Promise.all(nx.concat('takes.js','takes-n1.js').map(scn)).then(pageOk).then(()=>rest.reduce((q,L)=>q.then(()=>ld(L)),Promise.resolve()))
  }).then(()=>{if(!rest.length)return;KIDX=null;WORDS=null;renderTabs();renderSide();pageOk();if(V2!=='study')v2Refresh()});
 }
 /* JLPT 독해 열기(2026-12-18) */
