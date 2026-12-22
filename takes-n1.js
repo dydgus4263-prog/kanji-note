@@ -1200,4 +1200,358 @@ Object.assign(window.KTAKE,{
   cap(3.5,'과녁을 향해 발사!');sw('f',2,3.5);mv('gn',[[0,0,0],[-10,0,-4],[0,0,0]],3.5,.4);fly('st',[[-160,-6],[0,0]],3.5,.4,'linear');s('wind',3.5);s('splash',3.9);wob('tg',3.9,10,.8);hide('st',4.1,.4);hide('tk',4.2,.4);turn('gn',0,4.2,1.3);
   cap(5.4,'이런 모양이 <em>총</em>이에요');sw('f',3,5.3);say('b',5.2,1.6);hop('f',5.4);s('ding',5.3)}})
 });
+
+const horse=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M44 -52Q72 -48 64 -10" stroke="#5a3418" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M-26 -22V0M-10 -20V0M22 -20V0M36 -22V0" stroke="#7a4f28" stroke-width="13" stroke-linecap="round"/><path d="M-26 -22V-2M-10 -20V-2M22 -20V-2M36 -22V-2" stroke="#c98b4f" stroke-width="7" stroke-linecap="round"/><path d="M-34 -40L-52 -84L-76 -66Q-88 -62 -88 -74Q-86 -84 -56 -106L-52 -118L-44 -108Q-30 -98 -16 -62Q20 -66 42 -58Q56 -44 42 -24Q4 -10 -28 -22Z" fill="#c98b4f" stroke="#7a4f28" stroke-width="4" stroke-linejoin="round"/><path d="M-46 -108Q-24 -96 -12 -62Q-26 -64 -34 -82Q-40 -96 -52 -102Z" fill="#5a3418"/><circle cx="-60" cy="-92" r="3.5" fill="#222"/><circle cx="-80" cy="-74" r="2" fill="#5a3418"/></g>`;
+/* N1 Part 14 (携診託撮侵括掛駆透津) — 2026-12-22 */
+Object.assign(window.KTAKE,{
+携:({H,g,frog,bub})=>({T:7,parts:[{s:[0,1,2],m:'frog',w:8.6,at:[70,96]},{s:[3,4,5,6,7,8,9,10],m:'orange',w:7,at:[334,84]},{s:[11,12],m:'iron',w:8,at:[330,170]}],gone:['f'],
+ bg:bg(H,'#e8f6ec','#fbfdfb','#cfe3b0'),
+ front:g('bd2',H.bird(230,168,.8,'#ffab66'),O1)+g('cg','<path d="M190 210V130Q232 60 276 130V210Z" fill="none" stroke="#5d6976" stroke-width="5" stroke-linejoin="round"/><path d="M212 210V108M232 210V98M254 210V108M190 150H276M232 96V74" stroke="#5d6976" stroke-width="3.5"/><circle cx="232" cy="66" r="9" fill="none" stroke="#5d6976" stroke-width="5"/>',O1)+FR(frog)+bub('h',322,206,'같이 산책 가자')+bub('b',330,206,'룰루랄라~'),
+ run({s,cap,walk,sw,grow,turn,pop,fly,mv,say,hop}){
+  cap(.1,'짹짹! 아끼는 <em>새(隹)</em>를');walk('f',60,0,.1,.7);fly('bd2',[[-160,-40],[-60,20],[0,0]],.2,1);s('wind',.3);
+  cap(1.5,'<i>새장</i>에 넣어 주고');fly('cg',[[0,-200],[0,4],[0,0]],1.4,.6,'ease-in');s('thud',1.9);say('h',1.8,1.4);turn('bd2',1,2.6,1.2);turn('cg',2,3.2,1.1);
+  cap(3.8,'<i>손(扌)</i>에 꼭 들고');sw('f',1,3.7);grow(0,3.8,1);s('hop',3.9);
+  cap(5.2,'어디든 <em>이끌고</em> 다녀요');sw('f',3,5.1);say('b',5.2,1.6);['p0','p1','p2'].forEach(n=>mv(n,[[0,0],[0,-8],[0,0],[0,-8],[0,0]],5.2,1.3));[5.2,5.8].forEach(t=>{hop('f',t);s('hop',t)})}}),
+診:({H,g,frog,bub})=>({T:7,parts:[{s:[0,1,2,3,4,5,6],m:'ink',w:7.4,at:[66,100]},{s:[7,8,9,10,11],m:'brown',w:8,at:[336,90]}],gone:['f','a','gl'],
+ bg:bg(H,'#e6f5f2','#fbfefd'),
+ front:frog('a',44,290,.36,[cc(SD,C1),cc(SU,C1),cc(U,C1)])+frog('f',350,290,.38,[D,L,U].map(v=>ad(v,{over:H.STETH})))+g('gl','<circle cx="240" cy="150" r="42" fill="#dff1ff" fill-opacity=".75" stroke="#5d6976" stroke-width="8"/><path d="M270 180L304 214" stroke="#8a5a2c" stroke-width="13" stroke-linecap="round"/>',O1)+bub('h',324,200,'어디가 아파요?')+bub('g1',78,206,'배가 콕콕…','#2f78b8')+bub('b',326,200,'금방 나아요!'),
+ run({s,cap,walk,sw,grow,pop,hide,mv,say,hop}){
+  cap(.1,'아픈 친구가 병원에 왔어요');walk('a',-80,0,.1,.9);walk('f',60,0,.1,.7);s('sad',.6);
+  cap(1.4,'“어디가 아파요?” <i>말(言)</i>로 묻고');sw('f',1,1.4);say('h',1.4,1.3);grow(0,1.5,1.4);sw('a',1,2.6);say('g1',2.6,1.2);
+  cap(3.4,'돋보기로 <em>꼼꼼히(㐱)</em>');pop('gl',3.3);mv('gl',[[0,-40],[40,0],[-10,30],[20,-20],[0,0]],3.4,1.7);grow(1,3.6,1.5);[3.5,4,4.5].forEach(t=>s('tick',t));hide('gl',5.1,.3);
+  cap(5.4,'정성껏 <em>진찰해요</em>');sw('f',2,5.3);say('b',5.3,1.5);sw('a',2,5.6);hop('a',5.7);s('ding',5.6)}}),
+託:({H,g,frog,bub})=>({T:7,parts:[{s:[0,1,2,3,4,5,6],m:'ink',w:7.4,at:[70,100]},{s:[7,8,9],m:'leaf',w:8.8,at:[334,84]}],gone:['f','a','bx2'],
+ bg:bg(H,'#e8f6ec','#fbfdfb','#b9dd98'),
+ front:g('gs','<path d="M240 262Q236 160 236 60M238 190Q190 176 178 132Q226 138 238 190M238 150Q290 130 304 90Q250 92 238 150" fill="#8ccb6c" stroke="#3f8a3a" stroke-width="5" stroke-linejoin="round"/>',OB)+frog('a',46,290,.36,[cc(D,C2),cc(R,C2),cc(U,C2)])+frog('f',350,290,.36,[D,L,U])+g('bx2',H.bag(312,284,.55,'#ffb0cb'),O1)+bub('h',86,206,'이것 좀 부탁해','#d64f80')+bub('b',330,206,'나한테 맡겨!'),
+ run({show,s,cap,walk,sw,grow,turn,pop,mv,say,hop,wob}){
+  cap(.1,'친구가 짐을 들고 와서');walk('a',-80,0,.1,.9);walk('f',60,0,.1,.7);show('bx2',.9);mv('bx2',[[-226,0],[-226,0]],.8,.1);s('hop',.5);
+  cap(1.5,'조심스레 <i>말(言)</i>해요');sw('a',1,1.5);say('h',1.5,1.6);grow(0,1.6,1.4);s('tick',1.6);
+  cap(3.2,'<em>풀잎(乇)</em>이 기대듯 가볍게');pop('gs',3.1);s('grow',3.1);wob('gs',3.4,6,.8);turn('gs',1,4,1.1);
+  cap(4.9,'믿고 <em>맡겼어요</em>');mv('bx2',[[-226,0],[-110,-50],[0,0]],4.7,.8);s('hop',4.7);s('thud',5.4);sw('f',1,4.8);sw('f',2,5.6);sw('a',2,5.6);say('b',5.4,1.5);hop('f',5.7);s('ding',5.6)}}),
+撮:({H,g,frog,bub})=>({T:7,parts:[{s:[0,1,2],m:'frog',w:8.4,at:[66,96]},{s:[3,4,5,6,7,8,9,10,11,12,13,14],m:'gold',w:6.6,at:[336,84]}],gone:['f','a','fl'],
+ bg:bg(H,'#fff1e6','#fffaf4'),
+ mid:g('sn','<circle cx="236" cy="130" r="50" fill="#ffb347"/><path d="M150 180Q196 130 230 172Q262 130 316 180V200H150Z" fill="#8a7fc0"/><path d="M130 200H336" stroke="#5d5490" stroke-width="5" stroke-linecap="round"/>',O1),
+ front:g('cm','<rect x="140" y="150" width="112" height="76" rx="12" fill="#5d6976" stroke="#333" stroke-width="5"/><rect x="160" y="136" width="36" height="16" rx="4" fill="#5d6976" stroke="#333" stroke-width="4"/><circle cx="196" cy="188" r="27" fill="#bfe4ff" stroke="#333" stroke-width="6"/><circle cx="188" cy="180" r="7" fill="#fff"/><circle cx="238" cy="166" r="5" fill="#ee5a4c"/>',O1)+frog('a',350,290,.36,[cc(D,C2),cc(U,C2),cc(['wow','up'],C2)])+FL(frog)+g('fl','<rect width="400" height="300" fill="#fff"/>',{off:1})+bub('h',78,206,'하나, 둘, 셋!')+bub('b',328,206,'예쁘게 나왔다!','#d64f80'),
+ run({s,cap,walk,sw,grow,turn,pop,hide,A,say,hop}){
+  walk('f',-80,0,.1,.7);walk('a',80,0,.1,.7);cap(.1,'노을이 <em>가장(最)</em> 예쁜 순간!');pop('sn',.3);s('ding',.4);sw('a',2,.9);
+  cap(1.9,'<i>손(扌)</i>으로 사진기를 들고');sw('f',1,1.9);grow(0,1.9,1);pop('cm',2.2);s('hop',2);
+  cap(3.2,'하나, 둘, 셋…');say('h',3.1,1.2);sw('a',1,3.2);[3.2,3.5,3.8].forEach(t=>s('tick',t));
+  A('fl',[{opacity:0},{opacity:.95},{opacity:0}],4.1,.5);s('pop',4.1);turn('sn',1,4.3,1.3);hide('cm',4.4,.4);
+  cap(4.4,'찰칵! <em>찍었어요</em>');sw('f',3,4.6);say('b',5,1.8);hop('a',5.2);hop('f',5.4);s('ding',5.2)}}),
+侵:({H,g,frog,bub})=>({T:7.2,parts:[{s:[0,1],m:'ink',w:8.6,at:[66,100]},{s:[2,3,4],m:'skin',w:7.6,at:[330,60]},{s:[5,6],m:'red',w:8,at:[334,140]},{s:[7,8],m:'skin',w:8.4,at:[140,276]}],gone:['f','a'],
+ bg:H.sky('#cdd6f0','#f1f0fa',262)+H.moon(30,40,14)+H.gr(262,'#c9c6dc'),
+ mid:g('hs',H.house(220,262,1.25),OB),
+ front:frog('a',46,290,.36,[cc(D,CV2,{over:'<path d="M34 64h132v30H34z" fill="#333"/><circle cx="64" cy="80" r="11" fill="#fff"/><circle cx="136" cy="80" r="11" fill="#fff"/><circle cx="66" cy="81" r="5" fill="#222"/><circle cx="138" cy="81" r="5" fill="#222"/>'}),cc(R,CV2,{over:'<path d="M34 64h132v30H34z" fill="#333"/><circle cx="64" cy="80" r="11" fill="#fff"/><circle cx="136" cy="80" r="11" fill="#fff"/><circle cx="66" cy="81" r="5" fill="#222"/><circle cx="138" cy="81" r="5" fill="#222"/>'}),cc(SU,CV2)])+frog('f',350,290,.36,[['zz','down'],ad(W,{}),ad(L,{over:ANG})])+bub('h',80,206,'살금살금…','#6a45ad')+bub('b',326,206,'누구야!','#a8322a'),
+ run({s,cap,walk,sw,grow,turn,pop,mv,say}){
+  cap(.1,'깊은 밤, 수상한 <i>사람(亻)</i>이');pop('hs',.1);walk('a',-80,0,.3,1.1);grow(0,.6,1.1);say('h',.9,1.3);s('tick',.8);s('tick',1.3);
+  cap(2.2,'남의 <i>지붕(冖)</i> 밑으로');turn('hs',2,2.1,1.1);
+  cap(3.3,'<em>손(⺕·又)</em>을 쑤욱 뻗어요');sw('a',1,3.2);grow(1,3.3,.8);grow(3,3.9,.9);mv('p1',[[-60,0],[0,0]],3.3,.8);mv('p3',[[-60,0],[0,0]],3.9,.8);s('wind',3.3);s('wind',3.9);
+  cap(5.1,'함부로 <em>침범하면</em> 안 돼요!');sw('f',1,5);say('b',5.1,1.6);s('alert',5.1);sw('f',2,5.6);sw('a',2,5.4);mv('a',[[0,0],[-10,-10],[-14,0]],5.4,.4)}}),
+括:({H,g,frog,bub})=>({T:7,parts:[{s:[0,1,2],m:'frog',w:8.6,at:[70,96]},{s:[3,4,5,6,7,8],m:'pink',w:8.4,at:[338,80]}],gone:['f'],
+ bg:bg(H,'#fff4dd','#fffbf2'),
+ mid:g('wd2',[0,1,2,3,4].map(i=>`<path d="M${204+i*19} 236V${120+(i%2)*10}" stroke="#7a4f28" stroke-width="19" stroke-linecap="round"/><path d="M${204+i*19} 236V${120+(i%2)*10}" stroke="#c98b4f" stroke-width="12" stroke-linecap="round"/>`).join(''),O1),
+ front:g('tg2',rope('M190 180Q242 200 294 180','#ff8fae',13)+rope('M242 190q-26 -24 -30 0q6 16 30 0q26 -24 30 0q-6 16 -30 0','#ff8fae',7),O1)+frog('f',350,290,.36,[ad(['smug','down'],{}),L,W,U])+bub('h',330,206,'메롱~','#d64f80')+bub('b',330,206,'한 묶음 완성!'),
+ run({s,cap,walk,sw,grow,turn,pop,mv,say,hop,wob}){
+  cap(.1,'장작이 이리저리 흩어지려 해요');walk('f',60,0,.1,.7);pop('wd2',.3);s('thud',.4);wob('wd2',.9,5,.9);
+  cap(1.9,'<em>혀(舌)</em>처럼 기다란 끈을 꺼내');say('h',1.9,1.3);pop('tg2',2);mv('tg2',[[60,60],[0,0]],2,.7);s('pop',2);
+  cap(3.2,'<i>손(扌)</i>으로 빙 둘러');sw('f',1,3.1);grow(0,3.2,1);s('hop',3.3);turn('tg2',1,3.9,1.4);turn('wd2',1,4.6,.7);
+  cap(5.1,'꽁꽁 <em>묶었어요</em>');mv('p0',[[0,0],[8,0],[0,0]],5.1,.5);s('thud',5.2);sw('f',3,5.3);say('b',5.2,1.6);hop('f',5.4);s('ding',5.4)}}),
+掛:({H,g,frog,bub})=>({T:7.2,parts:[{s:[0,1,2],m:'frog',w:7.8,at:[66,96]},{s:[3,4,5,6,7,8],m:'brown',w:7.8,at:[204,34]},{s:[9,10],m:'red',w:8.4,at:[338,96]}],gone:['f','nl'],
+ bg:H.sky('#f3e6cf','#fbf4e6',262)+H.gr(262,'#cfae7c'),
+ front:g('pp','<path d="M176 76H282V214H176Z" fill="#fffaf0" stroke="#8a5a2c" stroke-width="4"/><path d="M170 76H288M170 214H288" stroke="#8a5a2c" stroke-width="9" stroke-linecap="round"/><path d="M196 104h66M196 126h26M236 126h26M196 148h66M196 170h26M236 170h26" stroke="#333" stroke-width="7"/>'+word(229,204,'대길','#d9302c',18),{off:1,org:'50% 0'})+g('nl','<circle cx="229" cy="50" r="6" fill="#5d6976" stroke="#333" stroke-width="2.5"/>',O1)+FR(frog)+bub('h',330,206,'운이 좋대!')+bub('b',334,206,'잘 보이지?'),
+ run({s,cap,walk,sw,grow,turn,pop,fly,wob,say,hop}){
+  cap(.1,'<em>점괘(卦)</em>를 뽑았더니 대길!');walk('f',60,0,.1,.7);fly('pp',[[90,80,20],[0,20,0]],.4,.6);s('pop',.4);say('h',1,1.4);sw('f',2,1);
+  cap(2.4,'<i>손(扌)</i>을 쭉 뻗어');sw('f',1,2.4);grow(0,2.4,1);s('hop',2.5);pop('nl',3);s('thud',3.1);
+  cap(3.5,'벽에 척!');fly('pp',[[0,20],[0,-8],[0,0]],3.4,.5);s('thud',3.8);wob('pp',3.9,5,.6);turn('pp',1,4.5,1.2);grow(2,4.8,.7);
+  cap(5.3,'잘 보이게 <em>걸었어요</em>');sw('f',3,5.3);say('b',5.4,1.5);hop('f',5.5);s('ding',5.5)}}),
+駆:({H,g,frog,bub})=>({T:7,parts:[{s:[0,1,2,3,4,5,6,7,8,9],m:'brown',w:7,at:[64,90]},{s:[10,11,12,13],m:'gold',w:8.4,at:[338,84]}],gone:['f'],
+ bg:bg(H,'#e3f2fd','#fdfcf8','#b9dd98'),
+ mid:g('fl',H.field(202,130,104,104),O1),
+ front:g('hr2',horse(144,236,1.15),O1)+FR(frog)+bub('h',328,206,'이랴, 이랴!')+bub('b',334,206,'신나게 달려!'),
+ run({s,cap,walk,sw,grow,turn,fly,pop,mv,say,hop}){
+  cap(.1,'다그닥다그닥, <i>말(馬)</i>이 와요');walk('f',60,0,.1,.7);fly('hr2',[[-230,0],[-170,-14],[-110,0],[-50,-14],[0,0]],.2,1.3,'linear');[.3,.6,.9,1.2].forEach(t=>s('hop',t));turn('hr2',0,1.8,1.4);
+  cap(3.3,'이 <em>구역(区)</em> 저 구역으로');pop('fl',3.1);s('pop',3.2);sw('f',1,3.3);say('h',3.2,1.3);turn('fl',1,4,1.2);
+  cap(4.9,'신나게 <em>몰아</em> 달려요');mv('p0',[[0,0],[10,-14,5],[18,0],[8,-14,5],[0,0]],4.9,1.6);[5,5.3,5.6,5.9].forEach(t=>s('hop',t));sw('f',3,5.1);say('b',5.2,1.6);hop('f',5.3);hop('f',5.9)}}),
+透:({H,g,frog,bub})=>({T:7,parts:[{s:[7,8,9],m:'stone',w:8.4,at:[66,120]},{s:[0,1,2,3,4,5,6],m:'gold',w:7.6,at:[336,84]}],gone:['f','ry'],
+ bg:H.sky('#8f98c2','#c9cde4',262)+H.gr(262,'#8a86a8'),
+ front:g('sn',H.sun(230,120,36),O1)+g('ry',[0,1,2,3,4].map(i=>`<path d="M${210+i*10} 160L${120+i*44} 262" stroke="#fff3a8" stroke-width="12" opacity=".6" stroke-linecap="round"/>`).join(''),{off:1})+FR(frog)+bub('h',326,206,'아이, 캄캄해')+bub('b',330,206,'훤히 비친다!'),
+ run({s,cap,walk,sw,grow,turn,pop,A,say,hop}){
+  cap(.1,'캄캄하고 답답한 <i>길(辶)</i>이었는데');walk('f',60,0,.1,.7);grow(0,.4,1.4);say('h',.8,1.4);s('wind',.4);
+  cap(2.3,'<em>빼어나게(秀)</em> 밝은 빛이');pop('sn',2.2);s('ding',2.3);sw('f',2,2.4);turn('sn',1,3.3,1.4);
+  cap(4.2,'어둠을 쑥 뚫고');A('ry',[{opacity:0},{opacity:1},{opacity:.7},{opacity:1}],4.1,1);s('wind',4.2);
+  cap(5.3,'속까지 <em>비쳐요</em>');sw('f',3,5.2);say('b',5.2,1.6);hop('f',5.4);s('ding',5.4)}}),
+津:({H,g,frog,bub})=>({T:7,parts:[{s:[0,1,2],m:'water',w:8.8,at:[66,130]},{s:[3,4,5,6,7,8],m:'wood',w:8,at:[338,84]}],gone:['f','sg','bt'],
+ bg:H.sky('#dff1ff','#fbfeff',240)+H.water(240,'#8fd0f2')+'<path d="M270 300Q290 254 400 250V300Z" fill="#ecd9a8" stroke="#c9a96a" stroke-width="3"/>',
+ front:g('br','<path d="M0 0V-96" stroke="#8a5a2c" stroke-width="13" stroke-linecap="round"/><path d="M-14 0H14V14Q10 40 0 52Q-10 40 -14 14Z" fill="#333" stroke="#111" stroke-width="3" stroke-linejoin="round"/>',O1)+g('sg','<path d="M338 176v40" stroke="#8a5a2c" stroke-width="7"/><rect x="306" y="140" width="66" height="38" rx="6" fill="#fff4e0" stroke="#8a5a2c" stroke-width="4"/>'+word(339,166,'나루','#6b4a36',20),O1)+g('bt','<path d="M20 262l-8 -18h66l-12 18z" fill="#c98b4f" stroke="#7a4f28" stroke-width="4" stroke-linejoin="round"/>',O1)+frog('f',352,292,.34,[D,L,U])+bub('b',318,120,'배 타는 곳이에요'),
+ run({s,cap,walk,sw,grow,turn,pop,fly,mv,say,hop}){
+  cap(.1,'찰랑찰랑 <i>물(氵)</i>가에');walk('f',60,0,.1,.7);grow(0,.3,1.2);s('splash',.3);s('splash',1);
+  cap(1.7,'커다란 <em>붓(聿)</em>을 들고 와');sw('f',1,1.7);fly('br',[[330,60],[236,150]],1.7,.8);s('hop',1.8);
+  cap(2.9,'쓱쓱 이름을 써 붙였더니');mv('br',[[236,150],[320,130],[336,140],[352,130],[236,170]],2.8,1.3);[3,3.4].forEach(t=>s('splash',t));pop('sg',3.6);s('pop',3.6);turn('br',1,4.2,1.3);
+  cap(5.2,'배가 드나드는 <em>나루</em>예요');fly('bt',[[-90,0],[-40,-5],[0,0]],4.9,1);sw('f',2,5.3);say('b',5.3,1.5);hop('f',5.5);s('ding',5.4)}})
+});
+
+/* N1 Part 15 (稲裂敏是排裕堅芝綱扱) — 2026-12-22 */
+Object.assign(window.KTAKE,{
+稲:({H,g,frog,bub})=>({T:7,parts:[{s:[0,1,2,3,4],m:'gold',w:8.2,at:[66,96]},{s:[5,6,7,8,9,10,11,12,13],m:'stone',w:7,at:[336,84]}],gone:['f','gn'],
+ bg:bg(H,'#fff6dd','#fffbf2','#e8cf8a'),
+ mid:g('gr',H.grain(126,262,1.7),OB),
+ front:g('pl','<path d="M246 170V70M232 70h28" stroke="#8a5a2c" stroke-width="15" stroke-linecap="round"/>',O1)+g('mt','<path d="M200 166H296Q294 216 264 224L272 254H224L232 224Q202 216 200 166Z" fill="#c4beb4" stroke="#6f6a62" stroke-width="5" stroke-linejoin="round"/><path d="M200 166H296" stroke="#6f6a62" stroke-width="7" stroke-linecap="round"/>',O1)+g('gn',[[316,262],[326,272],[312,276],[88,268],[76,276]].map(q=>`<ellipse cx="${q[0]}" cy="${q[1]}" rx="7" ry="4.500" fill="#fff" stroke="#b8a878" stroke-width="2"/>`).join(''),O1)+FR(frog)+bub('h',330,206,'쿵덕쿵!')+bub('b',334,206,'햅쌀이다!'),
+ run({s,cap,walk,sw,grow,turn,pop,hide,mv,say,hop}){
+  cap(.1,'누렇게 잘 익은 <i>벼(禾)</i>를');walk('f',60,0,.1,.7);pop('gr',.3);s('grow',.3);turn('gr',0,1.3,1.1);
+  cap(2.5,'<em>절구(舀)</em>에 넣고 쿵덕쿵');pop('mt',2.3);pop('pl',2.4);sw('f',1,2.5);say('h',2.6,1.4);mv('pl',[[0,0],[0,-34],[0,14],[0,-34],[0,14],[0,-20]],2.8,1.5);[3.2,3.8].forEach(t=>s('thud',t));hide('pl',4.4,.3);turn('mt',1,4.3,1.2);
+  cap(5.2,'하얀 쌀이 되는 <em>벼</em>예요');pop('gn',5.2);s('pop',5.2);sw('f',3,5.3);say('b',5.3,1.5);hop('f',5.4);s('ding',5.4)}}),
+裂:({H,g,frog,bub})=>({T:7,parts:[{s:[0,1,2,3,4,5],m:'iron',w:7.6,at:[74,96]},{s:[6,7,8,9,10,11],m:'red',w:7.8,at:[74,216]}],gone:['f','bm'],
+ bg:bg(H,'#fdeee6','#fffaf6'),
+ front:g('sh1','<path d="M200 86L150 98L108 136L128 160L148 146V238H200L190 210L206 186L190 160L204 134L192 110Z" fill="#ee5a4c" stroke="#8f1d1a" stroke-width="5" stroke-linejoin="round"/>',O1)+g('sh2','<path d="M200 86L250 98L292 136L272 160L252 146V238H200L190 210L206 186L190 160L204 134L192 110Z" fill="#ee5a4c" stroke="#8f1d1a" stroke-width="5" stroke-linejoin="round"/>',O1)+frog('f',350,290,.36,[D,W,SU])+bub('h',328,206,'찌이익—!','#a8322a')+bub('b',326,206,'내 새 옷…','#2f78b8'),
+ run({s,cap,walk,sw,grow,turn,pop,mv,say}){
+  cap(.1,'아끼는 <i>옷(衣)</i>을 펼쳤는데');walk('f',60,0,.1,.7);pop('sh1',.3);pop('sh2',.3);s('pop',.3);
+  cap(1.7,'찌이익! 줄이 가더니');say('h',1.8,1.4);sw('f',1,1.8);s('alert',1.8);s('wind',1.9);mv('sh1',[[0,0,0],[-8,0,0],[-40,4,-8]],1.9,.9);mv('sh2',[[0,0,0],[8,0,0],[36,4,8]],1.9,.9);
+  cap(3.2,'<em>줄줄이(列)</em> 갈라져서');grow(0,3.1,1.3);[3.2,3.6,4].forEach(t=>s('tick',t));turn('sh1',1,4.2,1.1);turn('sh2',1,4.2,1.1);
+  cap(5.3,'결국 <em>찢어졌어요</em>');sw('f',2,5.2);say('b',5.3,1.6);s('sad',5.3);mv('p0',[[0,0],[-4,0],[4,0],[0,0]],5.3,.5);mv('p1',[[0,0],[4,0],[-4,0],[0,0]],5.3,.5)}}),
+敏:({H,g,frog,bub})=>({T:7,parts:[{s:[0,1,2,3,4,5],m:'pink',w:7.8,at:[66,90]},{s:[6,7,8,9],m:'red',w:8.2,at:[334,84]}],gone:['f','a'],
+ bg:bg(H,'#fff1e6','#fffaf4')+H.sun(30,36,14),
+ front:g('ck',H.clock(148,140,38)+'<path d="M118 100l-12 -12M178 100l12 -12" stroke="#555" stroke-width="8" stroke-linecap="round"/>',O1)+frog('a',46,290,.36,[cc(D,C2,{over:H.APRON}),cc(R,C2,{over:H.APRON}),cc(U,C2,{over:H.APRON})])+frog('f',350,290,.38,[['zz','down'],W,U])+bub('h',84,206,'일어나, 일어나!','#d64f80')+bub('b',326,200,'벌써 준비 끝!'),
+ run({s,cap,sw,walk,grow,turn,pop,wob,mv,say,A,hop}){
+  cap(.1,'<i>매번(毎)</i> 아침마다 따르릉!');pop('ck',.2);wob('ck',.6,14,1.2);[.6,1,1.4].forEach(t=>s('ding',t));turn('ck',0,2,1.2);
+  walk('a',-100,0,1.4,.8);cap(2.9,'톡톡 <em>두드려(攵)</em> 깨우니');sw('a',1,2.8);say('h',2.8,1.6);grow(1,2.9,.9);A('p1',[0,14,-8,14,-8,0].map(r=>({transform:`rotate(${r}deg)`})),3.8,.9);[3.9,4.3].forEach(t=>s('thud',t));
+  cap(4.8,'벌떡! 눈 깜짝할 새');sw('f',1,4.5);mv('f',[[0,0],[-60,-30],[20,-10],[-30,-20],[0,0]],4.7,.8);s('wind',4.7);
+  cap(5.7,'<em>민첩해졌어요</em>');sw('f',2,5.5);say('b',5.6,1.4);sw('a',2,5.7);hop('f',5.8);s('ding',5.7)}}),
+是:({H,g,frog,bub})=>({T:7,parts:[{s:[0,1,2,3],m:'red',w:8,at:[82,80]},{s:[4,5,6,7,8],m:'leaf',w:8.6,at:[74,200]}],gone:['f','ok'],
+ bg:bg(H,'#fff6dd','#fffdf6','#cfe3b0'),
+ front:g('sn',H.sun(198,92,34),O1)+g('ok','<circle cx="332" cy="130" r="30" fill="none" stroke="#d9302c" stroke-width="8"/>',O1)+frog('f',350,290,.38,[SU,D,U])+bub('h',324,200,'누가 그랬지?','#a8322a')+bub('b',326,200,'제가 그랬어요!'),
+ run({s,cap,walk,sw,grow,turn,pop,mv,say,hop}){
+  cap(.1,'환한 <i>해(日)</i> 아래에서');walk('f',60,0,.1,.7);sw('f',1,.1);pop('sn',.3);s('ding',.4);turn('sn',0,1.4,1.1);
+  cap(2.6,'숨기지 않고 <em>바르게(正)</em>');grow(1,2.6,1.6);s('grow',2.6);say('h',2.5,1.3);sw('f',0,2.6);
+  cap(4.2,'허리를 쭉 펴고 섰더니');sw('f',1,4.2);mv('f',[[0,4],[0,-6],[0,0]],4.2,.5);s('hop',4.2);
+  cap(5.2,'“그래, <em>옳지!</em>”');sw('f',2,5.1);say('b',5,1.8);pop('ok',5.3);s('ding',5.3);hop('f',5.5)}}),
+排:({H,g,frog,bub})=>({T:7,parts:[{s:[0,1,2],m:'frog',w:8.6,at:[70,96]},{s:[3,4,5,6,7,8,9,10],m:'violet',w:7.6,at:[338,80]}],gone:['f','a'],
+ bg:bg(H,'#efeaff','#fdfbff'),
+ front:frog('a',350,290,.38,[cc(D,CV2),cc(L,CV2),cc(SU,CV2)])+g('xx','<path d="M206 100L274 190M274 100L206 190" stroke="#8a63d6" stroke-width="16" stroke-linecap="round"/>',O1)+FL(frog)+bub('h',322,200,'새치기 좀 할게~','#6a45ad')+bub('b',80,206,'줄을 서세요!'),
+ run({s,cap,walk,sw,grow,turn,pop,mv,say,hop}){
+  walk('f',-80,0,.1,.7);cap(.1,'누가 슬쩍 끼어들어요');walk('a',80,0,.1,.8);sw('a',1,.9);say('h',.9,1.5);s('tick',1);
+  cap(2.2,'“그건 <em>아니(非)</em>지!”');pop('xx',2.2);s('alert',2.2);sw('f',2,2.2);turn('xx',1,2.9,1.4);
+  cap(4.1,'<i>손(扌)</i>으로 영차');sw('f',1,4);grow(0,4,.9);mv('p0',[[0,0],[12,0],[0,0]],4.9,.5);s('hop',4.1);
+  cap(5.2,'쭉 <em>밀어냈어요</em>');say('b',5.1,1.6);mv('p1',[[0,0],[12,0],[0,0]],5,.6);sw('a',2,5);mv('a',[[0,0],[14,0,12],[16,0,0]],5,.6);s('thud',5.1);sw('f',3,5.6);hop('f',5.7)}}),
+裕:({H,g,frog,bub})=>({T:7,parts:[{s:[0,1,2,3,4],m:'red',w:8,at:[64,96]},{s:[5,6,7,8,9,10,11],m:'leaf',w:8,at:[336,96]}],gone:['f','a'],
+ bg:bg(H,'#e3f2fd','#fdfcf8','#cfe3b0'),
+ mid:g('vl','<path d="M168 236V96L200 60L238 220L276 60L306 96V236Z" fill="#8fbf7a" stroke="#4f7f45" stroke-width="5" stroke-linejoin="round"/><path d="M222 236Q236 190 240 236Z" fill="#7cc8ff" stroke="#2f78b8" stroke-width="3"/>',O1),
+ front:g('ct','<path d="M92 104L54 134L70 156L84 146V240H152V146L166 156L182 134L144 104Q118 122 92 104Z" fill="#ee5a4c" stroke="#8f1d1a" stroke-width="5" stroke-linejoin="round"/><path d="M118 116V240" stroke="#8f1d1a" stroke-width="3"/>',O1)+frog('a',52,292,.26,[cc(U,C3)])+frog('f',350,290,.4,[D,L,ad(U,{under:'<path d="M24 112Q100 146 176 112L190 172Q100 200 10 172Z" fill="#ee5a4c" stroke="#8f1d1a" stroke-width="4"/>'})])+bub('b',324,196,'둘도 들어가겠어!'),
+ run({s,cap,walk,sw,grow,turn,pop,say,hop,A}){
+  cap(.1,'커다란 <i>옷(衤)</i>을 선물 받았어요');walk('f',60,0,.1,.7);pop('ct',.3);s('pop',.3);turn('ct',0,1.5,1.2);
+  cap(2.8,'입어 보니 속이 <em>골짜기(谷)</em>처럼 넓어서');pop('vl',2.7);s('grow',2.8);sw('f',1,2.8);turn('vl',1,3.8,1.4);
+  cap(5,'품이 참 <em>넉넉해요</em>');sw('f',2,4.9);A('f',[{transform:'scale(1)'},{transform:'scale(1.12,1)'},{transform:'scale(1)'},{transform:'scale(1.12,1)'},{transform:'scale(1)'}],5,1.2);say('b',5.1,1.7);walk('a',-100,0,5,.6);s('ding',5.1)}}),
+堅:({H,g,frog,bub})=>({T:7,parts:[{s:[0,1,2,3,4,5,6],m:'ink',w:7.4,at:[74,90]},{s:[7,8],m:'skin',w:8.4,at:[326,90]},{s:[9,10,11],m:'brown',w:8.8,at:[72,220]}],gone:['f','cr'],
+ bg:bg(H,'#fbf1e0','#fffbf4'),
+ mid:g('sl','<path d="M110 262Q130 196 200 192Q272 196 292 262Z" fill="#b07a48" stroke="#5e3a1c" stroke-width="5"/><path d="M160 232q8 -8 16 0M206 220q8 -8 16 0M232 244q8 -8 16 0" stroke="#5e3a1c" stroke-width="4" fill="none" stroke-linecap="round"/>',OB),
+ front:g('cr',shine(H,[[326,190],[70,160],[334,140]]),O1)+frog('f',350,290,.38,[ad(D,{over:H.OHAT}),ad(L,{over:H.OHAT}),ad(U,{over:H.OHAT})])+bub('h',326,200,'탁, 탁, 탁!')+bub('b',326,200,'돌처럼 단단해!'),
+ run({s,cap,walk,sw,grow,turn,pop,mv,say,hop,A}){
+  cap(.1,'충직한 <i>신하(臣)</i>가 왔어요');walk('f',70,0,.1,.8);grow(0,.4,1.4);s('tick',.6);
+  cap(2,'폭신한 <i>흙(土)</i>을 앞에 두고');pop('sl',2);s('thud',2);
+  cap(3,'<em>손(又)</em>으로 탁탁 다지니');sw('f',1,3);grow(1,3,.8);say('h',3.1,1.6);mv('p1',[[0,0],[-20,40],[0,0],[-20,40],[0,0]],3.7,1.1);A('sl',[1,.8,.86,.68].map(k=>({opacity:1,transform:`scale(1,${k})`})),3.8,1);[4,4.5].forEach(t=>s('thud',t));turn('sl',2,4.7,.9);
+  cap(5.5,'아주 <em>단단해졌어요</em>');pop('cr',5.4);sw('f',2,5.4);say('b',5.4,1.5);hop('f',5.5);s('ding',5.5)}}),
+芝:({H,g,frog,bub})=>({T:7,parts:[{s:[0,1,2],m:'leaf',w:8.6,at:[72,80]},{s:[3,4,5],m:'frog',w:9,at:[74,190]}],gone:['f','gs'],
+ bg:H.sky('#e3f2fd','#fdfcf8',262)+H.gr(262,'#dcc48e'),
+ mid:g('gs','<rect y="262" width="400" height="38" fill="#a6d77a"/>'+Array.from({length:20},(_,i)=>`<path d="M${8+i*20} 264q-2 -10 -6 -14M${8+i*20} 264q2 -12 6 -14" stroke="#4f9a3f" stroke-width="3.500" fill="none" stroke-linecap="round"/>`).join(''),{off:1,org:'0 100%'}),
+ front:g('sp',H.sprout(200,130,1.6),OB)+frog('f',350,290,.38,[D,L,['zz','up']])+bub('h',326,200,'쑥쑥 퍼진다!')+bub('b',326,200,'폭신폭신~'),
+ run({s,cap,walk,sw,grow,turn,pop,A,say,mv}){
+  cap(.1,'맨땅에 작은 <i>풀(艹)</i>이 돋아');walk('f',60,0,.1,.7);pop('sp',.3);s('grow',.3);turn('sp',0,1.3,1);
+  cap(2.4,'옆으로, 옆으로 <em>퍼져 가더니(之)</em>');sw('f',1,2.4);say('h',2.5,1.5);A('gs',[{opacity:1,transform:'scaleX(0)'},{opacity:1,transform:'scaleX(1)'}],2.4,1.9);s('wind',2.4);s('grow',2.9);grow(1,2.8,1.7);
+  cap(4.8,'온 땅이 초록 <em>잔디</em>예요');sw('f',2,4.9);mv('f',[[0,0,0],[-6,4,-50],[-6,4,-46],[-6,4,-50]],4.9,1.5);say('b',5,1.8);s('ding',4.9)}}),
+綱:({H,g,frog,bub})=>({T:7,parts:[{s:[0,1,2,3,4,5],m:'red',w:7.4,at:[68,96]},{s:[6,7,8,9,10,11,12,13],m:'leaf',w:7.2,at:[336,84]}],gone:['f','a','rp2'],
+ bg:bg(H,'#fff1e6','#fffaf4','#cfe3b0'),
+ mid:g('hl','<path d="M176 262Q180 130 246 120Q310 130 316 262Z" fill="#8fbf7a" stroke="#4f7f45" stroke-width="5"/>',OB),
+ front:g('rp2','<path d="M70 262H330" stroke="#8f1d1a" stroke-width="17" stroke-linecap="round"/><path d="M70 262H330" stroke="#ee5a4c" stroke-width="11" stroke-linecap="round"/><path d="'+Array.from({length:13},(_,i)=>`M${80+i*20} 268l8 -12`).join('')+'" stroke="#8f1d1a" stroke-width="3"/>',O1)+frog('a',42,290,.36,[cc(R,C1),cc(U,C1)])+frog('f',354,290,.36,[D,L,U])+bub('h',316,206,'이만큼 굵어!')+bub('b',326,206,'절대 안 끊어져!'),
+ run({s,cap,walk,sw,grow,turn,pop,mv,say}){
+  cap(.1,'가느다란 <i>실(糸)</i>을 꼬고 또 꼬아');walk('f',60,0,.1,.7);grow(0,.3,1.5);s('grow',.4);s('grow',1);
+  cap(2,'<em>언덕(岡)</em>처럼 굵직하게');pop('hl',1.9);s('thud',2);sw('f',2,2.1);say('h',2.1,1.4);turn('hl',1,2.9,1.4);
+  cap(4.3,'둘이서 힘껏 당겨도');walk('a',-100,0,3.8,.7);pop('rp2',4.3);sw('f',1,4.3);s('hop',4.3);mv('f',[[0,0,0],[8,0,10],[0,0,4],[8,0,10],[0,0,0]],4.5,1.1);mv('a',[[0,0,0],[-6,0,-10],[0,0,-4],[-6,0,-10],[0,0,0]],4.5,1.1);
+  cap(5.6,'끄떡없는 <em>밧줄</em>이에요');sw('f',2,5.6);sw('a',1,5.6);say('b',5.6,1.4);s('ding',5.6)}}),
+扱:({H,g,frog,bub})=>({T:7,parts:[{s:[0,1,2],m:'frog',w:8.6,at:[68,96]},{s:[3,4,5],m:'orange',w:8.8,at:[334,84]}],gone:['f','k0','k1','k2'],
+ bg:bg(H,'#e6f2ff','#fbfdff'),
+ front:g('k0',H.clock(190,90,26),O1)+g('k1',H.pot(250,190,.8,'#ee5a4c'),O1)+g('k2',H.tv(290,120,.55),O1)+FR(frog)+bub('h',328,206,'이것도, 저것도')+bub('b',334,206,'척척 박사!'),
+ run({s,cap,walk,sw,grow,pop,hide,mv,wob,say,hop}){
+  cap(.1,'고장 난 물건이 잔뜩 있어요');walk('f',60,0,.1,.7);[0,1,2].forEach(i=>{pop('k'+i,.3+i*.25);s('pop',.3+i*.25)});
+  cap(1.7,'<i>손(扌)</i>을 뻗어');sw('f',1,1.7);grow(0,1.7,1);s('hop',1.8);
+  cap(2.9,'손이 <em>미치는(及)</em> 곳마다 톡톡');say('h',2.8,1.6);[0,1,2].forEach(i=>{wob('k'+i,2.9+i*.5,14,.5);s('tick',2.9+i*.5);s('ding',3.2+i*.5)});[0,1,2].forEach(i=>hide('k'+i,4.4,.4));grow(1,4.1,1.1);
+  cap(5.3,'무엇이든 잘 <em>다뤄요</em>');sw('f',3,5.3);say('b',5.3,1.5);hop('f',5.4);mv('p1',[[0,0],[8,0],[0,0]],5.4,.5);s('ding',5.4)}})
+});
+
+/* N1 Part 16 (顧訟戒祉誉歓勧騒閥甲) — 2026-12-22 */
+Object.assign(window.KTAKE,{
+顧:({H,g,frog,bub})=>({T:7,parts:[{s:[0,1,2,3,4,5,6,7,8,9,10,11],m:'wood',w:6.2,at:[66,90]},{s:[12,13,14,15,16,17,18,19,20],m:'skin',w:7,at:[338,80]}],gone:['f','a'],
+ bg:bg(H,'#fff4dd','#fffbf2'),
+ front:frog('a',46,290,.36,[cc(D,C1,{over:H.APRON}),cc(SD,C1,{over:H.APRON}),cc(U,C1,{over:H.APRON})])+frog('f',350,290,.4,[R,D,L,U].map(v=>ad(v,{over:H.GLS})))+bub('h',82,206,'영차, 휴…','#2f78b8')+bub('b',322,196,'힘들지 않아요?'),
+ run({s,cap,walk,sw,grow,mv,say,hop}){
+  cap(.1,'<i>고용한(雇)</i> 일꾼이 열심히 일해요');walk('a',-80,0,.1,.8);walk('f',70,0,.1,.7);grow(0,.6,1.8);[.8,1.3,1.8].forEach(t=>s('thud',t));mv('a',[[0,0],[0,-6],[0,0],[0,-6],[0,0]],1,1.2);say('h',1.4,1.4);
+  cap(2.9,'앞만 보고 가던 주인이');sw('f',1,2.9);mv('f',[[0,0],[10,0]],2.9,.5);sw('a',1,2.8);
+  cap(4,'<em>머리(頁)</em>를 휙 돌려');grow(1,3.8,1.4);sw('f',2,4.1);mv('f',[[10,0],[0,0]],4.1,.4);s('wind',4.1);
+  cap(5.3,'다정하게 <em>돌아봐요</em>');say('b',5,1.8);sw('a',2,5.4);sw('f',3,5.6);hop('a',5.5);s('ding',5.4)}}),
+訟:({H,g,frog,bub})=>({T:7,parts:[{s:[0,1,2,3,4,5,6],m:'ink',w:7.6,at:[66,96]},{s:[7,8,9,10],m:'gold',w:8.8,at:[336,96]}],gone:['f','a','b2'],
+ bg:bg(H,'#eceff6','#fbfcff'),
+ front:g('sc','<path d="M240 80V214M184 98H296M212 218h56" stroke="#8a5a2c" stroke-width="7" stroke-linecap="round"/><path d="M184 98l-18 46h36zM296 98l-18 46h36z" fill="#ffd34d" stroke="#a87400" stroke-width="3.500" stroke-linejoin="round"/>',O1)+frog('a',34,290,.32,[cc(D,CR,{over:ANG}),cc(D,CR)])+frog('b2',78,292,.32,[cc(D,C1,{over:ANG}),cc(D,C1)])+frog('f',350,290,.4,[D,L,D].map(v=>ad(v,{over:H.OHAT})))+bub('h',70,212,'내 말이 맞아요!','#a8322a')+bub('b',324,194,'자, 판결합니다'),
+ run({s,cap,walk,sw,grow,turn,pop,wob,say,mv}){
+  cap(.1,'둘이 티격태격 다투다가');walk('a',-80,0,.1,.7);walk('b2',-110,0,.1,.8);walk('f',70,0,.1,.8);s('alert',.7);
+  cap(1.4,'저마다 <i>말(言)</i>을 늘어놓아요');say('h',1.4,1.7);grow(0,1.5,1.4);mv('a',[[0,0],[0,-6],[0,0],[0,-6],[0,0]],1.5,1);mv('b2',[[0,0],[0,-6],[0,0],[0,-6],[0,0]],1.8,1);
+  cap(3.3,'누구 편도 아닌 <em>공평한(公)</em> 저울로');sw('f',1,3.2);pop('sc',3.1);wob('sc',3.4,6,.9);s('tick',3.5);turn('sc',1,4.2,1.2);
+  cap(5.2,'판단을 구하는 <em>송사</em>예요');sw('f',2,5.2);sw('a',1,5.4);sw('b2',1,5.4);say('b',5,1.8);s('thud',5.2);s('thud',5.5)}}),
+戒:({H,g,frog,bub})=>({T:7,parts:[{s:[0,4,5,6],m:'iron',w:8.2,at:[74,76]},{s:[1,2,3],m:'skin',w:8.4,at:[72,190]}],gone:['f','ey'],
+ bg:H.sky('#aab4d8','#dfe2f2',262)+H.moon(350,44,16)+H.gr(262,'#a8a4c4'),
+ front:g('sp2','<path d="M200 256V86" stroke="#8a5a2c" stroke-width="10" stroke-linecap="round"/><path d="M200 34L222 78L200 96L178 78Z" fill="#c9d3de" stroke="#5d6976" stroke-width="5" stroke-linejoin="round"/>',O1)+g('ey','<rect x="6" y="206" width="70" height="40" rx="20" fill="#333"/><circle cx="26" cy="226" r="8" fill="#ffd34d"/><circle cx="54" cy="226" r="8" fill="#ffd34d"/><circle cx="28" cy="226" r="3" fill="#111"/><circle cx="56" cy="226" r="3" fill="#111"/>',O1)+frog('f',350,290,.4,[D,L,W].map(v=>ad(v,{over:H.HELM})))+bub('b',322,194,'거기 누구냐!','#a8322a'),
+ run({s,cap,walk,sw,grow,turn,pop,mv,say,A}){
+  cap(.1,'깜깜한 밤, 성을 지켜요');walk('f',70,0,.1,.8);s('tick',.7);
+  cap(1.4,'뾰족한 <i>창(戈)</i>을');pop('sp2',1.4);s('thud',1.5);sw('f',1,1.5);turn('sp2',0,2.3,1.1);
+  cap(3.1,'<em>두 손(廾)</em>으로 꽉 쥐고');grow(1,3.1,1.1);mv('p1',[[-50,0],[4,0],[0,0]],3.1,.8);s('hop',3.2);
+  cap(4.6,'부스럭! 눈을 부릅뜨고');pop('ey',4.4);s('alert',4.5);sw('f',2,4.6);say('b',4.7,2);mv('ey',[[0,0],[0,0],[-90,0]],5.4,.8);
+  cap(5.7,'단단히 <em>경계해요</em>')}}),
+祉:({H,g,frog,bub})=>({T:7,parts:[{s:[0,1,2,3],m:'wood',w:8.4,at:[66,96]},{s:[4,5,6,7],m:'red',w:9,at:[336,96]}],gone:['f','cl','sp'],
+ bg:bg(H,'#fff6dd','#fffbf2'),
+ front:g('al','<path d="M76 172H184M94 176V252M166 176V252M86 204H174" stroke="#8a5a2c" stroke-width="10" stroke-linecap="round"/><ellipse cx="130" cy="156" rx="28" ry="10" fill="#fff" stroke="#2f78b8" stroke-width="4"/><circle cx="118" cy="142" r="11" fill="#ee5a4c" stroke="#8f1d1a" stroke-width="3"/><circle cx="142" cy="142" r="11" fill="#ffab66" stroke="#b3581a" stroke-width="3"/>',O1)+g('bk','<path d="M200 110H280L290 220H190Z" fill="#ee5a4c" stroke="#8f1d1a" stroke-width="5" stroke-linejoin="round"/>'+word(240,186,'복','#ffd34d',50)+'<path d="M206 110q34 -30 68 0" stroke="#ffd34d" stroke-width="6" fill="none"/>',O1)+g('sp',shine(H,[[180,40],[320,140],[330,170]]),O1)+FR(frog)+bub('h',328,206,'복 좀 주세요')+bub('b',326,206,'어디 가지 마!'),
+ run({s,cap,walk,sw,grow,turn,pop,fly,mv,say,hop}){
+  cap(.1,'<i>제단(礻)</i> 앞에 음식을 차리고');walk('f',60,0,.1,.7);pop('al',.3);s('pop',.3);
+  cap(1.5,'정성껏 절을 했더니');say('h',1.3,1.3);mv('f',[[0,0,0],[0,2,-24],[0,2,-24],[0,0,0]],1.5,1.1);turn('al',0,2.2,1.1);
+  cap(3,'하늘에서 복이 뚝!');fly('bk',[[0,-230],[0,8],[0,0]],2.9,.7,'ease-in');s('thud',3.4);s('ding',3.5);sw('f',2,3.4);
+  cap(4.2,'가지 않고 <em>머무르니(止)</em>');turn('bk',1,4.2,1.2);
+  cap(5.4,'이게 바로 <em>복</em>이에요');pop('sp',5.3);sw('f',3,5.3);say('b',5.3,1.5);hop('f',5.4);s('ding',5.4)}}),
+誉:({H,g,frog,bub})=>({T:7,parts:[{s:[0,1,2],m:'gold',w:8.4,at:[84,60]},{s:[3,4,5],m:'wood',w:8.2,at:[66,150]},{s:[6,7,8,9,10,11,12],m:'ink',w:7.2,at:[84,220]}],gone:['f','a','d','md'],
+ bg:bg(H,'#fff6dd','#fffbf2'),
+ front:g('md','<path d="M326 200l-8 -30M334 200l8 -30" stroke="#ee5a4c" stroke-width="8"/><circle cx="330" cy="212" r="15" fill="#ffd34d" stroke="#a87400" stroke-width="4"/>',O1)+frog('a',30,290,.3,[cc(D,C1),cc(U,C1)])+frog('d',70,292,.3,[cc(D,C2),cc(U,C2)])+frog('f',356,290,.36,[SD,W,U])+bub('h',76,212,'정말 훌륭해!','#2f78b8')+bub('b',330,196,'헤헤, 쑥스럽네'),
+ run({s,cap,walk,sw,grow,pop,A,say,hop}){
+  cap(.1,'착한 일을 한 카에룽 머리 위로');walk('f',60,0,.1,.7);sw('f',1,1);
+  cap(1.3,'반짝반짝 <i>빛(⺍)</i>이 나고');grow(0,1.2,.9);s('ding',1.3);A('p0',[1,1.15,1,1.15,1].map(k=>({transform:`scale(${k})`})),2.1,.9);
+  cap(2.6,'<em>하나(一)</em>같이 모두 모여');grow(1,2.6,1);walk('a',-90,0,2.5,.7);walk('d',-120,0,2.5,.8);
+  cap(3.8,'좋은 <i>말(言)</i>을 해 줘요');say('h',3.7,1.7);grow(2,3.8,1.4);['a','d'].forEach(n=>{sw(n,1,3.9);hop(n,4)});s('tick',3.8);s('tick',4.2);
+  cap(5.4,'이렇게 <em>기려요</em>');pop('md',5.2);sw('f',2,5.2);say('b',5.4,1.5);hop('f',5.5);s('ding',5.3)}}),
+歓:({H,g,frog,bub})=>({T:7,parts:[{s:[0,1,2,3,4,5,6,7,8,9,10],m:'wool',w:6.8,at:[62,90]},{s:[11,12,13,14],m:'red',w:8.4,at:[336,84]}],gone:['f','cf'],
+ bg:bg(H,'#d4ecff','#eef7ff','#b9dd98'),
+ front:g('st','<path d="M124 200V256M144 200V256" stroke="#ee5a4c" stroke-width="6" stroke-linecap="round"/><ellipse cx="132" cy="172" rx="44" ry="32" fill="#fff" stroke="#555" stroke-width="5"/><path d="M92 164Q70 180 80 200Q104 204 112 186Z" fill="#333"/><path d="M162 156Q180 130 166 98" stroke="#555" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M162 156Q180 130 166 98" stroke="#fff" stroke-width="13" fill="none" stroke-linecap="round"/><circle cx="168" cy="92" r="18" fill="#fff" stroke="#555" stroke-width="5"/><circle cx="174" cy="88" r="4" fill="#222"/><path d="M184 84L232 78L186 94ZM184 98L228 108L182 104Z" fill="#ee5a4c" stroke="#8f1d1a" stroke-width="3" stroke-linejoin="round"/>',O1)+g('cf',[[60,50],[90,150],[340,140],[180,34],[326,170],[372,130]].map((q,i)=>`<rect x="${q[0]}" y="${q[1]}" width="10" height="10" fill="${['#ffd34d','#ff8fae','#7cc8ff'][i%3]}" transform="rotate(${i*30} ${q[0]} ${q[1]})"/>`).join(''),O1)+frog('f',350,290,.38,[D,W,U])+bub('h',250,50,'까악, 까악!','#a8322a')+bub('b',326,200,'만세, 만세!'),
+ run({s,cap,walk,sw,grow,turn,fly,pop,mv,say,hop}){
+  cap(.1,'반가운 <i>황새(雚)</i>가 날아와서');walk('f',60,0,.1,.7);fly('st',[[-200,-140],[-60,-30],[0,0]],.2,1.1);s('wind',.3);
+  cap(1.6,'부리를 짝 벌리고 노래해요');say('h',1.6,1.4);mv('st',[[0,0],[0,-5],[0,0],[0,-5],[0,0]],1.7,.9);s('ding',1.7);s('ding',2.1);turn('st',0,2.7,1.4);
+  cap(3.8,'나도 <em>입을 크게 벌리고(欠)</em>');sw('f',1,3.8);grow(1,3.8,1.2);s('grow',3.9);
+  cap(5.1,'와아! <em>기뻐해요</em>');pop('cf',5);sw('f',2,5);say('b',5.1,1.7);[5.1,5.6,6.1].forEach(t=>hop('f',t));s('ding',5.1);s('pop',5.6)}}),
+勧:({H,g,frog,bub})=>({T:7,parts:[{s:[0,1,2,3,4,5,6,7,8,9,10],m:'orange',w:6.8,at:[66,90]},{s:[11,12],m:'red',w:9,at:[336,90]}],gone:['f','bd3'],
+ bg:bg(H,'#e8f6ec','#fbfdfb','#cfe3b0'),
+ front:g('bd2',H.bird(130,150,1.6,'#ffab66'),O1)+g('bd3',H.bird(300,262,.8,'#7cc8ff',1),O1)+g('bb','<path d="M206 150H278" stroke="#5d6976" stroke-width="9" stroke-linecap="round"/><rect x="194" y="116" width="18" height="68" rx="6" fill="#ee5a4c" stroke="#8f1d1a" stroke-width="4"/><rect x="272" y="116" width="18" height="68" rx="6" fill="#ee5a4c" stroke="#8f1d1a" stroke-width="4"/>',O1)+frog('f',360,290,.34,[D,W,U])+bub('h',200,80,'너도 해 봐, 할 수 있어!','#b3581a')+bub('b',320,206,'응, 해 볼게!','#2f78b8'),
+ run({s,cap,walk,sw,grow,turn,fly,pop,mv,say,hop}){
+  cap(.1,'<i>새(隹)</i> 한 마리가 기운 없는 짝에게');walk('f',60,0,.1,.7);fly('bd2',[[-160,-40],[0,0]],.2,.8);pop('bd3',.4);s('wind',.3);mv('bd3',[[0,0],[0,4]],.9,.5);
+  cap(1.8,'다정하게 말을 걸어요');say('h',1.7,1.7);s('tick',1.8);s('tick',2.2);turn('bd2',0,3.2,1.2);
+  cap(3.5,'“자, <em>힘(力)</em>내!”');pop('bb',3.4);mv('bb',[[0,40],[0,-10],[0,0]],3.5,.7);s('hop',3.5);turn('bb',1,4.3,.9);sw('f',1,3.6);
+  cap(5.1,'이렇게 <em>권해요</em>');say('b',5.1,1.7);mv('bd3',[[0,4],[0,-26],[0,0],[0,-26],[0,0]],5.1,1.2);sw('f',2,5.2);hop('f',5.4);s('ding',5.2)}}),
+騒:({H,g,frog,bub})=>({T:7,parts:[{s:[0,1,2,3,4,5,6,7,8,9],m:'brown',w:7,at:[68,96]},{s:[10,11,12,13,14,15,16,17],m:'violet',w:7,at:[336,90]}],gone:['f','dz'],
+ bg:bg(H,'#fff1e6','#fffaf4','#cfe3b0'),
+ front:g('hr2',horse(150,236,1.15),O1)+g('fe','<path d="M212 176l-12 14M228 180l-4 16M250 178l10 16M218 118q-10 -16 -20 -16M234 116q0 -18 8 -24" stroke="#5a3a90" stroke-width="5" stroke-linecap="round" fill="none"/><ellipse cx="236" cy="150" rx="36" ry="30" fill="#a87be8" stroke="#5a3a90" stroke-width="5"/><circle cx="222" cy="140" r="5" fill="#222"/><circle cx="242" cy="138" r="5" fill="#222"/><path d="M222 158q10 8 20 0" stroke="#222" stroke-width="4" fill="none" stroke-linecap="round"/>',O1)+g('dz',word(80,60,'!','#d9302c',34)+word(182,46,'!','#d9302c',34)+word(362,140,'!!','#d9302c',34),O1)+frog('f',350,290,.36,[D,W,SU])+bub('h',150,70,'히이이잉!','#7a4f28')+bub('b',326,206,'아유, 시끄러워!'),
+ run({s,cap,walk,sw,grow,turn,fly,pop,mv,say}){
+  cap(.1,'얌전히 풀을 뜯던 <i>말(馬)</i>에게');walk('f',60,0,.1,.7);pop('hr2',.2);s('hop',.3);
+  cap(1.4,'<em>벼룩(蚤)</em>이 폴짝! 콱 물었어요');fly('fe',[[160,60],[60,-60],[0,0]],1.3,.8);s('hop',1.4);s('alert',2.1);
+  mv('hr2',[[0,0,0],[0,-30,-14],[0,0,0],[0,-30,-14],[0,0,0]],2.1,1.1);say('h',2.1,1.4);[2.2,2.7].forEach(t=>s('thud',t));turn('fe',1,3,1.2);turn('hr2',0,3.4,1.3);
+  cap(3.5,'펄쩍펄쩍 뛰고 히잉거리니');sw('f',1,2.3);s('alert',3.6);
+  cap(5,'온 동네가 <em>떠들썩해요</em>');pop('dz',5);sw('f',2,5);say('b',5.1,1.7);['p0','p1'].forEach((n,i)=>mv(n,[[0,0],[i?5:-5,-5],[i?-5:5,0],[i?5:-5,-5],[0,0]],5.1,1.2));[5.1,5.5,5.9].forEach(t=>s('thud',t))}}),
+閥:({H,g,frog,bub})=>({T:7,parts:[{s:[0,1,2,3,4,5,6,7],m:'wood',w:8,at:[74,90]},{s:[8,9,10,11,12,13],m:'gold',w:7,at:[200,34]}],gone:['f','a','d','fg1'],
+ bg:bg(H,'#fbf1e0','#fffbf4'),
+ mid:g('gt','<rect x="112" y="80" width="84" height="182" fill="#d9a066" stroke="#7a4f28" stroke-width="5"/><rect x="204" y="80" width="84" height="182" fill="#d9a066" stroke="#7a4f28" stroke-width="5"/><path d="M96 78H304L288 50H112Z" fill="#8a5a2c" stroke="#5e3a1c" stroke-width="5" stroke-linejoin="round"/><circle cx="186" cy="170" r="6" fill="#ffd34d"/><circle cx="214" cy="170" r="6" fill="#ffd34d"/>',OB),
+ front:g('md','<path d="M184 146l-14 -40h22l10 26l10 -26h22l-14 40" fill="#ee5a4c" stroke="#8f1d1a" stroke-width="3.5"/><circle cx="202" cy="176" r="32" fill="#ffd34d" stroke="#a87400" stroke-width="5"/>'+word(202,188,'공','#8a5a10',32),O1)+frog('a',34,290,.3,[cc(D,C1,{over:H.MUST}),cc(U,C1,{over:H.MUST})])+frog('d',74,292,.3,[cc(D,C3,{over:H.MUST}),cc(U,C3,{over:H.MUST})])+frog('f',350,290,.4,[D,L,U].map(v=>ad(v,{over:H.CROWN})))+bub('h',324,194,'우리 집안 공이야!')+bub('b',80,214,'우리는 한편!','#2f78b8'),
+ run({s,cap,walk,sw,turn,fly,pop,wob,say,hop}){
+  cap(.1,'으리으리한 <i>문(門)</i> 앞에');walk('f',70,0,.1,.8);pop('gt',.3);s('thud',.4);turn('gt',0,1.5,1.4);
+  cap(2.6,'자랑스러운 <em>공(伐)</em>을 떡 내걸고');sw('f',1,2.6);fly('md',[[0,-200],[0,6],[0,0]],2.6,.6,'ease-in');s('ding',3.1);wob('md',3.2,8,.6);say('h',2.9,1.6);turn('md',1,3.9,1.2);
+  cap(4.8,'같은 편끼리 똘똘 뭉친');walk('a',-90,0,4.4,.7);walk('d',-120,0,4.4,.8);
+  cap(5.7,'<em>문벌</em>, 파벌이에요');['a','d'].forEach(n=>{sw(n,1,5.4);hop(n,5.6)});sw('f',2,5.5);say('b',5.5,1.4);s('hop',5.6)}}),
+甲:({H,g,frog,bub})=>({T:7,parts:[{s:[0,1,2,3],m:'leaf',w:9.4,at:[82,110]},{s:[4],m:'wood',w:10,at:[162,250]}],gone:['f','ar2','sp'],
+ bg:bg(H,'#e8f6ec','#fbfdfb','#cfe3b0'),
+ mid:g('fd',H.field(122,74,152,106),O1),
+ front:g('tt','<path d="M112 190q-22 14 -12 30l22 -14zM286 190q22 14 12 30l-22 -14z" fill="#b9dd98" stroke="#4f7f45" stroke-width="4"/><circle cx="198" cy="50" r="20" fill="#b9dd98" stroke="#4f7f45" stroke-width="4"/><circle cx="190" cy="46" r="3" fill="#222"/><circle cx="206" cy="46" r="3" fill="#222"/>',O1)+g('sp',shine(H,[[90,60],[316,70],[320,150]]),O1)+frog('f',350,290,.42,[D,L,ad(U,{over:H.HELM,under:'<path d="M30 112Q100 140 170 112L176 172Q100 196 24 172Z" fill="#8ccb6c" stroke="#3f8a3a" stroke-width="5"/>'})])+bub('h',326,192,'거북 등 같아!')+bub('b',326,192,'내가 첫째다!'),
+ run({s,cap,walk,sw,grow,turn,pop,hide,mv,say,hop}){
+  cap(.1,'<i>밭(田)</i>처럼 네모네모 갈라진');walk('f',70,0,.1,.8);pop('fd',.3);s('pop',.3);
+  cap(1.7,'단단한 껍데기에');pop('tt',1.7);say('h',1.8,1.4);s('hop',1.7);turn('fd',0,2.6,1.3);hide('tt',3.2,.5);
+  cap(3.7,'<em>막대(丨)</em>를 푹 꽂아 세우니');sw('f',1,3.6);grow(1,3.7,.9);mv('p1',[[0,-60],[0,6],[0,0]],3.7,.9);s('thud',4.3);
+  cap(5,'튼튼한 <em>갑옷</em>, 으뜸이에요');sw('f',2,5);pop('sp',5.1);say('b',5.2,1.6);hop('f',5.3);s('ding',5.1)}})
+});
+
+/* N1 Part 17 (縄揺免既薦隣華範隠哲) — 2026-12-22 */
+Object.assign(window.KTAKE,{
+縄:({H,g,frog,bub})=>({T:7,parts:[{s:[0,1,2,3,4,5],m:'red',w:7.2,at:[64,96]},{s:[6,7,8,9,10,11,12,13,14],m:'leaf',w:7,at:[338,84]}],gone:['f','a','jr1'],
+ bg:bg(H,'#e8f6ec','#fbfdfb','#cfe3b0'),
+ front:g('mg','<ellipse cx="240" cy="170" rx="62" ry="54" fill="#8fbf5a" stroke="#4f7f2f" stroke-width="5"/><ellipse cx="240" cy="190" rx="42" ry="30" fill="#f4f0c8"/><circle cx="216" cy="118" r="14" fill="#8fbf5a" stroke="#4f7f2f" stroke-width="4"/><circle cx="264" cy="118" r="14" fill="#8fbf5a" stroke="#4f7f2f" stroke-width="4"/><circle cx="216" cy="118" r="5" fill="#222"/><circle cx="264" cy="118" r="5" fill="#222"/><path d="M222 146q18 10 36 0" stroke="#4f7f2f" stroke-width="4" fill="none" stroke-linecap="round"/>',O1)+g('jr1',rope('M66 252Q200 330 334 252','#d9302c',6),{off:1,org:'50% 0'})+frog('a',42,290,.36,[cc(D,C1),cc(U,C1)])+frog('f',354,290,.36,[D,L,U])+bub('h',240,60,'맹꽁, 맹꽁!','#4f7f2f')+bub('b',322,206,'줄넘기하자!'),
+ run({s,cap,walk,sw,grow,turn,pop,A,say,hop,mv}){
+  cap(.1,'통통한 <em>맹꽁이(黾)</em> 배를 봤어요');walk('f',60,0,.1,.7);pop('mg',.3);s('pop',.3);say('h',.7,1.4);A('mg',[1,1.1,1,1.1,1].map(k=>({opacity:1,transform:`scale(${k},1)`})),.8,1.1);turn('mg',1,2.1,1.4);
+  cap(3.4,'<i>실(糸)</i>을 그 배처럼 도톰하게 꼬아');sw('f',1,3.4);grow(0,3.3,1.5);s('grow',3.4);mv('p0',[[0,0],[4,0],[-4,0],[0,0]],4.6,.5);
+  cap(5.1,'튼튼한 <em>새끼줄</em> 완성!');walk('a',-100,0,4.4,.7);pop('jr1',5);sw('f',2,5.1);sw('a',1,5.1);say('b',5.1,1.7);A('jr1',[1,-.5,1,-.5,1].map(k=>({opacity:1,transform:`scaleY(${k})`})),5.4,1.3);s('wind',5.4);s('wind',6)}}),
+揺:({H,g,frog,bub})=>({T:7,parts:[{s:[0,1,2],m:'frog',w:8.6,at:[64,96]},{s:[3,4,5,6,7,8,9,10,11],m:'brown',w:7.6,at:[336,84]}],gone:['f','wv1'],
+ bg:bg(H,'#fbf1e0','#fffbf4'),
+ front:g('pt','<path d="M216 92h48v14q34 16 34 64q0 54 -58 54t-58 -54q0 -48 34 -64z" fill="#c98b4f" stroke="#6b3f1a" stroke-width="5" stroke-linejoin="round"/><path d="M184 160h112M190 184h100" stroke="#6b3f1a" stroke-width="4"/>',O1)+g('wv1',rope('M324 124q14 20 0 40M338 114q20 30 0 60M160 40q-10 -10 -20 0','#c98b4f',4),O1)+FR(frog)+bub('h',330,206,'뭐가 들었지?')+bub('b',334,206,'흔들흔들~'),
+ run({s,cap,walk,sw,grow,turn,pop,A,say,mv}){
+  cap(.1,'속이 안 보이는 <em>질그릇(䍃)</em>');walk('f',60,0,.1,.7);pop('pt',.3);s('thud',.4);say('h',.9,1.4);
+  cap(1.9,'<i>손(扌)</i>으로 덥석 잡고');sw('f',1,1.9);grow(0,1.9,1);s('hop',2);
+  cap(3.1,'달그락달그락');A('pt',[0,12,-12,12,-12,0].map(r=>({opacity:1,transform:`rotate(${r}deg)`})),3,1.2);[3.1,3.4,3.7,4].forEach(t=>s('tick',t));turn('pt',1,4.2,1.1);
+  cap(5.2,'마구 <em>흔들어요</em>');pop('wv1',5.1);sw('f',3,5.2);say('b',5.2,1.7);A('p1',[0,7,-7,7,-7,0].map(r=>({transform:`rotate(${r}deg)`})),5.3,1.4);mv('p0',[[0,0],[5,0],[-5,0],[5,0],[0,0]],5.3,1.4);[5.4,5.8,6.2].forEach(t=>s('tick',t))}}),
+免:({H,g,frog,bub})=>({T:7,parts:[{s:[0,1,2,3,4,5],m:'iron',w:8.2,at:[82,90]},{s:[6,7],m:'frog',w:9,at:[72,220]}],gone:['f','hl2'],
+ bg:bg(H,'#e8f6ec','#fbfdfb','#cfe3b0'),
+ mid:g('hl2','<ellipse cx="350" cy="278" rx="34" ry="9" fill="#5e4a30"/>',O1),
+ front:g('tr2','<path d="M150 60H250V160H150Z" fill="none" stroke="#5d6976" stroke-width="8" stroke-linejoin="round"/><path d="M175 60V160M200 60V160M225 60V160" stroke="#5d6976" stroke-width="5"/>',O1)+frog('f',350,290,.4,[D,SU,W,U])+bub('h',324,194,'으악, 갇혔다!','#a8322a')+bub('b',324,194,'휴, 살았다!'),
+ run({s,cap,walk,sw,grow,turn,fly,mv,say,hop,pop,hide}){
+  cap(.1,'룰루랄라 걷다가');walk('f',70,0,.1,.8);
+  cap(1.1,'위에서 덫이 덜컥!');fly('tr2',[[150,-120],[150,112]],1.1,.4,'ease-in');s('thud',1.5);s('alert',1.5);sw('f',1,1.5);say('h',1.6,1.4);
+  mv('tr2',[[150,112],[60,-10],[0,0]],2.7,.6);turn('tr2',0,3.2,1.2);
+  cap(3,'<em>다리(儿)</em>에 힘을 꽉 주고');sw('f',2,3.1);grow(1,3.2,1.1);s('grow',3.2);mv('f',[[0,0],[-5,0],[5,0],[-5,0],[0,0]],3.3,.8);
+  cap(4.6,'쏙! 몸을 빼내서');mv('f',[[0,0],[10,-60,20],[0,0,0]],4.5,.7);s('pop',4.5);
+  cap(5.4,'위험을 <em>면했어요</em>');sw('f',3,5.2);say('b',5.3,1.6);hop('f',5.5);s('ding',5.4)}}),
+既:({H,g,frog,bub})=>({T:7,parts:[{s:[0,1,2,3,4],m:'orange',w:8.2,at:[74,96]},{s:[5,6,7,8,9],m:'ink',w:8.4,at:[338,84]}],gone:['f','a'],
+ bg:bg(H,'#fff1e6','#fffaf4'),
+ front:g('bw','<path d="M88 140H190Q186 206 138 208Q92 206 88 140Z" fill="#ffab66" stroke="#b3581a" stroke-width="5" stroke-linejoin="round"/><path d="M118 212h42" stroke="#b3581a" stroke-width="8" stroke-linecap="round"/>',O1)+g('rc','<path d="M94 140Q100 92 138 90Q178 92 184 140Z" fill="#fff" stroke="#b8a878" stroke-width="4"/>',O1)+frog('a',46,290,.34,[cc(R,C2),cc(SU,C2)])+frog('f',350,290,.38,[L,U,R])+bub('h',82,210,'나도 한 입만!','#d64f80')+bub('b',326,200,'이미 다 먹었지~'),
+ run({s,cap,walk,sw,grow,turn,pop,A,say,mv,hop}){
+  cap(.1,'고봉밥이 담긴 <i>밥그릇(艮)</i>');walk('f',60,0,.1,.7);pop('bw',.2);pop('rc',.4);s('pop',.4);
+  cap(1.5,'냠냠 쩝쩝, 싹싹 비우고');A('rc',[1,.7,.4,0].map(k=>({opacity:k?1:0,transform:`translateY(${(1-k)*24}px) scale(1,${Math.max(k,.02)})`})),1.5,1.3);[1.6,2,2.4].forEach(t=>s('tick',t));turn('bw',0,2.9,1.1);
+  cap(3.6,'배불러서 <em>등을 돌렸는데(旡)</em>');sw('f',2,3.6);mv('f',[[0,0],[8,0]],3.6,.4);grow(1,3.6,1.3);s('wind',3.6);
+  cap(4.9,'친구가 왔을 땐');walk('a',-100,0,4.6,.7);say('h',4.8,1.1);
+  cap(5.8,'<em>이미</em> 늦었어요');sw('f',1,5.8);sw('a',1,5.9);say('b',5.8,1.2);s('sad',5.9)}}),
+薦:({H,g,frog,bub})=>({T:7,parts:[{s:[0,1,2],m:'leaf',w:7.4,at:[80,56]},{s:[3,4,5,6,7,8,9,10,11,12,13,14,15],m:'gold',w:6.4,at:[66,170]}],gone:['f','a','sp'],
+ bg:bg(H,'#e8f6ec','#fbfdfb','#b9dd98'),
+ front:g('hc','<ellipse cx="206" cy="186" rx="56" ry="34" fill="#ffd34d" stroke="#a87400" stroke-width="5"/><path d="M200 74L208 34L220 74" fill="#fff" stroke="#a87400" stroke-width="4" stroke-linejoin="round"/>'+[[150,100],[164,74],[190,62],[222,62],[250,76],[262,102],[256,132],[234,152],[178,152],[156,130]].map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="19" fill="#ffb347" stroke="#a85a10" stroke-width="4"/>`).join('')+'<circle cx="206" cy="108" r="48" fill="#ffd34d" stroke="#a87400" stroke-width="5"/><circle cx="188" cy="102" r="7" fill="#222"/><circle cx="224" cy="102" r="7" fill="#222"/><ellipse cx="206" cy="118" rx="9" ry="6" fill="#a85a10"/><path d="M188 130q18 12 36 0" stroke="#5a3010" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M172 206V246M240 206V246" stroke="#a87400" stroke-width="24" stroke-linecap="round"/><path d="M172 206V246M240 206V246" stroke="#ffd34d" stroke-width="16" stroke-linecap="round"/>',O1)+g('sp',shine(H,[[330,150],[374,160],[320,180]]),O1)+frog('a',46,290,.34,[cc(D,C1),cc(R,C1),cc(U,C1)])+frog('f',350,290,.36,[D,W,U])+bub('h',84,206,'이 친구가 최고예요','#2f78b8')+bub('b',330,206,'저요? 헤헤'),
+ run({s,cap,walk,sw,grow,turn,pop,say,hop}){
+  cap(.1,'푸른 <i>풀(艹)</i>밭에');walk('f',60,0,.1,.7);walk('a',-80,0,.1,.7);grow(0,.3,1);s('grow',.3);
+  cap(1.4,'옳고 그름을 아는 <em>해태(廌)</em>');pop('hc',1.4);s('thud',1.5);turn('hc',1,2.6,1.7);
+  cap(3.7,'그처럼 바른 이를 가리키며');sw('a',1,3.7);say('h',3.7,1.7);sw('f',1,4);s('tick',3.8);
+  cap(5.3,'자신 있게 <em>추천해요</em>');sw('f',2,5.3);sw('a',2,5.3);pop('sp',5.3);say('b',5.4,1.5);hop('f',5.5);hop('a',5.6);s('ding',5.4)}}),
+隣:({H,g,frog,bub})=>({T:7,parts:[{s:[0,1,2],m:'leaf',w:8.6,at:[68,96]},{s:[3,4,5,6,7,8,9,10,11,12,13,14,15],m:'orange',w:6.4,at:[338,76]}],gone:['f','a'],
+ bg:H.sky('#aab4d8','#e6e6f4',262)+H.star(60,40,5)+H.star(180,30,4)+H.star(360,50,5)+H.gr(262,'#a9bf96'),
+ mid:g('hl','<path d="M60 262Q80 140 130 136Q184 140 200 262Z" fill="#8fbf7a" stroke="#4f7f45" stroke-width="5"/>',OB),
+ front:g('hs',H.house(248,262,.95),OB)+g('lt','<rect x="266" y="198" width="28" height="26" fill="#ffd34d" stroke="#8a5a2c" stroke-width="3"/><circle cx="280" cy="211" r="34" fill="#ffe680" opacity=".45"/>',O1)+frog('a',46,290,.34,[cc(D,C1),cc(U,C1)])+FR(frog)+bub('h',328,206,'옆집에 불 켜졌네')+bub('b',88,210,'안녕하세요, 이웃!','#2f78b8'),
+ run({s,cap,walk,sw,turn,pop,A,say,hop}){
+  cap(.1,'나지막한 <i>언덕(阝)</i> 너머에');walk('f',60,0,.1,.7);pop('hl',.3);s('grow',.3);turn('hl',0,1.3,1);
+  cap(2.4,'반짝! <em>불빛(粦)</em>이 보여요');pop('hs',2.2);pop('lt',2.7);s('ding',2.7);sw('f',2,2.7);say('h',2.7,1.5);turn('hs',1,3.9,1.4);turn('lt',1,3.9,1.4);
+  cap(4.6,'서로 가까이 사는');walk('a',-100,0,4.5,.8);
+  cap(5.5,'다정한 <em>이웃</em>이에요');sw('a',1,5.4);sw('f',3,5.4);say('b',5.3,1.6);hop('a',5.6);hop('f',5.7);s('ding',5.5)}}),
+華:({H,g,frog,bub})=>({T:7,parts:[{s:[0,1,2],m:'leaf',w:8.2,at:[76,60]},{s:[3,4,5,6,7,8,9],m:'pink',w:8,at:[70,180]}],gone:['f','fw'],
+ bg:bg(H,'#ffeef3','#fffafc','#cfe3b0'),
+ front:g('sp',H.sprout(198,100,1.4),OB)+g('fb',[[150,160,'#ff8fae'],[200,140,'#ffd34d'],[250,160,'#c3a2f5'],[172,206,'#ffab66'],[228,206,'#ff8fae']].map(q=>[0,1,2,3,4].map(i=>`<circle cx="${(q[0]+Math.cos(i*1.257)*13).toFixed(1)}" cy="${(q[1]+Math.sin(i*1.257)*13).toFixed(1)}" r="10" fill="${q[2]}" stroke="#a84a70" stroke-width="2"/>`).join('')+`<circle cx="${q[0]}" cy="${q[1]}" r="8" fill="#fff6c8" stroke="#a87400" stroke-width="2"/>`).join(''),O1)+g('fw',shine(H,[[90,120],[330,90],[326,160],[64,220],[340,60]]),O1)+FR(frog)+bub('b',330,206,'눈이 부셔!','#d64f80'),
+ run({s,cap,walk,sw,grow,turn,pop,wob,say,hop,A}){
+  cap(.1,'작은 <i>풀(艹)</i>이 돋더니');walk('f',60,0,.1,.7);pop('sp',.3);s('grow',.3);turn('sp',0,1.3,1);
+  cap(2.4,'꽃이 <em>주렁주렁</em> 피어서');pop('fb',2.4);s('pop',2.4);s('pop',2.7);wob('fb',2.9,5,.8);sw('f',2,2.6);turn('fb',1,3.8,1.5);
+  cap(4.9,'온 세상이 반짝반짝');pop('fw',5);s('ding',5);
+  cap(5.8,'눈부시게 <em>화려해요</em>');sw('f',3,5.3);say('b',5.4,1.5);hop('f',5.5);A('p1',[1,1.06,1,1.06,1].map(k=>({transform:`scale(${k})`})),5.4,1.2)}}),
+範:({H,g,frog,bub})=>({T:7,parts:[{s:[0,1,2,3,4,5],m:'leaf',w:7,at:[72,60]},{s:[6,7,8,9,10,11,12],m:'wood',w:7.6,at:[66,190]},{s:[13,14],m:'frog',w:8.6,at:[338,136]}],gone:['f','a','ck2'],
+ bg:bg(H,'#e8f6ec','#fbfdfb','#cfe3b0'),
+ front:g('fm','<path d="M84 100H214V262H84Z" fill="none" stroke="#3f8a3a" stroke-width="13" stroke-linejoin="round"/><path d="M84 100H214V262H84Z" fill="none" stroke="#a6d77a" stroke-width="6" stroke-linejoin="round"/>',O1)+g('ck2','<path d="M318 196l10 12l20 -26" stroke="#d9302c" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',O1)+frog('a',38,290,.3,[cc(D,C1),cc(U,C1)])+frog('f',354,290,.36,[D,L,U])+bub('h',324,206,'딱 맞는지 볼까?')+bub('b',324,166,'이대로 따라 해요!'),
+ run({s,cap,walk,sw,grow,full,pop,hide,mv,say,hop}){
+  cap(.1,'<i>대나무(竹)</i>로 만든 틀에');walk('f',60,0,.1,.7);grow(0,.3,1.1);pop('fm',.7);s('grow',.3);
+  cap(1.9,'<em>수레(車)</em>를 척 맞춰 보고');say('h',1.8,1.4);sw('f',1,1.9);full(1,1.9);mv('p1',[[-230,0],[-120,-5],[0,0]],1.9,1.1);[2.1,2.5].forEach(t=>s('thud',t));s('ding',3);hide('fm',3.8,.4);
+  cap(3.5,'<i>몸을 구부려(㔾)</i> 꼼꼼히 살펴요');grow(2,3.6,1);mv('f',[[0,0,0],[-6,2,-22],[-6,2,-22],[0,0,0]],3.6,1.3);s('tick',3.9);
+  cap(5.2,'모두의 <em>본보기</em>예요');walk('a',-100,0,4.8,.6);pop('ck2',5.2);sw('f',2,5.2);sw('a',1,5.5);say('b',5.3,1.6);hop('f',5.5);s('ding',5.3)}}),
+隠:({H,g,frog,bub})=>({T:7,parts:[{s:[0,1,2],m:'leaf',w:8.4,at:[72,96]},{s:[3,4,5,6],m:'skin',w:6.8,at:[320,64]},{s:[7,8,9],m:'wood',w:7,at:[326,150]},{s:[10,11,12,13],m:'pink',w:7.6,at:[128,262]}],gone:['f','a','bu'],
+ bg:bg(H,'#e3f2fd','#fdfcf8','#cfe3b0'),
+ mid:g('hl','<path d="M70 262Q84 130 128 124Q174 130 186 262Z" fill="#8fbf7a" stroke="#4f7f45" stroke-width="5"/>',OB),
+ front:g('ht',H.heart(230,226,1.4,'#ff8fae'),O1)+frog('f',350,290,.36,[D,SU,U])+g('bu',[[322,276,17],[344,268,21],[370,274,19],[388,282,15],[352,286,17]].map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="${q[2]}" fill="#5fae52" stroke="#3f8a3a" stroke-width="3"/>`).join(''),O1)+frog('a',42,290,.34,[cc(R,C2),cc(W,C2)])+bub('h',80,206,'다 숨었니?','#d64f80')+bub('b',330,196,'쉿!'),
+ run({s,cap,walk,sw,grow,turn,pop,mv,say}){
+  cap(.1,'숨바꼭질! <i>언덕(阝)</i> 뒤로');pop('hl',.2);walk('f',60,0,.1,.7);s('hop',.3);turn('hl',0,1.2,1);
+  cap(2.2,'<em>손(爫)</em>으로 가리고 <i>뚝딱(工)</i> 막고');sw('f',1,2.2);grow(1,2.2,.8);grow(2,3,.7);s('hop',2.3);s('thud',3.1);
+  cap(3.9,'두근대는 <em>마음(心)</em>까지');pop('ht',3.7);mv('ht',[[0,0],[0,-6],[0,0],[0,-6],[0,0]],3.9,.6);turn('ht',3,4.4,.9);s('tick',3.9);s('tick',4.2);
+  cap(5.2,'꼭꼭 <em>숨었어요</em>');pop('bu',5);s('wind',5);mv('f',[[0,0],[0,14]],5,.4);say('b',5.3,1.6);walk('a',-100,0,4.6,.7);say('h',5.3,1.6)}}),
+哲:({H,g,frog,bub})=>({T:7,parts:[{s:[0,1,2,3,4,5,6],m:'wood',w:7.8,at:[72,90]},{s:[7,8,9],m:'red',w:8.6,at:[84,240]}],gone:['f','bb1','a'],
+ bg:bg(H,'#efeaff','#fdfbff'),
+ front:g('w1','<path d="M120 110H198L190 122L200 132H120Z" fill="#c98b4f" stroke="#7a4f28" stroke-width="4" stroke-linejoin="round"/>',{off:1,org:'0 50%'})+g('w2','<path d="M198 110H280V132H200L190 122Z" fill="#c98b4f" stroke="#7a4f28" stroke-width="4" stroke-linejoin="round"/>',{off:1,org:'100% 50%'})+g('bb1','<circle cx="350" cy="150" r="17" fill="#ffd34d" stroke="#a87400" stroke-width="3.500"/><path d="M344 168h12" stroke="#5d6976" stroke-width="6"/><path d="M350 122v-10M322 150h-10M378 150h10M330 130l-7 -7M370 130l7 -7" stroke="#ffb300" stroke-width="4" stroke-linecap="round"/>',O1)+frog('a',44,290,.32,[cc(D,C1),cc(W,C1)])+frog('f',350,290,.4,[D,L,U].map(v=>ad(v,{over:H.MUST})))+bub('h',324,194,'나누면 쉽지요')+bub('b',84,210,'아하, 알겠어요!','#2f78b8'),
+ run({s,cap,walk,sw,grow,turn,pop,mv,say,hop}){
+  cap(.1,'어렵고 긴 이치를');walk('f',70,0,.1,.8);walk('a',-80,0,.1,.7);pop('w1',.4);pop('w2',.4);s('pop',.4);
+  cap(1.6,'뚝! <em>꺾어(折)</em> 나누고');sw('f',1,1.6);mv('w1',[[0,0,0],[0,-6,14],[-14,6,-10]],1.8,.5);mv('w2',[[0,0,0],[0,-6,-14],[14,6,10]],1.8,.5);s('thud',1.9);turn('w1',0,2.6,1.4);turn('w2',0,2.6,1.4);
+  cap(3.9,'<i>입(口)</i>으로 술술 풀어 주니');grow(1,3.9,1);say('h',3.8,1.4);s('tick',4);s('tick',4.4);
+  cap(5.3,'머리가 환하게 <em>밝아져요</em>');pop('bb1',5.2);s('ding',5.2);sw('f',2,5.2);sw('a',1,5.2);say('b',5.3,1.6);hop('a',5.5);hop('f',5.6)}})
+});
 }
