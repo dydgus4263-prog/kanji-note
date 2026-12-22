@@ -14992,8 +14992,8 @@ function v2My(){const st=growSt(growN()),g=typeof fbG==='function'&&fbG();
   '<div class="v2card" style="padding:14px;display:flex;align-items:center;gap:14px"><span style="width:72px;height:72px;border-radius:36px;background:var(--v2sky);overflow:hidden;flex:none;display:grid;place-items:center">'+mochiSVG(st).replace('<svg ','<svg width="76" height="76" ')+'</span><div style="flex:1"><p style="margin:0;font-size:19px;font-weight:900">'+v2E(rkName(S.nick,typeof FA!=='undefined'&&FA&&FA.uid))+'</p><p style="margin:2px 0 0;font-size:13px;color:'+(g?'var(--v2greend)':'var(--v2mute)')+';font-weight:700">'+(g?'구글 계정 연결됨':GROW[st].n+' · 외운 한자 '+kanjiN()+'자')+'</p></div><button class="v2ib" id="v2nk" aria-label="닉네임 바꾸기" style="background:var(--v2soft);box-shadow:none">'+v2I('#6f6558','<path d="M4 20h4L19 9l-4-4L4 16z"/>',20)+'</button></div>'+
   '<div style="background:var(--v2greenl);border-radius:20px;padding:14px 16px 16px"><p style="margin:0;font-size:15px;font-weight:800">공부 기록 저장</p><p style="margin:3px 0 12px;font-size:13px;color:var(--v2mute)">'+(g?'구글 계정에 자동으로 저장되고 있어요. 다른 기기에서도 이어져요.':'구글로 로그인하면 폰을 바꿔도 기록이 그대로 이어져요.')+'</p><button class="v2btn g" id="v2bk" style="font-size:16px">'+(g?'기록 백업 · 불러오기':'구글로 기록 지키기')+'</button></div>'+
   '<div class="v2flat v2list"><h3>공부 설정</h3>'+(S.svy?'<button class="v2li" id="v2pn"><span>내 학습 계획</span><small>'+(S.svy.tgt&&S.svy.tgt!=='x'?S.svy.tgt.toUpperCase()+' 목표':'')+'</small>›</button>':'')+'<button class="v2li" id="v2re"><span>처음부터 다시 시작</span><small>설문·테스트 다시</small>›</button><button class="v2li" id="v2pl"><span>상용한자 레벨 테스트</span><small>'+(S.place?'지난 결과 '+(S.place.top?S.place.top.toUpperCase():'입문'):'약 5분')+'</small>›</button><button class="v2li" id="v2vx"><span>목소리</span><small>'+(S.vg==='m'?'남자':'여자')+'</small>›</button><button class="v2li" id="v2gl"><span>하루 목표</span><small>'+(S.goal||30)+'분</small>›</button><button class="v2li" id="v2gd"><span>음독·훈독 읽기 안내</span>›</button><button class="v2li" id="v2mu"><span>효과음·읽어 주기</span><small>'+(S.mute?'끔':'켬')+'</small>›</button></div>'+
-  '<div class="v2flat v2list"><h3>도움</h3><a class="v2li" href="mailto:hello@eomyonghyun.xyz?subject=%EC%B9%B4%EC%97%90%EB%A3%BD%20%EC%9D%BC%EB%B3%B8%EC%96%B4%20%ED%95%9C%EC%9E%90%20%EC%98%A4%EB%A5%98%20%EC%8B%A0%EA%B3%A0"><span>틀린 내용 신고하기</span><small>hello@eomyonghyun.xyz</small>›</a>'+(GC_ADM?'<a class="v2li" href="admin.html"><span>관리자 통계</span><small>설문·접속·공부 시간</small>›</a>':'')+'<a class="v2li" href="privacy.html"><span>개인정보 처리방침</span>›</a><button class="v2li" id="v2del"><span style="color:var(--red)">계정·기록 삭제</span>›</button></div>';
-  $('v2nk').onclick=()=>openGrow(st);$('v2del').onclick=()=>openDelAcc(0);$('v2bk').onclick=openBackup;$('v2vx').onclick=openVox;$('v2gd').onclick=openGuide;$('v2pl').onclick=()=>plStart(0);$('v2re').onclick=()=>{ONB={i:0,vg:'',a:{}};v2Onb()};if($('v2pn'))$('v2pn').onclick=()=>planShow(0);
+  '<div class="v2flat v2list"><h3>도움</h3><button class="v2li" id="v2nw"><span>업데이트 소식</span><small>'+newsD(NEWS[0])+'</small>›</button><a class="v2li" href="mailto:hello@eomyonghyun.xyz?subject=%EC%B9%B4%EC%97%90%EB%A3%BD%20%EC%9D%BC%EB%B3%B8%EC%96%B4%20%ED%95%9C%EC%9E%90%20%EC%98%A4%EB%A5%98%20%EC%8B%A0%EA%B3%A0"><span>틀린 내용 신고하기</span><small>hello@eomyonghyun.xyz</small>›</a>'+(GC_ADM?'<a class="v2li" href="admin.html"><span>관리자 통계</span><small>설문·접속·공부 시간</small>›</a>':'')+'<a class="v2li" href="privacy.html"><span>개인정보 처리방침</span>›</a><button class="v2li" id="v2del"><span style="color:var(--red)">계정·기록 삭제</span>›</button></div>';
+  $('v2nk').onclick=()=>openGrow(st);$('v2nw').onclick=()=>newsShow(NEWS);$('v2del').onclick=()=>openDelAcc(0);$('v2bk').onclick=openBackup;$('v2vx').onclick=openVox;$('v2gd').onclick=openGuide;$('v2pl').onclick=()=>plStart(0);$('v2re').onclick=()=>{ONB={i:0,vg:'',a:{}};v2Onb()};if($('v2pn'))$('v2pn').onclick=()=>planShow(0);
   $('v2gl').onclick=()=>{S.goal={5:15,15:30,30:45,45:60,60:5}[S.goal||30]||30;save();v2My()};
   $('v2mu').onclick=()=>{S.mute=!S.mute;save();v2My()}}
 {const _r=render;render=function(){_r();if(V2!=='study')v2Refresh()}}
@@ -15687,12 +15687,37 @@ function frDex(){S.frogs=S.frogs||{};const m=(LEVELS.every(L=>(DATA[L.id]||[]).l
   if(!pOpen(lv,part)){const o=openSpot();lv=o.l;part=o.p;cur=0}
   part=Math.max(1,Math.min(part,parts().length||1));
   render();v2Start();
-  if(!S.vg&&!S.onb)v2Onb();
+  if(!S.vg&&!S.onb){S.nws=NEWS[0].id;v2Onb()}else setTimeout(newsAuto,500);
   const sc=['scenes-n4.js','scenes-n3.js','scenes-n2.js','scenes-n1.js'],li=['n4','n3','n2','n1'];
   const nx=sc.slice().sort((a,b)=>(li[sc.indexOf(b)]===lv)-(li[sc.indexOf(a)]===lv));
   return Promise.all(nx.concat('takes.js','takes-n1.js').map(scn)).then(pageOk).then(()=>rest.reduce((q,L)=>q.then(()=>ld(L)),Promise.resolve()))
  }).then(()=>{if(!rest.length)return;KIDX=null;WORDS=null;renderTabs();renderSide();pageOk();if(V2!=='study')v2Refresh()});
 }
+/* 업데이트 소식(2026-12-22 사용자 요청): 앱을 다시 열 때 아직 안 본 소식이 있으면 한 번만 보여 줌(하루 한 번까지). 지난 소식은 마이 > 업데이트 소식.
+   새 소식은 맨 위에 추가: id는 날짜 숫자(같은 날 또 내면 다음 날짜로), li = [이모지, 제목, 설명, 누르면 할 일(없어도 됨)]. 쓰는 사람이 바로 알아볼 변화만 적기 */
+const NEWS=[
+ {id:20261222,li:[
+  ['💬','카에룽이 말을 해요','N5 Part 1 한자 그림에 웃긴 예문 말풍선이 생겼어요. 누르면 소리로 읽어 줘요.',()=>{go('n5',1,0);v2Show('study',1)}],
+  ['🎬','새 연상 영상','N1 앞쪽 파트부터 카에룽이 나오는 영상으로 바꾸고 있어요. 그림이 그대로 한자로 굳어요.'],
+  ['🧩','더 헷갈리는 단어 퀴즈','보기가 같은 품사끼리 나오고, 읽기 오답도 진짜 헷갈리는 것으로 바뀌었어요.'],
+  ['📝','상용한자 레벨 테스트','실력 진단 시험의 새 이름이에요. 한자를 어디까지 아는지 5분이면 알 수 있어요.',()=>plStart(0)]]},
+ {id:20261220,li:[
+  ['🪷','홈이 연못 길로','파트를 통과할 때마다 카에룽이 다음 연잎으로 뛰어가요.'],
+  ['⏱','공부 시간 보너스','하루 15분, 30분, 1시간을 채울 때마다 코인을 받아요.'],
+  ['📖','JLPT 독해','N3부터 N1까지 실전 형식 지문을 풀 수 있어요.',()=>dkOpen()]]}];
+MAXK.push('nws','nwd');
+const newsD=n=>{const x=String(n.id);return +x.slice(4,6)+'월 '+ +x.slice(6)+'일'};
+function newsAuto(){if((S.nws||0)>=NEWS[0].id||S.nwd===dayN())return;
+  if(PLBUSY||['ov','cov','lvov','frov','dkov','onbV'].some(i=>$(i)&&!$(i).hidden)){setTimeout(()=>{if(V2==='home')newsAuto()},1500);return}
+  newsShow(NEWS.filter(n=>n.id>(S.nws||0)).slice(0,3),1)}
+function newsShow(L,auto){let o=$('nwov');if(!o){o=document.createElement('div');o.id='nwov';o.className='nwov';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','nwt');document.body.appendChild(o)}
+  const back=document.activeElement,acts=[];
+  o.innerHTML='<div class="nwbox"><div class="nwh"><span>'+mochiSVG(growSt(growN()),'joy')+'</span><h2 id="nwt">'+(auto?'그동안 이렇게<br>달라졌어요':'업데이트 소식')+'</h2></div><div class="nwl" tabindex="-1">'+
+    L.map(n=>'<h3>'+newsD(n)+'</h3>'+n.li.map(([e,t,d,f])=>{const b='<i>'+e+'</i><span><b>'+t+'</b><small>'+d+'</small></span>';return f?'<button data-n="'+(acts.push(f)-1)+'">'+b+'<em aria-hidden="true">›</em></button>':'<div>'+b+'</div>'}).join('')).join('')+
+    '</div><button class="v2btn g" id="nwok">'+(auto?'공부하러 가기':'닫기')+'</button></div>';
+  const esc=e=>{if(e.key==='Escape')end()},end=()=>{o.hidden=true;document.body.style.overflow='';removeEventListener('keydown',esc);if(auto){S.nws=Math.max(S.nws||0,NEWS[0].id);S.nwd=dayN();save()}if(back&&back.focus)back.focus()};
+  addEventListener('keydown',esc);o.hidden=false;document.body.style.overflow='hidden';$('nwok').onclick=end;o.onclick=e=>{if(e.target===o)end()};
+  o.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{end();acts[+b.dataset.n]()});o.querySelector('.nwl').focus({preventScroll:true})}
 /* JLPT 독해 열기(2026-12-18) */
 {
 const DKV='e0b94cad';window.DKV_=DKV;
@@ -15734,6 +15759,14 @@ dkTile();
 <style>
 /* 2026-12-18 홈 정리(폰): 전투 시험 타일 뺌, 뽑기 배너는 메뉴 아래로, 홀수 마지막 타일은 한 줄 전체 */
 @media(max-width:899px){#homeV>#v2gc{order:2}#homeV>.v2tiles>.v2tile:last-child:nth-child(odd){grid-column:1/-1}}
+/* 2026-12-22 업데이트 소식 창 */
+.nwov{position:fixed;inset:0;z-index:55;background:#1d2b1fcc;display:flex;align-items:center;justify-content:center;padding:16px}.nwov[hidden]{display:none}
+.nwbox{display:flex;flex-direction:column;width:100%;max-width:400px;max-height:100%;background:#fff;border-radius:26px;padding:16px 16px 14px;box-sizing:border-box}
+.nwh{display:flex;align-items:center;gap:12px;flex:none}.nwh span{flex:none;width:76px;height:76px}.nwh svg{width:100%;height:100%;display:block}.nwh h2{margin:0;font-size:22px;line-height:1.3;font-weight:900}
+.nwl{flex:1;min-height:0;overflow:auto;margin:4px 0 14px;outline:0}.nwl h3{margin:12px 0 2px;font-size:13px;font-weight:800;color:var(--v2greend)}
+.nwl>div,.nwl>button{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:10px 0;border:0;border-bottom:1px solid var(--v2soft);background:none;font:inherit;color:inherit;text-align:left}.nwl>button{cursor:pointer}
+.nwl i{flex:none;width:40px;height:40px;border-radius:13px;background:var(--v2greenl);display:grid;place-items:center;font-style:normal;font-size:20px}.nwl span{flex:1}.nwl b{display:block;font-size:15.5px;font-weight:800}.nwl small{display:block;margin-top:1px;font-size:13px;line-height:1.45;color:var(--v2mute)}.nwl em{font-style:normal;color:var(--v2mute)}
+.nwbox .v2btn{flex:none}
 /* 한자별 오류 신고 */
 .krep{display:block;margin:18px 0 4px;padding:12px;border-radius:14px;background:#f6f2ea;color:#6f6558;font-size:13px;font-weight:700;text-align:center;text-decoration:none}
 /* 시험 메뉴 새 스타일 */
