@@ -15,7 +15,7 @@ const SND={pop:()=>tone(0,500,900,.14,'triangle'),hop:()=>tone(0,300,600,.16,'si
 
 /* ---- 장면을 그리는 도우미 ---- */
 const g=(n,inner,o)=>`<g class="tk-${n}" ${o&&o.off?'opacity="0"':''} style="transform-box:${o&&o.org&&o.view?'view-box':'fill-box'};transform-origin:${o&&o.org||'50% 50%'}">${inner}</g>`;
-const frog=(n,x,y,s,v)=>`<g class="tk-${n}">${v.map((f,i)=>`<g class="tk-${n}_${i}"${i?' opacity="0"':''}>${window.KSCH.F(x,y,s,f[0],f[1],f[2])}</g>`).join('')}</g>`;
+const frog=(n,x,y,s,v)=>`<g class="tk-${n}" style="transform-box:fill-box;transform-origin:50% 60%">${v.map((f,i)=>`<g class="tk-${n}_${i}"${i?' opacity="0"':''}>${window.KSCH.F(x,y,s,f[0],f[1],f[2])}</g>`).join('')}</g>`;
 const bub=(n,x,y,t,c)=>{const w=t.length*15+26,L=Math.max(6,Math.min(394-w,x-w/2));return g(n,`<rect x="${L}" y="${y-32}" width="${w}" height="32" rx="16" fill="#fff" stroke="#c49a72" stroke-width="2.5"/><path d="M${x-6} ${y-1}l6 11 6-11" fill="#fff" stroke="#c49a72" stroke-width="2.5"/><text x="${L+w/2}" y="${y-10}" font-size="16" fill="${c||'#4a3426'}" ${FONT}>${t}</text>`,{off:1,org:'50% 100%'})};
 const text=(x,y,t,sz,c)=>`<text x="${x}" y="${y}" font-size="${sz}" fill="${c}" ${FONT}>${t}</text>`;
 const pt=(x,y)=>[58+2.6*x,18+2.6*y];
@@ -33,7 +33,7 @@ function play(st,cp,c,ac){
   g('fin',H.F(342,290,.34,'joy','waveR'),{off:1})+
   g('say',`<rect x="${392-bw}" y="180" width="${bw}" height="32" rx="16" fill="#fff" stroke="#c49a72" stroke-width="2.5"/><path d="M336 211l6 11 6-11" fill="#fff" stroke="#c49a72" stroke-width="2.5"/>${text(392-bw/2,202,end,15,'#d9302c')}`,{off:1,org:'70% 100%'})+
   g('ink',`<g transform="${K}">${c.kvg.map((d,i)=>P(d,c.kvg.length>12?2.7:3.2,'#d9302c',`class="tk-ik" stroke-dasharray="1 1" stroke-dashoffset="1" opacity="0"`)).join('')}</g>`,{org:'0 0',view:1})+
-  g('lab',D.parts.map((p,i)=>H.bd(p.at[0],p.at[1],c.parts[i][0],i%2?'#d9302c':'#2f8fd6')).join(''),{off:1});
+  g('lab',D.parts.map((p,i)=>H.bd(p.at[0],p.at[1],[...c.parts[i][0]][0],i%2?'#d9302c':'#2f8fd6')).join(''),{off:1});
  const $=n=>st.querySelector('.tk-'+n),$$=n=>[...st.querySelectorAll('.tk-'+n)];
  const at=(t,f)=>{if(!reduce)tms.push(setTimeout(f,t*1000))};
  const A=(e,fr,t,d,ea)=>{if(typeof e==='string')e=$(e);if(!e)return;const a=e.animate(fr,{delay:t*1000,duration:d*1000,easing:ea||'ease-in-out',fill:'forwards'});runs.push(a);return a};
@@ -50,13 +50,16 @@ function play(st,cp,c,ac){
  const wob=(n,t,r,d)=>A(n,[0,1,-.8,.5,0].map(k=>({transform:`rotate(${k*(r||8)}deg)`})),t,d||.6);
  /* 획 그리기: 부품 i(또는 획 번호 목록)를 t부터 d초 동안 차례로 */
  const grow=(i,t,d,rev)=>{const ids=Array.isArray(i)?i:D.parts[i].s,k=ids.length,one=d/(k*.6+.4);ids.forEach((q,j)=>$$('s'+q).forEach(e=>A(e,[{opacity:1,strokeDashoffset:rev?-1:1},{opacity:1,strokeDashoffset:0}],t+j*one*.6,one,'ease-out')))};
+ /* 소품 n이 부품 i의 획으로 바뀜 / 숨은 소품을 켜고 이동 */
+ const turn=(n,i,t,d)=>{hide(n,t,.45);grow(i,t-.05,d||1);s('pop',t)};
+ const fly=(n,ps,t,d,ea)=>{show(n,t,.05);mv(n,ps,t,d,ea)};
  const full=(i,t)=>{const ids=Array.isArray(i)?i:D.parts[i].s;ids.forEach(q=>$$('s'+q).forEach(e=>A(e,[{opacity:1,strokeDashoffset:0},{opacity:1,strokeDashoffset:0}],t,.01)))};
  D.parts.forEach(p=>p.m&&p.s.forEach(q=>$$('s'+q).forEach(e=>{e.style.strokeDasharray='1 1';e.style.strokeDashoffset=1;e.style.opacity=0})));
  const T=D.T,n=c.kvg.length,step=Math.min(.37,2.6/n),B=T+1.8+n*step+.15,fin=B+2.4;
  const story=c.story+' <em>'+c.hun+'('+c.k+')</em>';
  if(reduce){st.querySelectorAll('.tk-ik').forEach(p=>{p.setAttribute('opacity',1);p.setAttribute('stroke','#222');p.setAttribute('stroke-dashoffset',0)});['bg','mid','p0','p1','p2','p3','p4',...(D.fade||[])].forEach(k=>$(k)&&($(k).style.opacity=0));cp.innerHTML=story;return 0}
  cp.innerHTML='';
- D.run({A,at,s,cap,show,hide,pop,say,mv,walk,hop,sw,wob,grow,full,$,$$,T});
+ D.run({A,at,s,cap,show,hide,pop,say,mv,walk,hop,sw,wob,grow,full,turn,fly,$,$$,T});
  /* 부품 확인 → 획순대로 덧그리기 → 검은 글자 */
  const F0=['mid',...D.parts.map((p,i)=>'p'+i),...(D.fade||[])].filter($);
  cap(T,c.parts.map((p,i)=>`<${i%2?'em':'i'}>${p[1]}(${p[0]})</${i%2?'em':'i'}>`).join(' + '));
