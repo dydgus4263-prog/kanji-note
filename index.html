@@ -15721,7 +15721,7 @@ function newsShow(L,auto){let o=$('nwov');if(!o){o=document.createElement('div')
   const esc=e=>{if(e.key==='Escape')end()},end=()=>{o.hidden=true;document.body.style.overflow='';removeEventListener('keydown',esc);if(auto){S.nws=Math.max(S.nws||0,NEWS[0].id);S.nwd=dayN();save()}if(back&&back.focus)back.focus()};
   addEventListener('keydown',esc);o.hidden=false;document.body.style.overflow='hidden';$('nwok').onclick=end;o.onclick=e=>{if(e.target===o)end()};
   o.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{end();acts[+b.dataset.n]()});o.querySelector('.nwl').focus({preventScroll:true})}
-/* 이야기 탭(2026-12-22 사용자 요청): 만든 이유 · 이렇게 써 보세요 · 업데이트 연혁. 만든 이유는 사용자가 직접 쓴 글(2026-12-22)을 맞춤법·흐름만 다듬은 것이라 말투(-다)를 그대로 둠. 구성은 사용자가 고른 참고 글처럼 번호 단락·굵은 한 문장·표 연혁(그림과 글은 모두 우리 것). 지어내지 말 것, 실명 넣지 않음.
+/* 이야기 탭(2026-12-22 사용자 요청): 만든 이유 · 이렇게 써 보세요 · 업데이트 연혁. 만든 이유는 사용자가 직접 쓴 글(2026-12-22)을 바탕으로 함. 말투는 부드러운 -해요체(사용자 요청, 단정하는 -다 말투 금지). 구성은 사용자가 고른 참고 글처럼 번호 단락·굵은 한 문장·표 연혁(그림과 글은 모두 우리 것). 지어내지 말 것, 실명 넣지 않음.
    연혁 = NEWS(소식 창과 같은 자료, 새 소식은 NEWS에만 추가) + HIST(소식 창이 생기기 전 기록) */
 const HIST=[
  {id:20261213,li:[['🐸','모든 한자에 카에룽 그림','2,136자마다 연상 문장을 그대로 그린 장면이 생겼어요.'],['📔','개구리 도감과 방명록','레벨을 끝내면 만나는 개구리를 모으고, 랭킹 화면에 한마디를 남길 수 있어요.']]},
@@ -15761,16 +15761,16 @@ function v2Story(){const sc=window.KSC&&window.KSC['休'];
   /* row: 번호 단락(컴퓨터에서는 왼쪽 제목·오른쪽 글), kv: 굵은 한 문장 */
   let n=0;const row=(t,h,art)=>'<section class="storow"><div class="stoh"><small>0'+(++n)+'</small><h2>'+t+'</h2>'+(art?'<div class="stoart">'+art+'</div>':'')+'</div><div>'+h+'</div></section>',kv=t=>'<p class="stokey">'+t+'</p>';
   V_.innerHTML='<div class="top"><h1>이야기</h1></div>'+
-  '<div class="stolead"><h2>한자는 일본어의<br>최소 기준이다</h2><div class="stoart">'+STOART.desk()+'</div><div class="stoin"><p>일본어를 공부하면서 무작정 영화를 보고 단어를 외워 봤다. 잘 외워지지 않았고, 외운 것도 시간이 지나면 잊어버렸다.</p>'+
-   '<p class="stokey">결국 한자를 다 알아야 그때부터 제대로 시작할 수 있다고 생각한다.</p></div></div>'+
+  '<div class="stolead"><h2>기본이 탄탄하면<br>일본어가 쉬워져요</h2><div class="stoart">'+STOART.desk()+'</div><div class="stoin"><p>저도 처음에는 무작정 영화를 보고 단어를 외웠어요. 그런데 잘 외워지지 않았고, 겨우 외운 것도 시간이 지나면 잊어버리더라고요.</p>'+
+   '<p class="stokey">그래서 한자부터 탄탄히 해 두는 게 좋다고 생각하게 됐어요.</p></div></div>'+
   '<div class="stonav"><button data-g="stoWhy">만든 이유</button><button data-g="stoHow">사용법</button><button data-g="stoUp">업데이트</button></div>'+
   '<div id="stoWhy">'+
-  row('한자를 다 외우고 나서<br>달라진 것','<p>한자를 다 외우고 나니 그다음부터 일본어가 굉장히 쉬워졌다.</p><div class="stocmp"><p><span>한자를 외우기 전</span><b>일주일에 10개 미만</b></p><p><span>한자를 외운 뒤</span><b>하루에 10개</b></p></div><p>평소에는 단어를 일주일에 10개도 못 외웠는데, 한자를 다 공부한 뒤에는 하루면 10개를 완벽하게 외울 수 있게 되었다.</p>')+
-  row('돌고 돌아<br>한자였다','<p>안키, 회독 JLPT, 듀오링고, 이로이로 같은 앱을 써 봤다. 책도 일본어 상용한자 무작정 따라하기, 해커스, 다락원, 그 밖의 단어집들을 봤고 NHK 뉴스도 읽었다. 일본에 가서 칸지 도리루(한자 연습장)도 사서 써 봤다.</p>'+kv('하지만 결국 기본인 한자가 튼튼해야 의미가 있다는 걸 느꼈다.')+'<p>그래서 한자 공부에 주력했다. 연상으로 외우는 방법으로 하루 한 시간씩, 두 달 만에 상용한자 전체를 완벽하게 외웠다. 외우다 보니 예문을 통해 단어도 자연스럽게 외워졌다.</p>',STOART.books())+
-  row('우리는 한국인이니까<br>한국식 훈과 음부터','<p>일본 아이들은 초등학교에서 한자 1,026자를 배우고, 나머지 상용한자는 중학교부터 배운다. 처음부터 일본식으로 외우는 게 가장 좋다.</p><div class="stogak"><b class="jp">学</b><p><span>일본식</span>훈 마나부, 음 가쿠</p><p><span>한국식</span>배울 학</p></div><p>하지만 우리는 한국인이고, 한자를 공부해 두면 실생활에서도 득 볼 일이 많다. 그래서 한국식 훈과 음을 먼저 외우는 게 편하다.</p>')+
-  row('조금만 쉬어도<br>쌓이는 복습','<p>듀오링고 같은 앱들을 써 봤지만 결국 기억에 남지 않았다. 안키처럼 외우는 앱은 조금이라도 쉬면 카드가 너무 많이 쌓여서 흥미가 떨어지는 게 문제였다.</p>'+kv('그 부분을 보완해서 공부하려고 이 앱을 만들었다.')+'<p>일본어를 공부하는 사람들에게 도움이 되었으면 하고, 나도 소소한 수익을 얻었으면 해서 만들게 되었다.</p>',STOART.cards())+
-  row('그래서<br>이렇게 만들었다','<h3>글자를 나눠 이야기로 외운다</h3><figure class="stofig">'+(sc?'<div class="kcs">'+sc()+'</div>':'')+'<figcaption><b class="jp">休</b><span>사람(亻)이 나무(木)에 등을 기대고 그늘에서 <mark>쉬니</mark><small>쉴 휴</small></span></figcaption></figure><p>연상 문장과 그림은 모두 새로 만들었고, 상용한자 2,136자에 하나씩 다 있다.</p><h3>쉬운 한자부터 나온다</h3><p>N5부터 N1까지 레벨로 나누고, 열 글자씩 파트로 묶었다.</p><h3>복습이 밀리지 않는다</h3><p>파트 시험을 통과하면 끝이다. 다시 보고 싶을 때는 언제든 그 파트로 돌아가면 된다.</p>')+
-  '</div><div class="stoend"><p>나는 일본 의사 시험을 목표로 하고 있다. 다른 목표를 가진 분들도 많겠지만, 결국 기본은 일본어 한자를 완벽하게 외우는 것에서 시작한다고 확신한다.</p><p>주변 일본 의사들도, 일본에서 초중고를 다니다 온 대학 동기들도 모두 같은 말로 시작한다.</p><p class="stokey">“한자는 일본어의 최소 기준이다.”</p></div>'+
+  row('한자를 다 외우고 나서<br>달라진 것','<p>한자를 다 외우고 나니 그다음부터 일본어가 훨씬 쉬워졌어요.</p><div class="stocmp"><p><span>한자를 외우기 전</span><b>일주일에 10개 미만</b></p><p><span>한자를 외운 뒤</span><b>하루에 10개</b></p></div><p>전에는 단어를 일주일에 10개도 못 외웠는데, 한자를 공부한 뒤에는 하루에 10개도 거뜬히 외울 수 있게 됐어요.</p>')+
+  row('돌고 돌아<br>다시 한자로','<p>안키, 회독 JLPT, 듀오링고, 이로이로 같은 앱을 써 봤어요. 책도 일본어 상용한자 무작정 따라하기, 해커스, 다락원, 여러 단어집을 봤고 NHK 뉴스도 읽었어요. 일본에 갔을 때는 칸지 도리루(한자 연습장)도 사 와서 써 봤고요.</p>'+kv('그러다 보니 기본인 한자가 탄탄해야 다른 공부도 쌓인다는 걸 느꼈어요.')+'<p>그래서 한자에 집중해 봤어요. 연상으로 외우는 방법으로 하루 한 시간씩 했더니, 두 달 만에 상용한자를 모두 외울 수 있었어요. 예문을 같이 보니 단어도 자연스럽게 외워졌고요.</p>',STOART.books())+
+  row('우리는 한국인이니까<br>한국식 훈과 음부터','<p>일본 아이들은 초등학교에서 한자 1,026자를 배우고, 나머지 상용한자는 중학교부터 배워요. 이렇게 처음부터 일본식으로 외울 수 있다면 가장 좋겠죠.</p><div class="stogak"><b class="jp">学</b><p><span>일본식</span>훈 마나부, 음 가쿠</p><p><span>한국식</span>배울 학</p></div><p>그래도 우리는 한국인이라 한국식 훈과 음을 먼저 외우는 게 편해요. 한자를 알아 두면 평소 생활에서도 도움이 될 때가 많고요.</p>')+
+  row('조금만 쉬어도<br>쌓이는 복습','<p>듀오링고 같은 앱도 써 봤지만 저는 기억에 잘 남지 않았어요. 안키처럼 외우는 앱은 조금만 쉬어도 카드가 많이 쌓여서 흥미가 떨어지곤 했고요.</p>'+kv('그 점을 보완해서 공부해 보려고 이 앱을 만들었어요.')+'<p>일본어를 공부하는 분들께 도움이 되면 좋겠어요. 저도 소소한 수익을 얻을 수 있으면 더 좋겠고요.</p>',STOART.cards())+
+  row('그래서<br>이렇게 만들었어요','<h3>글자를 나눠 이야기로 외워요</h3><figure class="stofig">'+(sc?'<div class="kcs">'+sc()+'</div>':'')+'<figcaption><b class="jp">休</b><span>사람(亻)이 나무(木)에 등을 기대고 그늘에서 <mark>쉬니</mark><small>쉴 휴</small></span></figcaption></figure><p>연상 문장과 그림은 모두 새로 만들었고, 상용한자 2,136자에 하나씩 다 있어요.</p><h3>쉬운 한자부터 나와요</h3><p>N5부터 N1까지 레벨로 나누고, 열 글자씩 파트로 묶었어요.</p><h3>복습이 밀리지 않아요</h3><p>파트 시험을 통과하면 끝이에요. 다시 보고 싶을 때는 언제든 그 파트로 돌아가면 돼요.</p>')+
+  '</div><div class="stoend"><p>저는 일본 의사 시험을 목표로 공부하고 있어요. 저마다 목표는 다르겠지만, 한자부터 차근차근 익혀 두면 어디로 가든 든든할 거예요.</p><p>주변의 일본 의사들도, 일본에서 초중고를 다니다 온 대학 동기들도 모두 같은 이야기를 해 줬어요.</p><p class="stokey">“한자부터, 기본을 탄탄히 해야 해요.”</p></div>'+
   '<section class="stosec" id="stoHow"><h2>이렇게 써 보세요</h2><ol class="stohow">'+how.map(([t,d,b])=>'<li><b>'+t+'</b><p>'+d+'</p>'+(b?'<button class="stobt" id="'+b[0]+'">'+b[1]+' ›</button>':'')+'</li>').join('')+'</ol></section>'+
   '<section class="stosec" id="stoUp"><h2>업데이트</h2><div class="stotl">'+NEWS.concat(HIST).map(n=>{const x=String(n.id);return '<div class="stoe"><h3>'+x.slice(0,4)+'.'+x.slice(4,6)+'.'+x.slice(6)+'</h3><ul>'+n.li.map(([,t,d])=>'<li><b>'+t+'</b><small>'+d+'</small></li>').join('')+'</ul></div>'}).join('')+'</div>'+
    '<p>앞으로는 연상 영상을 새 방식으로 계속 바꾸고, 플레이 스토어 출시와 단어·문법 확장을 준비해요. 바라는 점은 방명록에 남겨 주세요.</p><button class="v2btn w" id="stoGb">방명록에 남기기</button></section>';
