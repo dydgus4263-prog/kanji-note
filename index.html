@@ -1006,6 +1006,11 @@ body[data-v=my] #kaeV .v2stats,body[data-v=my] #kaeV .v2week{display:none}
 .kcs .kcb button{border:0;border-radius:99px;padding:6px 11px;font:700 13px "Noto Sans KR",sans-serif;cursor:pointer;background:rgba(255,255,255,.92);color:#1f6fae;box-shadow:0 1px 3px rgba(0,0,0,.15)}
 .kcs .kcb button.v{background:var(--red);color:#fff}
 .kcs .bkbtn{top:8px;right:8px}
+.kcs .fxs{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 16px);box-sizing:border-box;background:#fff;border:2px solid #2c8a45;border-radius:16px;padding:3px 12px 5px;text-align:center;cursor:pointer;word-break:keep-all}
+.kcs .fxs p{margin:0;font-size:15px;line-height:1.75;color:var(--ink,#222)}.kcs .fxs rt{font-size:9px;color:var(--mute)}.kcs .fxs b.t{color:var(--red)}.kcs .fxs .spk{font-size:12px;margin-left:4px;opacity:.6}.kcs .fxs.on{background:#fff8d8}
+.kcs.fxb{container-type:inline-size}.kcs .fxs::after{content:"";position:absolute;bottom:-8px;left:clamp(20px,calc(50% + (var(--tx) - 50)*1cqw),calc(100% - 20px));width:12px;height:12px;margin-left:-7px;background:inherit;border:solid #2c8a45;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.kcs .fxs small{display:block;font-size:12px;line-height:1.35;color:var(--mute)}
+.kcs.fxb .kno{top:auto;bottom:8px}.kcs.fxb .bkbtn{top:auto;right:auto;left:8px;bottom:8px}.kcs.fxb:has(.bkbtn) .kno{display:none}
 .kcs .kno{position:absolute;top:8px;left:8px;background:rgba(255,255,255,.92);color:#1f6fae;font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px}
 .kcm{padding:12px 16px 14px}
 .kch{display:flex;align-items:center;gap:12px;padding-bottom:10px;border-bottom:1.5px dashed var(--line)}
@@ -1066,7 +1071,7 @@ body[data-v=my] #kaeV .v2stats,body[data-v=my] #kaeV .v2week{display:none}
 <script src="scenes.js?v=kc44"></script>
 <script>
 {
-const LEVELS=['n5','n4','n3','n2','n1'].map(id=>({id,name:id.toUpperCase(),file:'data/'+id+'.json?v=e792ffc9'}));
+const LEVELS=['n5','n4','n3','n2','n1'].map(id=>({id,name:id.toUpperCase(),file:'data/'+id+'.json?v='+(id==='n5'?'fx1':'e792ffc9')}));
 const DATA={};
 const PER=10;
 /* 2026-12-18 사용자: 마지막 파트가 7자 이하면 바로 앞 파트들에 1자씩 붙여 없앰(8·9자면 그대로). 파트 경계는 글자 수만으로 정해짐 */
@@ -1187,7 +1192,7 @@ function renderPage(){
   const SCN=window.KSC&&window.KSC[c.k],X=kidx(),sims=simOf(c.k),simK=[];
   sims.forEach(g=>[...g[0]].forEach(k=>{if(k!==c.k&&X[k]&&!simK.includes(k))simK.push(k)}));
   const btns='<div class="kcb">'+(hasAnim(c)?'<button class="v" id="vbtn">▶ 연상 영상</button>':'')+'</div>';
-  $('page').innerHTML='<div class="kc"><div class="kcs'+(SCN?'':' none')+'" id="kcs">'+(SCN?SCN():'<span class="big jp">'+c.k+'</span><small>카에룽 그림 준비 중</small>')+'<span class="kno">'+String(c.n).padStart(4,'0')+'</span>'+bkHtml()+btns+'</div>'+
+  $('page').innerHTML='<div class="kc"><div class="kcs'+(SCN?'':' none')+(c.fx?' fxb':'')+'" id="kcs">'+(SCN?(c.fx?fxScene(SCN(),c.fx[2]):SCN()):'<span class="big jp">'+c.k+'</span><small>카에룽 그림 준비 중</small>')+'<span class="kno">'+String(c.n).padStart(4,'0')+'</span>'+(c.fx?'<div class="fxs" id="exf" role="button" tabindex="0" title="눌러서 듣기" style="--tx:'+c.fx[3]+'"><p class="jp">'+ruby(c.fx[0],c.k)+'<span class="spk" aria-hidden="true">🔈</span></p><small>'+c.fx[1]+'</small></div>':'')+bkHtml()+btns+'</div>'+
   '<div class="kcm"><div class="kch"><button class="kbox" id="kbox" aria-label="획순 보기"><span class="no"></span><span class="big jp">'+c.k+'</span><span class="play"></span></button>'+
   '<div><p class="hun" id="hunp">'+c.hun+(c.sub?'<small>'+c.sub+'</small>':'')+'</p><p class="kmeta">'+c.st+'획 · '+GRADE(c.grade)+' · '+LVNAME[c.lv]+' · '+c.parts.map(p=>'<span class="jp">'+p[0]+'</span>').join(' + ')+'</p></div></div>'+
   '<p class="story">'+c.story+'</p>'+
@@ -1204,7 +1209,8 @@ function renderPage(){
   (sp?'<p class="sndp">🔊 <b>소리 부품</b> 음 ‘'+sp[1].trim().split(/\s+/).pop()+'’ ← <span class="jp">'+sp[0]+'</span>('+sp[1]+')에서 빌려 온 소리예요. 뜻보다 소리를 담당해요.</p>':'')+
   '<div class="kcrx"><div class="rd"><div><h4>음독</h4>'+(c.on.length?readRows(c.on):'<span class="none">자주 쓰는 음독 없음</span>')+'</div><div><h4>훈독</h4>'+(c.kun.length?readRows(c.kun):'<span class="none">상용 훈독 없음</span>')+'</div></div>'+
   (c.ex?'<div class="exs'+(c.ex2?' two':'')+'"><span class="lab">예문</span><div>'+[c.ex,c.ex2].filter(Boolean).map((e,i)=>'<p class="exj jp" id="exj'+(i||'')+'" role="button" tabindex="0" title="눌러서 듣기">'+ruby(e[0],c.k)+'<span class="spk" aria-hidden="true">🔈</span></p><p class="exk">'+e[1]+'</p>').join('')+'</div></div>':'')+
-  (c.kx&&!c.ex2?'<div class="exs"><span class="lab kun">훈독<br>예문</span><div><p class="exj jp" id="exk" role="button" tabindex="0" title="눌러서 듣기">'+ruby(c.kx[0],c.k)+'<span class="spk" aria-hidden="true">🔈</span></p><p class="exk">'+c.kx[1]+'</p></div></div>':'')+'</div>'+
+  (c.kx&&!c.ex2?'<div class="exs"><span class="lab kun">훈독<br>예문</span><div><p class="exj jp" id="exk" role="button" tabindex="0" title="눌러서 듣기">'+ruby(c.kx[0],c.k)+'<span class="spk" aria-hidden="true">🔈</span></p><p class="exk">'+c.kx[1]+'</p></div></div>':'')+
+  '</div>'+
   (c.note?'<h4>잠깐!</h4><div class="box note">'+c.note+'</div>':'')+
   (sims.length?'<h4>헷갈리는 비슷한 한자</h4><div class="box">'+simHtml(c)+'</div>':'');
   $('kcX').onclick=kcClose;$('kcMore').onclick=kcOpen;
@@ -1222,6 +1228,8 @@ function renderPage(){
   $('page').querySelectorAll('.story b').forEach(b=>{if(b.closest('mark'))return;b.onclick=()=>{const m=b.textContent.match(/\(([^)]+)\)/);flash(m?m[1]:null)}});
   if(SCN)kcs.querySelector('svg').onclick=()=>flash();
   if(c.kx&&!c.ex2){const ek=$('exk');ek.onclick=()=>speakTTS(c.kx[0],ek);ek.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();speakTTS(c.kx[0],ek)}}}
+  /* 카에룽 말풍선 예문(2026-12-22 사용자: 기존 예문은 두고, 개구리 입장의 웃긴 대사를 그림 위 말풍선으로) c.fx=[일본어,뜻,그림 내림(px),말꼬리 x%], 음성 {hex}-fx.mp3 */
+  if(c.fx){const xf=$('exf'),f=()=>playFile(VOXBASE+'ja-'+vg()+'/'+vhex(c.k)+'-fx.mp3?e='+c.fxh,xf,()=>speakTTS(c.fx[0],xf));xf.onclick=f;xf.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}}
   /* 부품·비슷한 한자로 건너가기: 지금 기록에 시트 열림을 적어 두면, 돌아올 때 시트가 다시 열림 */
   const go2=(k,fromSh)=>{if(fromSh){try{history.replaceState(Object.assign({},history.state||{},{sh:1}),'')}catch(e){}}kcClose(1);jumpK(k)};
   sh.querySelectorAll('.sim button[data-k]').forEach(b=>{if(b.dataset.k===c.k)return;b.onclick=()=>go2(b.dataset.k,1)});
@@ -1235,6 +1243,9 @@ function renderPage(){
   if(history.state&&history.state.sh){try{const st=Object.assign({},history.state);delete st.sh;history.replaceState(st,'')}catch(e){}kcOpen()}else kcClose(1);
   if(wide)requestAnimationFrame(kcLines);
 }
+/* 말풍선 자리: 그림을 dy만큼 내리고 빈 위쪽은 하늘색(첫 배경색)으로 채움 */
+function fxScene(s,dy){if(!dy)return s;const m=s.match(/stop-color="(#\w+)"/)||s.match(/<rect width="400" height="300" fill="(?!#fbf8f3)(#\w+)"/);
+  return s.replace('viewBox="0 0 400 300"','viewBox="0 -'+dy+' 400 300"'+(m?' style="background:'+m[1]+'"':''))}
 const KCW=matchMedia('(min-width:900px)');KCW.addEventListener&&KCW.addEventListener('change',()=>{if(document.querySelector('#page .kc'))renderPage()});
 /* 한자별 오류 신고(2026-12-18): 메일 제목·본문에 한자·위치를 미리 적어 둠 */
 function repMail(c){const e=encodeURIComponent,w=lvName(lv)+' Part '+part+' · '+(cur+1)+'번째 · #'+String(c.n).padStart(4,'0');
