@@ -15410,7 +15410,7 @@ V2IC.story='<path d="M6 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1z"/
 V2IC.prem='<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>';
 V2T.splice(0,V2T.length,['home','홈'],['stat','통계'],['rank','랭킹'],['my','마이'],['story','이야기'],['prem','프리미엄']);
 /* 프리미엄: 결제는 아직 없음(플레이 출시 후 결정). 안내 화면만 */
-function v2Prem(){const B=[['N2·N1 한자 평생 이용','1,337자 전부, 한 번 사면 계속'],['광고 없이 공부','공부 화면에는 원래 광고를 넣지 않아요'],['새 옷장 시리즈 먼저','카에룽 옷 Vol.2부터 먼저 받아요'],['회화·단어 확장','앞으로 추가될 단어·문법도 포함']];
+function v2Prem(){const B=[['N2·N1 한자 평생 이용','1,337자 전부, 한 번 사면 계속'],['광고 없이 공부','공부 화면에는 원래 광고를 넣지 않아요'],['새 옷장 시리즈가 열려요','카에룽 옷 Vol.2부터 먼저 받아요'],['회화·단어 확장','앞으로 추가될 단어·문법도 포함']];
   $('premV').innerHTML='<div class="top"><h1>프리미엄</h1>'+gcCoinChip()+'</div>'+
   '<div class="prhero"><span class="prk">'+cosWith('fj',()=>mochiSVG(8,'wow'))+'</span><b>카에룽 프리미엄</b><p>지금은 모든 기능을 무료로 쓸 수 있어요.<br>플레이 스토어 출시 뒤에 열려요.</p></div>'+
   '<div class="v2flat prlist">'+B.map(([t,d])=>'<div><i>✓</i><span><b>'+t+'</b><small>'+d+'</small></span></div>').join('')+'</div>'+
@@ -15736,7 +15736,7 @@ const HIST=[
  {id:20261209,li:[['🔍','헷갈리는 한자 비교','土와 士처럼 닮은 글자를 나란히 놓고 구별법을 적었어요.']]},
  {id:20261207,li:[['🪜','N5부터 N1까지 다섯 단계','세 단계였던 레벨을 다섯으로 나누고 한자 순서를 다시 짰어요.']]},
  {id:20261206,li:[['📕','오답 노트와 단어 퀴즈','틀린 한자를 모아 보고, 배운 한자로 된 단어를 풀 수 있어요.']]},
- {id:20261204,li:[['🌱','첫 공개','상용한자 2,136자를 부품과 연상 문장으로 정리해 처음 올렸어요. 같은 날 예문 음성도 넣었어요.']]}];
+ {id:20261204,li:[['🌱','첫 공개','상용한자 2,136자를 부품과 연상 문장으로 정리해 처음 올렸어요.'],['🔊','음성을 새로 만들었어요','처음에 넣은 음성이 이상해서, Azure에서 하나하나 다시 따와 여자·남자 목소리로 만들었어요.']]}];
 function stoGo(id){const e=$(id);if(e)e.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 /* 이야기 탭 그림(직접 그린 SVG): desk 밤에 공부하는 카에룽 · books 漢字 책이 받치는 책 탑 · cards 밀린 복습 카드 */
 const stoFr=(x,y,w,ex)=>mochiSVG(5,ex).replace('<svg ','<svg x="'+x+'" y="'+y+'" width="'+w+'" height="'+w+'" ');
