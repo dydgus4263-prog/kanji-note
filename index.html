@@ -1007,7 +1007,7 @@ body[data-v=my] #kaeV .v2stats,body[data-v=my] #kaeV .v2week{display:none}
 .kcs .kcb button.v{background:var(--red);color:#fff}
 .kcs .bkbtn{top:8px;right:8px}
 .kcs .fxs{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 16px);box-sizing:border-box;background:#fff;border:2px solid #2c8a45;border-radius:16px;padding:3px 12px 5px;text-align:center;cursor:pointer;word-break:keep-all}
-.kcs .fxs p{margin:0;font-size:15px;line-height:1.75;color:var(--ink,#222)}.kcs .fxs rt{font-size:9px;color:var(--mute)}.kcs .fxs b.t{color:var(--red)}.kcs .fxs .spk{font-size:12px;margin-left:4px;opacity:.6}.kcs .fxs.on{background:#fff8d8}
+.kcs .fxs p{margin:0;font-size:clamp(12px,4.1cqw,16px);line-height:1.75;color:var(--ink,#222)}.kcs .fxs rt{font-size:9px;color:var(--mute)}.kcs .fxs b.t{color:var(--red)}.kcs .fxs .spk{font-size:12px;margin-left:4px;opacity:.6}.kcs .fxs.on{background:#fff8d8}
 .kcs.fxb{container-type:inline-size}.kcs .fxs::after{content:"";position:absolute;bottom:-8px;left:clamp(20px,calc(50% + (var(--tx) - 50)*1cqw),calc(100% - 20px));width:12px;height:12px;margin-left:-7px;background:inherit;border:solid #2c8a45;border-width:0 2px 2px 0;transform:rotate(45deg)}
 .kcs .fxs small{display:block;font-size:12px;line-height:1.35;color:var(--mute)}
 .kcs.fxb .kno{top:auto;bottom:8px}.kcs.fxb .bkbtn{top:auto;right:auto;left:8px;bottom:8px}.kcs.fxb:has(.bkbtn) .kno{display:none}
@@ -1068,7 +1068,7 @@ body[data-v=my] #kaeV .v2stats,body[data-v=my] #kaeV .v2week{display:none}
 .kpl .kpb .jp{font-size:17px}.kpl .kpb small{font-size:12px;color:var(--mute)}.kpl button.kpb{cursor:pointer}.kpl button.kpb small:after{content:' ›';color:#2f8fd6;font-weight:700}
 @media (prefers-reduced-motion:reduce){#kcSh,#kcDim{transition:none}.kcs .bdg.hot{animation:none}}
 </style>
-<script src="scenes.js?v=kc44"></script>
+<script src="scenes.js?v=kc45"></script>
 <script>
 {
 const LEVELS=['n5','n4','n3','n2','n1'].map(id=>({id,name:id.toUpperCase(),file:'data/'+id+'.json?v='+(id==='n5'?'fx1':'e792ffc9')}));
@@ -15678,7 +15678,7 @@ function frDex(){S.frogs=S.frogs||{};const m=(LEVELS.every(L=>(DATA[L.id]||[]).l
 {const ld=L=>fetch(L.file).then(r=>r.ok?r.json():[]).catch(()=>[]).then(d=>{DATA[L.id]=d});
  const want=new Set(['n5',S.lv||'n5']),hm=location.hash.match(/^#(n5|n4|n3|n2|n1)-/);if(hm)want.add(hm[1]);if(S.last&&S.last.l)want.add(S.last.l);
  const mig=!S.lvv6&&Object.keys(S.passed||{}).length>0,first=mig?LEVELS:LEVELS.filter(L=>want.has(L.id)),rest=LEVELS.filter(L=>!first.includes(L));
- const scn=f=>new Promise(ok=>{const e=document.createElement('script');e.src=f+'?v=kc44';e.onload=e.onerror=()=>ok();document.head.appendChild(e)});
+ const scn=f=>new Promise(ok=>{const e=document.createElement('script');e.src=f+'?v=kc45';e.onload=e.onerror=()=>ok();document.head.appendChild(e)});
  const pageOk=()=>{if(V2==='study'&&!($('kcSh')&&$('kcSh').classList.contains('on'))&&document.querySelector('#page .kc'))renderPage()};
  window.LVP=Promise.all(first.map(ld)).then(()=>{
   migrate6();migrate7();
