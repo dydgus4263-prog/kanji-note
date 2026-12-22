@@ -1039,7 +1039,7 @@ body[data-v=my] #kaeV .v2stats,body[data-v=my] #kaeV .v2week{display:none}
 #kcSh .shh .jp{font-size:30px}#kcSh .shh b{font-size:17px}#kcSh .shh button{margin-left:auto;border:0;background:none;font-size:22px;color:var(--mute);cursor:pointer;width:40px;height:40px}
 #kcSh>h4{margin:16px 0 8px;font-size:13px;color:var(--mute);font-weight:700}
 #kcSh .box{background:var(--bg,#fbf8f3);border:1.5px solid var(--line);border-radius:16px;padding:12px}
-#kcSh .rd{margin-top:0}#kcSh .exs{background:#fff}#kcSh .note{margin-top:0;background:transparent;padding:0;font-size:14.5px;line-height:1.7}
+#kcSh .rd{margin-top:0}#kcSh .exs{background:#fff}#kcSh .note{margin-top:0;background:transparent;padding:14px 12px 10px;font-size:14.5px;line-height:1.7}
 #kcSh .sim{margin:0;border:0;padding:0;background:none}#kcSh .sim h5{display:none}
 .ktree{display:flex;flex-direction:column;align-items:center}
 .ktree .nd{background:#fff;border:2px solid var(--line);border-radius:14px;padding:7px 10px;text-align:center;min-width:76px;font:inherit;color:inherit;position:relative}
@@ -1064,6 +1064,8 @@ body[data-v=my] #kaeV .v2stats,body[data-v=my] #kaeV .v2week{display:none}
 .kc.wd .kcm{display:flex;flex-direction:column;justify-content:flex-start;padding:24px 24px 18px}.kc.wd .kch{gap:18px;padding-bottom:18px}.kc.wd .kch .kbox{width:clamp(112px,9vw,150px);border-radius:18px}.kc.wd .kch .kbox .big{font-size:clamp(86px,7vw,118px)}.kc.wd .kch .hun{font-size:clamp(28px,2.2vw,38px)}.kc.wd .kch .kmeta{font-size:15px;margin-top:8px}
 /* 다섯 번째 요청: 한자마다 위치가 같도록 위에서부터 고정, 연상 문장은 두 줄 높이로 고정, 부수는 작게 한 줄 */.kc.wd .story{font-size:17px;line-height:1.7;margin-top:16px;min-height:3.4em}.kc.wd .kpl{margin-top:14px;font-size:13px;gap:4px 6px;flex-wrap:nowrap;min-width:0}.kc.wd .kpl .lb{flex:none}.kc.wd .kpl i{flex:none}.kc.wd .kpl .kpb{padding:3px 9px;border-radius:10px;flex:0 1 auto;min-width:0;white-space:nowrap}.kc.wd .kpl .kpb .jp{font-size:18px;flex:none}.kc.wd .kpl .kpb small{font-size:12px;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .kc.wd .kcrx{order:3;flex:0 0 100%;padding:16px 20px 20px;border-top:1.5px dashed var(--line)}.kc.wd .rd{margin-top:0}/* 컴퓨터(2026-12-13 여섯 번째 요청): 왼쪽 칸은 부수까지만, 잠깐만요·비슷한 한자는 아래로 */.kc.wd #kcSh.inl{order:4;flex:0 0 100%;margin:0;padding:0 20px 20px}.kc.wd #kcSh.inl .note{margin-top:0}.kc.wd .exs{background:#fff}
+.note .hom+.hom,.note:not(.nn) .hom{margin-top:8px}.note.nn .hom:first-child,.note.nn .hom:first-child .hh{display:inline}.hom .hh{font-size:13px;color:var(--mute)}.hom .hh b{color:var(--ink);font-size:15px}
+.hw{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.hw>*{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:4px 10px;min-height:36px;font:inherit;font-size:13.5px;line-height:1.35;text-align:left;word-break:keep-all}.hw .jp{font-size:18px;font-weight:700;white-space:nowrap}.hw .me{border-color:var(--red)}.hw .me .jp{color:var(--red)}
 .kpl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:12px 0 0;font-size:13px;color:var(--mute)}
 .kpl .lb{font-weight:700;margin-right:4px}.kpl i{font-style:normal;color:var(--mute)}
 .kpl .kpb{display:inline-flex;align-items:baseline;gap:4px;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:2px 8px;font:inherit;color:var(--ink)}
@@ -1184,6 +1186,199 @@ let SIMX=null;const simOf=k=>{if(!SIMX){SIMX={};SIM.forEach(g=>[...g[0]].forEach
 /* 소리 부품: 부품의 음이 이 한자의 음과 같으면, 그 부품이 소리를 빌려 준 거예요 (예: 適 ← 啇 밑동 적) */
 function sndPart(c){if(c.parts.length<2)return null;const w=c.hun.trim().split(/\s+/).pop();
   return c.parts.find(([p,m])=>{const t=m.trim().split(/\s+/);return t.length>=2&&t[t.length-1]===w&&p!==c.k&&m.trim()!==c.hun.trim()})||null}
+/* 훈독이 같은 단어(2026-12-22 사용자 요청): 잠깐만요 칸에 뜻 차이와 함께 보여 줌. 한 줄 = 읽기|단어 뜻|단어 뜻…, 단어의 첫 글자 한자 카드마다 나옴. 아직 안 열린 파트의 한자는 눌리지 않음(누르면 엉뚱한 파트로 튀어서). HOMX = 메모가 같은 내용이라 메모 대신 이 묶음만 보여 줄 한자 */
+const HOMX='早速誤易熱鳴温捜',HOM=`あう|会う 사람을 만나다|合う 서로 맞다|遭う 사고·나쁜 일을 당하다
+あげる|上げる 위로 올리다|挙げる 손·예를 들다|揚げる 기름에 튀기다
+あける|開ける 문을 열다|明ける 날이 밝다|空ける 자리를 비우다
+あつい|暑い 날씨가 덥다|熱い 물건이 뜨겁다|厚い 두껍다
+あたたかい|暖かい 날씨가 따뜻하다|温かい 음식·마음이 따뜻하다
+あてる|当てる 맞히다|充てる 돈·시간을 충당하다|宛てる 편지를 ~ 앞으로 보내다
+ある|有る 가지고 있다|在る 그곳에 있다
+あし|足 발|脚 다리·의자 다리
+あさ|朝 아침|麻 삼베
+あと|後 나중·뒤|跡 지나간 흔적|痕 상처 자국
+あぶら|油 식용유 같은 액체 기름|脂 고기에 붙은 기름
+あやしい|怪しい 수상하다|妖しい 신비롭게 매혹적이다
+あやまる|謝る 사과하다|誤る 틀리다·실수하다
+あらい|荒い 거칠고 사납다|粗い 결이 굵고 성기다
+あらわす|表す 감정·뜻을 나타내다|現す 모습을 드러내다|著す 책을 쓰다
+あわせる|合わせる 하나로 맞추다|併せる 한데 합치다
+いく|行く 가다|逝く 세상을 떠나다
+いる|居る 사람·동물이 있다|要る 필요하다|射る 활을 쏘다|煎る 볶다|鋳る 쇳물을 부어 만들다
+いたむ|痛む 몸·마음이 아프다|傷む 음식·물건이 상하다|悼む 죽음을 슬퍼하다
+うえる|植える 심다|飢える 굶주리다
+うける|受ける 받다|請ける 일을 맡다
+うつ|打つ 손·도구로 치다|撃つ 총을 쏘다|討つ 적을 무찌르다
+うまれる|生まれる 태어나다(보통 이걸 써요)|産まれる 출산으로 태어나다
+うれる|売れる 잘 팔리다|熟れる 열매가 익다
+うたう|歌う 노래하다|謡う 일본 전통극의 노래를 부르다
+うつす|写す 베끼다·사진을 찍다|映す 거울·화면에 비추다|移す 다른 곳으로 옮기다
+うら|裏 뒷면|浦 바닷가 포구
+うれい|憂い 앞일에 대한 걱정|愁い 쓸쓸한 슬픔
+える|得る 얻다|獲る 사냥으로 얻다
+おう|追う 뒤쫓다|負う 짐·책임을 지다
+おす|押す 밀다·누르다|推す 추천하다
+おる|折る 접다·부러뜨리다|織る 천을 짜다
+おかす|犯す 죄를 저지르다|侵す 영토·권리를 침범하다|冒す 위험을 무릅쓰다
+おくる|送る 물건·사람을 보내다|贈る 선물하다
+おこる|怒る 화내다|起こる 일이 일어나다|興る 나라·산업이 일어나다
+おさめる|治める 나라를 다스리다|収める 거두다·안에 넣다|納める 세금·돈을 내다|修める 학문을 닦다
+おそれる|恐れる 무서워하다|畏れる 우러러 어려워하다
+おどる|踊る 춤추다|躍る 뛰어오르다·가슴이 뛰다
+おもて|表 겉·앞면|面 얼굴·가면
+おりる|降りる 탈것에서 내리다|下りる 아래로 내려오다
+かう|買う 사다|飼う 동물을 기르다
+かえる|帰る 집에 돌아가다|返る 원래대로 되돌아가다|変える 다르게 바꾸다|換える 서로 맞바꾸다|替える 새것으로 갈다|代える 대신하게 하다
+かえす|返す 빌린 것을 돌려주다|帰す 사람을 돌려보내다
+かく|書く 글을 쓰다|描く 그림을 그리다|欠く 빠뜨리다
+かける|掛ける 걸다|懸ける 목숨·상금을 걸다|架ける 다리를 놓다|賭ける 내기에 걸다|駆ける 달리다|欠ける 한쪽이 깨지다·모자라다
+かる|刈る 풀·머리를 깎다|狩る 사냥하다|駆る 말·차를 몰다
+かえりみる|省みる 자신을 반성하다|顧みる 지난 일을 돌아보다
+かおる|香る 꽃·차 향기가 나다|薫る 바람 등에 향기가 풍기다
+かき|柿 감|垣 울타리
+かげ|影 그림자|陰 그늘
+かた|方 분·방법|形 모양|型 틀·본|肩 어깨
+かたい|固い 단단히 굳어 있다|硬い 돌처럼 딱딱하다|堅い 속이 차서 튼튼하다
+かど|角 모퉁이|門 문·집 앞
+かね|金 돈|鐘 종
+かま|釜 가마솥|鎌 낫|窯 도자기 굽는 가마
+かみ|紙 종이|髪 머리카락|神 신
+から|空 텅 빔|殻 껍데기
+かわ|川 강·내|河 큰 강|皮 껍질·가죽|革 가공한 가죽
+かわく|乾く 빨래가 마르다|渇く 목이 마르다
+きく|聞く 듣다·묻다|聴く 귀 기울여 듣다|効く 약이 효과가 있다|利く 제 기능을 하다
+きる|着る 옷을 입다|切る 자르다|斬る 칼로 베다
+きわめる|究める 학문을 깊이 파고들다|極める 끝까지 다다르다|窮める 남김없이 다하다
+くむ|組む 짜다·팀을 이루다|酌む 술을 따르다·마음을 헤아리다
+くら|倉 곡식 창고|蔵 귀한 물건·술을 두는 곳간
+くる|来る 오다|繰る 실을 감다·책장을 넘기다
+こう|請う 허락을 청하다|乞う 간절히 빌다|恋う 그리워하다
+こえる|越える 산·국경을 넘다|超える 수량·한도를 넘다|肥える 살찌다·땅이 기름지다
+こむ|混む 사람이 많아 붐비다|込む 안에 가득 들어차다
+こえ|声 목소리|肥 거름
+こたえる|答える 질문에 대답하다|応える 기대에 부응하다
+こと|事 일·것|琴 일본 거문고
+さく|咲く 꽃이 피다|裂く 찢다|割く 시간·돈을 내다
+さける|避ける 피하다|裂ける 찢어지다
+さげる|下げる 아래로 내리다|提げる 손에 들다
+さす|指す 가리키다|刺す 찌르다|差す 우산을 쓰다·빛이 비치다|挿す 꽃·비녀를 꽂다
+さめる|覚める 잠이 깨다|冷める 음식이 식다
+さがす|探す 원하는 것을 찾다|捜す 잃어버린 것·사람을 찾다
+さわる|触る 만지다|障る 몸·기분에 해롭다
+しめる|閉める 문을 닫다|締める 끈·넥타이를 매다|絞める 목을 조르다|占める 자리·비율을 차지하다
+しお|塩 소금|潮 바닷물의 흐름
+しずめる|静める 떠드는 것을 조용하게 하다|鎮める 통증·난리를 가라앉히다|沈める 물속에 가라앉히다
+した|下 아래|舌 혀
+しぼる|絞る 수건을 비틀어 짜다|搾る 눌러서 즙·우유를 짜다
+しろ|白 흰색|城 성
+す|巣 둥지|酢 식초
+すむ|住む 살다|済む 일이 끝나다|澄む 물·공기가 맑다
+する|刷る 인쇄하다|擦る 문지르다
+すすめる|進める 앞으로 나아가게 하다|勧める 하라고 권하다|薦める 좋은 사람·물건을 추천하다
+すみ|隅 구석|炭 숯|墨 먹
+せめる|責める 잘못을 나무라다|攻める 공격하다
+そう|沿う 길·강을 따라가다|添う 곁에 붙어 있다
+そなえる|備える 미리 대비하다|供える 신·조상에게 바치다
+たえる|耐える 괴로움을 견디다|堪える 참아 내다·~할 만하다|絶える 끊어지다
+たつ|立つ 서다|建つ 건물이 세워지다|断つ 끊다·그만두다|絶つ 관계·소식을 끊다|裁つ 옷감을 자르다
+たけ|竹 대나무|丈 옷 길이·키|岳 높은 산
+たずねる|訪ねる 찾아가다|尋ねる 묻다
+たたかう|戦う 전쟁·시합에서 싸우다|闘う 병·어려움과 싸우다
+とうとい|尊い 존경스럽다|貴い 값지고 귀하다
+たて|縦 세로|盾 방패
+たび|旅 여행|度 ~할 때마다
+たま|玉 구슬|球 공|弾 총알
+ちち|父 아버지|乳 젖
+つかう|使う 쓰다|遣う 마음·말을 신경 써서 쓰다
+つく|着く 도착하다|付く 붙다|就く 일·자리에 오르다|突く 찌르다
+つぐ|継ぐ 가업·뜻을 물려받다|次ぐ 바로 뒤를 잇다|接ぐ 뼈·나무를 이어 붙이다
+つける|付ける 붙이다|着ける 몸에 착용하다|漬ける 담그다·절이다|就ける 자리에 앉히다
+つくる|作る 만들다(보통 이걸 써요)|造る 배·술처럼 규모 있게 만들다|創る 새로 창조하다
+つつしむ|慎む 말·행동을 조심하다|謹む 공손히 예를 갖추다
+つとめる|勤める 회사에 다니다|務める 역할을 맡다|努める 애쓰다
+つむ|積む 쌓다|摘む 꽃·잎을 따다|詰む 꽉 막히다
+つる|鶴 학|弦 활시위|釣る 낚시하다
+とく|解く 문제를 풀다|説く 알아듣게 설명하다|溶く 물에 풀다
+とける|解ける 문제·끈이 풀리다|溶ける 녹다
+とぶ|飛ぶ 하늘을 날다|跳ぶ 발로 뛰어오르다
+とまる|止まる 멈추다|泊まる 묵다|留まる 고정되다
+とらえる|捕らえる 붙잡다|捉える 뜻·특징을 파악하다
+とる|取る 집다·얻다|撮る 사진을 찍다|採る 캐다·사람을 뽑다|捕る 공·벌레를 잡다|執る 업무를 맡아 보다
+ととのえる|整える 가지런히 정돈하다|調える 필요한 것을 갖추다
+とも|友 친구|共 함께
+ない|無い 없다|亡い 죽고 없다
+なおす|直す 고치다|治す 병을 고치다
+なく|泣く 사람이 울다|鳴く 동물이 울다
+なる|成る 이루어지다|鳴る 소리가 울리다
+なか|中 안·속|仲 사람 사이
+ながい|長い 길다|永い 영원히 오래다
+ならう|習う 배우다|倣う 본받아 따라 하다
+にる|似る 닮다|煮る 삶다·조리다
+におう|匂う 좋은 냄새가 나다|臭う 나쁜 냄새가 나다
+ね|音 소리|根 뿌리|値 값
+ねる|寝る 자다|練る 반죽하다·계획을 다듬다
+のる|乗る 탈것에 타다|載る 신문·책에 실리다
+のびる|伸びる 키·머리가 자라다|延びる 시간·날짜가 미뤄지다
+のぞむ|望む 바라다|臨む 중요한 자리에 나서다
+のぼる|登る 산에 오르다|上る 계단·길을 올라가다|昇る 해가 떠오르다
+は|歯 이|葉 잎|刃 칼날
+はやい|早い 시간이 이르다|速い 속도가 빠르다
+はく|履く 신발을 신다·바지를 입다|掃く 빗자루로 쓸다|吐く 토하다·숨을 내쉬다
+はる|春 봄|貼る 풀로 붙이다|張る 팽팽하게 치다
+はれる|晴れる 날이 개다|腫れる 살이 붓다
+はかる|計る 시간·수를 재다|測る 길이·온도를 재다|量る 무게·양을 재다|図る 꾀하다|謀る 나쁜 일을 꾸미다|諮る 회의에 의견을 묻다
+はし|橋 다리|箸 젓가락|端 끝·가장자리
+はた|旗 깃발|機 베틀
+はな|花 꽃|鼻 코
+はなす|話す 이야기하다|離す 떼어 놓다|放す 놓아주다
+はら|腹 배|原 들판
+ひ|日 해·날|火 불|灯 등불
+ひく|引く 끌다·당기다|弾く 피아노·기타를 치다
+ふえる|増える 수·양이 늘다|殖える 재산·생물이 불어나다
+ふく|吹く 바람이 불다|拭く 닦다|噴く 세차게 뿜다
+ふける|老ける 나이 들어 보이다|更ける 밤이 깊어지다
+ふる|降る 비·눈이 오다|振る 흔들다
+ふれる|触れる 닿다|振れる 흔들리다
+ふね|船 큰 배|舟 노 젓는 작은 배
+ふるう|振るう 힘을 휘두르다|奮う 용기를 내다|震う 떨리다
+へる|減る 줄다|経る 시간·과정을 거치다
+ほ|穂 이삭|帆 돛
+ほる|掘る 땅을 파다|彫る 조각하다·새기다
+ほか|他 다른 것·다른 사람|外 그 밖·범위 바깥
+まぜる|混ぜる 구별이 안 되게 섞다|交ぜる 따로 보이게 섞다
+まち|町 마을·동네|街 번화한 거리
+また|又 또|股 가랑이
+まゆ|眉 눈썹|繭 누에고치
+まるい|丸い 공처럼 둥글다|円い 원 모양으로 둥글다
+み|実 열매|身 몸
+みる|見る 보다|診る 환자를 진찰하다
+むれる|群れる 떼를 짓다|蒸れる 김·땀이 차다
+むね|胸 가슴|旨 뜻·취지|棟 용마루
+め|目 눈|芽 싹
+も|喪 상중|藻 물풀
+もと|元 원래|本 근본|基 토대·바탕
+もの|物 물건|者 사람
+やさしい|優しい 다정하다|易しい 쉽다
+やぶれる|破れる 종이·옷이 찢어지다|敗れる 시합에서 지다
+やわらかい|柔らかい 부드럽고 탄력 있다|軟らかい 무르다
+よい|良い 질·상태가 좋다|善い 도덕적으로 바르다
+よむ|読む 읽다|詠む 시를 짓다
+よる|夜 밤|寄る 들르다|因る ~에 말미암다
+わかれる|別れる 사람과 헤어지다|分かれる 여럿으로 갈라지다
+わく|沸く 물이 끓다|湧く 샘물·생각이 솟다|枠 틀·테두리
+わずらう|患う 병을 앓다|煩う 마음으로 고민하다
+すわる|座る 앉다|据わる 자리가 잡혀 흔들리지 않다
+おさえる|押さえる 손으로 누르다|抑える 감정·비용을 억누르다
+いき|息 숨|粋 멋스러움·세련됨
+まつ|待つ 기다리다|松 소나무
+くらい|暗い 어둡다|位 정도·지위
+こい|濃い 진하다|恋 사랑
+さる|去る 떠나다|猿 원숭이
+なみ|波 파도|並 보통
+しる|知る 알다|汁 국물·즙
+おく|置く 두다|奥 안쪽`.split('\n').map(l=>{const [r,...w]=l.split('|');return {r,w:w.map(x=>{const i=x.indexOf(' ');return [x.slice(0,i),x.slice(i+1)]})}});
+function homHtml(c){const X=kidx();return HOM.filter(g=>g.w.some(([w])=>w[0]===c.k)).map(g=>'<div class="hom"><span class="hh">훈독이 똑같이 <b class="jp">'+g.r+'</b></span><div class="hw">'+g.w.map(([w,m])=>{const me=w[0]===c.k,x=X[w[0]],b=!me&&x&&pOpen(x.l,pOf(x.l,x.i));return (b?'<button data-k="'+w[0]+'">':'<span'+(me?' class="me"':'')+'>')+'<span class="jp">'+w+'</span>'+m+(b?'</button>':'</span>')}).join('')+'</div></div>').join('')}
+function noteHtml(c){const h=homHtml(c),n=h&&HOMX.includes(c.k)?'':c.note||'';return n||h?'<h4>잠깐!</h4><div class="box note'+(n?'':' nn')+'">'+n+h+'</div>':''}
 function simHtml(c){const gs=simOf(c.k);if(!gs.length)return '';const X=kidx();
   return '<div class="sim"><h5>헷갈리는 비슷한 한자</h5>'+gs.map(g=>'<div class="ks">'+[...g[0]].filter(k=>X[k]).map(k=>'<button class="'+(k===c.k?'me':'')+'" data-k="'+k+'"><span class="jp">'+k+'</span>'+X[k].c.hun+'</button>').join('')+'</div><p>'+g[1]+'</p>').join('<hr style="border:0;border-top:1px dashed var(--line);margin:8px 0">')+'</div>'}
 function renderPage(){
@@ -1213,7 +1408,7 @@ function renderPage(){
   (c.ex?'<div class="exs'+(c.ex2?' two':'')+'"><span class="lab">예문</span><div>'+[c.ex,c.ex2].filter(Boolean).map((e,i)=>'<p class="exj jp" id="exj'+(i||'')+'" role="button" tabindex="0" title="눌러서 듣기">'+ruby(e[0],c.k)+'<span class="spk" aria-hidden="true">🔈</span></p><p class="exk">'+e[1]+'</p>').join('')+'</div></div>':'')+
   (c.kx&&!c.ex2?'<div class="exs"><span class="lab kun">훈독<br>예문</span><div><p class="exj jp" id="exk" role="button" tabindex="0" title="눌러서 듣기">'+ruby(c.kx[0],c.k)+'<span class="spk" aria-hidden="true">🔈</span></p><p class="exk">'+c.kx[1]+'</p></div></div>':'')+
   '</div>'+
-  (c.note?'<h4>잠깐!</h4><div class="box note">'+c.note+'</div>':'')+
+  noteHtml(c)+
   (sims.length?'<h4>헷갈리는 비슷한 한자</h4><div class="box">'+simHtml(c)+'</div>':'');
   $('kcX').onclick=kcClose;$('kcMore').onclick=kcOpen;
   /* 컴퓨터(2026-12-13 두 번째 요청): 부수는 '뭐 + 뭐' 작은 글자 한 줄, 음독·훈독·예문은 왼쪽 그림 아래로 */
@@ -1234,7 +1429,7 @@ function renderPage(){
   if(c.fx){const xf=$('exf'),f=()=>playFile(VOXBASE+'ja-'+vg()+'/'+vhex(c.k)+'-fx.mp3?e='+c.fxh,xf,()=>speakTTS(c.fx[0],xf));xf.onclick=f;xf.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}}
   /* 부품·비슷한 한자로 건너가기: 지금 기록에 시트 열림을 적어 두면, 돌아올 때 시트가 다시 열림 */
   const go2=(k,fromSh)=>{if(fromSh){try{history.replaceState(Object.assign({},history.state||{},{sh:1}),'')}catch(e){}}kcClose(1);jumpK(k)};
-  sh.querySelectorAll('.sim button[data-k]').forEach(b=>{if(b.dataset.k===c.k)return;b.onclick=()=>go2(b.dataset.k,1)});
+  sh.querySelectorAll('.sim button[data-k],.hom button[data-k]').forEach(b=>{if(b.dataset.k===c.k)return;b.onclick=()=>go2(b.dataset.k,1)});
   sh.querySelectorAll('.nd.pl').forEach(b=>b.onclick=()=>go2(b.dataset.k,1));
   $('page').querySelectorAll('.simk,button.kpb').forEach(b=>b.onclick=()=>go2(b.dataset.k,0));
   [c.ex,c.ex2].forEach((x,i)=>{if(!x)return;const ej=$('exj'+(i||''));const f=()=>speak(x[0],ej,c,i);ej.onclick=f;ej.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
@@ -15705,6 +15900,8 @@ function frDex(){S.frogs=S.frogs||{};const m=(LEVELS.every(L=>(DATA[L.id]||[]).l
 /* 업데이트 소식(2026-12-22 사용자 요청): 앱을 다시 열 때 아직 안 본 소식이 있으면 한 번만 보여 줌(하루 한 번까지). 지난 소식은 이야기 탭 연혁(NEWS + HIST)에 그대로 쌓임.
    새 소식은 맨 위에 추가: id는 날짜 숫자(같은 날 또 내면 다음 날짜로), li = [이모지, 제목, 설명, 누르면 할 일(없어도 됨)]. 쓰는 사람이 바로 알아볼 변화만 적기 */
 const NEWS=[
+ {id:20261223,li:[
+  ['👂','소리가 같은 훈독 단어','打つ·撃つ·討つ처럼 훈독이 똑같은 단어들을 한자 카드의 잠깐만요 칸에 뜻과 함께 모았어요.']]},
  {id:20261222,li:[
   ['💬','카에룽이 말을 해요','N5 Part 1 한자 그림에 웃긴 예문 말풍선이 생겼어요. 누르면 소리로 읽어 줘요.',()=>{go('n5',1,0);v2Show('study',1)}],
   ['🎬','새 연상 영상','N1 앞쪽 파트부터 카에룽이 나오는 영상으로 바꾸고 있어요. 그림이 그대로 한자로 굳어요.'],
