@@ -14293,15 +14293,77 @@ function learned(){const X=new Set();
   return X}
 function learnedWords(){const L=learned();return words().filter(w=>w.ks.every(k=>L.has(k)))}
 function partWords(l,p){const L=learned(),P=new Set(rangeKanji(l,p,p).map(c=>c.k));P.forEach(k=>L.add(k));return words().filter(w=>w.ks.some(k=>P.has(k))&&w.ks.every(k=>L.has(k)))}
+/* 단어의 품사(사용자 2026-12-22: 동사 문제에는 보기도 동사 4개): v 동사, a 형용사, d ~함(な형용사), r 부사·접속사, c 하나·둘, n 명사 */
+const ADVW=new Set('少し 自ら 主に 例えば 必ず 初めて 若しくは 常に 最も 全く 全て 直ちに 共に 非常に 更に 再び 専ら 故に 誠に 及び 既に 滅多に 殊に 徐々に 甚だ 但し 僅か 且つ 大体 至急 一生懸命 一斉 適宜 悠々 逐一'.split(' '));
+const mparts=m=>m.replace(/\([^)]*\)/g,'').split(/[·,]/).map(s=>s.trim()).filter(Boolean);
+function wpos(x){if(x.p)return x.p;const e=x.w.slice(-1),kana=/[ぁ-ん]/.test(e),da=kana&&mparts(x.m).some(s=>s.endsWith('다'));
+  return x.p=/^[一二三四五六七八九]つ$/.test(x.w)?'c':ADVW.has(x.w)?'r':da?(/[うくぐすつぬぶむる]/.test(e)?'v':'a'):
+    /(함|러움|로움|없음|있음|찮음|싫음|좋음)$/.test(x.m)&&!/(명함|군함|결함)$/.test(x.m)?'d':'n'}
+/* 읽기 문제 오답(사용자 2026-12-22: 三日月 → みっかづき·みっかげつ처럼 헷갈리게): 한자의 다른 음독·훈독을 섞은 읽기, 탁음·장음·촉음만 다른 읽기, 소리가 비슷한 단어 */
+/* 실제로도 맞는 읽기라서 오답으로 내면 안 되는 것(JMdict로 확인) */
+const RDX={};'一月:いちげつ,ひとつき 一人:いちにん 二月:ふたつき 二人:ににん 三月:みつき 三つ:みつ 四月:よつき 四:し,よ 四つ:よつ 六つ:むつ 七月:なながつ 七:しち 八つ:やつ 九:く,ここの 十:と 百:もも 千:ち 万年筆:まんねんふで 万歳:まんざい 円:まる 日:にち,か 月:げつ 毎月:まいげつ 火:か 水:すい,み 木:もく 金色:きんしょく 土地:どち,どじ,どうじ 土:ど,と 本当:ほんと 富士山:ふじやま 山:さん 川:がわ 天の川:あまのかわ 病気:やまいけ 気配:きはい 白紙:しらかみ 白:はく,しら 白髪:はくはつ,しろかみ,しらかみ 人:じん,にん,と 大勢:たいぜい 女子:めこ 女の子:めのこ 学生:がくしょう 女:じょ,め 女神:じょしん,おんながみ 男:だん,なん,お 祖父:そぶ 父母:ちちはは 上手:じょうしゅ,じょうて 上:じょう,かみ 下:か,げ,もと,しも 中:ちゅう,じゅう,うち 左右:さう 左:さ 前:ぜん,さき 後:ご,しり 外国:そとぐに 外:がい,と 南:なん 東京:とうけい 東西:ひがしにし 関西:かんせい 西:せい 今:こん 年:ねん 毎年:まいねん 時:じ,どき 人間:じんかん 間:かん,けん,ま 毎朝:まいちょう 先生:せんしょう 先:せん 生:せい,しょう,き,なまり 行く:ゆく 入る:いる 入り口:はいりぐち,いりくち 図書館:ずしょかん 読書:とくしょ 話:わ 何:なん 何時:なんどき 自転車:じでんしゃ 車:しゃ 口:こう,く 中古:ちゅうぶる 安心:あんじん 安全:あんせん 一足:ひとあし 足:そく 道:どう,ち 喫茶店:きっちゃてん 店:てん,たな 言語:ごんご 言う:ゆう 魚:うお 目:もく 空:くう 花瓶:けびょう,かへい 私立:わたくしりつ 社:しゃ 五分:ごぶん,ごぶ 大分:だいぶん 朝:ちょう 有無:ゆうむ 服:ぶく 味:み 夕飯:ゆうめし 夜:や,よ 夜中:よじゅう,やちゅう 作文:さくもん 体裁:たいさい 体:たい,てい 元日:がんにち 元:げん 兄:けい 弟:おと 姉妹:きょうだい 姉:し 妹:いも 家:か,け,や,うち 文字:もんじ 能力:のうりき 力士:りきじ 力:りょく,りき 町:ちょう 心:しん 悪い:にくい 工場:こうば 止める:やめる 帰す:きす 建立:けんりつ 度:ど 本屋:ほんおく 銀:かね 楽:がく 親:しん 方:ほう,がた,さま,え,ほお 旅:りょ 海:み,わた 注文:ちゅうぶん 注ぐ:つぐ 牛:ぎゅう 物:ぶつ 白鳥:しろとり,しらとり 自然:じねん 工夫:こうふ 私:し,あたい 春秋:はるあき 秋:とき 紙:し 景色:けいしょく 色:しょく,しき 赤道:あかどう,あかみち 緑青:りょくしょう 夏季:なつき 夏:か,げ 者:しゃ 母音:ぼおん 音:おん,ね 音色:おんしょく 開ける:ひらける 病:びょう 文:ぶん,もん 事:じ,ごと 着く:はく 風:ふう 不便:ふびん 不用心:ふようじん 招待:しょうだい 強い:こわい 便り:だより 洗濯:せんだく 合う:おう 薬:やく 頭:とう,ず,とお,かぶ 顔:がん 好き:ずき 回る:みる,めぐる 市場:しじょう 声:しょう 所:しょ 都:と 首:しゅ,ず,しるし,かぶ 乗客:じょうかく 国民:くにたみ 民:みん 生産:せいざん 村:そん 門出:しゅと 軽い:かろい 軽やか:かるやか 公:こう,きみ 右側:うそく 両側:りょうそく 係:がかり 位:い 付く:づく その他:そのほか 他:た 退く:ひく 息:そく,おき 治療:じりょう,ぢりょう 港:こう 実:じつ 旅客:りょきゃく 宿:しゅく 指示:しし 記す:きす 命:めい 否:ひ,いえ 君:くん,ぎみ 末:まつ,うら 束:そく 今昔:こんせき 組織:そしょく 分割:ぶわり 葉:よう 若干:そくばく 草原:くさはら 草:そう 際:さい,ぎわ 数:すう 放る:はなる,ほる,ひる 得る:うる 役:えき 役所:やくどころ 徒歩:かち 妻:さい,め 神社:じんしゃ 神:しん,じん,み,かん 失礼:しつらい 経由:けいゆう 花園:かえん 種:しゅ,くさ 席:えん 球:きゅう 女王:じょうおう 石:せき 破れる:われる 曲:くま,くせ 夫:つま,お 謀反:ぼうはん 反る:かえる 内:ない 居る:おる 平ら:だいら 罪:ざい 難い:がたい,にくい 次:じ 配達:はいだつ 酒:しゅ,き,くし 戦:せん 米:べい 精進:そうじ 歯:し 面:めん,も,づら 馬:いま 船便:せんびん 要:よう 対:たい 形:けい,かた 表す:ひょうす 化ける:ふける 寝台:ねだい 杯:はい,つき,はた 情緒:じょうしょ 彼:かの 煙:けむ 髪:はつ 竹林:たけばやし 玉:ぎょく 糸:し 貝:ばい 細い:こまい 丸:がん 戸:こ 羽:う,は,わ 角:かく,すみ 星:せい 寺:じ 里:り 毛:もう 黄金:きがね 黄色:こうしょく,おうしょく 矢:さ 刀:とう,とお 弓:きゅう,ゆ 島:とう,とお 宮:きゅう 橋:きょう 根本:ねもと 根:こん 波:は 急坂:きゅうざか 柱:ちゅう,じゅう 筆:ひつ 畑:はた 田畑:たはたけ 石炭:いしずみ 湖:こ 氷:ひ 拾:とお,と,とう 氏名:うじな 氏:うじ 的:てき 結う:いう 象:しょう 海辺:かいへん 極める:きめる 量:はか 型:がた 管:かん 器:き 同士:どし 印:いん 目標:めじるし 輪:りん 帯:たい 貨物:かぶつ 底:てい 街:がい 節:せつ,せち,ぶし 郡:こおり 塩:えん 衣:い,きぬ 孫:そん 粉:こ 灯:とう,とお 保つ:もつ 基:き 価:か 反応:はんおう 国境:くにざかい 境:きょう 幹:かん,から 張る:ばる 技:ぎ 衆生:しゅうせい 蔵:ぞう 針:ち 接ぐ:はぐ 復旧:ふくきゅう 修理:しゅり 事故:ことゆえ 厳重:げんちょう,げんじょう 幅:ふく 遺言:いごん,いげん 河:がわ 利益:りやく 逆:さか 久遠:きゅうえん 繁盛:はんせい 平均:へいぎん 均一:きんいち 皇居:こうぎょ 源:げん 筋肉:すじにく 筋:きん 城:じょう,き 裏:り 仏:ぶつ 昇進:しょうじん 我が家:わがいえ 染みる:じみる 香水:こうずい 布:ふ 骨:こつ 巻:まき 宗家:そうか 寄贈:きぞう 群衆:ぐんしゅ 操:そう 奥義:おくぎ 双子:そうし 壁:へき 仮:け 仮名:かめい,けみょう,かりな 訳:やく 翌年:よくとし 在郷:ざいきょう 己:き,おり,うら,おれ 袋:たい 胸:むな 土砂:どさ 床:しょう,とこ 尊ぶ:たっとぶ 殿:との 鋼:こう 甘味:あまみ 縦:よし 乳:ち 乳首:ちちくび 腰:よう,ごし 墓地:はかち 卵:らん,かい 墓穴:はかあな 穴:けつ 枝葉:えだは 枝:し 熟れる:なれる 軒:けん 俵:ひょう 汗:かん 銅:あか,かね 肉眼:にくげん 開眼:かいがん 眼:がん,め 鈍い:おそい 一隅:ひとすみ 百姓:ひゃくせい 粒:りゅう,つぼ 畳:じょう 机:つき 磁石:じせき 石灰:いしばい 灰色:かいしょく 赤ん坊:あかんぼ 滴:てき 沢:たく 市井:いちい 審判:しんばん 大佐:だいさ 振る:ぶる 雄:ゆう,お 吉日:きちにち,きつじつ 迫る:せる 視聴:してい 執着:しゅうぢゃく 房:ぼう 弾:だん 尾:び 鈴:れい,りん 露:ろ 足跡:そくせき 鹿:か 端:たん,はた,はな,つま,はじ 獲る:とる 綱:こう 顧客:こかく 甲板:こういた 既存:きそん 香華:こうばな 柄:から 麻:お 旬:じゅん 川柳:かわやなぎ 柳:りゅう 偽物:ぎぶつ 網:もう 翼:よく 嫌い:ぎらい 罰:ばつ 脚:きゃく 円滑:えんこつ 滑る:なめる 滑らか:すべらか 炎:えん 寿:じゅ 縁:よし,え 剣:けん 岳:だけ 必須:ひっすう 糧:りょう 丈夫:じょうふ 大丈夫:だいじょぶ,だいじょうふ 丈:じょう,だけ,たき 細胞:さいほう 同胞:どうぼう 清浄:しょうじょう 陰:いん 砂丘:しゃきゅう 棟:とう,とお 粘土:ねばつち 虚偽:こぎ 悪霊:あくれい 雷:らい 冠:かん 瓶:かめ,へい 彫る:える 缶:かま 架空:がくう 鬼:き 琴:きん 墨:ぼく 洞穴:どうけつ 奉る:まつる 疫病神:えきびょうがみ 吐く:つく 粗品:そひん 苗:びょう 獣:じゅう 蛇行:じゃこう 蛇:じゃ 溝:こう 陵:りょう 魂:こん,だましい,たま 臭い:におい 暦:れき 便宜:びんぎ 粋:すい 弦:げん 乙:おと 汁:つゆ 尼:に 豚:とん 豚肉:とんにく 奔走:ほんそ 殻:かく,がら,かい 鶏:とり 帆船:ほぶね 誰:たれ,た 拳:けん 俺:おり 雌:め,めん 堪える:こたえる 痕:こん 漆:なな 岬:さき 癖:へき 大尉:だいい 頃:ごろ 逝く:いく 鍵:けん 藍色:らんしょく 牙:げ,き 一升:ひとます 升:しょう 丼:どん 桟橋:さんきょう 棺:きゅう 石棺:せきかん 褐色:かついろ 蜜:みち 艶:えん 股:もも 逐一:ちくいつ 詔:しょう 椅子:いし 妄想:ぼうそう 妄言:もうげん 餌:え 畝:せ,ほ 冥福:みょうふく 頭蓋骨:とうがいこつ 喉:こう 貼付:てんぷ 伴侶:ばんりょ 柵:き 比喩:けいゆ 貪欲:とんよく 三昧:さんまい 籠:ろう 顎:がく 頓着:とんぢゃく 消耗:しょうこう'.split(' ').forEach(t=>{const [w,y]=t.split(':');if(y)RDX[w]=y.split(',')});
+const VOI={},UNV={};'かがきぎくぐけげこごさざしじすずせぜそぞただちぢつづてでとどはばひびふぶへべほぼ'.match(/../g).forEach(p=>{VOI[p[0]]=p[1];UNV[p[1]]=p[0]});'はぱひぴふぷへぺほぽ'.match(/../g).forEach(p=>{UNV[p[1]]=p[0]});
+const PSD={は:'ぱ',ひ:'ぴ',ふ:'ぷ',へ:'ぺ',ほ:'ぽ'};
+const kvow=ch=>(KROW[ch]||[])[1]||'',ksnd=y=>y.replace(/づ/g,'ず').replace(/ぢ/g,'じ').replace(/./g,(ch,i)=>ch==='お'&&i&&kvow(y[i-1])==='o'?'う':ch);
+const rdOk=y=>!/^[っんーぱぴぷぺぽ]|[っん]っ|っ(?![かきくけこさしすせそたちつてとぱぴぷぺぽ])/.test(y);
+/* 한자 하나의 읽기: t 0 음독, 1 훈독, 2 오쿠리가나가 붙는 훈독의 앞부분 */
+function krds(k){const h=kidx()[k],m=new Map();if(h){h.c.on.forEach(x=>m.set(x[0],0));h.c.kun.forEach(x=>{const r=x[0].split('(')[0];if(!m.has(r)||!x[0].includes('('))m.set(r,m.get(r)===0?0:x[0].includes('(')?2:1)})}return [...m].map(([r,t])=>({r,t}))}
+/* 단어 읽기를 글자별로 나누기: 三日月·みかづき → み|か|づき. 못 나누면(今日) null */
+function rdSplit(w){const cs=[...w.w];
+  const f=(i,y)=>{if(i===cs.length)return y?null:[];const ch=cs[i];
+    if(ch!=='々'&&!isKj(ch)){const h=/[ァ-ヶ]/.test(ch)?String.fromCharCode(ch.charCodeAt(0)-96):ch;if(y[0]!==h)return null;const n=f(i+1,y.slice(1));return n&&[{s:y[0]},...n]}
+    const k=ch==='々'?cs[i-1]:ch;
+    for(const {r,t} of krds(k)){const a=[r];if(i){if(VOI[r[0]])a.push(VOI[r[0]]+r.slice(1));if(PSD[r[0]])a.push(PSD[r[0]]+r.slice(1))}
+      if(i<cs.length-1&&/[つくちき]$/.test(r))a.push(...a.map(x=>x.slice(0,-1)+'っ'));
+      for(const x of a)if(y.startsWith(x)){const n=f(i+1,y.slice(x.length));if(n)return [{k,r,t,s:x},...n]}}
+    return null};
+  return f(0,w.y)}
+const lev=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q}return p[b.length]};
+/* 헷갈리는 읽기 후보 → 점수(높을수록 먼저) */
+function rdWrong(w){
+  const out=new Map(),cs=[...w.w],sg=rdSplit(w),W=words(),oku=(w.w.match(/[ぁ-ん]+$/)||[''])[0];
+  const no=new Set([w.y,...(RDX[w.w]||[]),...W.filter(x=>x.w===w.w).map(x=>x.y)].map(ksnd));
+  const put=(y,s)=>{if(!y||!rdOk(y)||no.has(ksnd(y)))return;if(!(out.get(y)>=s))out.set(y,s)};
+  /* 1. 다른 음독·훈독으로 읽기 */
+  const base=sg||cs.map((ch,i)=>ch!=='々'&&!isKj(ch)?{s:ch}:{k:ch==='々'?cs[i-1]:ch,r:'',t:0,s:''});
+  const go=(i,y,plain,n,pen)=>{if(n>2&&sg)return;
+    if(i===base.length){if(n||!sg){const s=9-pen-(n>1&&sg?1:0);put(y,s);if(!rdOk(y))put(plain,s)}return}
+    const b=base[i];if(!b.k)return go(i+1,y+b.s,plain+b.s,n,pen);
+    if(b.s)go(i+1,y+b.s,plain+b.r,n,pen);
+    for(const {r,t} of krds(b.k)){if(r===b.r)continue;const p=pen+(t===2&&!/[ぁ-ん]/.test(cs[i+1]||'')?4:0)+(t===0&&/[ぁ-ん]/.test(cs[i+1]||'')?4:0);
+      go(i+1,y+r,plain+r,n+1,p);if(i&&t&&VOI[r[0]])go(i+1,y+VOI[r[0]]+r.slice(1),plain+r,n+1,p)}};
+  go(0,'','',0,0);
+  /* 2. 안에 든 단어 + 나머지 한자: 三日(みっか) + 月 */
+  if(!oku&&cs.length>2)W.forEach(x=>{if(x.w.length<2||x.w.length!==w.w.length-1)return;const a=w.w.startsWith(x.w),b=w.w.endsWith(x.w);if(!a&&!b)return;
+    krds(a?cs[cs.length-1]:cs[0]).forEach(({r,t})=>{if(t===2)return;if(a){put(x.y+r,10);if(t&&VOI[r[0]])put(x.y+VOI[r[0]]+r.slice(1),10)}else put(r+x.y,9)})});
+  /* 3. 탁음·장음·촉음만 다르게 */
+  const S=sg||[{k:1,t:0,s:w.y}];
+  S.forEach((b,i)=>{if(!b.k)return;const alt=(v,s)=>put(S.map((x,j)=>j===i?v:x.s).join(''),s),z=b.s,e=z.slice(-1);
+    if(VOI[z[0]])alt(VOI[z[0]]+z.slice(1),i?7:4);if(UNV[z[0]])alt(UNV[z[0]]+z.slice(1),7);
+    if(b.t===0){if(/う$/.test(z)&&/[ou]/.test(kvow(z.slice(-2,-1))))alt(z.slice(0,-1),6.5);else if(/[ou]/.test(kvow(e))&&!/[うくつ]/.test(e))alt(z+'う',6.5);
+      if(/い$/.test(z)&&kvow(z.slice(-2,-1))==='e')alt(z.slice(0,-1),5);
+      if(/っ$/.test(z))alt(b.r||z,6.5);else if(/[くつちき]$/.test(z)&&i<S.length-1)alt(z.slice(0,-1)+'っ',6.5);
+      if(/[ゃゅょ]/.test(z))alt(z.replace(/[ゅょ]/,c=>c==='ゅ'?'ょ':'ゅ'),5.5)}});
+  /* 4. 소리가 비슷한 다른 단어(오쿠리가나와 품사가 같은 것) */
+  W.forEach(x=>{if(x.w===w.w||wpos(x)!==wpos(w)||(x.w.match(/[ぁ-ん]+$/)||[''])[0]!==oku||x.ks.length!==w.ks.length)return;
+    put(x.y,1+7*(1-lev(x.y,w.y)/Math.max(x.y.length,w.y.length))-(Math.abs(x.y.length-w.y.length)>1?2:0))});
+  return out}
 function makeWQ(w){
-  const src=(Q&&Q.src)||[],nr=x=>x.key!==w.key&&x.ks.some(k=>w.ks.includes(k)),fr=x=>x.key!==w.key&&x.ks.length===w.ks.length;
-  const near=[...shuffle(src.filter(nr)),...shuffle(words().filter(nr))],far=[...shuffle(src.filter(fr)).slice(0,60),...shuffle(words().filter(fr)).slice(0,60)];
-  const dis=(f,ok)=>{const out=[],own=f(w);for(const x of [...near,...far]){const v=f(x);if(v&&v!==own&&!out.includes(v)&&(!ok||ok(x)))out.push(v);if(out.length===3)break}
-    if(out.length<3)for(const x of far){const v=f(x);if(v&&v!==own&&!out.includes(v))out.push(v);if(out.length===3)break}return out};
+  const src=(Q&&Q.src)||[],nr=x=>x.ks.some(k=>w.ks.includes(k)),fr=x=>x.ks.length===w.ks.length,sp=x=>wpos(x)===wpos(w);
+  const mine=mparts(w.m),all=[...shuffle(src.slice()),...shuffle(words().slice())].filter(x=>x.w!==w.w);
+  const near=all.filter(nr),far=all.filter(x=>!nr(x)&&fr(x));
+  /* 같은 품사에서 먼저: 같은 한자가 든 단어 → 한자 수가 같은 단어 → 나머지. 모자랄 때만 다른 품사 */
+  const same=[...near.filter(sp),...far.filter(sp),...all.filter(sp)],rest=[...near,...far];
+  /* 답이 둘이 되지 않게: 같은 단어의 다른 읽기·뜻, 뜻이 겹치는 단어는 보기에서 뺌 */
+  const dis=(f,ok)=>{const out=[],bad=new Set(words().filter(x=>x.w===w.w).map(f).concat(f(w)));
+    for(const x of [...same,...rest]){const v=f(x);if(v&&!bad.has(v)&&!out.includes(v)&&(!ok||ok(x)))out.push(v);if(out.length===3)break}return out};
+  const diff=x=>!mparts(x.m).some(s=>mine.includes(s));
+  const rds=()=>{const c=[...rdWrong(w)].map(([y,s])=>[y,s+Math.random()*2.5]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]),out=[],sn=new Set();
+    for(const y of c.concat(dis(x=>x.y)))if(out.length<3&&!sn.has(ksnd(y))&&y!==w.y){sn.add(ksnd(y));out.push(y)}return out};
   const t=['read','mean','word'][Math.floor(Math.random()*3)],len=[...w.w].length;
-  if(t==='read')return{ask:'이 단어를 일본어로 읽으면?',q:w.w,qjp:true,wq:len,ans:w.y,opts:shuffle([w.y,...dis(x=>x.y,x=>Math.abs(x.y.length-w.y.length)<=1)]),cls:'jp wr'};
-  if(t==='mean')return{ask:'이 단어의 뜻은?',q:w.w,qjp:true,wq:len,ans:w.m,opts:shuffle([w.m,...dis(x=>x.m)]),cls:'wm'};
-  return{ask:'뜻에 맞는 단어는?',q:w.m,qjp:false,ans:w.w,opts:shuffle([w.w,...dis(x=>x.w)]),cls:'jpo'};
+  if(t==='read')return{ask:'이 단어를 일본어로 읽으면?',q:w.w,qjp:true,wq:len,ans:w.y,opts:shuffle([w.y,...rds()]),cls:'jp wr'};
+  if(t==='mean')return{ask:'이 단어의 뜻은?',q:w.w,qjp:true,wq:len,ans:w.m,opts:shuffle([w.m,...dis(x=>x.m,diff)]),cls:'wm'};
+  return{ask:'뜻에 맞는 단어는?',q:w.m,qjp:false,ans:w.w,opts:shuffle([w.w,...dis(x=>x.w,diff)]),cls:'jpo'};
 }
 function startWord(src,label,n){
   const pick=shuffle(src.slice()).slice(0,n);
