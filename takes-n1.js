@@ -401,4 +401,93 @@ Object.assign(window.KTAKE,{
   [0,1,2].forEach(i=>A('k'+i,[{opacity:0,transform:'scale(.3)'},{opacity:.9,transform:'scale(1.2)',offset:.3},{opacity:.7,transform:'translateY(-16px) scale(1.4)'}],3.2+i*.15,2.4));
   cap(5.2,'아무도 안 쓰게 <em>폐했어요</em>');sw('f',1,5.2);say('b',5.3,1.6);s('sad',5.3)}})
 });
+
+/* N1 Part 5 (江僚吉踏壊債儀継狙闘) — 2026-12-22 */
+Object.assign(window.KTAKE,{
+江:({H,g,frog,bub})=>({T:7,parts:[{s:[0,1,2],m:'water',w:8.8,at:[74,100]},{s:[3,4,5],m:'stone',w:9,at:[332,96]}],gone:['f','bt','rv'],
+ bg:bg(H,'#e3f2fd','#fdfcf8','#cfe3b0')+H.mt(330,262,120,70,'#a5d08a','#7cae62'),
+ front:g('rv','<path d="M-60 268q20 -9 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0V300H-60Z" fill="#7cc8ff" stroke="#3d9be0" stroke-width="3"/>',{off:1})+g('bt',H.F(60,268,.3,'joy','waveR')+'<path d="M24 262h72l-12 24h-48z" fill="#c98b4f" stroke="#6b4a36" stroke-width="4" stroke-linejoin="round"/>',{off:1})+frog('f',350,290,.36,[ad(D,{over:H.HELM}),ad(L,{over:H.HELM}),ad(W,{over:H.HELM}),ad(U,{over:H.HELM})])+bub('b',330,206,'물길 완성!','#2f78b8'),
+ run({s,cap,walk,sw,grow,show,A,say,mv,hop}){
+  cap(.1,'<i>물(氵)</i>이 제멋대로 흘러서');walk('f',60,0,.1,.7);grow(0,.4,1.1);[.5,.9,1.3].forEach(t=>s('splash',t));
+  cap(2,'솜씨 좋은 <em>장인(工)</em>이 돌을 쌓아');sw('f',1,2);grow(1,2,1.5);[2.1,2.6,3.1].forEach(t=>s('thud',t));
+  cap(3.8,'물길을 반듯하게 다듬었더니');show('rv',3.8,.6);A('rv',[{transform:'translateX(-40px)'},{transform:'translateX(20px)'}],3.8,4,'linear');s('splash',3.9);
+  cap(5,'배가 다니는 큰 <em>강</em>이 됐어요');show('bt',4.4,.1);mv('bt',[[-100,0],[-20,-3],[60,0],[140,-3],[200,0]],4.4,2.4,'linear');sw('f',3,5);say('b',5.2,1.5);hop('f',5.3);s('ding',5.2)}}),
+僚:({H,g,frog,bub})=>({T:7.2,parts:[{s:[0,1],m:'ink',w:8.4,at:[70,90]},{s:[2,3,4,5,6,7,8,9,10,11,12,13],m:'orange',w:5.8,at:[334,90]}],gone:['f','a','fr'],
+ bg:H.sky('#cfd4f0','#f3f0ff',262)+H.moon(350,50,16)+H.gr(262,'#c9c2dc'),
+ mid:g('fr',H.flame(222,250,1.3),{off:1,org:'50% 100%'}),
+ front:frog('a',46,290,.36,[cc(D,C1),cc(U,C1)])+FR(frog)+bub('b',330,206,'우린 한 팀!')+bub('h',74,206,'같이 하자!','#2f78b8'),
+ run({s,cap,walk,sw,grow,turn,pop,say,A,hop}){
+  cap(.1,'깜깜한 밤, 일하러 온 <i>사람(亻)</i>');walk('a',-80,0,.1,.7);grow(0,.7,.9);
+  cap(2,'<em>횃불(尞)</em>을 활활 밝히고');walk('f',60,0,1.9,.7);pop('fr',2.1);A('fr',[1,1.1,.94,1.1,1].map(k=>({opacity:1,transform:`scaleY(${k})`})),2.5,.9);s('wind',2.1);turn('fr',1,3.4,1.5);
+  cap(4.1,'“같이 하자!” 서로 도우니');say('h',4.1,1.4);sw('a',1,4.1);hop('a',4.2);
+  cap(5.5,'든든한 <em>동료</em>예요');sw('f',3,5.4);say('b',5.4,1.6);hop('f',5.6);hop('a',5.6);s('ding',5.5)}}),
+吉:({H,g,frog,bub})=>({T:6.8,parts:[{s:[0,1,2],m:'ink',w:9,at:[74,60]},{s:[3,4,5],m:'red',w:8.6,at:[110,226]}],gone:['f','st','a'],
+ bg:bg(H,'#fff4d6','#fffaf0'),
+ front:frog('f',350,290,.42,[ad(D,{over:H.OHAT}),ad(['wow','up'],{over:H.OHAT}),ad(U,{over:H.OHAT})])+frog('a',48,290,.34,[cc(SD,C2),cc(U,C2)])+g('st',H.star(70,130,11)+H.star(330,60,12)+H.star(300,190,9,'#ff8a7a')+H.star(40,190,8,'#7cc8ff')+H.star(360,140,9),{off:1})+bub('b',318,196,'꼭 합격할 거야!'),
+ run({s,cap,walk,sw,grow,pop,say,A,hop,wob}){
+  cap(.1,'지혜로운 <i>선비(士)</i>가');walk('f',70,0,.1,.8);grow(0,.6,1.1);s('pop',.7);
+  cap(2,'<em>입(口)</em>을 열어');grow(1,2,.9);A('p1',[{transform:'scale(1,1)'},{transform:'scale(1.06,1.2)'},{transform:'scale(1,.9)'},{transform:'scale(1.06,1.2)'},{transform:'scale(1,1)'}],3,1.4);
+  cap(3.1,'“꼭 합격할 거야!” 좋은 말을 해 주니');sw('f',1,3.1);say('b',3.1,2.2);[3.1,3.5,3.9].forEach(t=>s('pop',t));
+  cap(5.1,'좋은 일이 생겨요. <em>길해요!</em>');sw('a',1,4.7);hop('a',4.8);pop('st',5);wob('st',5.4,4);sw('f',2,5.1);hop('f',5.3);s('ding',5.1)}}),
+踏:({H,g,frog,bub})=>({T:7,parts:[{s:[0,1,2,3,4,5,6],m:'skin',w:6.8,at:[70,100]},{s:[7,8,9,10,11,12,13,14],m:'violet',w:6.8,at:[334,70]}],gone:['f','gp','sp'],
+ bg:bg(H,'#f6ecff','#fdfaff','#cfe3b0'),
+ mid:g('gp',[[204,236],[228,230],[254,234],[280,238],[216,214],[242,210],[268,216],[230,192],[256,194]].map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="14" fill="#a97fe6" stroke="#6a45ad" stroke-width="3"/>`).join('')+'<path d="M176 226h132l-12 38H188z" fill="#c98b4f" stroke="#6b4a36" stroke-width="4" stroke-linejoin="round"/>',{off:1,org:'50% 100%'}),
+ front:frog('f',350,290,.4,[D,U,W])+g('sp',[[180,170],[304,176],[164,204],[318,212]].map(q=>H.drop(q[0],q[1],.8,'#a97fe6')).join(''),{off:1})+bub('b',330,60,'꾹! 꾹!'),
+ run({s,cap,walk,sw,grow,turn,pop,mv,say,A,hop}){
+  cap(.1,'포도가 통에 한가득 있어요');walk('f',60,0,.1,.7);pop('gp',.5);s('pop',.5);
+  cap(1.6,'<i>발(足)</i>을 번쩍 들어');grow(0,1.6,1.3);mv('p0',[[0,-40],[0,-50],[0,6],[0,0]],1.8,1.3);s('thud',2.9);
+  cap(3,'폴짝 올라가 꾹! 꾹!');mv('f',[[0,0],[-60,-170],[-106,-104]],3,.6);[3.6,4.1,4.6].forEach(t=>{s('thud',t);s('splash',t);A('gp',[{opacity:1,transform:'scaleY(1)'},{opacity:1,transform:'scaleY(.8)'},{opacity:1,transform:'scaleY(.94)'}],t,.35);A('sp',[{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1.1)'},{opacity:0,transform:'scale(1.3)'}],t,.4)});mv('f',[[-106,-104],[-106,-150],[-106,-100],[-106,-146],[-106,-98]],3.65,.95);sw('f',1,3.6);say('b',3.6,1.6);
+  mv('f',[[-106,-98],[-50,-130],[0,0]],4.9,.6);s('hop',4.9);turn('gp',1,4.9,1.4);cap(5.2,'이렇게 발로 <em>밟아요</em>');hop('f',6)}}),
+壊:({H,g,frog,bub})=>({T:7.2,parts:[{s:[0,1,2],m:'brown',w:8.6,at:[70,110]},{s:[3,4,5,6,7,8,9,10,11,12,13,14,15],m:'orange',w:5.6,at:[334,90]}],gone:['f','k0','k1','k2','k3'],
+ bg:bg(H,'#fdf1e4','#fffaf5'),
+ mid:g('tw',[[176,226],[214,226],[252,226],[194,194],[234,194],[214,162]].map(q=>H.bx(q[0],q[1],38,32,'#d99a62','#8a5a2c',4)).join(''),{off:1,org:'50% 100%'}),
+ front:[[190,170],[244,150],[280,200],[160,210]].map((q,i)=>g('k'+i,H.stone(q[0],q[1],.55,'#c98b4f'),{off:1})).join('')+FR(frog)+bub('b',326,206,'와르르!','#a8322a'),
+ run({s,cap,walk,sw,grow,turn,pop,wob,say,A}){
+  cap(.1,'<i>흙(土)</i>벽돌을 차곡차곡 쌓아');walk('f',60,0,.1,.7);grow(0,.4,.9);[.4,.8,1.2].forEach(t=>s('thud',t));pop('tw',1);
+  cap(2,'소중한 것을 <em>품고(褱)</em> 있었는데');sw('f',3,2);s('pop',2);
+  cap(3.4,'흔들흔들… 어, 어?');wob('tw',3.3,5,1.1);sw('f',2,3.4);s('alert',3.6);
+  cap(4.6,'와르르! <em>무너졌어요</em>');turn('tw',1,4.5,1.6);say('b',4.6,1.7);[0,1,2,3].forEach(i=>{A('k'+i,[{opacity:1,transform:'translate(0,0) rotate(0)'},{opacity:1,transform:`translate(${[-50,30,50,-60][i]}px,${[90,110,60,56][i]}px) rotate(${i%2?200:-200}deg)`}],4.5+i*.1,.8,'ease-in');s('thud',5.1+i*.12)});A('p1',[0,4,-4,4,-3,0].map(x=>({transform:`translateX(${x}px) rotate(${x*.6}deg)`})),4.8,1.3);s('wind',4.6)}}),
+債:({H,g,frog,bub})=>({T:7.2,parts:[{s:[0,1],m:'ink',w:8.6,at:[72,96]},{s:[2,3,4,5,6,7,8,9,10,11,12],m:'gold',w:6.2,at:[334,80]}],gone:['f','v','mo'],
+ bg:bg(H,'#eceff6','#fbfcff'),
+ front:frog('f',46,290,.36,[D,SD,SU])+frog('v',346,290,.44,[cc(D,CR,{over:ANG+H.OHAT}),cc(L,CR,{over:ANG+H.OHAT}),cc(['base','up'],CR,{over:ANG+H.OHAT})])+g('mo',H.money(228,150,1.4),{off:1})+bub('h',80,206,'다음에 꼭…')+bub('m',314,196,'돈 갚아!','#a8322a'),
+ run({s,cap,walk,sw,grow,turn,pop,mv,say,wob,hop}){
+  cap(.1,'돈을 빌려 쓴 <i>사람(亻)</i>이 있어요');walk('f',-80,0,.1,.7);grow(0,.5,.9);pop('mo',.9);wob('mo',1.3,8);s('pop',.9);
+  cap(2.3,'“돈 갚아!” 무섭게');walk('v',100,0,2.1,.8);sw('v',2,3);say('m',3,1.7);s('alert',3);s('alert',3.8);sw('f',1,3);mv('f',[[0,0],[-5,0],[5,0],[-5,0],[0,0]],3.2,.6);
+  cap(3.9,'<em>꾸짖는(責)</em> 소리를 들어요');turn('mo',1,3.6,1.8);
+  cap(5.4,'갚아야 할 돈, <em>빚</em>이에요');sw('v',1,5);sw('f',2,5.2);say('h',5.2,1.7);s('sad',5.3)}}),
+儀:({H,g,frog,bub})=>({T:7.2,parts:[{s:[0,1],m:'frog',w:8.6,at:[70,100]},{s:[2,3,4,5,6,7,8,9,10,11,12,13,14],m:'gold',w:5.8,at:[334,80]}],gone:['f','a'],
+ bg:bg(H,'#fff6e2','#fffbf2'),
+ front:FL(frog)+frog('a',352,290,.36,[cc(D,C1),cc(U,C1)])+bub('h',84,206,'안녕하세요!')+bub('b',326,206,'반갑습니다!','#2f78b8'),
+ run({s,cap,walk,sw,grow,say,mv,hop}){
+  cap(.1,'단정한 <i>사람(亻)</i>이 걸어와서');walk('f',-80,0,.1,.8);grow(0,.6,1);
+  cap(2,'<em>옳은(義)</em> 몸가짐으로 바르게 서요');grow(1,2,1.9);[2.1,2.7,3.3].forEach(t=>s('pop',t));sw('f',3,2);hop('f',2.1);
+  cap(4.1,'허리 숙여 “안녕하세요!”');sw('f',0,4);mv('f',[[0,0,0],[0,2,34],[0,2,34],[0,0,0]],4.1,1.3);say('h',4.1,1.5);s('tick',4.1);
+  cap(5.5,'이것이 바른 <em>거동</em>, 예의예요');mv('a',[[0,0,0],[0,2,-34],[0,2,-34],[0,0,0]],5.1,1.2);say('b',5.3,1.6);s('tick',5.1);sw('f',3,5.6);s('ding',5.9)}}),
+継:({H,g,frog,bub})=>({T:7.2,parts:[{s:[0,1,2,3,4,5],m:'red',w:6.6,at:[70,90]},{s:[6,7,8,9,10,11,12],m:'pink',w:6.8,at:[334,80]}],gone:['f','kn'],
+ bg:bg(H,'#e8f6ec','#fbfdfb'),
+ front:g('r1','<path d="M58 150H196" stroke="#d9302c" stroke-width="7" stroke-linecap="round"/>',{off:1,org:'0 50%'})+g('r2','<path d="M204 150H342" stroke="#ff8fb0" stroke-width="7" stroke-linecap="round"/>',{off:1,org:'100% 50%'})+g('kn','<path d="M182 160q-16 -18 0 -20q14 0 16 18q2 -18 16 -18q16 2 0 20q-16 8 -32 0z" fill="#ffd34d" stroke="#a87400" stroke-width="3.5"/>',{off:1})+FR(frog)+bub('h',334,206,'앗, 끊겼다!')+bub('b',334,206,'이었다!'),
+ run({s,cap,walk,sw,grow,show,A,pop,hide,say,mv,hop}){
+  cap(.1,'길게 뻗은 줄이 있었는데');walk('f',60,0,.1,.7);show('r1',.2);show('r2',.2);
+  cap(1.6,'툭! <em>끊어졌어요(㡭)</em>');mv('r1',[[0,0],[-24,20,14],[-20,16,10]],1.6,.5);mv('r2',[[0,0],[24,20,-14],[20,16,-10]],1.6,.5);s('thud',1.6);sw('f',2,1.6);say('h',1.7,1.3);
+  hide('r2',2.9,.4);mv('p1',[[24,0],[24,0]],0,.1);grow(1,2.9,1.2);
+  cap(3.6,'끊긴 자리에 <i>실(糸)</i>을 가져와');hide('r1',3.4,.4);sw('f',1,3.4);mv('p0',[[-24,0],[-24,0]],0,.1);grow(0,3.6,1.2);s('grow',3.6);
+  cap(5.1,'꽁꽁 묶어 <em>이어요</em>');mv('p0',[[-24,0],[4,0],[0,0]],5,.5);mv('p1',[[24,0],[-4,0],[0,0]],5,.5);pop('kn',5.3);s('pop',5.3);sw('f',3,5.4);say('b',5.4,1.5);hop('f',5.5);s('ding',5.5)}}),
+狙:({H,g,frog,bub})=>({T:7,parts:[{s:[0,1,2],m:'brown',w:8.6,at:[72,90]},{s:[3,4,5,6,7],m:'gold',w:8.2,at:[336,80]}],gone:['f','tg'],
+ bg:bg(H,'#fff0e2','#fffaf4','#cfe3b0'),
+ front:g('dg',H.beast(124,262,.95,'dog'),{off:1})+g('mt','<ellipse cx="246" cy="170" rx="40" ry="28" fill="#c9704a" stroke="#6b2f1a" stroke-width="4"/><path d="M280 184l28 18" stroke="#fff4e0" stroke-width="13" stroke-linecap="round"/><circle cx="310" cy="198" r="7" fill="#fff4e0"/><circle cx="306" cy="208" r="7" fill="#fff4e0"/>',{off:1})+g('tg','<circle cx="242" cy="165" r="46" fill="none" stroke="#d9302c" stroke-width="5"/><path d="M242 104v34M242 192v34M181 165h34M269 165h34" stroke="#d9302c" stroke-width="5" stroke-linecap="round"/>',{off:1})+FR(frog)+bub('b',330,206,'또 왔네!'),
+ run({s,cap,walk,sw,turn,fly,pop,A,say,mv,hide,hop}){
+  cap(.1,'맛있는 고기가 놓여 있어요');walk('f',60,0,.1,.7);pop('mt',.3);s('pop',.3);
+  cap(1.5,'<i>개(犭)</i>가 살금살금 다가와');fly('dg',[[-160,0],[-110,3],[-70,0],[-30,3],[0,0]],1.5,1.5,'linear');[1.6,2,2.4,2.8].forEach(t=>s('tick',t));
+  cap(3.2,'<em>또(且)</em> 고기를 바라보며');sw('f',1,3.1);say('b',3.2,1.4);turn('dg',0,3.4,1);turn('mt',1,4.2,1.1);
+  cap(5,'눈을 떼지 않고 <em>노려요</em>');A('tg',[{opacity:0,transform:'translate(-50px,-20px) scale(1.7)'},{opacity:1,transform:'translate(30px,20px) scale(1.4)'},{opacity:1,transform:'translate(-10px,0) scale(1.1)'},{opacity:1,transform:'translate(0,0) scale(1)'}],4.8,1.3);s('tick',5.2);s('alert',6);sw('f',2,6)}}),
+闘:({H,g,frog,bub})=>({T:7.2,parts:[{s:[0,1,2,3,4,5,6,7],m:'wood',w:6.4,at:[80,90]},{s:[8,9,10,11,12,13,14],m:'leaf',w:5,at:[80,190]},{s:[15,16,17],m:'red',w:6.6,at:[326,190]}],gone:['f','bm','a','b'],
+ bg:bg(H,'#fdeee6','#fffaf6'),
+ front:frog('a',168,250,.42,[['base','reachR',{over:ANG}],['wow','reachR',{over:ANG}]])+frog('b',238,250,.42,[cc(L,C1,{over:ANG}),cc(['wow','reachL'],C1,{over:ANG})])+g('bm',boom(203,206,26),{off:1})+frog('f',350,290,.34,[cc(D,C3,{over:H.OHAT}),cc(W,C3,{over:H.OHAT}),cc(U,C3,{over:H.OHAT})])+bub('h',336,212,'시작!'),
+ run({s,cap,walk,sw,grow,pop,hide,say,mv,hop}){
+  cap(.1,'<i>문(門)</i> 안에 씨름판이 열렸어요');walk('f',60,0,.1,.7);grow(0,.3,1.5);[.4,.9,1.4].forEach(t=>s('thud',t));
+  walk('a',-230,-14,1.7,.9);walk('b',230,14,1.7,.9);
+  cap(2.7,'“시작!” 서로 <i>손(寸)</i>을 맞대고');sw('f',1,2.7);say('h',2.7,1.1);s('alert',2.7);sw('a',1,3);sw('b',1,3);
+  mv('a',[[-14,0],[0,0],[-14,0],[4,0],[-10,0],[0,0]],3,1.7);mv('b',[[14,0],[0,0],[-2,0],[16,0],[4,0],[0,0]],3,1.7);[3.3,3.9,4.5].forEach(t=>{pop('bm',t);hide('bm',t+.35,.1);s('thud',t)});
+  cap(4.7,'<em>콩(豆)</em>알 같은 땀을 흘리며 <em>싸워요</em>');hide('a',4.9,.4);hide('b',4.9,.4);grow(1,4.8,1.2);grow(2,5.3,.8);s('wind',4.9);sw('f',2,6);hop('f',6.1)}})
+});
 }
