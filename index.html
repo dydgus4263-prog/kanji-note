@@ -14415,14 +14415,6 @@ function startSkip(x){if(skipToday(x))return;const need=skipNeed(x);let pick=[];
   need.forEach((l,i)=>{const n=i<need.length-1?Math.floor(SKIPN/need.length):SKIPN-pick.length;pick=pick.concat(shuffle((DATA[l]||[]).slice()).slice(0,n))});
   Q={type:'skip',x,need,label:lvNm([x])+' 월반 시험',queue:shuffle(pick).map(c=>({c,miss:false})),total:pick.length,cleared:0,first:0,wrong:new Set(),answered:false};
   S.skipTry[x]=today();save();$('ov').hidden=false;document.body.style.overflow='hidden';showQ()}
-function skipOpts(){const o=[];
-  ['n4','n3','n2','n1'].forEach(x=>{if(skipOn(x)&&skipNeed(x).length>1){const need=skipNeed(x);o.push({k:'p'+x,t:lvNm(need)+' 한꺼번에',d:lvNm([x])+' 공부 중 · '+SKIPN+'문제 중 '+SKIPOK+'개 → '+lvNm(need)+' 모두 통과',go:()=>startSkip(x)})}});
-  LVORD.forEach(l=>{const n=(DATA[l]||[]).length,np=pCnt(l);if(n>RPASSN&&lvTodo(l).length)o.push({k:l,t:lvName(l)+' 월반',d:RPASSN+'문제 중 '+RPASSOK+'개 → '+lvName(l)+' 파트 모두 통과 (남은 '+lvTodo(l).length+'파트)',go:()=>startRange(l,1,np,RPASSN,true)})});
-  return o}
-function openSkipMenu(){const o=skipOpts();
-  $('quiz').innerHTML='<div class="qhead"><b>월반 시험</b><div class="meter"></div><button id="qx">닫기</button></div><div class="qcard done"><h2>🚀 어느 레벨을 넘을까요?</h2><p>한자를 보고 뜻·음을 고르는 문제만 나와요. 이미 통과한 레벨은 안 보여요.</p><div class="pick">'+
-   o.map((x,i)=>'<button class="next alt" data-i="'+i+'">'+x.t+'<small>'+x.d+'</small></button>').join('')+'</div><button class="linkb" id="qbk">← 시험 메뉴로</button></div>';
-  $('qx').onclick=closeQuiz;$('qbk').onclick=chooseQuiz;$('quiz').querySelectorAll('.pick button').forEach(b=>b.onclick=()=>o[+b.dataset.i].go())}
 function chooseQuiz(){
   const L=list(),nw=wrongList().length,LW=learnedWords();
   $('ov').hidden=false;document.body.style.overflow='hidden';
@@ -14431,11 +14423,9 @@ function chooseQuiz(){
   h+=L.length?'<p class="ask">지금 공부 중</p><h2>'+lvName(lv)+' Part '+part+'</h2><button class="next" data-t="part">이 파트 시험 보기 · '+L.length+'자</button>':'<h2>어떤 시험을 볼까요?</h2>';
   h+='<p class="plab">문제 종류 · 둘 다 고르면 섞여요</p><div class="qmode"><button data-m="k"'+((S.qmode||'k').includes('k')?' class="on"':'')+'>🀄 한자 시험<small>뜻·음 ↔ 한자</small></button><button data-m="r"'+((S.qmode||'k').includes('r')?' class="on"':'')+'>🗣 발음 시험<small>훈독·음독</small></button></div>';
   h+='<div class="g2"><button class="next alt" data-t="wrong">📕 오답 노트<small>틀린 한자 '+nw+'자</small></button><button class="next alt" data-t="word">📝 단어 퀴즈<small>'+(LW.length>=4?'배운 한자 단어 '+LW.length+'개':'파트 통과하면 열려요')+'</small></button></div>';
-  if(skipOpts().length)h+='<button class="next alt skipbtn" id="qskipm">🚀 월반 시험<small>이미 아는 레벨은 시험 한 번으로 넘어가요</small></button>';
   h+='<details class="qmore"><summary>레벨 전체에서 무작위 시험</summary><div class="g3">';
   LEVELS.forEach(X=>{const n=(DATA[X.id]||[]).length;if(!n)return;const np=pCnt(X.id);h+='<button class="next alt" data-l="'+X.id+'" data-b="'+np+'">'+X.name+(S.passed[rkey(X.id,1,np)]?' ✓':'')+'<small>'+n+'자</small></button>'});
   $('quiz').innerHTML=h+'</div></details></div><button class="linkb" id="qbak">학습 기록 백업 · 불러오기</button></div>';$('qx').onclick=closeQuiz;$('qbak').onclick=openBackup;
-  if($('qskipm'))$('qskipm').onclick=openSkipMenu;
   $('quiz').querySelectorAll('.qmode button').forEach(b=>b.onclick=()=>{const m=b.dataset.m,q=S.qmode||'k';let n=q.includes(m)?q.replace(m,''):q+m;if(!n)n=m==='k'?'r':'k';S.qmode=['k','r'].filter(x=>n.includes(x)).join('');save();chooseQuiz()});
   $('quiz').querySelectorAll('.pick button[data-t],.pick button[data-l]').forEach(x=>x.onclick=()=>{const t=x.dataset.t;
     if(t==='part')startQuiz();else if(t==='wrong')openWrong();else if(t==='word')LW.length>=4?pickWord(LW,'단어'):noWords();else pickRange(x.dataset.l,1,+x.dataset.b)});
@@ -14884,7 +14874,7 @@ function v2Home(){const st=growSt(growN()),stk=streakNow(),sp=v2Spot(),m=tMin(),
   let h='<div class="top"><h1>카에룽 <span>일본어 한자</span></h1><span class="v2chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="#f59e0b" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg>'+stk+'일</span><button class="v2ib" id="v2s" aria-label="한자 찾기">'+v2I('#6f6558','<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>',20)+'</button></div>'+
   '<div class="v2pond hmgoal"><p>오늘 공부 <b>'+m+'분</b> / 목표 '+goal+'분</p><div class="v2bar"><i style="width:'+Math.min(100,m/goal*100)+'%"></i></div></div>'+
   '<div class="v2lvs">'+LEVELS.map(X=>'<button class="v2lv'+(X.id===l?' on':'')+(lvOpen(X.id)?'':' lk')+'" data-l="'+X.id+'"><b>'+(lvOpen(X.id)?'':'🔒')+X.name+'</b><small>'+(DATA[X.id]||[]).length+'자</small><div class="m"><i style="width:'+Math.round(v2Done(X.id)*100)+'%"></i></div></button>').join('')+'</div>'+
-  '<div class="v2tiles"><button class="v2tile" id="v2q"><span class="ic" style="background:var(--v2bluel)">'+v2I('#2f8fd6','<path d="M6 3h9l4 4v14H6z"/><path d="M9 12l2 2 4-4"/>')+'</span><span><b>시험</b><small>파트·레벨·월반</small></span></button>'+
+  '<div class="v2tiles"><button class="v2tile" id="v2q"><span class="ic" style="background:var(--v2bluel)">'+v2I('#2f8fd6','<path d="M6 3h9l4 4v14H6z"/><path d="M9 12l2 2 4-4"/>')+'</span><span><b>시험</b><small>파트·레벨·단어</small></span></button>'+
   '<button class="v2tile" id="v2w"><span class="ic" style="background:var(--v2yel)">'+v2I('#c27a0e','<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9l5 5M14 9l-5 5"/>')+'</span><span><b>오답노트'+(nw?' <span style="color:var(--red)">'+nw+'</span>':'')+'</b><small>틀린 한자만 다시</small></span></button>'+
   '<button class="v2tile" id="v2d"><span class="ic" style="background:var(--v2greenl)">'+v2I('#2c8a45','<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8M8 14h5"/>')+'</span><span><b>단어 퀴즈</b><small>배운 한자로 단어</small></span></button></div>';
   if(!NP){$('homeV').innerHTML=h+'<div class="hmpath hmload"><p>'+lvName(l)+' 한자를 불러오는 중이에요</p></div>';hmBind(sp,st);if(window.LVP)LVP.then(()=>{if(V2==='home'&&hmL===l)v2Home()});return}
