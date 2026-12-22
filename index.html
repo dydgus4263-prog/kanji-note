@@ -14970,8 +14970,8 @@ function hmSheet(b,sp){const l=hmL,o=$('hmsh')||document.body.appendChild(Object
     o.querySelector('[data-a=d]').onclick=()=>{hmClose();hmDkOpen(pid)}}
   else if(b.classList.contains('hmp')){const p=+b.dataset.p,L=v2P(l)[p-1]||[],ok=!!S.passed[pkey(l,p)],i=sp.l===l&&sp.p===p?sp.i:0;
     h='<h3>'+lvName(l)+' Part '+p+(ok?' <em>통과</em>':'')+'</h3><p class="ks jp">'+L.map(z=>'<span class="'+(S.wrong&&S.wrong[z.k]?'w':ok||S.seen[z.k]?'s':'')+'">'+z.k+'</span>').join('')+'</p>'+
-      '<div class="hmbt"><button class="v2btn" data-a="go">'+(ok?'다시 보기':i?'이어서 공부하기':'공부 시작')+'</button><button class="v2btn g" data-a="q">'+(ok?'시험 다시 보기':'시험 보고 통과')+'</button></div>';
-    o.innerHTML='<div class="in">'+h+'</div>';o.querySelector('[data-a=go]').onclick=()=>{hmClose();hmStudy(l,p,i)};o.querySelector('[data-a=q]').onclick=()=>{hmClose();hmQuiz(l,p)}}
+      '<div class="hmbt"><button class="v2btn" data-a="go">'+(ok?'다시 보기':i?'이어서 공부하기':'공부 시작')+'</button></div>';/* 2026-12-22 사용자: 연잎 창엔 공부 시작만(시험은 공부 끝에) */
+    o.innerHTML='<div class="in">'+h+'</div>';o.querySelector('[data-a=go]').onclick=()=>{hmClose();hmStudy(l,p,i)}}
   else{const a=+b.dataset.a,bb=+b.dataset.b,fin=b.classList.contains('hmf'),ok=!!S.passed[rkey(l,a,bb)],n=rangeKanji(l,a,bb).length;let fr=null;try{fr=fin&&FROGS.find(z=>z.id===l)}catch(e){}
     h='<h3>'+(fin?lvName(l)+' 월반 시험':'월반 시험 · Part '+a+'~'+bb)+(ok?' <em>통과</em>':'')+'</h3><p class="t">'+n+'자 중에서 '+Math.min(RPASSN,n)+'문제가 바로 나와요. '+RPASSX+'번 틀리면 끝나고, 통과하면 '+(fin?lvName(l)+' 파트가':'이 안의 파트가')+' 모두 통과돼요.'+(fin&&fr?'<br>'+lvName(l)+' 파트를 모두 통과하면 <b>'+(S.frogs&&S.frogs[l]?fr.n:'급수 개구리')+'</b>를 만나요.':'')+'</p>'+
       '<div class="hmbt"><button class="v2btn g" data-a="r">월반 시험 시작</button>'+(fin&&fr&&S.frogs&&S.frogs[l]?'<button class="v2btn" data-a="f">개구리 보기</button>':'')+'</div>'+
