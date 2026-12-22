@@ -999,7 +999,8 @@ body[data-v=my] #kaeV .v2stats,body[data-v=my] #kaeV .v2week{display:none}
 .page:has(.kc){padding:0;overflow:hidden}
 .kcs{position:relative;aspect-ratio:4/3;max-height:36vh;width:100%;background:#f3ede4;overflow:hidden}
 .kcs svg{width:100%;height:100%;display:block}
-.kcs .bdg.hot{animation:kcp .7s ease 2}@keyframes kcp{50%{transform:scale(1.35)}}
+/* 배지 g의 transform 속성이 자리를 정하므로 g가 아니라 안쪽 동그라미·글자만 키움(g에 걸면 왼쪽 위로 튐) */
+.kcs .bdg>*{transform-box:fill-box;transform-origin:center}.kcs .bdg.hot>*{animation:kcp .7s ease 2}@keyframes kcp{50%{transform:scale(1.35)}}
 .kcs.none{display:grid;place-items:center;background:var(--soft)}
 .kcs.none .big{font-family:"Noto Serif JP",serif;font-size:min(30vh,150px);line-height:1;color:#cdbfa9}
 .kcs.none small{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:12px;color:var(--mute)}
@@ -1067,7 +1068,7 @@ body[data-v=my] #kaeV .v2stats,body[data-v=my] #kaeV .v2week{display:none}
 .kpl .lb{font-weight:700;margin-right:4px}.kpl i{font-style:normal;color:var(--mute)}
 .kpl .kpb{display:inline-flex;align-items:baseline;gap:4px;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:2px 8px;font:inherit;color:var(--ink)}
 .kpl .kpb .jp{font-size:17px}.kpl .kpb small{font-size:12px;color:var(--mute)}.kpl button.kpb{cursor:pointer}.kpl button.kpb small:after{content:' ›';color:#2f8fd6;font-weight:700}
-@media (prefers-reduced-motion:reduce){#kcSh,#kcDim{transition:none}.kcs .bdg.hot{animation:none}}
+@media (prefers-reduced-motion:reduce){#kcSh,#kcDim{transition:none}.kcs .bdg.hot>*{animation:none}}
 </style>
 <script src="scenes.js?v=kc52"></script>
 <script>
@@ -1224,7 +1225,7 @@ function renderPage(){
   if($('bkBtn'))$('bkBtn').onclick=()=>history.back();
   if(hasAnim(c))$('vbtn').onclick=()=>openAnim(c);
   /* 장면 속 부품 배지: 연상 문장의 부품을 누르면 깜빡임 */
-  const kcs=$('kcs');kcs.querySelectorAll('svg g').forEach(g=>{const t=g.querySelector(':scope>text');if(t&&g.children.length===2&&g.firstElementChild.tagName==='circle'){g.classList.add('bdg');g.dataset.c=t.textContent;g.style.transformBox='fill-box';g.style.transformOrigin='center'}});
+  const kcs=$('kcs');kcs.querySelectorAll('svg g').forEach(g=>{const t=g.querySelector(':scope>text');if(t&&g.children.length===2&&g.firstElementChild.tagName==='circle'){g.classList.add('bdg');g.dataset.c=t.textContent}});
   const flash=ch=>kcs.querySelectorAll('.bdg').forEach(g=>{if(!ch||g.dataset.c===ch){g.classList.remove('hot');void g.getBBox();g.classList.add('hot')}});
   $('page').querySelectorAll('.story b').forEach(b=>{if(b.closest('mark'))return;b.onclick=()=>{const m=b.textContent.match(/\(([^)]+)\)/);flash(m?m[1]:null)}});
   if(SCN)kcs.querySelector('svg').onclick=()=>flash();
