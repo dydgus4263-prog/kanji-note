@@ -25,7 +25,7 @@ function play(st,cp,c,ac){
  const H=window.KSCH,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const P=(d,w,col,x)=>`<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" pathLength="1" ${x||''}/>`;
  const strokes=(ids,m,w)=>{const M=MAT[m]||MAT.wood;return `<g transform="${K}">${ids.map(i=>P(c.kvg[i],w,M[0],`class="tk-s${i}"`)).join('')}${ids.map(i=>P(c.kvg[i],w*.62,M[1],`class="tk-s${i}"`)).join('')}</g>`};
- const D=window.KTAKE[c.k]({H,g,frog,bub,text,pt,strokes,MAT});
+ const D=window.KTAKE[c.k]({H,g,frog,bub,text,pt,strokes,MAT,c});
  const snd=c.hun.trim().split(/\s+/),end=snd.slice(0,-1).join(' ')+', '+snd[snd.length-1]+'!',bw=end.length*14+30;
  st.setAttribute('viewBox','0 0 400 300');
  st.innerHTML=`<rect width="400" height="300" fill="#fbf8f3"/>${g('bg',D.bg||'')}${g('mid',D.mid||'')}`+
