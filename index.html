@@ -1072,7 +1072,7 @@ body[data-v=my] #kaeV .v2stats,body[data-v=my] #kaeV .v2week{display:none}
 .kpl .kpb .jp{font-size:17px}.kpl .kpb small{font-size:12px;color:var(--mute)}.kpl button.kpb{cursor:pointer}.kpl button.kpb small:after{content:' ›';color:#2f8fd6;font-weight:700}
 @media (prefers-reduced-motion:reduce){#kcSh,#kcDim{transition:none}.kcs .bdg.hot>*{animation:none}}
 </style>
-<script src="scenes.js?v=kc64"></script>
+<script src="scenes.js?v=kc65"></script>
 <script>
 {
 const LEVELS=['n5','n4','n3','n2','n1'].map(id=>({id,name:id.toUpperCase(),file:'data/'+id+'.json?v='+(id==='n5'?'fx2':'e792ffc9')}));
@@ -15882,7 +15882,7 @@ function frDex(){S.frogs=S.frogs||{};const m=(LEVELS.every(L=>(DATA[L.id]||[]).l
 {const ld=L=>fetch(L.file).then(r=>r.ok?r.json():[]).catch(()=>[]).then(d=>{DATA[L.id]=d});
  const want=new Set(['n5',S.lv||'n5']),hm=location.hash.match(/^#(n5|n4|n3|n2|n1)-/);if(hm)want.add(hm[1]);if(S.last&&S.last.l)want.add(S.last.l);
  const mig=!S.lvv6&&Object.keys(S.passed||{}).length>0,first=mig?LEVELS:LEVELS.filter(L=>want.has(L.id)),rest=LEVELS.filter(L=>!first.includes(L));
- const scn=f=>new Promise(ok=>{const e=document.createElement('script');e.src=f+'?v=kc64';e.onload=e.onerror=()=>ok();document.head.appendChild(e)});
+ const scn=f=>new Promise(ok=>{const e=document.createElement('script');e.src=f+'?v=kc65';e.onload=e.onerror=()=>ok();document.head.appendChild(e)});
  const pageOk=()=>{if(V2==='study'&&!($('kcSh')&&$('kcSh').classList.contains('on'))&&document.querySelector('#page .kc'))renderPage()};
  window.LVP=Promise.all(first.map(ld)).then(()=>{
   migrate6();migrate7();
