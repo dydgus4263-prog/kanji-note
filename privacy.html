@@ -3,7 +3,7 @@
 <title>개인정보처리방침 - 카에룽 일본어 한자</title>
 <style>body{font-family:system-ui,sans-serif;max-width:640px;margin:0 auto;padding:24px 16px;line-height:1.7;color:#222;background:#fff}h1{font-size:1.4em}h2{font-size:1.1em;margin-top:1.6em}table{border-collapse:collapse;width:100%;font-size:.95em}td,th{border:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f6f6f6}</style></head>
 <body><h1>카에룽 일본어 한자 개인정보처리방침</h1>
-<p>시행일: 2026년 12월 26일 (변경: 만든 사람에게 한마디 추가, 이용 통계와 방명록 항목을 자세히 적음)</p>
+<p>시행일: 2026년 12월 26일 (변경: 만든 사람에게 한마디, 신고·차단 추가, 이용 통계와 방명록 항목을 자세히 적음)</p>
 <p>카에룽 일본어 한자(이하 "앱")은 회원가입 없이 쓸 수 있으며, 랭킹, 기록 연동, 앱 개선에 필요한 정보를 아래와 같이 처리합니다.</p>
 
 <h2>1. 처리하는 정보</h2>
@@ -15,6 +15,9 @@
 <tr><td>Google 계정 식별자, 이메일 주소, 공부 기록 사본</td><td>구글 로그인을 선택한 경우만</td><td>기기끼리 기록 이어 가기, 월간 랭킹 상품 연락</td><td>Google Firebase</td></tr>
 <tr><td>이용 통계 요약(시작한 날, 공부한 날짜와 총 공부 시간, 통과한 파트 수, 외운 한자 수, 성장 단계, 공부 중인 레벨, 하루 목표, 닉네임, 구글 로그인 여부, 마지막 이용 시각)</td><td>앱을 쓸 때 자동(로그인하지 않아도 익명 식별자로 저장)</td><td>이용 현황을 보고 앱 개선. 만든 사람만 봅니다</td><td>Google Firebase(Firestore, 서울)</td></tr>
 <tr><td>방명록에 적은 글과 적은 시각</td><td>직접 글을 남긴 경우만</td><td>방명록 표시(다른 사용자에게 닉네임과 함께 보입니다)</td><td>Google Firebase(Firestore, 서울)</td></tr>
+<tr><td>신고 내용(신고한 글이나 닉네임, 그 글을 쓴 사용자의 익명 식별자, 신고 이유, 시각)</td><td>직접 신고한 경우만</td><td>규칙에 맞지 않는 글과 닉네임 확인. 만든 사람만 봅니다</td><td>사용자 기기 안 브라우저 저장소, Google Firebase(Firestore, 서울)</td></tr>
+<tr><td>차단한 사용자 목록, 이용 규칙에 동의한 날</td><td>직접 차단하거나 동의한 경우만</td><td>차단한 사용자의 글과 닉네임 가리기, 동의 확인</td><td>사용자 기기 안 브라우저 저장소. 구글 로그인을 선택한 경우 공부 기록 사본에 함께 저장(Google Firebase)</td></tr>
+<tr><td>이용 규칙을 어겨 가려진 글·닉네임·계정의 익명 식별자와 닉네임</td><td>만든 사람이 신고를 확인해 가린 경우만</td><td>모든 사용자 화면에서 가리기, 되풀이되는 위반 막기</td><td>Google Firebase(Firestore, 서울)</td></tr>
 <tr><td>만든 사람에게 한마디에 적은 내용(좋았던 점, 불편한 점)</td><td>직접 적어서 보낸 경우만</td><td>앱 개선. 닉네임, 공부 기록 요약과 함께 만든 사람만 봅니다</td><td>사용자 기기 안 브라우저 저장소, Google Firebase(Firestore, 서울)</td></tr>
 <tr><td>방문 수(페이지, 브라우저 종류, 대략의 국가)</td><td>앱을 열 때</td><td>하루 방문자 수 집계</td><td>GoatCounter(쿠키 없음, 개인 식별 안 함)</td></tr>
 </table>
@@ -28,8 +31,9 @@
 
 <h2>2. 보관 기간과 삭제</h2>
 <ul>
-<li>정보는 사용자가 삭제할 때까지 보관하며, 삭제하면 바로 지워지고 따로 보관하지 않습니다.</li>
-<li>앱 안에서 지우기: <b>마이 탭 → 계정·기록 삭제</b>. 랭킹 점수·닉네임, 방명록 글, 이용 통계와 설문 답, 만든 사람에게 한마디, 구글 연동 기록과 계정, 이 기기의 공부 기록이 모두 지워집니다.</li>
+<li>정보는 사용자가 삭제할 때까지 보관하며, 삭제하면 바로 지워지고 아래에 적은 경우 말고는 따로 보관하지 않습니다.</li>
+<li>앱 안에서 지우기: <b>마이 탭 → 계정·기록 삭제</b>. 랭킹 점수·닉네임, 방명록 글, 이용 통계와 설문 답, 만든 사람에게 한마디, 내가 보낸 신고와 차단 목록, 구글 연동 기록과 계정, 이 기기의 공부 기록이 모두 지워집니다.</li>
+<li>이용 규칙을 어겨 가려진 경우, 가린 목록에 적힌 익명 식별자와 닉네임은 목록을 정리할 때 지우며, 삭제 뒤 최대 1년까지 남을 수 있습니다.</li>
 <li>이메일로 요청하기: 자세한 방법은 <a href="delete-account.html">계정 삭제 안내</a>를 보세요.</li>
 </ul>
 
@@ -40,5 +44,6 @@
 <li>상용한자 공식 읽기: 일본 문화청 「상용한자표」(2010)</li>
 <li>연상 문장과 연상 영상은 이 앱에서 새로 만든 것입니다.</li>
 </ul>
+<p><a href="terms.html">이용 규칙</a></p>
 <p>문의: <a href="mailto:hello@eomyonghyun.xyz">hello@eomyonghyun.xyz</a></p>
 </body></html>

@@ -18,6 +18,7 @@ main{max-width:1180px;margin:0 auto;padding:0 20px 40px}.msg{background:var(--ca
 table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{color:var(--mute);font-size:12.5px;cursor:pointer;user-select:none;position:sticky;top:0;background:var(--card)}th:hover{color:var(--ink)}td.n{text-align:right;font-variant-numeric:tabular-nums}.tw{overflow:auto;max-height:560px}
 .g{display:inline-block;font-size:11px;background:#e8f6ea;color:#22663a;border-radius:6px;padding:0 5px;margin-left:4px}
 .fk{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;max-height:620px;overflow:auto}.fk b{font-size:13px;color:var(--blue)}.fk .card p:not(.s){margin:0 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.ra{display:flex;flex-wrap:wrap;gap:8px}.ra button,td button{padding:7px 12px;font-size:13.5px}
 .demo{background:#fff1e6;color:#8a4b14;border-radius:10px;padding:6px 12px;font-size:13px;margin-bottom:12px}
 </style></head><body>
 <header><a href="./#my" style="color:var(--mute);text-decoration:none;font-weight:700">← 앱</a><h1>카에룽 <b>관리자</b></h1><span id="who" class="na"></span><button id="login">구글로 로그인</button><button id="out" class="alt" hidden>로그아웃</button></header>
@@ -35,15 +36,38 @@ function val(v){if(!v)return null;if('stringValue'in v)return v.stringValue;if('
  if('arrayValue'in v)return (v.arrayValue.values||[]).map(val);if('mapValue'in v){const o={};for(const k in (v.mapValue.fields||{}))o[k]=val(v.mapValue.fields[k]);return o}return null}
 function docs(col,tok){const out=[];const go=pt=>fetch(FSB+'/'+col+'?pageSize=300'+(pt?'&pageToken='+encodeURIComponent(pt):'')+(tok?'':'&key='+FB.apiKey),{headers:tok?{Authorization:'Bearer '+tok}:{}})
   .then(r=>{if(!r.ok)throw new Error(col+' '+r.status);return r.json()}).then(j=>{(j.documents||[]).forEach(d=>{const o={id:d.name.split('/').pop(),ct:d.createTime};for(const k in (d.fields||{}))o[k]=val(d.fields[k]);out.push(o)});return j.nextPageToken?go(j.nextPageToken):out});return go()}
+/* 신고 처리(2026-12-26): 신고는 st/{uid}.rep에 있고, 가린 목록은 mod/hide 문서의 j(JSON {g:{uid:글 시각},n:{uid:이름},b:{uid:이름},ok:[처리한 신고 시각],at:{uid:가린 시각}}). 앱은 g·n·b를 보고 모두에게 가림 */
+let MOD=null,TOK=null,TOKF=null;const RPR={ab:'욕설·괴롭힘·혐오',sx:'음란·불쾌',ad:'광고·사기·도배',pi:'개인정보 노출',im:'사칭',et:'그 밖'};
+function modLoad(){return fetch(FSB+'/mod/hide',{headers:{Authorization:'Bearer '+TOK}}).then(r=>{if(r.status===404)return {};if(!r.ok)throw new Error('mod '+r.status);return r.json()}).then(d=>modFix(d.fields&&d.fields.j?JSON.parse(d.fields.j.stringValue):{}))}
+const modFix=j=>({g:j.g||{},n:j.n||{},b:j.b||{},ok:j.ok||[],at:j.at||{}});
+function modSave(M){if(!TOKF){MOD=M;return Promise.resolve()}return TOKF().then(t=>fetch(FSB+'/mod/hide',{method:'PATCH',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({fields:{j:{stringValue:JSON.stringify(M)}}})})).then(r=>{if(!r.ok)throw new Error(r.status);MOD=M})}
+function drawRep(U,SC){const e=$('rep');if(!e)return;const sc={};SC.forEach(x=>sc[x.id]=x);
+  if(!MOD){e.innerHTML='<h2 style="font-size:17px;margin:20px 0 10px">신고</h2><div class="msg">가린 목록을 읽지 못해서 신고를 처리할 수 없어요.<br>Firebase 규칙에 mod 항목이 들어 있는지 확인해 주세요.</div>';return}
+  /* 계정을 지운 사람(점수 문서가 없음)은 가린 목록에서도 지움: privacy.html 약속 */
+  if(SC.length&&!drawRep.p){drawRep.p=1;const M=modFix(JSON.parse(JSON.stringify(MOD)));let c=0;['g','n','b','at'].forEach(k=>Object.keys(M[k]).forEach(u=>{if(!sc[u]){delete M[k][u];c++}}));if(c)modSave(M).then(()=>drawRep(U,SC)).catch(()=>{})}
+  const G={};U.forEach(u=>(u.rep||[]).forEach(r=>{const k=r.k+'|'+r.u+'|'+(r.k==='g'?r.x:r.n),g=G[k]||(G[k]={k:r.k,u:r.u,n:r.n,x:r.x,L:[]});g.L.push({t:+r.t,r:r.r,by:u.nick||'(닉네임 없음)'})}));
+  const all=Object.values(G),nw=all.map(g=>({...g,L:g.L.filter(x=>!MOD.ok.includes(x.t))})).filter(g=>g.L.length).sort((a,b)=>b.L.length-a.L.length||b.L[0].t-a.L[0].t);
+  const now=g=>{const s=sc[g.u];return !s?null:g.k==='g'?s.gb||null:s.name||null};
+  const card=(g,i)=>{const c=now(g),was=g.k==='g'?g.x:g.n,same=c===was;return '<div class="card"><h2>'+(g.k==='g'?'방명록 글':'닉네임')+' <span class="g" style="background:#fde8e6;color:#b3261e">신고 '+g.L.length+'명</span></h2><p class="s">'+esc(g.n||'(닉네임 없음)')+' · '+[...new Set(g.L.map(x=>RPR[x.r]||'그 밖'))].join(', ')+' · '+new Date(Math.max(...g.L.map(x=>x.t))).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'})+'</p><p>'+esc(was)+'</p>'+
+    (same?'':'<b>'+(c?'지금은 이렇게 바뀌었어요':'지금은 지워졌거나 신고 내용과 달라요')+'</b><p>'+esc(c||'')+'</p>')+'<div class="ra">'+(same?'<button data-a="hide" data-i="'+i+'">'+(g.k==='g'?'이 글 가리기':'이 이름 가리기')+'</button>':'')+'<button class="alt" data-a="ban" data-i="'+i+'">이용 제한</button><button class="alt" data-a="ok" data-i="'+i+'">문제 없음</button></div></div>'};
+  const hid=[...Object.keys(MOD.g).map(u=>['g',u,'글',(sc[u]&&sc[u].gbAt===MOD.g[u]&&sc[u].gb)||'(지워지거나 새로 쓴 글)']),...Object.keys(MOD.n).map(u=>['n',u,'이름',MOD.n[u]]),...Object.keys(MOD.b).map(u=>['b',u,'이용 제한',MOD.b[u]||'(닉네임 없음)'])];
+  e.innerHTML='<h2 style="font-size:17px;margin:20px 0 10px">신고 <span class="na">· 확인할 것 '+nw.length+'개</span></h2><p class="na" id="repm"></p>'+(nw.length?'<div class="fk">'+nw.map(card).join('')+'</div>':'<div class="msg">확인할 신고가 없어요.</div>')+
+    (hid.length?'<details style="margin-top:12px"><summary class="na" style="cursor:pointer">가린 글·이름과 제한한 사용자 '+hid.length+'개</summary><div class="card" style="margin-top:8px"><table>'+hid.map(h=>'<tr><td>'+h[2]+'</td><td style="white-space:normal;overflow-wrap:anywhere">'+esc(h[3])+'</td><td class="n"><button class="alt" data-un="'+h[0]+'" data-u="'+esc(h[1])+'">되돌리기</button></td></tr>').join('')+'</table></div></details>':'');
+  const live=new Set();all.forEach(g=>g.L.forEach(x=>live.add(x.t)));
+  const go=f=>{const M=modFix(JSON.parse(JSON.stringify(MOD)));f(M);M.ok=M.ok.filter(t=>live.has(t));for(const u in M.at)if(!M.g[u]&&!M.n[u]&&M.b[u]===undefined)delete M.at[u];
+    e.querySelectorAll('button').forEach(b=>b.disabled=true);modSave(M).then(()=>drawRep(U,SC)).catch(x=>{drawRep(U,SC);$('repm').textContent='저장하지 못했어요 ('+x.message+'). 로그인이나 Firebase 규칙을 확인해 주세요.'})};
+  e.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const g=nw[+b.dataset.i],a=b.dataset.a,s=sc[g.u]||{};if(a==='ban'&&!confirm('이 사용자의 글과 닉네임을 모두 가리고 글쓰기를 막을까요?'))return;
+    go(M=>{g.L.forEach(x=>M.ok.push(x.t));if(a==='hide'){if(g.k==='g')M.g[g.u]=s.gbAt;else M.n[g.u]=g.n}if(a==='ban')M.b[g.u]=s.name||g.n||'';if(a!=='ok')M.at[g.u]=Date.now()})});
+  e.querySelectorAll('[data-un]').forEach(b=>b.onclick=()=>go(M=>{delete M[b.dataset.un][b.dataset.u]}))}
 function loadJs(u){return new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.appendChild(e)})}
 let auth=null;
 function sdk(){return auth?Promise.resolve(auth):loadJs('https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js').then(()=>loadJs('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js')).then(()=>{firebase.initializeApp(FB);auth=firebase.auth();return auth})}
 $('login').onclick=()=>sdk().then(A=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});return A.signInWithPopup(p)}).catch(e=>msg('로그인하지 못했어요: '+esc(e.message)));
 $('out').onclick=()=>auth&&auth.signOut();
 function msg(h){$('m').innerHTML='<div class="msg">'+h+'</div>'}
-if(/demo/.test(location.search))run(demo(),demoSc(),1);
+if(/demo/.test(location.search)){MOD=modFix({});run(demo(),demoSc(),1)}
 else sdk().then(A=>A.onAuthStateChanged(u=>{$('login').hidden=!!u;$('out').hidden=!u;$('who').textContent=u?u.email:'';if(!u){msg('관리자 구글 계정으로 로그인하면 통계가 보여요.');return}
-  msg('불러오는 중…');u.getIdToken().then(t=>Promise.all([docs('st',t),docs('scores').catch(()=>[])])).then(([st,sc])=>run(st,sc))
+  msg('불러오는 중…');u.getIdToken().then(t=>{TOK=t;TOKF=()=>u.getIdToken();return Promise.all([docs('st',t),docs('scores').catch(()=>[]),modLoad().then(M=>{MOD=M}).catch(()=>{MOD=null})])}).then(([st,sc])=>run(st,sc))
   .catch(e=>msg(/403/.test(e.message)?'이 계정은 통계를 볼 권한이 없어요.<br>Firebase 규칙에 관리자 이메일이 들어 있는지 확인해 주세요.':'불러오지 못했어요: '+esc(e.message)))})).catch(()=>msg('로그인 도구를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'));
 function run(U,SC,isDemo){const T=dayN(),N=30,act=new Array(N).fill(0),nu=new Array(N).fill(0);
   U.forEach(u=>{u.d0n=u.d0?s2d(u.d0):T;u.dl=u.dl||[];u.lastN=u.at?Math.floor((Date.parse(u.at)+9*3600e3)/864e5):(u.dl.length?u.dl[u.dl.length-1]:u.d0n);
@@ -61,11 +85,12 @@ function run(U,SC,isDemo){const T=dayN(),N=30,act=new Array(N).fill(0),nu=new Ar
   const fk=[];U.forEach(u=>(u.fbk||[]).forEach(x=>fk.push({u,t:+x.t||0,g:x.g,b:x.b})));fk.sort((a,b)=>b.t-a.t);
   const fkH='<h2 style="font-size:17px;margin:20px 0 10px">만든 사람에게 한마디 <span class="na">· '+fk.length+'개, 새로 온 순서</span></h2>'+(fk.length?'<div class="fk">'+fk.map(x=>'<div class="card"><h2>'+esc(x.u.nick||'(닉네임 없음)')+(x.u.g?'<span class="g">구글</span>':'')+'</h2><p class="s">'+new Date(x.t).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'})+' · 통과 '+(x.u.np||0)+'파트 · 총 '+(x.u.tm||0)+'분 공부</p>'+(x.g?'<b>좋았던 점</b><p>'+esc(x.g)+'</p>':'')+(x.b?'<b>불편한 점</b><p>'+esc(x.b)+'</p>':'')+'</div>').join('')+'</div>':'<div class="msg">아직 온 말이 없어요. 파트를 5개 이상 통과하고 3일 넘게 공부한 사람에게 한 번 물어봐요.</div>');
   $('m').innerHTML=(isDemo?'<p class="demo">예시 데이터로 보여 주는 화면이에요.</p>':'')+
-   '<div class="kpi">'+kp('통계를 보낸 사용자',U.length+'명','랭킹 기록 '+SC.length+'명')+kp('오늘 접속',dau+'명')+kp('최근 7일 접속',wau+'명')+kp('최근 7일 새 사용자',new7+'명')+kp('다음 날 다시 온 비율',ret.length?Math.round(ret1/ret.length*100)+'%':'-','첫날 이후 하루라도 다시 온 사람')+kp('1인 평균 공부',tmA+'분')+kp('설문 완료',sv.length+'명')+'</div>'+fkH+'<div style="height:20px"></div>'+
+   '<div class="kpi">'+kp('통계를 보낸 사용자',U.length+'명','랭킹 기록 '+SC.length+'명')+kp('오늘 접속',dau+'명')+kp('최근 7일 접속',wau+'명')+kp('최근 7일 새 사용자',new7+'명')+kp('다음 날 다시 온 비율',ret.length?Math.round(ret1/ret.length*100)+'%':'-','첫날 이후 하루라도 다시 온 사람')+kp('1인 평균 공부',tmA+'분')+kp('설문 완료',sv.length+'명')+'</div><div id="rep"></div>'+fkH+'<div style="height:20px"></div>'+
    '<div class="row"><div class="card"><h2>하루 접속자</h2><p class="s">최근 30일, 공부 기록이 있는 날 기준</p>'+cols(act,'접속')+'</div><div class="card"><h2>하루 새 사용자</h2><p class="s">최근 30일, 처음 쓴 날 기준</p>'+cols(nu,'새 사용자')+'</div></div>'+
    '<div class="row"><div class="card"><h2>상용한자 레벨 테스트 결과</h2><p class="s">'+plT+'명 응시</p>'+bars(plC,null,plT||1,['입문','N5','N4','N3','N2','N1'])+'</div><div class="card"><h2>지금 공부 중인 레벨</h2><p class="s">'+lvT+'명</p>'+bars(lvC,null,lvT||1,['N5','N4','N3','N2','N1'])+'</div></div>'+
    '<h2 style="font-size:17px;margin:20px 0 10px">설문 결과</h2><div class="sv">'+svCards+'</div>'+
    '<h2 style="font-size:17px;margin:24px 0 10px">사용자 목록 <span class="na">· 제목을 누르면 정렬돼요</span></h2><div class="card tw"><table id="tb"></table></div>';
+  drawRep(U,SC);
   const C=[['닉네임',u=>u.nick||'(없음)',0],['시작일',u=>u.d0,0],['며칠째',u=>T-u.d0n+1,1],['공부한 날',u=>u.days||0,1],['총 공부(분)',u=>u.tm||0,1],['통과 파트',u=>u.np||0,1],['외운 한자',u=>u.kn||0,1],['레벨',u=>(u.lv||'').toUpperCase(),0],['목표',u=>u.svy&&u.svy.tgt?TL[u.svy.tgt]:'',0],['진단',u=>u.pl?(u.pl.top?u.pl.top.toUpperCase():'입문'):'',0],['경로',u=>u.svy&&u.svy.src?LB.src[u.svy.src]:'',0],['나이대',u=>u.svy&&u.svy.age?LB.age[u.svy.age]:'',0],['하는 일',u=>u.svy&&u.svy.job?LB.job[u.svy.job]:'',0],['마지막 접속',u=>u.at?new Date(u.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'',0]];
   let sk=13,sd=-1;const draw=()=>{const R=U.slice().sort((a,b)=>{const f=sk===13?(u=>u.at||''):C[sk][1];const x=f(a),y=f(b);return (x>y?1:x<y?-1:0)*sd});
     $('tb').innerHTML='<thead><tr>'+C.map((c,i)=>'<th data-i="'+i+'">'+c[0]+(i===sk?(sd>0?' ▲':' ▼'):'')+'</th>').join('')+'</tr></thead><tbody>'+R.map(u=>'<tr>'+C.map((c,i)=>'<td'+(c[2]?' class="n"':'')+'>'+esc(c[1](u))+(i===0&&u.g?'<span class="g">구글</span>':'')+'</td>').join('')+'</tr>').join('')+'</tbody>';
@@ -76,6 +101,6 @@ function demo(){const T=dayN(),R=(a)=>a[Math.floor(Math.random()*a.length)],out=
     out.push({nick:R(['','','N2목표','하루한자','공부중','도쿄가자','']),d0:d2s(d0),dl,days:dl.length,tm:dl.length*Math.floor(5+Math.random()*30),np:Math.floor(Math.random()*90),kn:Math.floor(Math.random()*800),lv:R(['n5','n5','n4','n3','n2']),g:Math.random()<.3,
      at:new Date((dl[dl.length-1]*864e5)-9*3600e3+Math.random()*864e5*.9).toISOString(),
      svy:sv?{src:R(['insta','insta','yt','fr','srch','et']),age:R(['10','20','20','20','30','40']),job:R(['st','un','un','wk','jh','et']),dur:R(['0','1','2','3']),why:R(['jlpt','jlpt','job','trip','ani','ryu']),tgt:R(['n5','n4','n3','n2','n2','n1','x']),exam:R(['2027-07-04','2027-12-05','x']),kana:R(['ok','ok','mid','no']),kf:R(['ok','mid','hard','hard']),goal:R(['5','15','15','30','45']),when:R(['am','noon','pm','bed']),ntf:R(['y','n'])}:{},
-     pl:sv&&Math.random()<.7?{top:R(['','n5','n4','n3','n2']),ok:20,n:24}:null})}[['그림이 한자로 바뀌는 게 제일 좋아요. 잘 안 잊어버려요.','시험에서 뒤로 가기가 있으면 좋겠어요.'],['회화 예문이 자연스러워요.',''],['','글씨를 조금 더 키우고 싶어요.']].forEach(([g,b],i)=>{out[i].fbk=[{t:Date.now()-(i+1)*7e6,g,b}]});return out}
-function demoSc(){return new Array(86).fill(0)}
+     pl:sv&&Math.random()<.7?{top:R(['','n5','n4','n3','n2']),ok:20,n:24}:null})}[['그림이 한자로 바뀌는 게 제일 좋아요. 잘 안 잊어버려요.','시험에서 뒤로 가기가 있으면 좋겠어요.'],['회화 예문이 자연스러워요.',''],['','글씨를 조금 더 키우고 싶어요.']].forEach(([g,b],i)=>{out[i].fbk=[{t:Date.now()-(i+1)*7e6,g,b}]});out[4].rep=[{t:Date.now()-5e6,u:'d1',k:'g',n:'광고왕',x:'싸게 팝니다 연락 주세요',r:'ad'}];out[5].rep=[{t:Date.now()-4e6,u:'d1',k:'g',n:'광고왕',x:'싸게 팝니다 연락 주세요',r:'ad'},{t:Date.now()-3e6,u:'d2',k:'n',n:'이상한이름',x:'',r:'ab'}];return out}
+function demoSc(){return new Array(84).fill(0).map((_,i)=>({id:'x'+i})).concat([{id:'d1',name:'광고왕',gb:'싸게 팝니다 연락 주세요',gbAt:'2026-12-26T01:00:00Z'},{id:'d2',name:'이상한이름'}])}
 </script></body></html>
