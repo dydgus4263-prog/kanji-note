@@ -17,6 +17,7 @@ main{max-width:1180px;margin:0 auto;padding:0 20px 40px}.msg{background:var(--ca
 .sv{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}.sv .card h2{font-size:15px}.sv .bars div{grid-template-columns:1fr auto;gap:2px 8px}.sv .bars .bar{grid-column:1/-1;order:3}.na{color:var(--mute);font-size:13px}
 table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{color:var(--mute);font-size:12.5px;cursor:pointer;user-select:none;position:sticky;top:0;background:var(--card)}th:hover{color:var(--ink)}td.n{text-align:right;font-variant-numeric:tabular-nums}.tw{overflow:auto;max-height:560px}
 .g{display:inline-block;font-size:11px;background:#e8f6ea;color:#22663a;border-radius:6px;padding:0 5px;margin-left:4px}
+.fk{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;max-height:620px;overflow:auto}.fk b{font-size:13px;color:var(--blue)}.fk .card p:not(.s){margin:0 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}
 .demo{background:#fff1e6;color:#8a4b14;border-radius:10px;padding:6px 12px;font-size:13px;margin-bottom:12px}
 </style></head><body>
 <header><a href="./#my" style="color:var(--mute);text-decoration:none;font-weight:700">← 앱</a><h1>카에룽 <b>관리자</b></h1><span id="who" class="na"></span><button id="login">구글로 로그인</button><button id="out" class="alt" hidden>로그아웃</button></header>
@@ -57,8 +58,10 @@ function run(U,SC,isDemo){const T=dayN(),N=30,act=new Array(N).fill(0),nu=new Ar
   const plC=cntOf(u=>u.pl?(u.pl.top?u.pl.top.toUpperCase():'입문'):null),plT=Object.values(plC).reduce((a,b)=>a+b,0);
   const lvC=cntOf(u=>(u.lv||'').toUpperCase()),lvT=Object.values(lvC).reduce((a,b)=>a+b,0);
   const TL={n5:'N5',n4:'N4',n3:'N3',n2:'N2',n1:'N1',x:'모름'},LB={};Q.forEach(([k,,l])=>LB[k]=l);
+  const fk=[];U.forEach(u=>(u.fbk||[]).forEach(x=>fk.push({u,t:+x.t||0,g:x.g,b:x.b})));fk.sort((a,b)=>b.t-a.t);
+  const fkH='<h2 style="font-size:17px;margin:20px 0 10px">만든 사람에게 한마디 <span class="na">· '+fk.length+'개, 새로 온 순서</span></h2>'+(fk.length?'<div class="fk">'+fk.map(x=>'<div class="card"><h2>'+esc(x.u.nick||'(닉네임 없음)')+(x.u.g?'<span class="g">구글</span>':'')+'</h2><p class="s">'+new Date(x.t).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'})+' · 통과 '+(x.u.np||0)+'파트 · 총 '+(x.u.tm||0)+'분 공부</p>'+(x.g?'<b>좋았던 점</b><p>'+esc(x.g)+'</p>':'')+(x.b?'<b>불편한 점</b><p>'+esc(x.b)+'</p>':'')+'</div>').join('')+'</div>':'<div class="msg">아직 온 말이 없어요. 파트를 5개 이상 통과하고 3일 넘게 공부한 사람에게 한 번 물어봐요.</div>');
   $('m').innerHTML=(isDemo?'<p class="demo">예시 데이터로 보여 주는 화면이에요.</p>':'')+
-   '<div class="kpi">'+kp('통계를 보낸 사용자',U.length+'명','랭킹 기록 '+SC.length+'명')+kp('오늘 접속',dau+'명')+kp('최근 7일 접속',wau+'명')+kp('최근 7일 새 사용자',new7+'명')+kp('다음 날 다시 온 비율',ret.length?Math.round(ret1/ret.length*100)+'%':'-','첫날 이후 하루라도 다시 온 사람')+kp('1인 평균 공부',tmA+'분')+kp('설문 완료',sv.length+'명')+'</div>'+
+   '<div class="kpi">'+kp('통계를 보낸 사용자',U.length+'명','랭킹 기록 '+SC.length+'명')+kp('오늘 접속',dau+'명')+kp('최근 7일 접속',wau+'명')+kp('최근 7일 새 사용자',new7+'명')+kp('다음 날 다시 온 비율',ret.length?Math.round(ret1/ret.length*100)+'%':'-','첫날 이후 하루라도 다시 온 사람')+kp('1인 평균 공부',tmA+'분')+kp('설문 완료',sv.length+'명')+'</div>'+fkH+'<div style="height:20px"></div>'+
    '<div class="row"><div class="card"><h2>하루 접속자</h2><p class="s">최근 30일, 공부 기록이 있는 날 기준</p>'+cols(act,'접속')+'</div><div class="card"><h2>하루 새 사용자</h2><p class="s">최근 30일, 처음 쓴 날 기준</p>'+cols(nu,'새 사용자')+'</div></div>'+
    '<div class="row"><div class="card"><h2>상용한자 레벨 테스트 결과</h2><p class="s">'+plT+'명 응시</p>'+bars(plC,null,plT||1,['입문','N5','N4','N3','N2','N1'])+'</div><div class="card"><h2>지금 공부 중인 레벨</h2><p class="s">'+lvT+'명</p>'+bars(lvC,null,lvT||1,['N5','N4','N3','N2','N1'])+'</div></div>'+
    '<h2 style="font-size:17px;margin:20px 0 10px">설문 결과</h2><div class="sv">'+svCards+'</div>'+
@@ -73,6 +76,6 @@ function demo(){const T=dayN(),R=(a)=>a[Math.floor(Math.random()*a.length)],out=
     out.push({nick:R(['','','N2목표','하루한자','공부중','도쿄가자','']),d0:d2s(d0),dl,days:dl.length,tm:dl.length*Math.floor(5+Math.random()*30),np:Math.floor(Math.random()*90),kn:Math.floor(Math.random()*800),lv:R(['n5','n5','n4','n3','n2']),g:Math.random()<.3,
      at:new Date((dl[dl.length-1]*864e5)-9*3600e3+Math.random()*864e5*.9).toISOString(),
      svy:sv?{src:R(['insta','insta','yt','fr','srch','et']),age:R(['10','20','20','20','30','40']),job:R(['st','un','un','wk','jh','et']),dur:R(['0','1','2','3']),why:R(['jlpt','jlpt','job','trip','ani','ryu']),tgt:R(['n5','n4','n3','n2','n2','n1','x']),exam:R(['2027-07-04','2027-12-05','x']),kana:R(['ok','ok','mid','no']),kf:R(['ok','mid','hard','hard']),goal:R(['5','15','15','30','45']),when:R(['am','noon','pm','bed']),ntf:R(['y','n'])}:{},
-     pl:sv&&Math.random()<.7?{top:R(['','n5','n4','n3','n2']),ok:20,n:24}:null})}return out}
+     pl:sv&&Math.random()<.7?{top:R(['','n5','n4','n3','n2']),ok:20,n:24}:null})}[['그림이 한자로 바뀌는 게 제일 좋아요. 잘 안 잊어버려요.','시험에서 뒤로 가기가 있으면 좋겠어요.'],['회화 예문이 자연스러워요.',''],['','글씨를 조금 더 키우고 싶어요.']].forEach(([g,b],i)=>{out[i].fbk=[{t:Date.now()-(i+1)*7e6,g,b}]});return out}
 function demoSc(){return new Array(86).fill(0)}
 </script></body></html>

@@ -14914,6 +14914,8 @@ function stPush(){if(!S.onb&&!Object.keys(S.hist||{}).length)return Promise.reso
     np:fsI(np),kn:fsI(kanjiN()),st:fsI(growSt(growN())),lv:str(S.lv||'n5'),goal:fsI(S.goal||0),g:{booleanValue:fbG()},nick:str((S.nick||'').slice(0,10)),
     svy:{mapValue:{fields:Object.fromEntries(Object.entries(V).map(([k,v])=>[k,str(v)]))}},
     pl:P?{mapValue:{fields:{top:str(P.top),ok:fsI(P.ok),n:fsI(P.n),d:str(P.d)}}}:{nullValue:null}};
+  const fk=Object.keys(S.fbk||{}).sort((a,b)=>a-b).slice(-5);
+  if(fk.length)f.fbk={arrayValue:{values:fk.map(k=>({mapValue:{fields:{t:fsI(+k),g:str(S.fbk[k].g),b:str(S.fbk[k].b)}}}))}};
   const key=JSON.stringify(f);if(key===stLast||Date.now()-stAt<120000)return Promise.resolve();
   f.at={timestampValue:new Date().toISOString()};stAt=Date.now();
   return fbTok().then(()=>fs('/st/'+FA.uid,{method:'PATCH',body:JSON.stringify({fields:f})})).then(()=>{stLast=key}).catch(()=>{})}
@@ -15195,8 +15197,8 @@ function v2My(){const st=growSt(growN()),g=typeof fbG==='function'&&fbG();
   '<div class="v2card" style="padding:14px;display:flex;align-items:center;gap:14px"><span style="width:72px;height:72px;border-radius:36px;background:var(--v2sky);overflow:hidden;flex:none;display:grid;place-items:center">'+mochiSVG(st).replace('<svg ','<svg width="76" height="76" ')+'</span><div style="flex:1"><p style="margin:0;font-size:19px;font-weight:900">'+v2E(rkName(S.nick,typeof FA!=='undefined'&&FA&&FA.uid))+'</p><p style="margin:2px 0 0;font-size:13px;color:'+(g?'var(--v2greend)':'var(--v2mute)')+';font-weight:700">'+(g?'구글 계정 연결됨':GROW[st].n+' · 외운 한자 '+kanjiN()+'자')+'</p></div><button class="v2ib" id="v2nk" aria-label="닉네임 바꾸기" style="background:var(--v2soft);box-shadow:none">'+v2I('#6f6558','<path d="M4 20h4L19 9l-4-4L4 16z"/>',20)+'</button></div>'+
   '<div style="background:var(--v2greenl);border-radius:20px;padding:14px 16px 16px"><p style="margin:0;font-size:15px;font-weight:800">공부 기록 저장</p><p style="margin:3px 0 12px;font-size:13px;color:var(--v2mute)">'+(g?'구글 계정에 자동으로 저장되고 있어요. 다른 기기에서도 이어져요.':'구글로 로그인하면 폰을 바꿔도 기록이 그대로 이어져요.')+'</p><button class="v2btn g" id="v2bk" style="font-size:16px">'+(g?'기록 백업 · 불러오기':'구글로 기록 지키기')+'</button></div>'+
   '<div class="v2flat v2list"><h3>공부 설정</h3>'+(S.svy?'<button class="v2li" id="v2pn"><span>내 학습 계획</span><small>'+(S.svy.tgt&&S.svy.tgt!=='x'?S.svy.tgt.toUpperCase()+' 목표':'')+'</small>›</button>':'')+'<button class="v2li" id="v2re"><span>처음부터 다시 시작</span><small>설문·테스트 다시</small>›</button><button class="v2li" id="v2pl"><span>상용한자 레벨 테스트</span><small>'+(S.place?'지난 결과 '+(S.place.top?S.place.top.toUpperCase():'입문'):'약 5분')+'</small>›</button><button class="v2li" id="v2vx"><span>목소리</span><small>'+(S.vg==='m'?'남자':'여자')+'</small>›</button><button class="v2li" id="v2gl"><span>하루 목표</span><small>'+(S.goal||30)+'분</small>›</button><button class="v2li" id="v2gd"><span>음독·훈독 읽기 안내</span>›</button><button class="v2li" id="v2mu"><span>효과음·읽어 주기</span><small>'+(S.mute?'끔':'켬')+'</small>›</button></div>'+
-  '<div class="v2flat v2list"><h3>도움</h3><button class="v2li" id="v2nw"><span>업데이트 소식</span><small>'+newsD(NEWS[0])+'</small>›</button><a class="v2li" href="mailto:hello@eomyonghyun.xyz?subject=%EC%B9%B4%EC%97%90%EB%A3%BD%20%EC%9D%BC%EB%B3%B8%EC%96%B4%20%ED%95%9C%EC%9E%90%20%EC%98%A4%EB%A5%98%20%EC%8B%A0%EA%B3%A0"><span>틀린 내용 신고하기</span><small>hello@eomyonghyun.xyz</small>›</a>'+(GC_ADM?'<a class="v2li" href="admin.html"><span>관리자 통계</span><small>설문·접속·공부 시간</small>›</a>':'')+'<a class="v2li" href="privacy.html"><span>개인정보 처리방침</span>›</a><button class="v2li" id="v2del"><span style="color:var(--red)">계정·기록 삭제</span>›</button></div>';
-  $('v2nk').onclick=()=>openGrow(st);$('v2nw').onclick=()=>{v2Show('story',1);stoGo('stoUp')};$('v2del').onclick=()=>openDelAcc(0);$('v2bk').onclick=openBackup;$('v2vx').onclick=openVox;$('v2gd').onclick=openGuide;$('v2pl').onclick=()=>plStart(0);$('v2re').onclick=()=>{ONB={i:0,vg:'',a:{}};v2Onb()};if($('v2pn'))$('v2pn').onclick=()=>planShow(0);
+  '<div class="v2flat v2list"><h3>도움</h3><button class="v2li" id="v2nw"><span>업데이트 소식</span><small>'+newsD(NEWS[0])+'</small>›</button>'+(fbkOk()?'<button class="v2li" id="v2fk"><span>만든 사람에게 한마디</span>›</button>':'')+'<a class="v2li" href="mailto:hello@eomyonghyun.xyz?subject=%EC%B9%B4%EC%97%90%EB%A3%BD%20%EC%9D%BC%EB%B3%B8%EC%96%B4%20%ED%95%9C%EC%9E%90%20%EC%98%A4%EB%A5%98%20%EC%8B%A0%EA%B3%A0"><span>틀린 내용 신고하기</span><small>hello@eomyonghyun.xyz</small>›</a>'+(GC_ADM?'<a class="v2li" href="admin.html"><span>관리자 통계</span><small>설문·접속·공부 시간</small>›</a>':'')+'<a class="v2li" href="privacy.html"><span>개인정보 처리방침</span>›</a><button class="v2li" id="v2del"><span style="color:var(--red)">계정·기록 삭제</span>›</button></div>';
+  $('v2nk').onclick=()=>openGrow(st);$('v2nw').onclick=()=>{v2Show('story',1);stoGo('stoUp')};$('v2del').onclick=()=>openDelAcc(0);if($('v2fk'))$('v2fk').onclick=fbkShow;$('v2bk').onclick=openBackup;$('v2vx').onclick=openVox;$('v2gd').onclick=openGuide;$('v2pl').onclick=()=>plStart(0);$('v2re').onclick=()=>{ONB={i:0,vg:'',a:{}};v2Onb()};if($('v2pn'))$('v2pn').onclick=()=>planShow(0);
   $('v2gl').onclick=()=>{S.goal={5:15,15:30,30:45,45:60,60:5}[S.goal||30]||30;save();v2My()};
   $('v2mu').onclick=()=>{S.mute=!S.mute;save();v2My()}}
 {const _r=render;render=function(){_r();if(V2!=='study')v2Refresh()}}
@@ -15891,7 +15893,7 @@ function frDex(){S.frogs=S.frogs||{};const m=(LEVELS.every(L=>(DATA[L.id]||[]).l
   if(!pOpen(lv,part)){const o=openSpot();lv=o.l;part=o.p;cur=0}
   part=Math.max(1,Math.min(part,parts().length||1));
   render();v2Start();
-  if(!S.vg&&!S.onb){S.nws=NEWS[0].id;v2Onb()}else setTimeout(newsAuto,500);
+  if(!S.vg&&!S.onb){S.nws=NEWS[0].id;v2Onb()}else{setTimeout(newsAuto,500);setTimeout(fbkAuto,900)}
   const sc=['scenes-n4.js','scenes-n3.js','scenes-n2.js','scenes-n1.js'],li=['n4','n3','n2','n1'];
   const nx=sc.slice().sort((a,b)=>(li[sc.indexOf(b)]===lv)-(li[sc.indexOf(a)]===lv));
   return Promise.all(nx.concat('takes.js','takes-n3.js','takes-n4.js','takes-n5.js','takes-n1.js','takes-n2.js').map(scn)).then(pageOk).then(()=>rest.reduce((q,L)=>q.then(()=>ld(L)),Promise.resolve()))
@@ -15931,6 +15933,31 @@ function newsShow(L,auto){let o=$('nwov');if(!o){o=document.createElement('div')
   const esc=e=>{if(e.key==='Escape')end()},end=()=>{o.hidden=true;document.body.style.overflow='';removeEventListener('keydown',esc);if(auto){S.nws=Math.max(S.nws||0,NEWS[0].id);S.nwd=dayN();save()}if(back&&back.focus)back.focus()};
   addEventListener('keydown',esc);o.hidden=false;document.body.style.overflow='hidden';$('nwok').onclick=end;o.onclick=e=>{if(e.target===o)end()};
   o.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{end();acts[+b.dataset.n]()});o.querySelector('.nwl').focus({preventScroll:true})}
+/* 만든 사람에게 한마디(2026-12-26 사용자 요청): 파트 5개 이상 통과하고 3일 이상 공부한 사람에게 딱 한 번 물어봄. 그 뒤로는 마이 > 도움에서만 열림.
+   답은 S.fbk[보낸 시각 ms]={g:좋았던 점,b:불편한 점}(기기끼리 합쳐도 안 겹치게 시각이 열쇠) → stPush가 최근 5개를 st/{uid}.fbk로 보냄(관리자만 읽음, admin.html). S.fbq = 물어본 날 dayN */
+MAXK.push('fbq');
+const FBK_P=5,FBK_D=3,FBK_L=500;
+const fbkOk=()=>Object.keys(S.passed||{}).filter(k=>/^(n5|n4|n3|n2|n1)-\d+$/.test(k)).length>=FBK_P&&Object.values(S.hist||{}).filter(h=>h&&(h.t||h.q||h.k||h.p)).length>=FBK_D;
+function fbkAuto(){if(S.fbq||!fbkOk()||V2!=='home')return;
+  if($('nwov')&&!$('nwov').hidden)return; /* 소식 창과 연달아 띄우지 않고 다음에 앱을 열 때 */
+  if(PLBUSY||['ov','cov','lvov','frov','dkov','onbV'].some(i=>$(i)&&!$(i).hidden)){setTimeout(fbkAuto,1500);return}
+  S.fbq=dayN();save();fbkShow()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(fbkAuto,900)});
+function fbkShow(){let o=$('fbkov');if(!o){o=document.createElement('div');o.id='fbkov';o.className='nwov';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','fbkt');document.body.appendChild(o)}
+  const back=document.activeElement,face='<span>'+mochiSVG(growSt(growN()),'joy')+'</span>';
+  const ta=(id,t,ph)=>'<label for="'+id+'">'+t+'</label><textarea id="'+id+'" rows="3" maxlength="'+FBK_L+'" placeholder="'+ph+'"></textarea>';
+  o.innerHTML='<div class="nwbox"><div class="nwh">'+face+'<h2 id="fbkt">만든 사람에게<br>한마디</h2></div><div class="nwl fbkl" tabindex="-1"><p>벌써 한자 '+kanjiN()+'자를 외우셨네요. 써 보니 어떠셨는지 들려주시면 앱을 고칠 때 큰 도움이 돼요.</p>'+
+    ta('fbkg','뭐가 제일 좋았어요?','예: 그림으로 외우니까 잘 안 잊어버려요')+ta('fbkb','뭐가 불편했어요?','예: 시험에서 글씨가 작아요')+
+    '<small>하나만 적어도 괜찮아요. 닉네임, 공부 기록과 함께 만든 사람에게만 보여요.</small></div><button class="v2btn g" id="fbkok" disabled>보내기</button><button class="fbkno" id="fbkno">나중에 마이 탭에서 적을게요</button></div>';
+  const v=id=>$(id).value.trim(),has=()=>!!(v('fbkg')||v('fbkb')),esc=e=>{if(e.key==='Escape'&&!e.isComposing&&!($('fbkg')&&has()))end()},
+    end=()=>{o.hidden=true;o.innerHTML='';document.body.style.overflow='';removeEventListener('keydown',esc);if(back&&back.focus)back.focus()};
+  addEventListener('keydown',esc);o.hidden=false;document.body.style.overflow='hidden';
+  $('fbkg').oninput=$('fbkb').oninput=()=>{$('fbkok').disabled=!has()};
+  o.onclick=e=>{if(e.target===o&&!($('fbkg')&&has()))end()};$('fbkno').onclick=end;
+  $('fbkok').onclick=()=>{if(!has())return;(S.fbk=S.fbk||{})[Date.now()]={g:v('fbkg'),b:v('fbkb')};S.fbq=S.fbq||dayN();save();stAt=0;stPush();
+    o.querySelector('.nwbox').innerHTML='<div class="nwh">'+face+'<h2 id="fbkt">고마워요!</h2></div><div class="nwl fbkl" tabindex="-1"><p>'+(navigator.onLine?'적어 주신 말은 만든 사람이 직접 읽을게요.':'지금은 인터넷이 안 돼서, 다음에 연결되면 전해 드릴게요.')+' 더 하고 싶은 말이 생기면 마이 탭의 도움에서 언제든 적어 주세요.</p></div><button class="v2btn g" id="fbkx">공부하러 가기</button>';
+    $('fbkx').onclick=end;$('fbkx').focus()};
+  o.querySelector('.nwl').focus({preventScroll:true})}
 /* 이야기 탭(2026-12-22 사용자 요청): 만든 이유 · 이렇게 써 보세요 · 업데이트 연혁. 만든 이유는 사용자가 직접 쓴 글(2026-12-22)을 바탕으로 함. 말투는 부드러운 -해요체(사용자 요청, 단정하는 -다 말투 금지). 구성은 사용자가 고른 참고 글처럼 번호 단락·굵은 한 문장·표 연혁(그림과 글은 모두 우리 것). 지어내지 말 것, 실명 넣지 않음.
    연혁 = NEWS(소식 창과 같은 자료, 새 소식은 NEWS에만 추가) + HIST(소식 창이 생기기 전 기록) */
 const HIST=[
@@ -16035,6 +16062,8 @@ dkTile();
 .nwl>div,.nwl>button{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:10px 0;border:0;border-bottom:1px solid var(--v2soft);background:none;font:inherit;color:inherit;text-align:left}.nwl>button{cursor:pointer}
 .nwl i{flex:none;width:40px;height:40px;border-radius:13px;background:var(--v2greenl);display:grid;place-items:center;font-style:normal;font-size:20px}.nwl span{flex:1}.nwl b{display:block;font-size:15.5px;font-weight:800}.nwl small{display:block;margin-top:1px;font-size:13px;line-height:1.45;color:var(--v2mute)}.nwl em{font-style:normal;color:var(--v2mute)}
 .nwbox .v2btn{flex:none}
+.fbkl p{margin:4px 0 12px;font-size:15px;line-height:1.55}.fbkl label{display:block;margin:0 0 6px;font-size:16px;font-weight:800}.fbkl textarea{display:block;width:100%;box-sizing:border-box;margin:0 0 14px;padding:11px 12px;border:1.5px solid #d9d3c8;border-radius:14px;background:#fff;color:inherit;font:inherit;font-size:16px;line-height:1.45;resize:none}.fbkl textarea:focus{outline:0;border-color:var(--v2greend)}.fbkl small{display:block;font-size:13px;line-height:1.45;color:var(--v2mute)}
+#fbkok:disabled{opacity:.45}.fbkno{flex:none;margin-top:6px;padding:10px;border:0;background:none;color:var(--v2mute);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
 /* 2026-12-22 이야기 탭: 만든 이유·사용법·업데이트 연혁 */
 #storyV{word-break:keep-all;overflow-wrap:anywhere;gap:22px;line-height:1.8;--st1:#332c24;--st2:#51483e;--stl:#e2d8c8}
 #storyV p{margin:0 0 16px;font-size:16px;color:var(--st2)}#storyV p:last-child{margin-bottom:0}#storyV .stokey{font-size:17px;line-height:1.7;font-weight:800;color:var(--st1)}
