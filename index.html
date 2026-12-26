@@ -1128,11 +1128,11 @@ const parts=()=>pAll(lv);
 const list=()=>parts()[part-1]||[];
 /* N2·N1 평생 이용권(2026-12-26 사용자 결정): 플레이 스토어 앱에서만 잠금, 웹은 전부 무료 그대로. 지금은 꺼 둠(on:false → 아무 변화 없음).
    출시할 때: before = 출시 시각(ms), pkg = 실제 패키지 이름, on:true. 그 전에 구글 로그인한 계정은 평생 무료.
-   플레이 앱인지: 패키지 시작 주소의 ?app=play(+standalone) 또는 android-app:// 리퍼러. 구매 확인·결제 화면은 아래 payCheck·paySheet */
+   플레이 앱인지: 패키지 시작 주소의 ?app=play(+standalone) 또는 android-app:// 리퍼러(처음 여는 폰은 맨 위 주소 이전 코드가 원래 리퍼러를 goatcounter.referrer에 되돌려 둠). 구매 확인·결제 화면은 아래 payCheck·paySheet */
 const PAY={on:false,item:'n2n1_lifetime',pkg:'com.kaerung.app',before:0,lv:['n2','n1'],way:'https://play.google.com/billing'};
 if(location.hostname==='localhost'&&window.PAYTEST)Object.assign(PAY,window.PAYTEST);
 const PLAYAPP=(()=>{try{const K='kanji-note-app';if(sessionStorage.getItem(K))return true;
-  const y=document.referrer.startsWith('android-app://'+PAY.pkg)||(/[?&]app=play\b/.test(location.search)&&matchMedia('(display-mode: standalone)').matches);if(y)sessionStorage.setItem(K,'1');return y}catch(e){return false}})();
+  const y=((window.goatcounter&&goatcounter.referrer)||document.referrer||'').startsWith('android-app://'+PAY.pkg)||(/[?&]app=play\b/.test(location.search)&&matchMedia('(display-mode: standalone)').matches);if(y)sessionStorage.setItem(K,'1');return y}catch(e){return false}})();
 /* p: 이용권 있음, g: 출시 전부터 쓴 구글 계정 uid. 공부 기록(S)과 따로 저장해서 기록 백업·합치기로 옮겨지지 않게 함 */
 let OWN={};try{OWN=JSON.parse(localStorage.getItem('kanji-note-own'))||{}}catch(e){}
 const payOwn=()=>!!OWN.p||payOld(),payOld=()=>{try{return !!(OWN.g&&fbG()&&FA.uid===OWN.g)}catch(e){return false}};
@@ -16099,22 +16099,19 @@ function fbkShow(){let o=$('fbkov');if(!o){o=document.createElement('div');o.id=
     o.querySelector('.nwbox').innerHTML='<div class="nwh">'+face+'<h2 id="fbkt">고마워요!</h2></div><div class="nwl fbkl" tabindex="-1"><p>'+(navigator.onLine?'적어 주신 말은 만든 사람이 직접 읽을게요.':'지금은 인터넷이 안 돼서, 다음에 연결되면 전해 드릴게요.')+' 더 하고 싶은 말이 생기면 마이 탭의 도움에서 언제든 적어 주세요.</p></div><button class="v2btn g" id="fbkx">공부하러 가기</button>';
     $('fbkx').onclick=end;$('fbkx').focus()};
   o.querySelector('.nwl').focus({preventScroll:true})}
-/* 플레이 스토어 리뷰 부탁(2026-12-26 사용자 요청): 스토어에서 설치한 앱에서만 뜸. PLAY_ID가 비어 있으면(출시 전) 창도 마이 탭 버튼도 아무에게도 안 보임.
-   출시하는 날 할 일: PLAY_ID에 스토어 주소의 id=(패키지명)를 넣고 배포.
+/* 플레이 스토어 리뷰 부탁(2026-12-26 사용자 요청): 스토어에서 설치한 앱에서만 뜸. RV_ON이 false면(출시 전) 창도 마이 탭 버튼도 아무에게도 안 보임.
+   출시하는 날 할 일: 스토어 글이 공개되면 RV_ON을 true로 바꾸고 배포(스토어 주소는 PAY.pkg로 만듦).
    때: 한마디 창과 같은 기준(파트 5개·3일)을 채운 사람이 오늘 파트를 통과하고 홈에 있을 때. 나중에를 고르면 RV_GAP일 뒤 한 번 더, 모두 RV_MAX번까지. 리뷰 쓰러 가면 다시 안 물음.
    구글 지침: 리뷰를 부탁하기 전이나 부탁하면서 "마음에 드세요?", "별 5개 주실래요?" 같은 질문 금지, 보상(코인 등) 금지. 그래서 한마디 창(의견 질문)과는 RV_FB일 이상 띄우고, 한마디 답에 따라 다르게 묻지 않음.
    S.rvq = 마지막으로 물은 날 dayN, S.rvn = 물은 횟수, S.rvd = 리뷰 쓰러 간 날 dayN */
 MAXK.push('rvq','rvn','rvd');
-const PLAY_ID='',RV_GAP=30,RV_MAX=2,RV_FB=7;
-/* 스토어 앱(TWA)은 처음 열 때 referrer가 android-app://패키지명/ 임. 카카오톡 같은 다른 앱에서 연 것과 구별하려고 패키지명까지 맞춰 봄.
-   처음 여는 폰은 맨 위 주소 이전 코드가 옛 주소에 한 번 들렀다 오면서 referrer가 바뀌는데, 원래 값은 그 코드가 goatcounter.referrer에 되돌려 둠 */
-const inPlay=(()=>{let v=null;return()=>{if(!PLAY_ID)return false;if(v===null){v=((window.goatcounter&&window.goatcounter.referrer)||document.referrer||'').replace(/\/$/,'')==='android-app://'+PLAY_ID;
-  try{if(v)sessionStorage.setItem('kn-play','1');else v=sessionStorage.getItem('kn-play')==='1'}catch(e){}}return v}})();
-const rvUrl=()=>'https://play.google.com/store/apps/details?id='+PLAY_ID;
+const RV_ON=false,RV_GAP=30,RV_MAX=2,RV_FB=7;
+const inPlay=()=>RV_ON&&PLAYAPP; /* 스토어 앱인지는 결제와 같은 PLAYAPP으로 봄 */
+const rvUrl=()=>'https://play.google.com/store/apps/details?id='+PAY.pkg;
 const rvGone=()=>{S.rvd=dayN();save()};
 const rvDue=()=>inPlay()&&!S.rvd&&(S.rvn||0)<RV_MAX&&(!S.rvq||dayN()-S.rvq>=RV_GAP)&&S.nwd!==dayN()&&!(S.fbq&&dayN()-S.fbq<RV_FB)&&!Object.keys(S.fbk||{}).some(t=>Date.now()-t<RV_FB*864e5)&&
   fbkOk()&&navigator.onLine&&Object.keys(S.passed||{}).some(k=>/^(n5|n4|n3|n2|n1)-\d+$/.test(k)&&S.passed[k]===today());
-const RVOV=['ov','aov','cov','pov','mov','lvov','vov','gov','frov','dkov','onbV','gcov','gcfx','nwov','fbkov','rvov'];
+const RVOV=['ov','aov','cov','pov','mov','lvov','vov','gov','frov','dkov','onbV','gcov','gcfx','nwov','fbkov','payov','rpov','rvov'];
 let rvT=0;
 function rvAuto(){clearTimeout(rvT);if(!inPlay())return;rvT=setTimeout(()=>{if(V2!=='home'||document.hidden||!rvDue())return;
   const fr=frEarned(); /* 레벨 자료를 다 받기 전(null)이거나 새로 만날 개구리가 있으면 그 창부터 */
@@ -16130,7 +16127,7 @@ function rvShow(){let o=$('rvov');if(!o){o=document.createElement('div');o.id='r
   o.querySelector('.nwl').focus({preventScroll:true})}
 {const _s=v2Show;v2Show=function(){_s.apply(this,arguments);if(V2==='home')rvAuto()};
  const _c=closeQuiz;closeQuiz=function(){_c.apply(this,arguments);if(V2==='home')rvAuto()}}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)rvAuto()});inPlay(); /* 다른 쪽으로 넘어갔다 와도 알 수 있게 처음에 적어 둠 */
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)rvAuto()});
 /* 이야기 탭(2026-12-22 사용자 요청): 만든 이유 · 이렇게 써 보세요 · 업데이트 연혁. 만든 이유는 사용자가 직접 쓴 글(2026-12-22)을 바탕으로 함. 말투는 부드러운 -해요체(사용자 요청, 단정하는 -다 말투 금지). 구성은 사용자가 고른 참고 글처럼 번호 단락·굵은 한 문장·표 연혁(그림과 글은 모두 우리 것). 지어내지 말 것, 실명 넣지 않음.
    연혁 = NEWS(소식 창과 같은 자료, 새 소식은 NEWS에만 추가) + HIST(소식 창이 생기기 전 기록) */
 const HIST=[
