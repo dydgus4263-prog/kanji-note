@@ -9,6 +9,28 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=kae">
 <meta charset="utf-8">
 <title>카에룽 일본어 한자</title>
+<script>
+/* 주소 옮기기(2026-12-26): 공부 기록은 주소마다 따로 저장돼서, 새 주소를 처음 열면 옛 주소(github.io/move/)에 딱 한 번 들러 기록을 받아 옴.
+   index → 옛 주소 move/ → moved.html(저장) → index. kn-mv가 있으면 다시 가지 않음. localhost:8801은 테스트용 */
+(function(){var H=window.MVHOST='new-domain.invalid'; /* 새 도메인이 정해지면 여기와 옛 주소 move/index.html의 N을 바꿈 */
+ var L=location,T=L.hostname==='localhost'&&L.port==='8801';
+ if(L.hostname!==H&&!T)return;
+ var stop=function(){document.write('<plaintext style="display:none">')};
+ if(L.protocol==='http:'&&!T){ /* 보안 연결로만 열기: http에 쌓인 기록은 https에서 안 보임 */
+  document.write('<p id="mvw" style="font:16px/1.6 system-ui;text-align:center;margin:40vh 20px 0">앱을 여는 중이에요…</p>');
+  var n=0,go=function(){var i=new Image();i.onload=function(){L.replace('https:'+L.href.slice(5))};
+   i.onerror=function(){if(++n===2)document.getElementById('mvw').textContent='새 주소를 준비하고 있어요. 몇 분 뒤에 다시 열어 주세요. 공부 기록은 그대로 있어요.';setTimeout(go,5000)};
+   i.src='https://'+L.host+'/icon-192.png?t='+Date.now()};
+  go();stop();return}
+ try{var D=localStorage,m=JSON.parse(D.getItem('kn-mv')||'null');
+  if(m){if(m.r){window.goatcounter={referrer:m.r};delete m.r;D.setItem('kn-mv',JSON.stringify(m))}return}
+  if(D.getItem('kanji-note-v3')||/bot|crawl|spider/i.test(navigator.userAgent))return;
+  var a=crypto.getRandomValues(new Uint32Array(3)),k=a[0].toString(36)+a[1].toString(36)+a[2].toString(36);
+  D.setItem('kn-mv',JSON.stringify({n:k,t:Date.now(),r:document.referrer||'',q:L.search,h:L.hash}));
+  L.replace((T?'http://localhost:8802/':'https://dydgus4263-prog.github.io/')+'move/#'+k);stop()
+ }catch(e){}
+})();
+</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
@@ -1158,7 +1180,7 @@ let jaVoice=null;
 function pickVoice(){try{const vs=speechSynthesis.getVoices();jaVoice=vs.find(v=>/^ja/i.test(v.lang)&&/google|kyoko|otoya|haruka|nanami/i.test(v.name))||vs.find(v=>/^ja/i.test(v.lang))||null}catch(e){}}
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 /* recorded voices (Azure neural): vox/{ja|ko}-{f|m}/{codepoint}.mp3, device TTS as fallback */
-const VOXBASE=/(^|\.)github\.io$|^localhost$|^127\./.test(location.hostname)?'vox/':'https://dydgus4263-prog.github.io/kanji-note/vox/';
+const VOXBASE=/(^|\.)github\.io$|^localhost$|^127\./.test(location.hostname)||location.hostname===window.MVHOST?'vox/':'https://dydgus4263-prog.github.io/kanji-note/vox/';
 const vg=()=>S.vg==='m'?'m':'f', vhex=k=>k.codePointAt(0).toString(16);
 let curAud=null;
 function stopAud(){if(curAud){try{curAud.pause()}catch(e){}curAud=null}}

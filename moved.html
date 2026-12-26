@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>카에룽 일본어 한자</title>
+<style>body{font:16px/1.6 system-ui,sans-serif;text-align:center;margin:40vh 20px 0;color:#17171a;background:#fff}</style>
+</head>
+<body>
+<p>공부 기록을 옮기는 중이에요…</p>
+<script>
+/* 옛 주소의 move/ 페이지가 보낸 기록을 새 주소에 저장(2026-12-26).
+   #번호.방식.자료 — 번호는 index.html이 만든 kn-mv.n과 같을 때만 받음(남이 만든 링크로 기록을 바꾸지 못하게). 이미 있는 기록은 덮어쓰지 않음 */
+(async()=>{
+  const D=localStorage;let m=null,to='./';
+  try{
+    m=JSON.parse(D.getItem('kn-mv')||'null');
+    const h=location.hash.slice(1).split('.');
+    if(m&&m.n&&h[0]===m.n){
+      to='./'+(m.q||'')+(m.h||'');
+      if(h[2]){
+        let b=Uint8Array.from(atob(h[2].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+        const t=h[1]==='z'?await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text():new TextDecoder().decode(b);
+        const o=JSON.parse(t);
+        if(o['kanji-note-v3']&&!D.getItem('kanji-note-v3'))for(const k in o)if(/^kanji-note/.test(k)&&typeof o[k]==='string'&&D.getItem(k)===null)D.setItem(k,o[k]);
+      }
+      D.setItem('kn-mv',JSON.stringify({ok:1,t:Date.now(),r:m.r||''}));
+    }
+  }catch(e){}
+  location.replace(to);
+})();
+</script>
+</body>
+</html>
