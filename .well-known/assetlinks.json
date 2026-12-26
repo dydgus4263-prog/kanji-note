@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.kaerung.app",
+      "sha256_cert_fingerprints": ["3B:4F:EC:BB:B1:07:9B:DE:8C:E6:28:96:2D:B1:C0:89:2D:C1:EA:AA:A4:44:F3:9E:53:C5:DB:6A:FF:99:99:23"]
+    }
+  }
+]
