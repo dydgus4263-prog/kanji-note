@@ -14889,40 +14889,53 @@ function nkCheck(t){t=String(t||'').replace(/[\u0000-\u001f]/g,'').replace(/\s+/
   if(!n)return{v:''};if(n<2)return{e:'두 글자 이상으로 지어 주세요.'};if(n>10)return{e:'열 글자까지만 쓸 수 있어요.'};
   const z=t.toLowerCase().replace(/[^0-9a-z가-힣ㄱ-ㅎㅏ-ㅣ]/g,'');if(NKBAD.some(w=>z.includes(w)))return{e:'그 이름은 쓸 수 없어요. 다른 이름으로 지어 주세요.'};return{v:t}}
 /* ---------- 방명록 (사용자 요청 2026-12-13) ----------
-   새 컬렉션은 규칙상 못 쓰니, 각자 자기 scores/{uid} 문서에 gb(글)·gbAt(시각)를 적어요(한 사람당 한 글, 다시 쓰면 바뀜).
+   새 컬렉션은 규칙상 못 쓰니, 각자 자기 scores/{uid} 문서에 적어요. 한 사람이 여러 개(GB_N까지) 남길 수 있어요(사용자 요청 2026-12-27).
+   gbs = {t<시각 ms>:글} 전체, gb·gbAt = 그중 가장 새 글(목록을 새 글 순서로 찾는 데 씀. 예전 문서는 gb·gbAt만 있음).
    글은 100자까지, 글자로만 보여 줘요(링크도 누를 수 없게). 내 글은 지울 수 있고, 남의 글은 신고·차단할 수 있고, 관리자가 admin.html에서 숨겨요(mod/hide). */
-const GB_MAX=100;
+const GB_MAX=100,GB_N=20,GB_L=60;
+/* 점수 문서 필드 → 그 사람의 글 목록(새 글 먼저). 남이 쓴 문서라 모양이 이상한 값은 건너뜀 */
+function gbPosts(f){const m=((f.gbs||{}).mapValue||{}).fields||{},L=Object.keys(m).filter(k=>/^t\d{13}$/.test(k)&&m[k].stringValue).map(k=>({k,at:new Date(+k.slice(1)).toISOString(),t:m[k].stringValue}));
+  const t=(f.gb||{}).stringValue,at=(f.gbAt||{}).timestampValue;if(t&&at&&!L.some(x=>Date.parse(x.at)===Date.parse(at)))L.push({k:'',at,t});
+  return L.sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)).slice(0,GB_N).map(x=>Object.assign(x,{t:[...x.t].slice(0,GB_MAX).join('')}))}
 function gbCheck(t){t=String(t||'').replace(/[\u0000-\u0009\u000b-\u001f]/g,'').replace(/\n{3,}/g,'\n\n').trim();const n=[...t].length;
   if(!n)return{e:'내용을 적어 주세요.'};if(n>GB_MAX)return{e:GB_MAX+'자까지만 쓸 수 있어요.'};
   const z=t.toLowerCase().replace(/[^0-9a-z가-힣ㄱ-ㅎㅏ-ㅣ]/g,'');if(NKBAD.some(w=>z.includes(w)))return{e:'쓸 수 없는 말이 들어 있어요.'};
   if(/https?:|www\.|\.(com|net|kr|io|me|ly)\b/i.test(t))return{e:'방명록에는 링크를 남길 수 없어요.'};return{v:t}}
-function gbList(){return Promise.all([modGet(),fetch(FSB+':runQuery',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'scores'}],orderBy:[{field:{fieldPath:'gbAt'},direction:'DESCENDING'}],limit:40}})})
-  .then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})]).then(([,a])=>a.filter(x=>x.document&&x.document.fields&&x.document.fields.gb&&x.document.fields.gb.stringValue).map(x=>{const f=x.document.fields,id=x.document.name.split('/').pop();
-    return{id,raw:(f.name||{}).stringValue||'',name:modName((f.name||{}).stringValue,id),t:[...f.gb.stringValue].slice(0,GB_MAX).join(''),at:(f.gbAt||{}).timestampValue||''}}).filter(x=>!modPost(x)))}
-function gbPut(t){const f=t?{gb:{stringValue:t},gbAt:{timestampValue:new Date().toISOString()},name:{stringValue:(S.nick||'모찌').slice(0,10)}}:{};
-  const q=['gb','gbAt'].concat(t?['name']:[]).map(k=>'updateMask.fieldPaths='+k).join('&');
-  return fbTok().then(()=>fs('/scores/'+FA.uid+'?'+q,{method:'PATCH',body:JSON.stringify({fields:f})}))}
-function gbDraw(){const e=$('gbk');if(!e)return;const me=FA&&FA.uid;
+function gbList(){return Promise.all([modGet(),fetch(FSB+':runQuery',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'scores'}],orderBy:[{field:{fieldPath:'gbAt'},direction:'DESCENDING'}],limit:GB_L}})})
+  .then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})]).then(([,a])=>a.filter(x=>x.document&&x.document.fields).flatMap(x=>{const f=x.document.fields,id=x.document.name.split('/').pop();
+    return gbPosts(f).map(p=>({id,raw:(f.name||{}).stringValue||'',name:modName((f.name||{}).stringValue,id),t:p.t,at:p.at}))}).filter(x=>!modPost(x)).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)).filter((x,i)=>i<GB_L||(FA&&x.id===FA.uid)))}
+/* 내 글 바꾸기: 먼저 내 문서를 읽고, 바뀌는 글과 '가장 새 글'만 씀(다른 기기에서 남긴 글은 그대로) */
+const gbMine=()=>fbTok().then(()=>fs('/scores/'+FA.uid)).then(d=>gbPosts((d&&d.fields)||{}));
+function gbSave(set,del,top,name){const f={},q=['gb','gbAt'];
+  if(top){f.gb={stringValue:top.t};f.gbAt={timestampValue:top.at}}
+  if(name){f.name={stringValue:(S.nick||'모찌').slice(0,10)};q.push('name')}
+  if(set.length)f.gbs={mapValue:{fields:Object.fromEntries(set.map(x=>[x.k,{stringValue:x.t}]))}};
+  set.concat(del).forEach(x=>q.push('gbs.'+x.k));
+  return fs('/scores/'+FA.uid+'?'+q.map(k=>'updateMask.fieldPaths='+k).join('&'),{method:'PATCH',body:JSON.stringify({fields:f})})}
+const gbNo=t=>Object.assign(new Error(t),{gb:t});
+function gbAdd(t){return gbMine().then(L=>{if(L.length>=GB_N)throw gbNo('한 사람이 '+GB_N+'개까지 남길 수 있어요. 예전 글을 지우고 다시 남겨 주세요.');if(L.some(x=>x.t===t))throw gbNo('똑같은 글을 이미 남겼어요.');
+  const n=Date.now(),me={k:'t'+n,at:new Date(n).toISOString(),t},old=L.filter(x=>!x.k).map(x=>({k:'t'+Date.parse(x.at),t:x.t}));return gbSave([me].concat(old),[],me,1)})}
+function gbDel(at){return gbMine().then(L=>{const x=L.find(y=>Date.parse(y.at)===Date.parse(at));return x?gbSave([],x.k?[x]:[],L.filter(y=>y!==x)[0]):null})}
+function gbDraw(){const e=$('gbk');if(!e)return;
   const dt=a=>{const d=new Date(a);return isNaN(d)?'':(d.getMonth()+1)+'/'+d.getDate()};
-  e.innerHTML='<b>📝 방명록</b><div class="gbw"><textarea id="gbt" maxlength="'+GB_MAX+'" rows="2" placeholder="응원·후기·바라는 점을 남겨 주세요 ('+GB_MAX+'자까지)"></textarea><button class="next" id="gbok">남기기</button></div><small class="gbm" id="gbm">한 사람당 한 글이 보여요. 다시 남기면 새 글로 바뀌어요.</small><ul class="gbl" id="gbl"><li>불러오는 중…</li></ul><div class="gbf" id="gbf"></div>';
+  e.innerHTML='<b>📝 방명록</b><div class="gbw"><textarea id="gbt" maxlength="'+GB_MAX+'" rows="2" placeholder="응원·후기·바라는 점을 남겨 주세요 ('+GB_MAX+'자까지)"></textarea><button class="next" id="gbok">남기기</button></div><small class="gbm" id="gbm">여러 개 남길 수 있어요.</small><ul class="gbl" id="gbl"><li>불러오는 중…</li></ul><div class="gbf" id="gbf"></div>';
   const msg=(t,bad)=>{const m=$('gbm');if(m){m.textContent=t;m.style.color=bad?'var(--red)':''}};
-  const draw=()=>gbList().then(L=>{const u=$('gbl');if(!u)return;const mine=L.find(x=>x.id===me);
-    u.innerHTML=L.length?L.map(x=>'<li'+(x.id===me?' class="me"':'')+'><div><b>'+escH(x.name)+'</b><i>'+dt(x.at)+'</i>'+(x.id===me?'<button class="gbdel" id="gbdel">지우기</button>':'<button class="rpb" data-u="'+escH(x.id)+'" aria-label="'+escH(x.name)+' 님 글 신고·차단">⋯</button>')+'</div><p>'+escH(x.t)+'</p></li>').join(''):'<li><p>아직 글이 없어요. 첫 글을 남겨 주세요!</p></li>';
-    u.querySelectorAll('.rpb').forEach(b=>b.onclick=()=>{const x=L.find(y=>y.id===b.dataset.u);if(x)rpOpen({k:'g',u:x.id,raw:x.raw,name:x.name,x:x.t},rpAgain)});
-    if(mine&&!$('gbt').value)$('gbt').value=mine.t;gbFoot();
+  const draw=()=>gbList().then(L=>{const u=$('gbl');if(!u)return;const me=FA&&FA.uid;
+    u.innerHTML=L.length?L.map((x,i)=>'<li'+(x.id===me?' class="me"':'')+'><div><b>'+escH(x.name)+'</b><i>'+dt(x.at)+'</i>'+(x.id===me?'<button class="gbdel" data-i="'+i+'">지우기</button>':'<button class="rpb" data-i="'+i+'" aria-label="'+escH(x.name)+' 님 글 신고·차단">⋯</button>')+'</div><p>'+escH(x.t)+'</p>'+(x.id===me&&modHid(x)?'<small class="gbm" style="color:var(--red)">이용 규칙에 맞지 않아 다른 사람에게 안 보여요.</small>':'')+'</li>').join(''):'<li><p>아직 글이 없어요. 첫 글을 남겨 주세요!</p></li>';
+    u.querySelectorAll('.rpb').forEach(b=>b.onclick=()=>{const x=L[+b.dataset.i];rpOpen({k:'g',u:x.id,raw:x.raw,name:x.name,x:x.t},rpAgain)});
+    gbFoot();
     if(me&&MOD.b[me]!==undefined)msg('이용 규칙에 맞지 않아 글쓰기가 제한된 계정이에요. 문의: hello@eomyonghyun.xyz',1);
-    else if(mine&&modHid(mine))msg('내 글이 이용 규칙에 맞지 않아 다른 사람에게 안 보여요. 새로 적으면 다시 보여요.',1);
-    const d=$('gbdel');if(d)d.onclick=()=>{d.disabled=true;gbPut('').then(()=>{$('gbt').value='';msg('내 글을 지웠어요.');draw()}).catch(()=>{d.disabled=false;msg('지우지 못했어요. 인터넷 연결을 확인해 주세요.',1)})}})
+    u.querySelectorAll('.gbdel').forEach(d=>d.onclick=()=>{d.disabled=true;gbDel(L[+d.dataset.i].at).then(()=>{msg('글을 지웠어요.');draw()}).catch(()=>{d.disabled=false;msg('지우지 못했어요. 인터넷 연결을 확인해 주세요.',1)})})})
     .catch(()=>{const u=$('gbl');if(u)u.innerHTML='<li><p>방명록을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p></li>'});
   const gbFoot=()=>{const f=$('gbf');if(!f)return;const n=blkL().length;f.innerHTML='<a href="terms.html" target="_blank" rel="noopener">이용 규칙</a>'+(n?'<button id="gbblk">차단한 사용자 '+n+'명</button>':'');if($('gbblk'))$('gbblk').onclick=()=>blkOpen(rpAgain)};gbFoot();
   $('gbok').onclick=()=>{const r=gbCheck($('gbt').value);if(r.e){msg(r.e,1);return}if(FA&&MOD.b[FA.uid]!==undefined){msg('이용 규칙에 맞지 않아 글쓰기가 제한된 계정이에요. 문의: hello@eomyonghyun.xyz',1);return}
     if(!S.tos){tosAsk(()=>$('gbok')&&$('gbok').click());return}const b=$('gbok');b.disabled=true;msg('남기는 중…');
-    gbPut(r.v).then(()=>{msg('남겼어요. 고마워요!');draw()}).catch(()=>msg('남기지 못했어요. 인터넷 연결을 확인해 주세요.',1)).then(()=>{b.disabled=false})};
+    gbAdd(r.v).then(()=>{if($('gbt'))$('gbt').value='';msg('남겼어요. 고마워요!');draw()}).catch(x=>msg(x.gb||'남기지 못했어요. 인터넷 연결을 확인해 주세요.',1)).then(()=>{b.disabled=false})};
   draw()}
 /* ---------- 신고·차단·이용 규칙 (사용자 요청 2026-12-26, 플레이 사용자 제작 콘텐츠 정책) ----------
    신고 = S.rep[시각 ms]={u:상대 uid,k:'g' 글|'n' 닉네임,n:닉네임,x:글,r:이유} → 내 st/{uid}.rep(최근 20개, ra=마지막 신고 시각)로 보냄. 관리자만 읽음(admin.html).
    신고한 글·이름은 내 화면에서 바로 사라져요. 차단 = S.blk[uid]={c,n}, c가 홀수면 차단·짝수면 풀림(기기끼리 합칠 때 큰 값이 이겨서 마지막 상태가 남음).
-   관리자가 숨긴 목록 = mod/hide 문서의 j(JSON {g:{uid:글 시각},n:{uid:이름},b:{uid:이름},ok:[처리한 신고 시각]}). 누구나 읽고 관리자만 씀. 규칙이 없으면 빈 목록으로 봄.
+   관리자가 숨긴 목록 = mod/hide 문서의 j(JSON {g:{uid:글 시각(여러 개면 쉼표로 이음)},n:{uid:이름},b:{uid:이름},ok:[처리한 신고 시각]}). 누구나 읽고 관리자만 씀. 규칙이 없으면 빈 목록으로 봄.
    이용 규칙(terms.html)에 동의(S.tos = 날)해야 글·닉네임을 남길 수 있어요. */
 const RPR=[['ab','욕설·괴롭힘·혐오'],['sx','음란하거나 불쾌한 내용'],['ad','광고·사기·도배'],['pi','개인정보 노출'],['im','다른 사람 사칭'],['et','그 밖의 이유']];
 let MOD={g:{},n:{},b:{},ok:[]},modAt=0;
@@ -14930,7 +14943,7 @@ function modGet(){if(Date.now()-modAt<60000)return Promise.resolve(MOD);
   return fetch(FSB+'/mod/hide').then(r=>r.ok?r.json():null).then(d=>{const j=d&&d.fields&&d.fields.j&&JSON.parse(d.fields.j.stringValue)||{};MOD={g:j.g||{},n:j.n||{},b:j.b||{},ok:j.ok||[]};modAt=Date.now();return MOD}).catch(()=>MOD)}
 const blkOn=id=>!!(S.blk&&S.blk[id]&&S.blk[id].c%2),blkL=()=>Object.keys(S.blk||{}).filter(blkOn);
 const repHas=(k,u,v)=>Object.values(S.rep||{}).some(r=>r.k===k&&r.u===u&&(k==='g'?r.x:r.n)===v);
-const modHid=x=>MOD.b[x.id]!==undefined||(!!MOD.g[x.id]&&MOD.g[x.id]===x.at);
+const modHid=x=>MOD.b[x.id]!==undefined||String(MOD.g[x.id]||'').split(',').some(a=>Date.parse(a)===Date.parse(x.at));
 const modPost=x=>!(FA&&x.id===FA.uid)&&(modHid(x)||blkOn(x.id)||repHas('g',x.id,x.t));
 const modName=(n,id)=>{if(blkOn(id))return'차단한 사용자';const bad=MOD.b[id]!==undefined||(n&&(MOD.n[id]===n||repHas('n',id,n)));return bad?nkRnd(id):rkName(n,id)};
 const fsS=v=>({stringValue:String(v==null?'':v)});
