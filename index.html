@@ -15004,9 +15004,16 @@ function mergeIn(a,b,top){for(const k in b){const x=a[k],y=b[k];
   if(!top&&typeof x==='string'&&typeof y==='string'&&/^\d{4}-\d\d-\d\d/.test(x)&&/^\d{4}-\d\d-\d\d/.test(y)&&y<x)a[k]=y}
   return a}
 let fbSyncing=null;
-function userPull(){if(!fbG())return Promise.resolve();return fs('/users/'+FA.uid).then(d=>{
-    const s=d&&d.fields&&d.fields.s&&d.fields.s.stringValue;if(s){try{mergeIn(S,JSON.parse(s),true);save(true);render();if(typeof drawMochi==='function')drawMochi()}catch(e){}}})}
-function userPush(){if(!fbG())return Promise.resolve();return fs('/users/'+FA.uid,{method:'PATCH',body:JSON.stringify({fields:{s:{stringValue:JSON.stringify(S)},at:{timestampValue:new Date().toISOString()}}})})}
+/* 계정 기록 덮어쓰기 방지(2026-12-27): 서버 기록을 받아 합친 뒤에만, 그리고 합친 그 판(updateTime)이 그대로일 때만 저장해요.
+   받기에 실패했거나 그사이 다른 기기가 저장했으면 저장하지 않고 다시 받아 합쳐요. fbVer={uid,t}, t=''는 서버에 기록이 아직 없음 */
+let fbVer=null;
+function userPull(){if(!fbG())return Promise.resolve();const u=FA.uid;return fs('/users/'+u).then(d=>{if(!fbG()||FA.uid!==u)throw new Error('account changed');
+    const s=d&&d.fields&&d.fields.s&&d.fields.s.stringValue;if(s)mergeIn(S,JSON.parse(s),true);fbVer={uid:u,t:(d&&d.updateTime)||''};
+    if(s){save(true);try{render();if(typeof drawMochi==='function')drawMochi()}catch(e){}}})}
+function userPush(n){if(!fbG())return Promise.resolve();const u=FA.uid;n=+n||0;
+  if(!fbVer||fbVer.uid!==u)return userPull().then(()=>userPush(n));
+  return fs('/users/'+u+'?currentDocument.'+(fbVer.t?'updateTime='+encodeURIComponent(fbVer.t):'exists=false'),{method:'PATCH',body:JSON.stringify({fields:{s:{stringValue:JSON.stringify(S)},at:{timestampValue:new Date().toISOString()}}})})
+    .then(d=>{fbVer=d&&d.updateTime?{uid:u,t:d.updateTime}:null},e=>{fbVer=null;if(n<2&&/^fs (400|404|409|412)$/.test(e.message))return userPush(n+1);throw e})}
 function fbSync(){if(fbSyncing)return fbSyncing;if(!navigator.onLine)return Promise.resolve();
   fbSyncing=(fbG()?userPull().then(userPush):Promise.resolve()).then(()=>rankPush()).catch(()=>{}).finally(()=>{fbSyncing=null});return fbSyncing}
 var fbTm=0;function fbSched(){clearTimeout(fbTm);fbTm=setTimeout(()=>{fbG()?userPush().then(()=>rankPush()).catch(()=>{}):rankPush().catch(()=>{})},15000)}
