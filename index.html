@@ -1156,17 +1156,18 @@ if(S.lv==='n5n3'){S.lv='n5';S.part=1}if(!S.lvv5){S.passed={};S.mst=0;delete S.gs
 let lv=S.lv||'n5',part=S.part||1,cur=0;
 const parts=()=>pAll(lv);
 const list=()=>parts()[part-1]||[];
-/* N2·N1 평생 이용권(2026-12-26 사용자 결정): 플레이 스토어 앱에서만 잠금, 웹은 전부 무료 그대로. 지금은 꺼 둠(on:false → 아무 변화 없음).
-   출시할 때: before = 출시 시각(ms), pkg = 실제 패키지 이름, on:true. 그 전에 구글 로그인한 계정은 평생 무료.
+/* N2·N1 평생 이용권(2026-12-26, 2027-01-01 사용자 결정): 출시하는 날부터 스토어 앱에서는 결제로, 웹에서는 N2·N1을 닫고 스토어 앱으로 안내. N5~N3는 어디서나 무료.
+   지금은 둘 다 꺼 둠(아무 변화 없음). on = 앱 잠금·결제, web = 웹 닫기(스토어 글이 공개된 뒤에만 켤 것).
+   켜기 전에 before = 출시 시각(ms)을 꼭 넣기: 그 전에 구글 로그인한 계정은 앱에서도 웹에서도 평생 무료. 0이면 기존 사용자까지 잠김.
    플레이 앱인지: 패키지 시작 주소의 ?app=play(+standalone) 또는 android-app:// 리퍼러(처음 여는 폰은 맨 위 주소 이전 코드가 원래 리퍼러를 goatcounter.referrer에 되돌려 둠). 구매 확인·결제 화면은 아래 payCheck·paySheet */
-const PAY={on:false,item:'n2n1_lifetime',pkg:'com.kaerung.app',before:0,lv:['n2','n1'],way:'https://play.google.com/billing'};
+const PAY={on:false,web:false,item:'n2n1_lifetime',pkg:'com.kaerung.app',before:0,lv:['n2','n1'],way:'https://play.google.com/billing'};
 if(location.hostname==='localhost'&&window.PAYTEST)Object.assign(PAY,window.PAYTEST);
 const PLAYAPP=(()=>{try{const K='kanji-note-app';if(sessionStorage.getItem(K))return true;
   const y=((window.goatcounter&&goatcounter.referrer)||document.referrer||'').startsWith('android-app://'+PAY.pkg)||(/[?&]app=play\b/.test(location.search)&&matchMedia('(display-mode: standalone)').matches);if(y)sessionStorage.setItem(K,'1');return y}catch(e){return false}})();
-/* p: 이용권 있음, g: 출시 전부터 쓴 구글 계정 uid. 공부 기록(S)과 따로 저장해서 기록 백업·합치기로 옮겨지지 않게 함 */
+/* p: 이 기기의 플레이 계정에 이용권 있음, g: 출시 전부터 쓴 구글 계정 uid, w: 계정 기록(users/{uid}.pass)에 이용권이 적힌 uid, rf: 환불돼서 그 표시를 지워야 하는 uid. 공부 기록(S)과 따로 저장해서 기록 백업·합치기로 옮겨지지 않게 함 */
 let OWN={};try{OWN=JSON.parse(localStorage.getItem('kanji-note-own'))||{}}catch(e){}
-const payOwn=()=>!!OWN.p||payOld(),payOld=()=>{try{return !!(OWN.g&&fbG()&&FA.uid===OWN.g)}catch(e){return false}};
-const payLocked=l=>PAY.on&&PLAYAPP&&PAY.lv.includes(l)&&!payOwn();
+const payMe=k=>{try{return !!(OWN[k]&&fbG()&&FA.uid===OWN[k])}catch(e){return false}},payOld=()=>payMe('g'),payOwn=()=>!!OWN.p||payOld()||payMe('w');
+const payOn=()=>PLAYAPP?PAY.on:PAY.web,payLocked=l=>payOn()&&PAY.lv.includes(l)&&!payOwn();
 /* 2026-12-18 사용자: 통과한 파트 + 지금 공부할 파트까지만 열고 그 뒤는 잠금(통과하면 계속 열림, 월반 통과도 포함) */
 const pFirst=l=>{const n=pCnt(l);for(let p=1;p<=n;p++)if(!S.passed[pkey(l,p)])return p;return n+1};
 /* 레벨도 순서대로(사용자 2026-12-18 "N5를 다 해야 N4"): 앞 레벨을 다 통과했거나, 그 레벨에 통과 기록(월반 포함)이 있거나, 첫 설정에서 고른 시작 레벨이면 열림 */
@@ -15042,12 +15043,12 @@ let fbSyncing=null;
    받기에 실패했거나 그사이 다른 기기가 저장했으면 저장하지 않고 다시 받아 합쳐요. fbVer={uid,t}, t=''는 서버에 기록이 아직 없음 */
 let fbVer=null;
 function userPull(){if(!fbG())return Promise.resolve();const u=FA.uid;return fs('/users/'+u).then(d=>{if(!fbG()||FA.uid!==u)throw new Error('account changed');
-    const s=d&&d.fields&&d.fields.s&&d.fields.s.stringValue;if(s)mergeIn(S,JSON.parse(s),true);fbVer={uid:u,t:(d&&d.updateTime)||''};
+    const s=d&&d.fields&&d.fields.s&&d.fields.s.stringValue;if(s)mergeIn(S,JSON.parse(s),true);fbVer={uid:u,t:(d&&d.updateTime)||''};payPull(u,d);
     if(s){save(true);try{render();if(typeof drawMochi==='function')drawMochi()}catch(e){}}})}
-function userPush(n){if(!fbG())return Promise.resolve();const u=FA.uid;n=+n||0;
+function userPush(n){if(!fbG())return Promise.resolve();const u=FA.uid,pass=payOwnP(u);n=+n||0;
   if(!fbVer||fbVer.uid!==u)return userPull().then(()=>userPush(n));
-  return fs('/users/'+u+'?currentDocument.'+(fbVer.t?'updateTime='+encodeURIComponent(fbVer.t):'exists=false'),{method:'PATCH',body:JSON.stringify({fields:{s:{stringValue:JSON.stringify(S)},at:{timestampValue:new Date().toISOString()}}})})
-    .then(d=>{fbVer=d&&d.updateTime?{uid:u,t:d.updateTime}:null},e=>{fbVer=null;if(n<2&&/^fs (400|404|409|412)$/.test(e.message))return userPush(n+1);throw e})}
+  return fs('/users/'+u+'?currentDocument.'+(fbVer.t?'updateTime='+encodeURIComponent(fbVer.t):'exists=false'),{method:'PATCH',body:JSON.stringify({fields:{s:{stringValue:JSON.stringify(S)},at:{timestampValue:new Date().toISOString()},...(pass?{pass:{booleanValue:true}}:{})}})})
+    .then(d=>{if(!pass&&OWN.rf===u)payPut({rf:''});fbVer=d&&d.updateTime?{uid:u,t:d.updateTime}:null},e=>{fbVer=null;if(n<2&&/^fs (400|404|409|412)$/.test(e.message))return userPush(n+1);throw e})}
 function fbSync(){if(fbSyncing)return fbSyncing;if(!navigator.onLine)return Promise.resolve();
   fbSyncing=(fbG()?userPull().then(userPush):Promise.resolve()).then(()=>rankPush()).catch(()=>{}).finally(()=>{fbSyncing=null});return fbSyncing}
 var fbTm=0;function fbSched(){clearTimeout(fbTm);fbTm=setTimeout(()=>{fbG()?userPush().then(()=>rankPush()).catch(()=>{}):rankPush().catch(()=>{})},15000)}
@@ -15657,7 +15658,7 @@ function gcCoinInfo(){let o=$('gcov');if(!o){o=document.createElement('div');o.i
   '<div class="gcrule"><h3>코인 모으는 법</h3><ul><li><span>📅 출석</span><b>'+GC_ATT+'</b></li><li><span>🎯 문제 맞히기</span><b>'+GC_OK+'</b></li><li><span>✅ 파트 처음 통과</span><b>'+GC_PART+'</b></li><li><span>⏱ 공부 10분 (하루 2시간까지)</span><b>'+GC_T+'</b></li></ul>'+
   '<p>뽑기 1번 '+GC_COST+'코인 · 확률: 일반 66% · 레어 28% · 전설 6%<br>같은 옷 3벌이면 진화하고, 전설이 된 옷은 더 이상 나오지 않아요.</p></div>'+
   '<button class="v2btn w" id="gcbuy" style="margin-top:12px"><i class="gcc"></i>코인 충전</button></div>';
-  o.hidden=false;$('gcx').onclick=()=>{o.hidden=true};$('gcbuy').onclick=gcBuyOpen;if(PAY.on)$('gcbuy').remove()}
+  o.hidden=false;$('gcx').onclick=()=>{o.hidden=true};$('gcbuy').onclick=gcBuyOpen;if(PAY.on||PAY.web)$('gcbuy').remove()}
 /* 2026-12-13 사용자: "전설 나온 건 더 이상 안 나오게" → 전설이 된 옷은 뽑기에서 빠짐. 다 전설이면 null */
 const gcPool=v=>serOf(v||gcSer).filter(c=>!(S.cosOwn[c.id]&&cosTier(c)===2));
 function gcRoll(){const L=gcPool();if(!L.length)return null;let r=Math.random()*L.reduce((a,c)=>a+COSR[c.r].w,0);for(const c of L){r-=COSR[c.r].w;if(r<0)return c}return L[0]}
@@ -15761,7 +15762,7 @@ V2IC.story='<path d="M6 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1z"/
 V2IC.prem='<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>';
 V2T.splice(0,V2T.length,['home','홈'],['stat','통계'],['rank','랭킹'],['my','마이'],['story','이야기'],['prem','프리미엄']);
 /* 프리미엄: 결제는 아직 없음(플레이 출시 후 결정). 안내 화면만 */
-function v2Prem(){if(PAY.on)return payPrem();const B=[['N2·N1 한자 평생 이용','1,337자 전부, 한 번 사면 계속'],['광고 없이 공부','공부 화면에는 원래 광고를 넣지 않아요'],['새 옷장 시리즈가 열려요','카에룽 옷 Vol.2부터 먼저 받아요'],['회화·단어 확장','앞으로 추가될 단어·문법도 포함']];
+function v2Prem(){if(PAY.on||PAY.web)return payPrem();const B=[['N2·N1 한자 평생 이용','1,337자 전부, 한 번 사면 계속'],['광고 없이 공부','공부 화면에는 원래 광고를 넣지 않아요'],['새 옷장 시리즈가 열려요','카에룽 옷 Vol.2부터 먼저 받아요'],['회화·단어 확장','앞으로 추가될 단어·문법도 포함']];
   $('premV').innerHTML='<div class="top"><h1>프리미엄</h1>'+gcCoinChip()+'</div>'+
   '<div class="prhero"><span class="prk">'+cosWith('fj',()=>mochiSVG(8,'wow'))+'</span><b>카에룽 프리미엄</b><p>지금은 모든 기능을 무료로 쓸 수 있어요.<br>플레이 스토어 출시 뒤에 열려요.</p></div>'+
   '<div class="v2flat prlist">'+B.map(([t,d])=>'<div><i>✓</i><span><b>'+t+'</b><small>'+d+'</small></span></div>').join('')+'</div>'+
@@ -16056,13 +16057,18 @@ function frDex(){S.frogs=S.frogs||{};const m=(LEVELS.every(L=>(DATA[L.id]||[]).l
    살 때도 다시 열 때도 플레이가 돌려주는 구매 목록(listPurchases)만 믿음 → 같은 구글 플레이 계정이면 새 폰에서도 저절로 열리고, 환불하면 다시 잠김.
    서버가 없어서 '구매 승인'(3일 안에 안 하면 자동 환불)은 안드로이드 쪽 PlayPassHandler가 listPurchases 때 함. 이게 빠진 패키지로 출시하면 안 됨 */
 const payPut=o=>{const a=payOwn();Object.assign(OWN,o);try{localStorage.setItem('kanji-note-own',JSON.stringify(OWN))}catch(e){}if(a!==payOwn())payDraw()};
-function payDraw(){if(!PAY.on||!PLAYAPP||!(DATA.n5||[]).length)return;if(payLocked(lv)){const o=openSpot();lv=S.lv=o.l;part=S.part=o.p;cur=0;save(true)}render();if(V2==='prem')v2Prem();const o=$('payov');if(o&&!o.hidden&&payOwn())payDone()}
+function payDraw(){if(!payOn()||!(DATA.n5||[]).length)return;if(payLocked(lv)){const o=openSpot();lv=S.lv=o.l;part=S.part=o.p;cur=0;save(true)}render();if(V2==='prem')v2Prem();const o=$('payov');if(o&&!o.hidden&&payOwn())payDone()}
 const paySvc=()=>window.getDigitalGoodsService?window.getDigitalGoodsService(PAY.way):Promise.reject(new Error('no play'));
-const payList=()=>paySvc().then(s=>s.listPurchases()).then(L=>{const y=L.some(x=>x.itemId===PAY.item);payPut({p:y?1:0});return y});
+const payList=()=>paySvc().then(s=>s.listPurchases()).then(L=>{const y=L.some(x=>x.itemId===PAY.item),was=!!OWN.p;
+  payPut(y?{p:1,rf:''}:was?{p:0,w:'',rf:fbG()?FA.uid:''}:{p:0});if(y!==was)fbSync();return y});
+/* 산 사람이 컴퓨터 웹에서도 쓰게: 구글로 로그인해 두면 앱이 users/{uid}.pass에 이용권 표시를 남기고(기록 저장과 같이), 웹은 그걸 봄.
+   서버 확인은 아니라서 마음먹으면 꾸밀 수 있음. 환불되면 산 기기의 앱이 표시를 지움 */
+const payOwnP=u=>!!OWN.p||OWN.w===u;
+function payPull(u,d){const y=!!(d&&d.fields&&d.fields.pass&&d.fields.pass.booleanValue)&&OWN.rf!==u;if(y)payPut({w:u});else if(OWN.w===u)payPut({w:''})}
 /* 출시 전에 구글로 로그인한 계정인지: Firebase가 적어 둔 가입 시각으로 확인(앱에서 바꿀 수 없음) */
 function payOldCheck(){if(!fbG()||payOld())return Promise.resolve(payOld());
   return fbTok().then(t=>{const u=FA.uid;return fbPost('https://identitytoolkit.googleapis.com/v1/accounts:lookup?key='+FB.apiKey,{idToken:t}).then(j=>{const x=(j.users||[])[0];if(x&&x.localId===u&&+x.createdAt<PAY.before)payPut({g:u});return payOld()})})}
-function payCheck(){if(!PAY.on||!PLAYAPP)return Promise.resolve();return Promise.all([payList().catch(()=>null),payOldCheck().catch(()=>null)])}
+function payCheck(){if(!payOn())return Promise.resolve();return Promise.all([PLAYAPP?payList().catch(()=>null):null,payOldCheck().catch(()=>null)])}
 setTimeout(payCheck,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)payCheck()});
 const payWon=p=>{try{return new Intl.NumberFormat('ko-KR',{style:'currency',currency:p.currency,currencyDisplay:p.currency==='KRW'?'name':'symbol'}).format(+p.value).replace(/\s*대한민국 원/,'원')}catch(e){return p.value+' '+p.currency}};
 const PAYN=()=>PAY.lv.reduce((a,l)=>a+(DATA[l]||[]).length,0)||LVN0.n2+LVN0.n1;
@@ -16076,7 +16082,15 @@ function payBind(root){const m=(t,bad)=>{const e=root.querySelector('.paym');if(
       .catch(e=>{if(e&&e.name==='AbortError')return m('결제하지 않았어요.');
         return payList().then(y=>{if(!y)m('결제하지 못했어요. 잠시 뒤에 다시 해 주세요.',1)}).catch(()=>m('구매를 확인하지 못했어요. 결제가 됐다면 앱을 다시 열 때 저절로 열려요.',1))}).then(()=>{b.disabled=false})};
   q('.payre').onclick=()=>{m('구매 기록을 찾는 중이에요…');payList().then(y=>{if(!y)m('이 플레이 계정으로 산 기록이 없어요. 살 때 쓴 구글 계정으로 플레이 스토어에 로그인해 주세요.',1)}).catch(()=>m('구글 플레이에 연결하지 못했어요.',1))};
-  if(q('.paylg'))q('.paylg').onclick=()=>fbLogin(m).then(()=>{if(!fbG())return;q('.payold').hidden=true;return payOldCheck().then(y=>{if(!y)m('로그인했어요. 이 계정은 출시 뒤에 만들어져서 이용권이 필요해요.')}).catch(()=>m('계정을 확인하지 못했어요. 인터넷 연결을 확인해 주세요.',1))})}
+  payLogin(q,m,'로그인했어요. 이 계정은 출시 뒤에 만들어져서 이용권이 필요해요.')}
+function payLogin(q,m,no){const b=q('.paylg');if(!b)return;b.onclick=()=>fbLogin(m).then(()=>{if(!fbG())return;const x=q('.payold');if(x)x.hidden=true;
+  return payOldCheck().then(()=>payOwn()?payDraw():m(no)).catch(()=>payOwn()?payDraw():m('계정을 확인하지 못했어요. 인터넷 연결을 확인해 주세요.',1))})}
+/* 웹: 결제는 없고 스토어 앱으로 안내. 아이폰은 앱이 아직 없어서 버튼 대신 그렇다고 알려 줌 */
+const payIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+const payWebHtml=()=>'<p>N2·N1 한자 '+PAYN().toLocaleString()+'자는 안드로이드 앱에서 공부할 수 있어요. N5~N3는 여기서도 계속 무료예요.</p>'+
+  (payIOS?'<p class="payw" style="margin-top:10px">아이폰 앱은 아직 없어요. 아이폰에서는 N3까지 쓸 수 있어요.</p>':'<a class="v2btn g paybuy" href="'+rvUrl()+'" target="_blank" rel="noopener">플레이 스토어에서 앱 받기</a>')+'<p class="paym" role="status"></p>'+
+  (fbG()?'':'<div class="payold"><b>이미 쓰고 계셨나요?</b><p>출시 전에 구글로 로그인했거나 앱에서 이용권을 샀다면, 그 계정으로 로그인하면 여기서도 열려요.</p><button class="v2btn w paylg">구글로 로그인</button></div>');
+function payWebBind(root){const q=s=>root.querySelector(s);payLogin(q,(t,bad)=>{const e=q('.paym');if(e){e.textContent=t;e.style.color=bad?'var(--red)':'var(--v2mute)'}},'로그인했어요. 이 계정에는 이용권이 없어요.')}
 /* 이용권이 있어도 레벨은 순서대로 열림(2026-12-18 결정) → 사기 전에 미리 알려 줌 */
 const payWait=()=>LVO.slice(0,3).every(lvDone)||S.lvStart==='n2'||S.lvStart==='n1'||Object.keys(S.passed).some(k=>/^n[12]-/.test(k))?'':'N2는 N3까지 끝내거나 레벨 테스트·월반 시험을 통과하면 시작할 수 있어요.';
 const payHtml=()=>'<ul class="payl"><li>N2·N1 한자 '+PAYN().toLocaleString()+'자를 모두 열어요</li><li>한 번만 결제하고 평생 써요. 매달 나가는 돈이 없어요</li><li>폰을 바꿔도 같은 구글 플레이 계정이면 그대로예요</li></ul>'+(payWait()?'<p class="payw">'+payWait()+'</p>':'')+
@@ -16087,12 +16101,13 @@ function payBox(h){let o=$('payov');if(!o){o=document.createElement('div');o.id=
   const end=()=>{o.hidden=true;o.innerHTML='';document.body.style.overflow=ovf;removeEventListener('keydown',payEsc);if(back&&back.focus)back.focus()};
   removeEventListener('keydown',payEsc);payEsc=e=>{if(e.key==='Escape')end()};addEventListener('keydown',payEsc);
   o.innerHTML='<div class="nwbox">'+h+'</div>';o.hidden=false;document.body.style.overflow='hidden';o.onclick=e=>{if(e.target===o)end()};$('payx').onclick=end;return o}
-function paySheet(){payBind(payBox('<div class="nwh"><span>'+mochiSVG(growSt(growN()),'joy')+'</span><h2 id="payt">N2·N1<br>평생 이용권</h2></div><div class="nwl payb" tabindex="-1">'+payHtml()+'</div><button class="v2btn w" id="payx">나중에 할게요</button>'))}
-function payDone(){payBox('<div class="nwh"><span>'+mochiSVG(growSt(growN()),'wow')+'</span><h2 id="payt">N2·N1이<br>열렸어요!</h2></div><div class="nwl payb" tabindex="-1"><p>'+(OWN.p?'고마워요. 이제 N2·N1 한자도 평생 볼 수 있어요.':'출시 전부터 함께해 주셔서 고마워요. N2·N1도 평생 무료예요.')+(payWait()?' '+payWait():'')+'</p></div></div><button class="v2btn g" id="payx">공부하러 가기</button>')}
+function paySheet(){if(!PLAYAPP)return payWebBind(payBox('<div class="nwh"><span>'+mochiSVG(growSt(growN()),'joy')+'</span><h2 id="payt">N2·N1은<br>앱에서 만나요</h2></div><div class="nwl payb" tabindex="-1">'+payWebHtml()+'</div><button class="v2btn w" id="payx">닫기</button>'));
+  payBind(payBox('<div class="nwh"><span>'+mochiSVG(growSt(growN()),'joy')+'</span><h2 id="payt">N2·N1<br>평생 이용권</h2></div><div class="nwl payb" tabindex="-1">'+payHtml()+'</div><button class="v2btn w" id="payx">나중에 할게요</button>'))}
+function payDone(){payBox('<div class="nwh"><span>'+mochiSVG(growSt(growN()),'wow')+'</span><h2 id="payt">N2·N1이<br>열렸어요!</h2></div><div class="nwl payb" tabindex="-1"><p>'+(OWN.p||payMe('w')?'고마워요. 이제 N2·N1 한자도 평생 볼 수 있어요.'+(fbG()?'':' 구글로 로그인해 두면 컴퓨터에서도 열려요.'):'출시 전부터 함께해 주셔서 고마워요. N2·N1도 평생 무료예요.')+(payWait()?' '+payWait():'')+'</p></div><button class="v2btn g" id="payx">공부하러 가기</button>')}
 /* 프리미엄 탭(출시 뒤). 플레이 규정상 앱 안에서는 웹이 무료라는 말을 하지 않음 */
-function payPrem(){const own=PLAYAPP&&payOwn(),t=!PLAYAPP?'웹에서는 N2·N1까지 모두 무료로 쓸 수 있어요.':own?(OWN.p?'평생 이용권을 쓰고 있어요. 고마워요!':'출시 전부터 함께해 주셔서 평생 무료예요.'):'N5~N3 한자 '+(LVN0.n5+LVN0.n4+LVN0.n3)+'자는 앞으로도 무료예요.';
-  $('premV').innerHTML='<div class="top"><h1>프리미엄</h1>'+gcCoinChip()+'</div><div class="prhero"><span class="prk">'+cosWith('fj',()=>mochiSVG(8,'wow'))+'</span><b>N2·N1 평생 이용권</b><p>'+t+'</p></div>'+(PLAYAPP&&!own?'<div class="v2flat payb" style="padding:14px 16px">'+payHtml()+'</div>':'');
-  if(PLAYAPP&&!own)payBind($('premV'))}
+function payPrem(){const on=payOn(),own=on&&payOwn(),sell=on&&!own,t=!on&&!PLAYAPP?'웹에서는 N2·N1까지 모두 무료로 쓸 수 있어요.':own?(OWN.p||payMe('w')?'평생 이용권을 쓰고 있어요. 고마워요!':'출시 전부터 함께해 주셔서 평생 무료예요.'):'N5~N3 한자 '+(LVN0.n5+LVN0.n4+LVN0.n3)+'자는 앞으로도 무료예요.';
+  $('premV').innerHTML='<div class="top"><h1>프리미엄</h1>'+gcCoinChip()+'</div><div class="prhero"><span class="prk">'+cosWith('fj',()=>mochiSVG(8,'wow'))+'</span><b>N2·N1 평생 이용권</b><p>'+t+'</p></div>'+(sell?'<div class="v2flat payb" style="padding:14px 16px">'+(PLAYAPP?payHtml():payWebHtml())+'</div>':'');
+  if(sell)(PLAYAPP?payBind:payWebBind)($('premV'))}
 /* 업데이트 소식(2026-12-22 사용자 요청): 앱을 다시 열 때 아직 안 본 소식이 있으면 한 번만 보여 줌(하루 한 번까지). 지난 소식은 이야기 탭 연혁(NEWS + HIST)에 그대로 쌓임.
    새 소식은 맨 위에 추가: id는 날짜 숫자(같은 날 또 내면 다음 날짜로), li = [이모지, 제목, 설명, 누르면 할 일(없어도 됨)]. 쓰는 사람이 바로 알아볼 변화만 적기 */
 const NEWS=[
@@ -16291,7 +16306,7 @@ dkTile();
 .nwl>div,.nwl>button{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:10px 0;border:0;border-bottom:1px solid var(--v2soft);background:none;font:inherit;color:inherit;text-align:left}.nwl>button{cursor:pointer}
 .nwl i{flex:none;width:40px;height:40px;border-radius:13px;background:var(--v2greenl);display:grid;place-items:center;font-style:normal;font-size:20px}.nwl span{flex:1}.nwl b{display:block;font-size:15.5px;font-weight:800}.nwl small{display:block;margin-top:1px;font-size:13px;line-height:1.45;color:var(--v2mute)}.nwl em{font-style:normal;color:var(--v2mute)}
 .nwbox .v2btn{flex:none}
-.payb p{margin:0;font-size:15px;line-height:1.6}.payl{margin:0 0 14px;padding:0;list-style:none}.payl li{position:relative;padding:5px 0 5px 24px;font-size:15px;line-height:1.5;font-weight:700}.payl li:before{content:'✓';position:absolute;left:2px;color:var(--v2greend);font-weight:900}.payb .payw{margin:0 0 14px;font-size:14px;color:var(--v2mute)}.payb .paym{min-height:22px;margin:8px 0 0;font-size:14px;text-align:center}.payold{margin:10px 0 0;padding:12px 14px 14px;border-radius:18px;background:var(--v2greenl)}.payold p{margin:2px 0 10px;font-size:14px}.payold[hidden]{display:none}.nwl .payold{display:block;width:auto;border:0;padding:12px 14px 14px;background:var(--v2greenl)}.nwl .payold[hidden]{display:none}.nwl .paylg{display:block;background:#fff;text-align:center;padding:12px;border:0}.nwl .paybuy{display:block;text-align:center;padding:14px;border:0;background:var(--v2green);color:#fff;font-weight:900}.payb .fbkno,.nwl .fbkno{display:block;width:100%;text-align:center;border:0;padding:10px;font-size:15px;font-weight:700;color:var(--v2mute)}.paybuy:disabled{opacity:.55}
+.payb p{margin:0;font-size:15px;line-height:1.6}a.paybuy{text-decoration:none;box-sizing:border-box;margin-top:14px}.payl{margin:0 0 14px;padding:0;list-style:none}.payl li{position:relative;padding:5px 0 5px 24px;font-size:15px;line-height:1.5;font-weight:700}.payl li:before{content:'✓';position:absolute;left:2px;color:var(--v2greend);font-weight:900}.payb .payw{margin:0 0 14px;font-size:14px;color:var(--v2mute)}.payb .paym{min-height:22px;margin:8px 0 0;font-size:14px;text-align:center}.payold{margin:10px 0 0;padding:12px 14px 14px;border-radius:18px;background:var(--v2greenl)}.payold p{margin:2px 0 10px;font-size:14px}.payold[hidden]{display:none}.nwl .payold{display:block;width:auto;border:0;padding:12px 14px 14px;background:var(--v2greenl)}.nwl .payold[hidden]{display:none}.nwl .paylg{display:block;background:#fff;text-align:center;padding:12px;border:0}.nwl .paybuy{display:block;text-align:center;padding:14px;border:0;background:var(--v2green);color:#fff;font-weight:900}.payb .fbkno,.nwl .fbkno{display:block;width:100%;text-align:center;border:0;padding:10px;font-size:15px;font-weight:700;color:var(--v2mute)}.paybuy:disabled{opacity:.55}
 .fbkl p{margin:4px 0 12px;font-size:15px;line-height:1.55}.fbkl label{display:block;margin:0 0 6px;font-size:16px;font-weight:800}.fbkl textarea{display:block;width:100%;box-sizing:border-box;margin:0 0 14px;padding:11px 12px;border:1.5px solid #d9d3c8;border-radius:14px;background:#fff;color:inherit;font:inherit;font-size:16px;line-height:1.45;resize:none}.fbkl textarea:focus{outline:0;border-color:var(--v2greend)}.fbkl small{display:block;font-size:13px;line-height:1.45;color:var(--v2mute)}
 #fbkok:disabled{opacity:.45}.rvgo{text-decoration:none;box-sizing:border-box}.fbkno{flex:none;margin-top:6px;padding:10px;border:0;background:none;color:var(--v2mute);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
 /* 2026-12-22 이야기 탭: 만든 이유·사용법·업데이트 연혁 */
